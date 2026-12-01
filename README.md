@@ -124,6 +124,11 @@ Khi bấm vào một trục ở **Chương trình → Tỉ số servo**:
 - **Hình bộ truyền**: Motor → từng cặp bánh răng đang dùng → Trục ra. Bánh phía motor màu xanh (số ghi dưới bánh), nhân lại thành **Z1**. Bánh phía trục màu tím (số ghi trên bánh), nhân lại thành **Z2**. Các cặp nối nhau bằng nét đứt "cùng trục". Hình đổi ngay khi sửa số.
 - **Cặp không dùng (1 → 1)** được tô vàng, có chip **Không dùng**, và **ẩn mặc định**. Nút **Hiện cặp không dùng (n)** / **Ẩn cặp không dùng** để hiện hoặc ẩn. Đang gõ thì cặp không tự biến mất; app chỉ ẩn lại khi mở trục hoặc bấm nút.
 - Ô nhập ghi rõ **Z phía motor → Z phía trục**, viền xanh / tím giống màu trong hình.
+- **Hộp giảm tốc**: theo cách nhập của biểu, hộp giảm tốc nằm ở cặp 1 (齿轮比1) dạng `1 : N` (ví dụ 1 : 4). App tự nhận ra (bánh răng không có 1 răng) và:
+  - đánh dấu ô **Motor có hộp giảm tốc**, đổi cặp 1 thành khung **Hộp giảm tốc · 减速机** với hai ô `Phía motor : Phía ra`;
+  - vẽ hộp giảm tốc gắn liền sau motor trong hình, ghi tỉ số `1 : N`;
+  - danh sách trục ghi `HGT 1:4 × 36/40`.
+  - Bỏ dấu ô: bỏ hộp giảm tốc, các cặp bánh răng dời lên một bậc. Đánh dấu khi cặp 1 đang là bánh răng: các cặp dời xuống một bậc (cần cặp 4 còn trống) rồi nhập tỉ số hộp giảm tốc. Tỉ số tính như một cặp: 1 nhân vào Z1, N nhân vào Z2.
 - Chế độ, ampli, số sp/vòng, đường kính, 一转移动量 gom vào mục **Thông số khác** (bấm để mở). Các mục này chỉ ảnh hưởng tới số nhập MT Developer2, không ảnh hưởng tới tỉ số.
 
 **Nâng cấp từ v1.9.0:** chỉ đổi app, không cần dán lại Code.gs. Gộp PR, mở app bấm **Cập nhật**.

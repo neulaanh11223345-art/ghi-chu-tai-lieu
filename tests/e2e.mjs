@@ -790,6 +790,23 @@ try {
   await shot('14b2-servo-hien-cap');
   await page.click('#svAnBtn');
   assert.equal(await page.locator('#ov .svpair.an').count(), 2);
+  // Hộp giảm tốc: cặp 1 dạng 1 : N được nhận là hộp giảm tốc (vẽ hộp sau motor); tắt thì bỏ hộp, dời các cặp lên; bật lại thì dời xuống
+  assert.equal(await page.locator('#svHgtCk').isChecked(), true);
+  assert.equal(await page.locator('#ov .svpair.hgt').count(), 1);
+  assert.match(await text('#svTop .svhinh'), /Hộp giảm tốc/);
+  await page.click('#svHgtCk');
+  await wait();
+  assert.equal(await page.inputValue('#sv_g0'), '50');
+  assert.match(await text('#svTop'), /25\/93/);
+  await page.click('#svHgtCk');
+  await wait();
+  assert.equal(await page.inputValue('#sv_g2'), '50');
+  assert.equal(await page.locator('#ov .svpair.hgt.trong').count(), 1, 'nhắc nhập tỉ số hộp giảm tốc');
+  await page.fill('#sv_g1', '4');
+  await wait();
+  assert.match(await text('#svTop'), /25\/372/);
+  assert.match(await text('#svTop'), /Khớp ô đỏ trong sheet/);
+  await shot('14b3-servo-hop-giam-toc');
   // Đổi 50/186 → 50/200: 1/4 × 50/200 = 1/16 → 1转脉冲数 8.388.608, 1转移动量 45
   await page.fill('#sv_g3', '200');
   await wait();
