@@ -1,4 +1,4 @@
-# Ghi chú & Tra cứu tài liệu · 笔记与资料查询 (v1.9.1)
+# Ghi chú & Tra cứu tài liệu · 笔记与资料查询 (v1.10.0)
 
 App riêng cho một người dùng: ghi chú ngay tại máy, tra cứu tài liệu (sổ tay, bản vẽ, quy trình), tra số dây điện theo bản vẽ, lưu thông số máy in theo từng chuyền và sản phẩm, tính DPI, tần số phun, delay, tra bảng chương trình PLC của từng chuyền, và tính tỉ số truyền servo theo biểu của từng chuyền.
 
@@ -77,7 +77,7 @@ Thanh dưới có 5 nút: **Trang chủ · Ghi chú · Tìm (nút tròn ở gi�
 | **Ghi chú · 笔记** | Tiêu đề, nội dung, thẻ, mã máy và tối đa 6 ảnh chụp tại chỗ (ảnh tự thu nhỏ). Lọc theo thẻ. Lúc mất mạng vẫn ghi và sửa được |
 | **Tài liệu · 资料** | Tải lên PDF, Word, Excel hoặc ảnh (tối đa 25 MB), hoặc dán link Google Drive cho tệp lớn hơn. Một tài liệu có nhiều phiên bản, và đúng một bản **Đang hiệu lực**. Bấm **Lưu xem khi mất mạng** để mở được cả khi không có sóng |
 | **Máy in · 喷码机** | Gom ba màn của máy in phun, chọn ở thanh trên: **Thông số**, **Tính toán**, **Tra dây** |
-| **Chương trình · PLC程序** | Chọn chuyền sản xuất (16 chuyền, danh sách riêng với máy in). Hai chế độ: **Tra địa chỉ** (gõ đúng địa chỉ như `M570` là ra ngay địa chỉ đó ứng với gì, kèm ghi chú của bạn và lịch sử sửa, xem v1.4.0) và **Tỉ số servo** (xem v1.9.0) |
+| **Chương trình · PLC程序** | Chọn chuyền sản xuất (16 chuyền, danh sách riêng với máy in). Chia thành các **ô mục**: **Kiểm tra I/O** (gõ đúng địa chỉ như `M570` là ra ngay địa chỉ đó ứng với gì, kèm ghi chú và lịch sử, xem v1.4.0), **Tỉ lệ truyền động** (v1.9–1.10) và **Tham số driver** (v1.10) |
 | ↳ **Thông số** | Thông số máy in theo chuyền → sản phẩm, chia đúng các màn hình bộ điều khiển Merlin D CE. Mỗi lần đổi là một lần ghi mới có ngày và lý do. Xem chi tiết ở phần Điểm mới của v1.1.0 |
 | ↳ **Tra dây** | Tra theo **mạch**: gõ hàng kẹp, cầu chì, mã cáp hoặc điện áp là ra cả đường đi và dây về; gõ số dòng là ra tờ nào. Vẫn tìm theo số dây, điểm đầu/cuối, tín hiệu như cũ. Nút **Mở bản vẽ** mở thẳng PDF ở đúng trang (xem Điểm mới của v1.6.0) |
 | ↳ **Tính toán** | Bảng tính Encoder / Delay / Alignment của nhà cung cấp, đúng từng công thức. Nhập các ô xanh, ra delay JA1–8 để nhập máy, so với JA đang đặt trên máy; lưu theo từng đầu in, có lịch sử |
@@ -116,6 +116,40 @@ Ký hiệu trong ngoặc là ô tương ứng trong file Excel.
 App làm đúng như file để số trùng với Excel. Lưu ý hai điểm của file:
 - Số PB2 có thể lẻ vì độ lệch PB2 không được làm tròn. App hiện cả số lẻ ("Tính ra") và số đã làm tròn ("Nhập máy").
 - Số ở DPI mới được nhân tỉ lệ từ số đã làm tròn, nên có thể lệch 1 chấm so với tính thẳng từ khoảng cách.
+
+## Điểm mới của v1.10.0: màn Chương trình chia ô mục; lưu tỉ lệ truyền động; Tham số driver
+
+**Ô mục.** Chọn chuyền xong, màn **Chương trình** hiện các ô mục. Mỗi ô ghi tên sheet nó đọc trong file chương trình; file thiếu sheet đó thì ô mờ đi.
+- **Kiểm tra I/O · 查IO/地址**: tra địa chỉ như trước.
+- **Tỉ lệ truyền động · 传动比**: sheet `J4伺服配置`.
+- **Tham số driver · 伺服参数**: sheet `MT伺服数据`.
+
+Ô mục khai báo trong một danh sách `CT_MUC` ở `src/app.html` (tên, sheet cần có, phần vẽ). Thêm mục mới, ví dụ `齿轮更换` hay `电机型号`, là thêm một phần tử vào danh sách này.
+
+**Tỉ lệ truyền động: số trước đây, xác nhận & lưu**
+- Trong màn tính thử của một trục có khung **Xác nhận & lưu** (kèm ghi chú). Mỗi lần lưu là một dòng mới trong bảng `TiSoServo` của Google Sheet, các lần trước vẫn giữ.
+- Mục **Số trước đây · 以前的数值** liệt kê các lần đã lưu (mới nhất ghi **Đang dùng**) và số theo sheet. Mỗi dòng có nút **Dùng số này** để nạp lại vào ô nhập, và nút **Xoá lần ghi nhầm**.
+- Mở một trục đã lưu thì app lấy số đã lưu làm số ban đầu. Cột so sánh đổi thành **Trước đây**: số đã lưu, hoặc số theo sheet khi trục chưa lưu lần nào.
+- Danh sách trục có chip **Đã xác nhận** hoặc **Đã đổi so với sheet** (kèm tỉ số cũ gạch ngang), để biết trục nào đã đổi mà file Excel chưa cập nhật.
+
+**Tham số driver**
+- App nối trục của `J4伺服配置` sang `MT伺服数据` theo cột **A (SMxx)** và **B (轴)**:
+  - SM01–64 nằm ở khối **2CPU**, SM65–128 ở **3CPU**, SM129–192 ở **4CPU**.
+  - Cột B là số trục trong CPU đó. Ví dụ trục `1-18` = SM18 = 2CPU trục 18.
+  - File VKY03: tham số của cả 112 trục khớp với số tính từ tỉ lệ truyền động.
+- **Tra trục**: gõ mã (`1-18`), số trục (`18`, ra mọi trục số 18 ở các CPU) hoặc tên.
+- Bấm một trục để xem:
+  - tất cả tham số của trục trong `MT伺服数据`, theo khối và nhóm 【…】 (伺服轴_设置参数, 输出轴_同步数据, 原点回归数据, DOG信号, PA03/PA27);
+  - cột **Theo tỉ lệ**: số tính từ tỉ lệ truyền động đang dùng (lần lưu mới nhất, chưa lưu thì theo sheet). Ô khác được tô cam để kiểm tra lại trong MT Developer2;
+  - **Địa chỉ PLC của trục** lấy từ hàng J4 (离合器, 报警位, 原点…). Bấm một địa chỉ là mở **Kiểm tra I/O** đúng địa chỉ đó;
+  - nút **Mở tính tỉ lệ**. Màn tính tỉ lệ cũng có nút **Xem tham số driver của trục**.
+
+**Nâng cấp từ v1.9.1: cần dán lại Code.gs** (thêm bảng `TiSoServo` và hai lệnh `servoSave` / `servoDelete`).
+1. Mở Apps Script, dán đè `Code.gs` bản 1.10.0.
+2. **Triển khai → Quản lý bản triển khai → sửa → Phiên bản mới**.
+3. Mở app, bấm **Cập nhật**.
+
+Máy chủ chưa lên 1.10.0 thì app nhắc dán Code.gs, và nút Xác nhận & lưu báo cần máy chủ mới. Các phần khác vẫn chạy bình thường.
 
 ## Điểm mới của v1.9.1: màn tính thử tỉ số servo dễ đọc hơn
 

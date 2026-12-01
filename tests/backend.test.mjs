@@ -517,6 +517,32 @@ test('ghi chú địa chỉ PLC: chặn rỗng, chuyền không có; xoá lần 
   for (const a of ['plcNoteSave', 'plcNoteDelete']) err(b.call(a, {}, 'gia.mao'), 'HET_PHIEN');
 });
 
+// ===== v1.10.0: tỉ số truyền servo đã xác nhận, mỗi lần là một dòng (giữ số trước đây) =====
+test('tỉ số servo: lưu lần xác nhận theo chuyền PLC + mã trục, giữ lịch sử, opId không trùng, kiểm tra số, xoá chỉ đánh dấu', () => {
+  const b = setup('demo');
+  const p = { chuyen: 'PL06', truc: 'T-1', tenTruc: 'TEST-轴1', cheDo: '位置', ampli: 'J4B', banhRang: [1, 4, 50, 186, 1, 1, 1, 1], soSP: 10, duongKinh: '0', diChuyen: 360, quyCach: 'TEST_SIZE_A',
+    ketQua: { z1: '25', z2: '372', donVi: '2: degree', xung: '65011712', diVong: '375', pa03: '1', pa27: '0', mtTu: '1', mtMau: '10', camChuKy: '360', camHanhTrinh: '360', toiDa: '1344.086', donViToiDa: 'pcs/min', la: 'bo qua' } };
+  const x = ok(b.call('servoSave', p, b.tk, 'op-s1')).tiSoServo;
+  assert.equal(x.id, 'SVOPS1'); assert.equal(x.banhRang, '1,4,50,186,1,1,1,1'); assert.equal(x.ketQua.z2, '372'); assert.equal(x.ketQua.la, undefined);
+  assert.equal(ok(b.call('servoSave', p, b.tk, 'op-s1')).dup, true);
+  const y = ok(b.call('servoSave', Object.assign({}, p, { banhRang: '1,4,50,200,1,1,1,1', ketQua: { z1: '1', z2: '16' }, ghiChu: 'Đổi bánh răng' }), b.tk)).tiSoServo;
+  assert.ok(y.ghiChuDich !== undefined);
+  const ds = ok(b.call('data', {}, b.tk)).tiSoServo.filter((t) => t.chuyen === 'PL06' && t.truc === 'T-1');
+  assert.deepEqual(ds.map((t) => t.ketQua.z2), ['372', '16'], 'giữ cả hai lần');
+  err(b.call('servoSave', Object.assign({}, p, { banhRang: [1, 4, 0, 186, 1, 1, 1, 1] }), b.tk), 'SO');
+  err(b.call('servoSave', Object.assign({}, p, { banhRang: [1, 4] }), b.tk), 'SO');
+  err(b.call('servoSave', Object.assign({}, p, { cheDo: 'abc' }), b.tk), 'SO');
+  err(b.call('servoSave', Object.assign({}, p, { truc: ' ' }), b.tk), 'TRONG');
+  err(b.call('servoSave', Object.assign({}, p, { ketQua: {} }), b.tk), 'TRONG');
+  err(b.call('servoSave', Object.assign({}, p, { chuyen: 'CV06' }), b.tk), 'KHONG_THAY');
+  ok(b.call('servoDelete', { id: y.id }, b.tk));
+  assert.ok(!ok(b.call('data', {}, b.tk)).tiSoServo.some((t) => t.id === y.id));
+  assert.ok(rawRows(b, 'TiSoServo').some((r) => r[0] === y.id));
+  assert.deepEqual(ok(b.call('audit', { bang: 'TiSoServo', khoa: y.id }, b.tk)).nhatKy.map((n) => n.hanhDong), ['xoa', 'tao']);
+  err(b.call('servoDelete', { id: 'SVKHONG' }, b.tk), 'KHONG_THAY');
+  for (const a of ['servoSave', 'servoDelete']) err(b.call(a, {}, 'gia.mao'), 'HET_PHIEN');
+});
+
 // ===== v1.5.0: bảng tính Encoder/Delay/Alignment lưu theo đầu in, có lịch sử =====
 const TINH1 = { encoderPPR: '2500', duongKinh: '120', soCanh: 4, divider: '49', kheHoPB1: '0', lechPB2: '1,8', daiSP: '190', tocDo: '850', dpiMoi: '74.86', dpiLapTrinh: '1200' };
 test('bảng tính đầu in: lưu đúng các ô xanh, mỗi lần lưu một dòng mới (lịch sử), máy 2 màu nhận JA1–8, opId không trùng', () => {

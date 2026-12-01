@@ -73,12 +73,18 @@ details.card summary{cursor:pointer}
 .svpair{border:1px solid var(--line);border-radius:12px;padding:8px 10px 0;margin-bottom:8px}.svpair.vang{background:#FFF8D6;border-color:#E5C84A}.svpair.an{display:none}
 .svpn{display:flex;align-items:center;gap:8px;margin-bottom:4px}.svpair .sh{display:none}.svpair.hgt .sh{display:inline}.svpair.hgt .sg{display:none}.svpair.hgt{background:#EEF3FB;border-color:#9FB4D6}.svpair.hgt .svpn .sh.muted{font-size:12px}.svpair.hgt .svmt{font-weight:800}
 .svpair .svhgtg{display:none!important;color:var(--warn);font-size:13px;margin:-2px 0 8px}.svpair.hgt.trong .svhgtg{display:block!important}
+.svls .svlsv{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;margin:4px 0}.svls .svlsv b{font-size:20px;color:var(--pri)}.svls .btns{margin-top:6px}.svxn .btns{margin-top:4px}
+.svtop .chip{white-space:normal;height:auto}.svdvz{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px}.svdvz b{font-size:24px;color:var(--pri)}
+.svv small.cu{color:var(--warn);text-decoration:line-through}
 .svck{display:flex;align-items:center;gap:8px;margin:0 0 10px;font-size:14px;font-weight:600}.svck input{width:20px;height:20px;accent-color:#1E3A5F;flex:none}.svck .zh{display:inline;margin-left:4px}
 .svpair .svkd{display:none;background:#FFF3B0;color:#7A5B00}.svpair.vang .svkd{display:inline-flex}.svpair .svkd .zh{display:inline;margin-left:4px;vertical-align:baseline;position:static;font-size:11px}
 .svpi{display:flex;align-items:flex-end;gap:8px}.svpi label.f{flex:1;min-width:0}.svpi input{text-align:center;font-size:18px;font-weight:700}
 .svpi .m input{border-color:#2F6FDB;color:#2F6FDB}.svpi .t input{border-color:#8B3FD9;color:#8B3FD9}.svpi .m .l{color:#2F6FDB}.svpi .t .l{color:#8B3FD9}.svmt{padding-bottom:22px;color:var(--sub);font-size:20px}
 table.svt td.n{white-space:nowrap}table.svt th .zh{display:inline;margin-left:4px}
-.chips.plcl{flex-wrap:wrap}.chips.plcl button{min-width:48px;font-variant-numeric:tabular-nums}.chips.plcl button.trong:not(.on){color:#9AA6B8;border-style:dashed}
+.chips.plcl{flex-wrap:wrap}
+.ctmuc{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}.ctmo{display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px;min-height:96px}
+.ctmo .mic{display:inline-flex;width:30px;height:30px;border-radius:9px;background:#EAF1FD;color:var(--pri2);align-items:center;justify-content:center}.ctmo .mic svg{width:18px;height:18px}.ctmo .t{font-weight:700;font-size:14px;line-height:1.2}.ctmo .t .zh{display:block;font-weight:600}.ctmo small{font-size:11px;color:var(--sub);line-height:1.3}
+.ctmo.on{border-color:var(--pri);background:var(--pri);color:#fff}.ctmo.on small,.ctmo.on .zh{color:#D6E2F3}.ctmo.on .mic{background:rgba(255,255,255,.15);color:#fff}.ctmo.thieu{opacity:.55}.chips.plcl button{min-width:48px;font-variant-numeric:tabular-nums}.chips.plcl button.trong:not(.on){color:#9AA6B8;border-style:dashed}
 .dichkq:not(:empty){margin-top:6px;background:#F6F8FC;border-left:3px solid #9DB4D8;padding:6px 8px;border-radius:6px;color:#33475F}
 table.plct td.on,table.plct tr.on th{background:#FFF4C2}table.plct tr.on td{background:#FFFBE6}
 table.plct th{position:sticky;left:0}
@@ -259,7 +265,7 @@ a.cmms{color:var(--acc,#1e5eea)}
 <script>
 const API_URL = "";
 const MODE = "demo";
-const APP_VER = "1.9.1";
+const APP_VER = "1.10.0";
 const DemoBackend = (function () {
 // ===== Giả lập dịch vụ Google Apps Script (dùng cho bản xem thử và kiểm tra) =====
 // SpreadsheetApp, CacheService, LockService, PropertiesService, Utilities,
@@ -656,7 +662,7 @@ var DriveApp = (function () {
  * App chỉ có MỘT người dùng (chủ app), nên không chia vai trò. Mọi thao tác trừ ping/đăng nhập vẫn phải có
  * token hợp lệ: link /exec là công khai, không kiểm token thì ai biết link cũng đọc được tài liệu.
  */
-var PHIEN_BAN = '1.9.1';
+var PHIEN_BAN = '1.10.0';
 var TZ = 'Asia/Ho_Chi_Minh';
 var HAN_PHIEN_NGAY = 30;            // đăng nhập giữ 30 ngày
 var TEP_TOI_DA = 25 * 1024 * 1024;  // 25 MB/tệp: Apps Script nhận tối đa ~50 MB mỗi lần gửi, base64 làm to thêm 1/3
@@ -720,14 +726,16 @@ var BANG = {
   // mỗi lần lưu một dòng mới. Các cột số là đúng các ô xanh của bảng tính. ThucTe = JA1–8 đang đặt trên máy,
   // TinhRa = JA1–8 bảng tính ra lúc lưu (giữ lại để sau này đối chiếu dù công thức có đổi).
   TinhDauIn: ['ID', 'Chuyen', 'SanPham', 'EncoderPPR', 'DuongKinh', 'SoCanh', 'Divider', 'KheHoPB1', 'LechPB2', 'DaiSP', 'TocDo',
-    'DpiMoi', 'DpiLapTrinh', 'ThucTe', 'TinhRa', 'GhiChu', 'GhiChuDich', 'LucTao', 'OpId', 'Xoa', 'DichTay']
+    'DpiMoi', 'DpiLapTrinh', 'ThucTe', 'TinhRa', 'GhiChu', 'GhiChuDich', 'LucTao', 'OpId', 'Xoa', 'DichTay'],
+  // v1.10: tỉ số truyền servo đã xác nhận theo chuyền PLC và mã trục (mỗi lần xác nhận là một dòng mới, giữ lịch sử)
+  TiSoServo: ['ID', 'Chuyen', 'Truc', 'TenTruc', 'CheDo', 'Ampli', 'BanhRang', 'SoSP', 'DuongKinh', 'DiChuyen', 'QuyCach', 'KetQua', 'GhiChu', 'GhiChuDich', 'LucTao', 'OpId', 'Xoa', 'DichTay']
 };
 // Cột lưu dạng số (còn lại để dạng chữ "@" — tránh Sheets tự đổi "1-2" thành ngày, "007" thành 7)
 var COT_SO = {
   NguoiDung: ['HoatDong'], GhiChu: ['Xoa'], NhomTL: ['ThuTu', 'HoatDong'], TaiLieu: ['KichThuoc', 'PhienBan', 'HienHanh', 'Xoa'],
   DayDien: ['Trang', 'Xoa'], CauHinhMay: ['EncoderPPR', 'DuongKinh', 'SoCanh', 'Divider', 'DaiSP', 'TocDo', 'KhoangJA', 'KhoangPB', 'BuPB', 'GioiHan', 'Xoa'],
   NhatKy: [], Chuyen: ['SoMau', 'ThuTu', 'HoatDong'], SanPham: ['HoatDong'], ChuyenSP: ['HoatDong'], ChaySP: ['Xoa'], ThongSo: ['SoMau', 'Xoa'], BangMay: ['Xoa'], ChuyenPLC: ['ThuTu', 'HoatDong'], GhiChuPLC: ['Xoa'], TinhDauIn: ['Xoa'],
-  MachDien: ['Trang', 'Xoa'], DongTo: ['TuDong', 'DenDong', 'Trang', 'Xoa']
+  MachDien: ['Trang', 'Xoa'], DongTo: ['TuDong', 'DenDong', 'Trang', 'Xoa'], TiSoServo: ['Xoa']
 };
 var COT_DD = { CauHinhMay: { DuongKinh: '0.###', KhoangJA: '0.####', KhoangPB: '0.####', BuPB: '0.###', GioiHan: '0.##', DaiSP: '0.##' } };
 var HANH_DONG_GHI = ['changePin', 'noteSave', 'noteDelete', 'groupSave', 'docUpload', 'docLink', 'docSave', 'docCurrent', 'docDelete',
@@ -821,6 +829,8 @@ function dieuHuong(a, p, req) {
     case 'plcNoteDelete': return xoaGhiChuPLC(p);
     case 'calcSave': return luuTinhDauIn(p, op);
     case 'calcDelete': return xoaTinhDauIn(p);
+    case 'servoSave': return luuTiSoServo(p, op);
+    case 'servoDelete': return xoaTiSoServo(p);
     case 'translate': return dichMotDong(p);
   }
   throw loi('KHONG_HIEU', 'Máy chủ chưa hiểu yêu cầu này · 服务器无法识别: ' + a);
@@ -1036,7 +1046,7 @@ function apDich(x, cu, p, truong, truongDich, dichTay) {
 
 // ===================== Dữ liệu tổng =====================
 function layDuLieu() {
-  ['GhiChu', 'NhomTL', 'TaiLieu', 'DayDien', 'CauHinhMay', 'NhatKy', 'Chuyen', 'SanPham', 'ChuyenSP', 'ChaySP', 'ThongSo', 'BangMay', 'ChuyenPLC', 'GhiChuPLC', 'TinhDauIn', 'MachDien', 'DongTo'].forEach(trang);
+  ['GhiChu', 'NhomTL', 'TaiLieu', 'DayDien', 'CauHinhMay', 'NhatKy', 'Chuyen', 'SanPham', 'ChuyenSP', 'ChaySP', 'ThongSo', 'BangMay', 'ChuyenPLC', 'GhiChuPLC', 'TinhDauIn', 'MachDien', 'DongTo', 'TiSoServo'].forEach(trang);
   var chuyenPLC = docBang('ChuyenPLC');
   if (!chuyenPLC.length) chuyenPLC = taoChuyenPLC();
   chuyenPLC = doiBangMayCu(chuyenPLC);
@@ -1060,6 +1070,7 @@ function layDuLieu() {
     thongSo: docBang('ThongSo').filter(function (x) { return !x.xoa; }).map(sachTS),
     bangMay: docBang('BangMay').filter(function (x) { return !x.xoa; }).map(congKhai),
     tinhDauIn: docBang('TinhDauIn').filter(function (x) { return !x.xoa; }).map(sachGCP),
+    tiSoServo: docBang('TiSoServo').filter(function (x) { return !x.xoa; }).map(sachTSV),
     ghiChuPLC: docBang('GhiChuPLC').filter(function (x) { return !x.xoa; }).map(sachGCP),
     chuyenPLC: chuyenPLC.filter(function (x) { return x.hoatDong; }).map(sachCPLC).sort(function (a, b) { return a.thuTu - b.thuTu; }),
     machDien: dsMach(),
@@ -1736,6 +1747,56 @@ function xoaTinhDauIn(p) {
   return { id: x.id };
 }
 
+// ===================== Tỉ số truyền servo đã xác nhận (v1.10) =====================
+// App tính trong máy (logic sheet J4伺服配置); ở đây chỉ kiểm tra số hợp lệ và lưu thành một lần xác nhận mới.
+// Lần mới nhất của (chuyền PLC, mã trục) là số đang dùng; các lần trước là "số trước đây".
+var SV_CHE_DO = ['速度', '位置', '凸轮1', '凸轮2', '定位', '张力'];
+var SV_KET_QUA = ['z1', 'z2', 'donVi', 'xung', 'diVong', 'pa03', 'pa27', 'mtTu', 'mtMau', 'camChuKy', 'camHanhTrinh', 'toiDa', 'donViToiDa'];
+function sachTSV(x) { var o = congKhai(x); o.ketQua = docJson(x.ketQua, {}); o.dichTay = docJson(x.dichTay, {}); return o; }
+function soNguyenDuong(v, max, ten) {
+  var t = s(v), n = Number(t);
+  if (!/^\d+$/.test(t) || n <= 0 || n > max) throw loi('SO', ten + ' phải là số nguyên dương · ' + ten + ' 须为正整数');
+  return String(n);
+}
+function luuTiSoServo(p, op) {
+  var ds = docBang('TiSoServo');
+  if (op) { var t = ds.filter(function (x) { return x.opId === op; })[0]; if (t) return { dup: true, tiSoServo: sachTSV(t) }; }
+  var cv = timChuyenPLC(p.chuyen), truc = s(p.truc).slice(0, 40);
+  if (!truc) throw loi('TRONG', 'Thiếu mã trục · 缺少轴代码');
+  if (SV_CHE_DO.indexOf(s(p.cheDo)) < 0) throw loi('SO', 'Chế độ không hợp lệ · 模式无效');
+  var br = Array.isArray(p.banhRang) ? p.banhRang : s(p.banhRang).split(',');
+  if (br.length !== 8) throw loi('SO', 'Cần đủ 8 số bánh răng · 需要8个齿数');
+  br = br.map(function (v) { return soNguyenDuong(v, 100000, 'Bánh răng'); });
+  var dk = s(p.duongKinh).replace(',', '.'), nDk = Number(dk || 0);
+  if (!isFinite(nDk) || nDk < 0 || nDk > 100000) throw loi('SO', 'Đường kính không hợp lệ · 直径无效');
+  var kq = {}, kqVao = p.ketQua && typeof p.ketQua === 'object' ? p.ketQua : {};
+  SV_KET_QUA.forEach(function (k) { if (kqVao[k] !== undefined && kqVao[k] !== null) kq[k] = s(kqVao[k]).slice(0, 30); });
+  if (!kq.z1 || !kq.z2) throw loi('TRONG', 'Thiếu tỉ số Z1/Z2 · 缺少速比');
+  var x = { id: op ? maTuOp('SV', op) : idMoi('SV', dsIdCo(ds)), chuyen: cv.id, truc: truc, tenTruc: s(p.tenTruc).slice(0, 100), cheDo: s(p.cheDo),
+    ampli: s(p.ampli).slice(0, 20), banhRang: br.join(','), soSP: soNguyenDuong(p.soSP || 1, 100000, 'Số sp mỗi vòng'), duongKinh: dk ? String(nDk) : '0',
+    diChuyen: soNguyenDuong(p.diChuyen || 360, 1000000000, '一转移动量'), quyCach: s(p.quyCach).slice(0, 60), ketQua: JSON.stringify(kq),
+    ghiChu: catNhieuDong(p.ghiChu, 500) };
+  var dichTay = {};
+  apDich(x, null, p, 'ghiChu', 'ghiChuDich', dichTay);
+  x.dichTay = Object.keys(dichTay).length ? JSON.stringify(dichTay) : '';
+  x.lucTao = thoiGianStr(); x.opId = op || ''; x.xoa = 0;
+  themNhieu('TiSoServo', [thanhDong('TiSoServo', x)]);
+  var sau = sachTSV(x);
+  ghiNhatKy('tao', 'TiSoServo', x.id, null, sau);
+  return { tiSoServo: sau };
+}
+// Xoá một lần xác nhận nhầm: chỉ đánh dấu, lần trước đó tự thành số đang dùng
+function xoaTiSoServo(p) {
+  var ds = docBang('TiSoServo'), x = ds.filter(function (t) { return t.id === s(p.id); })[0];
+  if (!x) throw loi('KHONG_THAY', 'Không thấy lần lưu · 找不到记录');
+  if (x.xoa) return { id: x.id, dup: true };
+  var truoc = sachTSV(x);
+  x.xoa = 1;
+  suaDong('TiSoServo', x._r, thanhDong('TiSoServo', x));
+  ghiNhatKy('xoa', 'TiSoServo', x.id, truoc, null);
+  return { id: x.id };
+}
+
 // ===================== Bảng chương trình PLC theo chuyền =====================
 var NHOM_PLC = ['Chương trình PLC', 'PLC程序'];
 // Chuyền sản xuất có bảng chương trình PLC, theo thứ tự người dùng đưa
@@ -2021,8 +2082,9 @@ function pdfMau(dong) {
   ]);
 
   // Bảng chương trình PLC mẫu cho chuyền 06 và 23 (dữ liệu TEST, tự tạo — không phải bảng thật của máy).
-  // v1.9: bảng chuyền 06 có thêm sheet "J4伺服配置" với 6 trục TEST để thử màn Tỉ số servo
-  var PLC_MAU = { PL06: 'UEsDBBQAAAAIANhsgV1Gx01IlwAAAM0AAAAQAAAAZG9jUHJvcHMvYXBwLnhtbE2PTQvCMBBE/0ro3aS16EFiQdSj6Ml7TDc2kGSXZIX476WCH7cZhvdg9CUjQWYPRdQYUtk2EzNtlCp2gmiKRIJUY3CYo+EiMd8VOuctHNA+IiRWy7ZdK6gMaYRxQV9hM+gdUfDWsMc0nLzNWNCxOFYLQewxkmF/CyCUOBMketYgetnJlVb/4Gy5Qi5z7mX3Hj9dq9+B4QVQSwMEFAAAAAgA2GyBXV6vtPb7AAAAKwIAABEAAABkb2NQcm9wcy9jb3JlLnhtbM2SwUrEMBCGX2XJvZ2krWUJ3V4UTwqCBcVbSGZ3g00TkpF2315ad7uKPoDXmZ/v/wam0UFqH/Ep+oCRLKbN5PohSR127EgUJEDSR3Qq5T7gMLl+76NTlHIfDxCUflcHhILzGhySMooUzMAsrETWNkZLHVGRj2e80Ss+fMR+gRkN2KPDgRKIXABr58ZwmvoGroAZRhhd+hqgWYnL9E/ssgF2Tk7JrqlxHPOxXHIF5wJeHx+el3MzOyRSg0a2mZKVdAq4Y5fml/L2rrtnbcGLOhMi41XHb6TgsqrfZtcffldh543d239gXGRcdLyW5VZW22/GF8G2gV9/0X4CUEsDBBQAAAAIANhsgV2ZXJwjDwYAAJwnAAATAAAAeGwvdGhlbWUvdGhlbWUxLnhtbO1aXXObOBR9z6/QaGf2bWsw4NhpSCf+anebtJnE250+XmMZ1AiJEXIS//sdge0gwNjtOpt0N34IQdI5956rK12EffruIWbojsiUCu5j+42F350dncKJikhM0EPMeHoCPo6USk5arTSISAzpG5EQ/hCzuZAxqPSNkGFrJuGe8jBmrbZldVoxUI4Rh5j4+PN8TgOCJpoSnx0htOYfMRITrlLdlrUGTN4EmeUiEuf92YjZrb2+y+7TZTpgEt0B8/E95TNxPyEPCiMGqRow6WMr++DWhqNlkJzCCVO7KAt04+xj0hUIMg/bJp0Mpxs+e+z2jodlb9qGNw3w0Wg0GNll60U4BAHhZUFFCnfctfslD0qgDU2DJwPLs9xamqo3znaaXr/f93p1NE6Fxt1O07U67nm7jsat0HgNsemfDwadOhqvQtPZTjM+7nXcWppOgSZilN9uJ9FZW040A3IKJ3PBPjSzdC3L6pay30Tpls2y2yzEueBqx0qM4ZuQY8GVYZ2BohypZULmEBAfDyCeSgqPHmSjCBSGlPqCdHufdgulgaSJ8vEfCXBcGPvrLw/jcXv4Nrs6zluU/2PpBsfqu6vrcX4dOPn1fPy2ycgH4GHJSL83tDV2cOxamZHzwSgz0vdsbxdZWiLz+t2+xrpjz9mFVSVsx+tndo+HuchOxxrpa+986DZynUuYFrkmNCYp+kTu0bWIgTe6QabyB6GTCKgBhUjE5cwwECMVGYhPS2CNgD4xZ+uLpHzWiHi/+GbouYnkQtEmxMcoNhCXQrC+kM3aP2o3itoXPNzhl1wUAdcAd41uDUq5NVokEYkrK8/ERMSQcsWAKwgJJwrpPnFLSBP+K6XG/FzSQIpUzBX6SlEfaHMgJ3Sq6tEfaAwMlo2+TyIwInr5BfUFazQ4JHcmBHgIrNEIYcYsvIeFgrhZFcSsCLkAFTUKuVnKwJi4VEngIWECjWYkTRvBn+XSkPQRGN2RWZdsGZsQqehtI+QChChChuJ2EEGcNOuiPCqCfk9vhWCAroRq9k+Ya1jfC0aB786oL5SoH9yc/qRhVJ+MumchzRJaqX26HlK+Vz1kdCrLKl7r4Yuqh+eSNu8L5Sq4E/AfrX1DWPArwqPX0vda+l5L30sqfTt3pO8seGZxy4+R6yPi46kx3nVonFPGbtSSkYvUrJOpYHQ2pow9tubtGd/mPJtEAyYNWa1a7CmchBKyRiSF+ouq6CaChPjYxiULYWr4smlFiUh9bGGza7tT5XH5ay7KVT7IM19DmXygLsUsH+dY9QMzoWu7JXdb2t+tEhxt+lAynOPnkmHnjAfSYXt76tgyb9+lI28ppZl+OKQcAQ99bHfauTqUBsDITKdpKcnX6fzycjyNYEZWSW7vF1XbOXR2dP95chR09Jzn0nGILC8KcfcVUr8enjrNrV1pnlWamqKhaXltJWEc3fu457U9jAJIfDxnoDAK4mTm41QXWGAh93GgZHmZ1Bah/YNfCv2WiJYCb9UN2xr2LeUuo01kqoaQRjlxNqocXcZrQtX2XD0lTxur1lOrcLr2z6oiv6vJcDKfk0DVZnmhq2Q676nb78VCEXkTze7RlC3kNcx87ObLcUZT5eP2+kb62HNXK9WsLPU7U/l7i5oNLP/mhCURrOpqd/t+k9NVV8TG//Is1Eh+bC7F6Kli5/yLsWvYq19j97yxW+0dhBNnVglEADGRgPTm4GMhVSRCCUlEg7EUXNVJlEIhBkoHADH9Db2ODLkrFc61Pzl/xSyjYaSuaYgkDX2sIknIlVrF+/us2u3ax/psA1sZqeyQ1VjoCCU14ZmSO8ImejPv6GnCKFoXp+q+a+C3JGyp2dxbp+H4f3sWdfc9ix7i8GNIcA95hnObznCFB7Hec6k98MN8e89pa3tP+DCfgIqQ/uPjgMqAEVyRr5/XJ+KaBAptXnwg5ePfuqutfdM49bHdrarStrWJn+UE/JiSNWJqp+hlvh4p5NqWg2011w4h5AlyzatJtZr1vV+m6ba6epEdTuPCW1DdUPllm34Cmn4jgRqSOSyYSlurVvKgJAzWv725SFXr7GjDcHb0N1BLAwQUAAAACADYbIFdF0XFa3oCAACXCQAAGAAAAHhsL3dvcmtzaGVldHMvc2hlZXQxLnhtbLWWXW/bIBSG/4pFpN6tfBnsNLalNdm0XVSK+rFdTjQhiVXbZECX7t9PkASlEyy7aK+Ao9fnvOeRsU+1U/rJbKS02UvfDaYGG2u3VxCaxUb2wlyqrRxe+m6ldC+suVR6Dc1WS7H0D/UdJAhx2It2AE3lY3PdVOrZdu0g5zozz30v9O9r2aldDTA4Bm7b9ca6AGyqrVjLO2kftnMNmwqGLMu2l4Np1ZBpuarBR3w1K5zeC761cmdO9pnr5FGpJ3f4uqwBcoZkJxfWZRAL2/6SU9l1LhHIzM9DThBKugdP98fsn33vc509CiOnqvveLu2mBiXIlnIlnjt7q3Zf5KEfFgzOhBVNpdUu067Pplq4jatta9AOjs+d1aCpWtNUtsGj6fzhYkRySsjErZggtyJW+DPPCXcrI4xOLkaU8ZJPKmibCroEcHEoMD1XgDHmElKMaH4mIdRqF1ogoQWSqHCDIn6uU2rXI8f0dY/Y90yKceHjFOFoj0kHHMU8zFL6+0939x8uRpTkmO+NsLE3sIdPy7xEwcjf7P7BigZWNOUUx1il1M4CIsXpe3BkVuRjNPmBRzFMyeIcxcrPUvr3wpQHTHnKKYlhSqnPYiJRTMniHMXKz1L698LEAiaWfJuiVy8lPxg9wqIIIXYCjfIS+TgvKI3ev6QPjmiM2Bkjb06MB2I8SSx6AVPyQIyU+y8VLfF/fY2T9TnKY6TOGHhzUkUgVSRJRe9gSn4khce5J4MKgl/9v8aEecOMxYklfXDEYsTOGHk7YvDkt+5Glhuh1+1gsk6ubA3QZcFApvdjwP5g1daPPI/KWtX77UaKpdROwEC2UsoeD24KCbNY8wdQSwMEFAAAAAgA2GyBXQvRL6c5AgAAPgcAABgAAAB4bC93b3Jrc2hlZXRzL3NoZWV0Mi54bWylVV1v2jAU/SuRkdD2Un8lTihJpBU2bQ+TUOk+eDTEkKhJzGwzun8/2ZQMthix9unalu85556b+KZ7qR51KYQJnpq61RkojdneQqhXpWi4vpFb0T419Vqqhht9I9UG6q0SvHBJTQ0JQgw2vGpBnrqzmcpTuTN11YqZCvSuabj6dSdquc8ABseD+2pTGnsA83TLN2IuzJftTME8hR1KUTWi1ZVsAyXWGXiHb6fM3ncXvlZir0/Wga1kKeWj3XwqMoCsIFGLlbEIfGWqn2Ii6toCgUD/eMYEHaVNPF0f0T+42mcqWHItJrL+VhWmzEACgkKs+a4293L/UTzXE3UCp9zwPFVyHyhbZ56u7MJymwxUrfVnbhTI00rnqcmHA8oSkoyHA4pJSF0Mw5GNLI6i8XBAUELjs/0oYeM3D+/nD29TaPIUWiS4ylOo5L6jJh018VB/xwihcwSXcOdL+KOBsoS5OMLYaicsJMzGkBLiIiZo3IM98WEvPGKmrxCDowi7iNnfYs6sop1V9IJVuK8cX8Li34QzyrCjDC9Qkr7u+BLsl5MktmCKEkb+qys+zIVHxPQFIq7tRtRZE12whvZZ40tw7AwdfjISv+jD9WEvPGKmrxBzrVWss4pdsCrss8qXYFlHh3cIxQSfqqIMucaScNRvkQ9z4RExvV4EjShy/cFhFPdaAk9eXztZPnO1qVod1GJtMoBu4ggE6vBaHzZGbt1kWkpjZOOWpeCFUPZCBIK1lOa4scOiG5n5b1BLAwQUAAAACADYbIFd7/VJkzUCAABoBgAAGAAAAHhsL3dvcmtzaGVldHMvc2hlZXQzLnhtbI2Vb2/aMBDGv0pkJN4V/4sTKEmkFpg2TZUQdOtrAwaiJjGzDXTfvjoDEdqSbK9im3ueu/slPpKzNu92r5QLPsqisinaO3d4xNiu96qUdqAPqvooi602pXR2oM0O24NRcuNFZYEZIREuZV6hLPFnc5Ml+uiKvFJzE9hjWUrz+1kV+pwiim4Hi3y3d3CAs+Qgd2qp3I/D3OAswbXLJi9VZXNdBUZtU/REH2chxPuAn7k627t1AJ2stH6HzbdNiggUpAq1duAg1y4/qYkqCjBCgf119UR1ShDer2/uX3zvcxOspFUTXbzlG7dP0RAFG7WVx8It9PmruvYj6gKn0sksMfocGOgzS9awgNwuRXkFfJbOoCzJbZa4rN/jTPBw3O8xGo7EOMEuSzD8htdX7XO7llFB43G/xymjUZN20qFlIaVdeaddeanw2pGIxfj7W4N61qGOCBtB1RHnAlwYZeSPCrDR5xojqzGyFlP6QJvItYX3e5yTmEPumEZQCxOU+Ldwo0LYkMEz4kPaSLbN+3W2fH1YLrhgTUwvKrg1p4wPRIJP98w6Pac0euqAxGtIvBUSb4LUFg7NDxm8IM5D4Z9MjDw0yofxf0Fq8+6GxDshdXr+A1JYQwpbXFjzl9QWDhAI83eQEOK/5ihkzXexzcMX/hKLJhThHYr4LxSdjlPOGlHguzkFM/hFml1e2aBQW5ciMogFCsxlrl02Th/8DF9p53Tpl3slN8pAgEDBVmt328BYrf9csk9QSwMEFAAAAAgA2GyBXU6Se4KwAwAAzxcAABgAAAB4bC93b3Jrc2hlZXRzL3NoZWV0NC54bWyV2F9v2kgUxuGvYjlS7hp7zjH/GmOpabfavagUNd3ttQNDsGoz7HhSut9+ZZp4gJ73SL0DOu/woxePIpcH57/1W2tD8qNrd/0y3Yawf5tl/Wpru7q/cXu7+9G1G+e7OvQ3zj9l/d7ben0cdW1GeT7NurrZpVV5/OzeV6V7Dm2zs/c+6Z+7rvb/3dnWHZapSV8/+Nw8bcPwQVaV+/rJPtjw9/7eZ1WZjbesm87u+sbtEm83y/SdeXtXHAfHE/809tCfvE6Gn/Lo3LfhzV/rZZoPRba1qzBcUa9C892+t2073JQm/b8vl6bjdw7D09evt388/vh7nzzWvX3v2q/NOmyX6TxN1nZTP7fhszv8aV9+0GQM/FCHuiq9OyR++KFVuRpeDN8dlmmzG/6DHoJPq7LpqzJU11dUUD67vb4iUywmt2UWqjIb/i1bvWzv0PbT9RXN5vP89vqKZ0x0Mc68O4wlNJYQus3kufTt6PyXPx6+vPklIfnllrMMHjMYZxgpA52HGUbJKMaMAmeQlIHOwwxSMiZjxgRnsJSBzsMMVjKmY8YUZxRSBjoPMwolYzZmzHDGRMpA52HGRMmYjxlznDGVMtB5mDFVMhZjxgJnzKQMdB5mzJQMk0fCchwyF91CA1gy10pOMIUimnwhlqABLFloJRFTgzU1oqZwgEourzkviZ4aDKoRQYUDWKKJaiKpBptqRFPhAJZoqJqoqsGsGpFVOIAlmqsmwmqwrEaUFQ5giUaribYajKsRcYUDWKLpaiKvBvtqRF/hAJZowJoorMHEGpFYOIAlmrEUjSVsrBGNhQNYohlL0VjCxhrRWDiAJZqxdPIHKzaW5L9Yf9fYy2vOS6KxhI0l0Vg4gCWasRSNJWwsicbCASzRjKVoLGFjSTQWDmCJZixFYwkbS6KxcABLNGMpGkvYWBKNhQNYohlL0VjCxpJoLBzAEs1YisYSNpZEY+EAlmjGcjSWsbEkGgsHsEQzlqOxjI0l0Vg4gCWasRyNZWwsi8bCASq5vOa85OS5ADaW5QcDv2vs5TXnJdFYxsayaCwcwBLNWI7GMjaWRWPhAJZoxnI0lrGxLBoLB7BEM5ajsYyNZdFYOIAlmrEcjWVsLIvGwgEs0YzlaCxjY1k0Fg5giWZsEY0tsLEsGgsHsEQztojGFthYFo2FA1giGpudPA0eHnV/qv1Ts+uT1m7CMs1vZpM08T+fHv98E9z++Kj80YXguuPLra3X1g8HJmmycS68vhkeXo/P8Kv/AVBLAwQUAAAACADYbIFdyniUO/0GAAAyJgAAGAAAAHhsL3dvcmtzaGVldHMvc2hlZXQ1LnhtbKVabU/jOBD+K1GR0J10bf3uZFsqNW76AuwdWjhu4cuqQIBq26aXBtj79ycnNBe79pTVfUrSZ54Ze2b82IT037L8+/Y5TYvgx2q53p60noti86nb3d4/p6v5tpNt0vWP1fIxy1fzYtvJ8qfudpOn84eStFp2CUKiu5ov1q1Bv/ztIh/0s5diuVinF3mwfVmt5vk/cbrM3k5auLX74cvi6bnQP3QH/c38Kb1Miz83F3l30O/WXh4Wq3S9XWTrIE8fT1pD/ElNI00oLa4X6du2cR/oqdxl2Xf9MHs4aSE9onSZ3hfaxfy+WLymKl0utadWsP373WmrjqmJzfud93E5+Ys8uJtvU5Ut/1o8FM8nrbAVPKSP85dl8SV7m6bvE+L1AEfzYj7o59lbkOuJDvr3+kbHLk5ai7VO0GWRtwb9xXbQLwZXyeVVcHwUEkx6wd3xkQwZ7a2fgm2av2bBSv/Ace/lt2Crb8OoF6wW6+fgOStNca/fLQb9rvbVvd/F+uoLdnyECUWsd3xEEOFCXzEWqHd8REUYcf0sRYlrO+5yHk8+5Dwk+ipoiPWVRyIsr4zDzs8OO6ecVM6ECMtgkkdROQOJyxlFhPNGUH+w60PBTpl2j4V2TxilHHT3sawbiaFCEtb7piclZTk5IkhpgBkjH5mESj6QMSGrjKAoFM2oBPMqZZJF9IN16ubZW93epG5v4hnF7390HKMe+cz1IHHZiBRJ4uzuBOBijqXmYqLntSx6p6x9+eX4qXA5GgOOjKI7uFOAyyNcJpGEpEwqwaRcYTgUsnxm2DmxGZSUKAqrysmqx7l0juvU7wNHVXF364RiQmRTASQl0i0nfqcMhfS9katJl/KBXV5uf9YLcS2y+Ge9UJcXoP/cXphTCf1eKGK8XL+svM5Xm97+cqtCuDwD7WUK9S9lnyHRW/zqlFOfH73rfLuc3Sbfhi7e+WFe7FRUoIUFrdovEgztyXRXSx9jsrkTMUKRnqAp+Ng5UaBFCaa0XIeIIue6i4HO3Fs0FL07izCrR+/SZa8i/o+VqIDu39tzjR3EuXP4nH2+stvMRQe6X280rLGGdhMmWKCqkrTaskMicV1qVxBIZ60glIURqbLJqCeLxuZFW/Vyo54oty4li2dec5dkqdhnfjFELnVSyk8g0llJH+G/nYNQKoUzxeMPkCWPwFSy+hzAAOFArmyOvIy2yzyBArR3ZxsXc+xj7qRhd/pybfc+7ilz6eCsMtd/G70OGI4YRazffW3u000LKpCJDr82YWyBN4Z3C7xtgtzyGw8Nv6Gw4BgIGysIHEFgAoGTJmiPd9oECbdQI81UEgs+M8Lars+baGiB1waVMtZBoUAEc8SptLNmFMsexI2vcx7SpzxNndtR05/gCGOJLbdqaE7dyoyCCqkUkHEF1UqNoYyqCdjTauqDDSXhtZJwSElcQjvyMtou8wQKUCuJizn2MT+iJD6uR0n4QSXhsJJwSEk4pCSmY1tJmuje0ouBqLGCwBEEJhA44ZCQQEwjybYUnAE5is8h8NqIiZA9JqM0e7rh6xNANw72ijKqxvZUA0iSUkB6FVQYNQaSpCZg+6qpDzZEQ9SiISDRcB22Rl5G22WeQAFq0XAxxz6mfZJ1nV2mPrJHNcRB1RCwaghINQSkGgJUDQGqBhA1VhA4gsAEAicCUg2IaSR5TzWAHMXnRo5s1RAHVENAquHrE0A1zHgs5PYBRxlV21cNIElKAelVUGHUGAInYPuqqQ82VEPWqiEh1XC9+hl5GW2XeQIFqFXDxRz7mPZ7Epdo+LiniVM0pHHmxchen6cS1gwJaUYT5LZmAMx4CIExBCoIHEFgAoETAyR7mgFxZ0Aa4jOIeQ6B1wbIUUdGgjFJJaEY2cZGnWz1ufH1zOZluXXrx6G2UcODFkYZ7cUMlVElQELVGGJOwG5WU2DQhoqEtYqEkIpwl4p4GW2XeQIFqFXExRz7mPbZw/XXztRH9pw9woNnjxDWkRDSEQO0qbeG572XH8bIbDQGwsYKAkcQmEDgpAmiji0I0xBYqTNwNmdN1D4lnEPgtZnDveNH6F+q8Y2vVVYrp3QYuRFSSv2C2FYPazw2DtVNKWC0CiqNGkPgBOxgNfUO2VCOqFaOCFIO4VIOL6PtMk+gALVyuJhjH1O/UWYcQf9Xmfq4p8mVSziig8IRwcIRQcIR+dfS8BZgxkMIjCFQQeAIAhMInDTBcO/8AVFnQBbiM4h5DoHXkbmQO5zr//TgCDPO916XQmO48fWM//xxsG3U8LCJUce9EwgEJsB01BjImpqA7aym0KgrIek2PjjSX1N9nudPi/U2WKaPxUkLdSRvBXn1gVL1UGSb8musu6woslV5+5zOH9JcG/BW8Jhlxe5Bfx9VfyY2+BdQSwMEFAAAAAgA2GyBXXzzo9xXAgAA9gkAAA0AAAB4bC9zdHlsZXMueG1s3VbbitswEP0Vow9YJTE1UZH10ECg0JaF3Ye+KrGcCHRxJXlJ+vVlLCdpdjULS99qEzSaozN3o/CYzkY9HZVK1ckaF1tyTGn4TGncH5WV8cEPyp2s6X2wMsUHHw40DkHJLgLJGrpaLBpqpXZEcDfarU2x2vvRpZYsCBW89+6mWZKsENxJq6oXaVqykUbvgp7OSqvNOatXoNh740OVjsoqIFPB4+8ML/MOopztWO18ACXNHqYlCt5rY64BrEhWCD7IlFRwW23MxJmUb6Bqlp/Pg2rJIcjzcvWJ3AjTEgXf+dCpcJdnVgluVJ+o4EEfjrAmP1AAU/KWCt5pefBOTjFcGLMQBd8rY56gRT/7O9unvsq1/tpBmStI9SJqY2Yxm8kbsP+3tWz7n81Wg37x6cuYknfT/tfok3oMqtenaX/q7/1fXU+B3Hm/aisYjpb8gJkzNxPVbtQmaTfvjrrrlHuTWxQ8yZ1R9/YXpOpUL0eTnq9gS27yd9Xp0bLrqUdIaz51k79BD5fNdTKj4Np16qS6zbwNh90kVuGwa8lifoDwGtlOTxnBOBkrI4BhfrAIME5mYX7+p3zWaD4Zw2JbF5E1ylmjnMwqIZvpxfyUOYwxVs6UsbpuGqyim00xgg1Wt6aBX9kaFhswMD/g6WO1xruNT8j7c4D19L0JwTLFJxHLFK81IOW6AYOxcrcxP8DAuoDNDvgv+4GZKnPqGrqKxYZ9wTjCGIbALJZntGmQ6jTwlvuDfSV1zVgZAawcQV1jCHyNOIJFADFgSF1P9+Cr+4he7il6+6cn/gBQSwMEFAAAAAgA2GyBXZeKuxzAAAAAEwIAAAsAAABfcmVscy8ucmVsc53SS2oDMQyA4asM3neUptBFyGTVTXal5AKqrXkwtiVklbq3D8kmmdAX2YufT0LbN4poE+cyTlKammIunRvNZANQ/EgJS8tCuabYsya00rIOIOhnHAjWq9Uz6HXD7bbXzebwJfSfIvf95OmF/UeibN+EbyZcc0AdyDpXI3yyzu/Mc1tTdM0+dE734dHBnZaft4NEhgENwbPSgygLqU1ULpzA/lVZynliAVrfDfr7OFSNcqDwOwlFFqKnkwgWP7A7AlBLAwQUAAAACADYbIFdoeuTqbEBAABqBAAADwAAAHhsL3dvcmtib29rLnhtbLWTzWrbQBDHX0XsA2QVxw7USLo0pHVpm9CE3FerUTRkP8TuOE5z7wcJIZceTW8tubRQSgkkKX2Z2k7eokhCVFAwvfg0O/9Zht/8mYkm1h2l1h4FJ1oZH7OCqBxy7mUBWvg1W4I50Sq3Tgvya9Ydcl86EJkvAEgr3gvDTa4FGpZEba9dx7uJJZCE1vAkqoQDhIn/W6/S4Bg9pqiQXsesfitggUaDGk8hi1nIAl/YyVPr8NQaEmpPOqtUzNabwgE4QvmPvFdB7ovU1wqJ9JUgtDHbDEMW5Og81T/q/kISHsO+SJtsTHYbFYHbEgRPnB2XaA6rNjyJeGeM2oc2NiYO3f/YaPMcJWxZOdZgqPHRgaoAjS+w9CwwQkPM5mef7r98nn+/enh3Vo0FQKOsGZEEQccwN8QsZm6U1ZSrI7r/NV1cnY92OjS9JTS91dIsPvyYT29mH89nl9cdoo0lRBurJXoxe/928e22A9NfAtNfLcyz/u+7m/n04uHNxeLn1w7TYAnToF7zdrczyNFA9lJo8DyJpFBy1wVVqBex1x+sP2JBPlbqsVByxzy3ImtPpT3z5A9QSwMEFAAAAAgA2GyBXYU5SJ3HAAAAPAQAABoAAAB4bC9fcmVscy93b3JrYm9vay54bWwucmVsc8XUvw6CMBAG8FchfQCOP4qJESYXVuMLNHBQYkub3hnx7Y04YBMHF8LU3A3f91t6pwtqyYMdSQ2OosnokUqhmN0RgBqFRlJsHY6T0Z31RjLF1vfgZHOTPUKWJAX47wxRnb4zo+vT4T+JtuuGBs+2uRsc+UcwPKy/kUJkEV2l75FLAZNe1gTzk8aT0SKq21L4uk0FbA3KAlC2PSgPQPn2oF0A2m0P2geg/Yog4qdGWjSfOagvVqxnhQaX9nn8LMNvdHgbIDgW1QtQSwMEFAAAAAgA2GyBXVDd/8srAQAA7wUAABMAAABbQ29udGVudF9UeXBlc10ueG1szZTLTsMwEEV/JfK2ql3KY4GaboAtdMEPGHvSWLU9lmda0r9HSR8SqERURWo2noVn7rnjK3n2vk1ARRN8pFLUzOlRKTI1BE0SE8Qm+Apz0EwS81IlbVZ6CWo6mTwog5Eh8phbDTGfPUOl156Ll4YhksNYigyeRPG0a2xZpdApeWc0O4xqE+0PynhPkBl810O1SzRqghfqJKG9+R2wn3vbQM7OQrHQmV91gFKoxivirQeS/RInPGJVOQMWzTpAZEkpg7ZUA3Dwcic66idzDQF2583F/E6mD2jRLDImUgYznI87RNJOj1PGBJld/4pHok7p4v2gTduC/SO78eoT86rLg1RXLn/j7xkf9c/0MR2Ij9uB+LgbiI/7K/r4QFz99xfUVhm0iwe+6v75+RdQSwECFAMUAAAACADYbIFdRsdNSJcAAADNAAAAEAAAAAAAAAAAAAAAgAEAAAAAZG9jUHJvcHMvYXBwLnhtbFBLAQIUAxQAAAAIANhsgV1er7T2+wAAACsCAAARAAAAAAAAAAAAAACAAcUAAABkb2NQcm9wcy9jb3JlLnhtbFBLAQIUAxQAAAAIANhsgV2ZXJwjDwYAAJwnAAATAAAAAAAAAAAAAACAAe8BAAB4bC90aGVtZS90aGVtZTEueG1sUEsBAhQDFAAAAAgA2GyBXRdFxWt6AgAAlwkAABgAAAAAAAAAAAAAAICBLwgAAHhsL3dvcmtzaGVldHMvc2hlZXQxLnhtbFBLAQIUAxQAAAAIANhsgV0L0S+nOQIAAD4HAAAYAAAAAAAAAAAAAACAgd8KAAB4bC93b3Jrc2hlZXRzL3NoZWV0Mi54bWxQSwECFAMUAAAACADYbIFd7/VJkzUCAABoBgAAGAAAAAAAAAAAAAAAgIFODQAAeGwvd29ya3NoZWV0cy9zaGVldDMueG1sUEsBAhQDFAAAAAgA2GyBXU6Se4KwAwAAzxcAABgAAAAAAAAAAAAAAICBuQ8AAHhsL3dvcmtzaGVldHMvc2hlZXQ0LnhtbFBLAQIUAxQAAAAIANhsgV3KeJQ7/QYAADImAAAYAAAAAAAAAAAAAACAgZ8TAAB4bC93b3Jrc2hlZXRzL3NoZWV0NS54bWxQSwECFAMUAAAACADYbIFdfPOj3FcCAAD2CQAADQAAAAAAAAAAAAAAgAHSGgAAeGwvc3R5bGVzLnhtbFBLAQIUAxQAAAAIANhsgV2XirscwAAAABMCAAALAAAAAAAAAAAAAACAAVQdAABfcmVscy8ucmVsc1BLAQIUAxQAAAAIANhsgV2h65OpsQEAAGoEAAAPAAAAAAAAAAAAAACAAT0eAAB4bC93b3JrYm9vay54bWxQSwECFAMUAAAACADYbIFdhTlInccAAAA8BAAAGgAAAAAAAAAAAAAAgAEbIAAAeGwvX3JlbHMvd29ya2Jvb2sueG1sLnJlbHNQSwECFAMUAAAACADYbIFdUN3/yysBAADvBQAAEwAAAAAAAAAAAAAAgAEaIQAAW0NvbnRlbnRfVHlwZXNdLnhtbFBLBQYAAAAADQANAFYDAAB2IgAAAAA=', PL23: 'UEsDBBQAAAAIAFdhZF1Gx01IlwAAAM0AAAAQAAAAZG9jUHJvcHMvYXBwLnhtbE2PTQvCMBBE/0ro3aS16EFiQdSj6Ml7TDc2kGSXZIX476WCH7cZhvdg9CUjQWYPRdQYUtk2EzNtlCp2gmiKRIJUY3CYo+EiMd8VOuctHNA+IiRWy7ZdK6gMaYRxQV9hM+gdUfDWsMc0nLzNWNCxOFYLQewxkmF/CyCUOBMketYgetnJlVb/4Gy5Qi5z7mX3Hj9dq9+B4QVQSwMEFAAAAAgAV2FkXUVwxxHvAAAAKwIAABEAAABkb2NQcm9wcy9jb3JlLnhtbM2Sy2rDMBBFfyVob4/kpF4Ix5uUrlooNNDSnZAmiaheSFPs/H2xmziU9gO6nbmcewam00nqmPE5x4SZLJbV6F0oUqctOxElCVD0Cb0qdUwYRu8OMXtFpY75CEnpD3VEaDhvwSMpo0jBBKzSQmR9Z7TUGRXFfMEbveDTZ3YzzGhAhx4DFRC1ANZPjek8ug5ugAlGmH35HqBZiPP0T+y8AXZJjsUuqWEY6mE95xrOBbw9Pb7M51Y2FFJBI1uNxUo6J9yya/Prene/f2B9w5u2EqLimz2/k4LLTfs+uf7wuwn7aOzB/mPjq2Dfwa+/6L8AUEsDBBQAAAAIAFdhZF2ZXJwjDwYAAJwnAAATAAAAeGwvdGhlbWUvdGhlbWUxLnhtbO1aXXObOBR9z6/QaGf2bWsw4NhpSCf+anebtJnE250+XmMZ1AiJEXIS//sdge0gwNjtOpt0N34IQdI5956rK12EffruIWbojsiUCu5j+42F350dncKJikhM0EPMeHoCPo6USk5arTSISAzpG5EQ/hCzuZAxqPSNkGFrJuGe8jBmrbZldVoxUI4Rh5j4+PN8TgOCJpoSnx0htOYfMRITrlLdlrUGTN4EmeUiEuf92YjZrb2+y+7TZTpgEt0B8/E95TNxPyEPCiMGqRow6WMr++DWhqNlkJzCCVO7KAt04+xj0hUIMg/bJp0Mpxs+e+z2jodlb9qGNw3w0Wg0GNll60U4BAHhZUFFCnfctfslD0qgDU2DJwPLs9xamqo3znaaXr/f93p1NE6Fxt1O07U67nm7jsat0HgNsemfDwadOhqvQtPZTjM+7nXcWppOgSZilN9uJ9FZW040A3IKJ3PBPjSzdC3L6pay30Tpls2y2yzEueBqx0qM4ZuQY8GVYZ2BohypZULmEBAfDyCeSgqPHmSjCBSGlPqCdHufdgulgaSJ8vEfCXBcGPvrLw/jcXv4Nrs6zluU/2PpBsfqu6vrcX4dOPn1fPy2ycgH4GHJSL83tDV2cOxamZHzwSgz0vdsbxdZWiLz+t2+xrpjz9mFVSVsx+tndo+HuchOxxrpa+986DZynUuYFrkmNCYp+kTu0bWIgTe6QabyB6GTCKgBhUjE5cwwECMVGYhPS2CNgD4xZ+uLpHzWiHi/+GbouYnkQtEmxMcoNhCXQrC+kM3aP2o3itoXPNzhl1wUAdcAd41uDUq5NVokEYkrK8/ERMSQcsWAKwgJJwrpPnFLSBP+K6XG/FzSQIpUzBX6SlEfaHMgJ3Sq6tEfaAwMlo2+TyIwInr5BfUFazQ4JHcmBHgIrNEIYcYsvIeFgrhZFcSsCLkAFTUKuVnKwJi4VEngIWECjWYkTRvBn+XSkPQRGN2RWZdsGZsQqehtI+QChChChuJ2EEGcNOuiPCqCfk9vhWCAroRq9k+Ya1jfC0aB786oL5SoH9yc/qRhVJ+MumchzRJaqX26HlK+Vz1kdCrLKl7r4Yuqh+eSNu8L5Sq4E/AfrX1DWPArwqPX0vda+l5L30sqfTt3pO8seGZxy4+R6yPi46kx3nVonFPGbtSSkYvUrJOpYHQ2pow9tubtGd/mPJtEAyYNWa1a7CmchBKyRiSF+ouq6CaChPjYxiULYWr4smlFiUh9bGGza7tT5XH5ay7KVT7IM19DmXygLsUsH+dY9QMzoWu7JXdb2t+tEhxt+lAynOPnkmHnjAfSYXt76tgyb9+lI28ppZl+OKQcAQ99bHfauTqUBsDITKdpKcnX6fzycjyNYEZWSW7vF1XbOXR2dP95chR09Jzn0nGILC8KcfcVUr8enjrNrV1pnlWamqKhaXltJWEc3fu457U9jAJIfDxnoDAK4mTm41QXWGAh93GgZHmZ1Bah/YNfCv2WiJYCb9UN2xr2LeUuo01kqoaQRjlxNqocXcZrQtX2XD0lTxur1lOrcLr2z6oiv6vJcDKfk0DVZnmhq2Q676nb78VCEXkTze7RlC3kNcx87ObLcUZT5eP2+kb62HNXK9WsLPU7U/l7i5oNLP/mhCURrOpqd/t+k9NVV8TG//Is1Eh+bC7F6Kli5/yLsWvYq19j97yxW+0dhBNnVglEADGRgPTm4GMhVSRCCUlEg7EUXNVJlEIhBkoHADH9Db2ODLkrFc61Pzl/xSyjYaSuaYgkDX2sIknIlVrF+/us2u3ax/psA1sZqeyQ1VjoCCU14ZmSO8ImejPv6GnCKFoXp+q+a+C3JGyp2dxbp+H4f3sWdfc9ix7i8GNIcA95hnObznCFB7Hec6k98MN8e89pa3tP+DCfgIqQ/uPjgMqAEVyRr5/XJ+KaBAptXnwg5ePfuqutfdM49bHdrarStrWJn+UE/JiSNWJqp+hlvh4p5NqWg2011w4h5AlyzatJtZr1vV+m6ba6epEdTuPCW1DdUPllm34Cmn4jgRqSOSyYSlurVvKgJAzWv725SFXr7GjDcHb0N1BLAwQUAAAACABXYWRdcrLneIQCAADPCQAAGAAAAHhsL3dvcmtzaGVldHMvc2hlZXQxLnhtbLWWXW/aMBiF/0pkpN4Nf8VOKEmkFTZtF5VQP7bLKYCBqEnMbHd0/76yAQs2W/SivYptTnzO+xAnb7GT6klvhDDJS9f2ugQbY7bXEOrFRnS1Hsqt6F+6diVVVxs9lGoN9VaJeulu6lpIEOKwq5seVIVbm6mqkM+mbXoxU4l+7rpa/b0RrdyVAIPjwl2z3hi7AKtiW6/FvTCP25mCVQH9LsumE71uZJ8osSrBZ3w9zazeCX40YqdPxomtZC7lk518X5YA2UCiFQtjd6gXpvkjJqJt7UYg0b8PewJvaW88HR93/+pqn6lkXmsxke3PZmk2JchBshSr+rk1d3L3TRzqYT7gtDZ1VSi5S5StsyoWdmC9TQma3vK5NwpURaOrwlR4MJk9Xg1ISgkZ2ysmyF4Ry9ycp4TbKyOMjq8GlPGcjwtoqgLaDeDiYHDzv4H/bXLJnDFmzShGNH2L2TRsBpXc+dKJL51E3G9RqI6Y2rLhmJ6zwY4VyUaZW6cIh+JOogk4CmWYxvQPX+4fPl0NKEkx3wdhIxdg/6fRPM2RD/Iv13OjM1bUs6KxpDjEKqa2ERDJTp+fI7MsHaHxLzwIYYqacxSyn8b0H4Up9ZjSWFISwhRTX8REgpii5hyF7Kcx/UdhYh4Tiz5NwaMXkx+CHmFRhBA7gUZ5jtw6zygNnr9oDo5oiNiFIO9OjHtiPEoseABjck+M5Ps3Fc3xW16sk6g/R2mI1IUA704q86SyKKngGYzJj6TwKHVkUEbw2XdvRJgLzFiYWDQHRyxE7EKQ9yMGT9oB2+rc1mrd9DppxcqUAA0zBhK1bx/2EyO3rlWaS2Nk54YbUS+FsgIGkpWU5jix3Yvv4apXUEsDBBQAAAAIAFdhZF0Wpnw5TgIAAIgHAAAYAAAAeGwvd29ya3NoZWV0cy9zaGVldDIueG1spZVdb9owFIb/SmQk1N7UX4kTShJpJZu2i0modB9cGjAQNYmZbUb77yebksIWI9ZeHdvyec9zXid2upPqUa+FMMFTXTU6A2tjNrcQ6vla1FzfyI1onupqKVXNjb6RagX1Rgm+cEl1BQlCDNa8bECeurWxylO5NVXZiLEK9LauuXq+E5XcZQCDw8J9uVobuwDzdMNXYiLMt81YwTyFrcqirEWjS9kESiwz8AHfFszudxu+l2Knj8aB7WQm5aOdfFlkAFkgUYm5sQp8bsrfYiSqygqBQP960QRtSZt4PD6of3K9j1Uw41qMZPWjXJh1BhIQLMSSbytzL3efxUs/UQtYcMPzVMldoGyfeTq3A1vbZKBsrD8To0CeljpPTd7vUZaQZNjvUUxC6mIYDmxkcRQN+z2CEhqfzAcJG149fJw8XKfQ5Cm0SnCep1DJXVuatKWJp/RPjBA6VXAJd76EVwbKEubiAGPLTlhImI0hJcRFTNCwQ3vk0556YIp3wOAowi5i9jfMiVW0tYqesQp3WfVvwmurPrGpR6zoFjtBDVvU8Awq6UL1JdgvLkmsURQljPzXafo0px6I4g0Ql55i1FoTnbGGdlnjS3DVGdr/nCR+0wfv0556YIp3wFxqFWutYmesCrus8iXYqoP9/YVigo+pKEPuYEk4QMMruzGMrGeU0kE4vO4yzVdl6sEqLseiEUXuxHAYxZ0mwaN73L5RX7lalY0OKrE0GUA3cQQCtb/39xMjN+6Nm0ljZO2Ga8EXQtkNEQiWUprDxD477eOb/wFQSwMEFAAAAAgAV2FkXe/1SZM1AgAAaAYAABgAAAB4bC93b3Jrc2hlZXRzL3NoZWV0My54bWyNlW9v2jAQxr9KZCTeFf+LEyhJpBaYNk2VEHTrawMGoiYxsw103746AxHakmyvYpt7nrv7JT6Sszbvdq+UCz7KorIp2jt3eMTYrveqlHagD6r6KIutNqV0dqDNDtuDUXLjRWWBGSERLmVeoSzxZ3OTJfroirxScxPYY1lK8/tZFfqcIopuB4t8t3dwgLPkIHdqqdyPw9zgLMG1yyYvVWVzXQVGbVP0RB9nIcT7gJ+5Otu7dQCdrLR+h823TYoIFKQKtXbgINcuP6mJKgowQoH9dfVEdUoQ3q9v7l9873MTrKRVE1285Ru3T9EQBRu1lcfCLfT5q7r2I+oCp9LJLDH6HBjoM0vWsIDcLkV5BXyWzqAsyW2WuKzf40zwcNzvMRqOxDjBLksw/IbXV+1zu5ZRQeNxv8cpo1GTdtKhZSGlXXmnXXmp8NqRiMX4+1uDetahjggbQdUR5wJcGGXkjwqw0ecaI6sxshZT+kCbyLWF93uck5hD7phGUAsTlPi3cKNC2JDBM+JD2ki2zft1tnx9WC64YE1MLyq4NaeMD0SCT/fMOj2nNHrqgMRrSLwVEm+C1BYOzQ8ZvCDOQ+GfTIw8NMqH8X9BavPuhsQ7IXV6/gNSWEMKW1xY85fUFg4QCPN3kBDiv+YoZM13sc3DF/4SiyYU4R2K+C8UnY5TzhpR4Ls5BTP4RZpdXtmgUFuXIjKIBQrMZa5dNk4f/Axfaed06Zd7JTfKQIBAwVZrd9vAWK3/XLJPUEsDBBQAAAAIAFdhZF1OknuCsAMAAM8XAAAYAAAAeGwvd29ya3NoZWV0cy9zaGVldDQueG1sldhfb9pIFMbhr2I5Uu4ae84x/xpjqWm32r2oFDXd7bUDQ7BqM+x4UrrffmWaeICe90i9Azrv8KMXjyKXB+e/9VtrQ/Kja3f9Mt2GsH+bZf1qa7u6v3F7u/vRtRvnuzr0N84/Zf3e23p9HHVtRnk+zbq62aVVefzs3lelew5ts7P3Pumfu672/93Z1h2WqUlfP/jcPG3D8EFWlfv6yT7Y8Pf+3mdVmY23rJvO7vrG7RJvN8v0nXl7VxwHxxP/NPbQn7xOhp/y6Ny34c1f62WaD0W2taswXFGvQvPdvrdtO9yUJv2/L5em43cOw9PXr7d/PP74e5881r1979qvzTpsl+k8TdZ2Uz+34bM7/GlfftBkDPxQh7oqvTskfvihVbkaXgzfHZZpsxv+gx6CT6uy6asyVNdXVFA+u72+IlMsJrdlFqoyG/4tW71s79D20/UVzebz/Pb6imdMdDHOvDuMJTSWELrN5Ln07ej8lz8evrz5JSH55ZazDB4zGGcYKQOdhxlGySjGjAJnkJSBzsMMUjImY8YEZ7CUgc7DDFYypmPGFGcUUgY6DzMKJWM2ZsxwxkTKQOdhxkTJmI8Zc5wxlTLQeZgxVTIWY8YCZ8ykDHQeZsyUDJNHwnIcMhfdQgNYMtdKTjCFIpp8IZagASxZaCURU4M1NaKmcIBKLq85L4meGgyqEUGFA1iiiWoiqQabakRT4QCWaKiaqKrBrBqRVTiAJZqrJsJqsKxGlBUOYIlGq4m2GoyrEXGFA1ii6Woirwb7akRf4QCWaMCaKKzBxBqRWDiAJZqxFI0lbKwRjYUDWKIZS9FYwsYa0Vg4gCWasXTyBys2luS/WH/X2MtrzkuisYSNJdFYOIAlmrEUjSVsLInGwgEs0YylaCxhY0k0Fg5giWYsRWMJG0uisXAASzRjKRpL2FgSjYUDWKIZS9FYwsaSaCwcwBLNWIrGEjaWRGPhAJZoxnI0lrGxJBoLB7BEM5ajsYyNJdFYOIAlmrEcjWVsLIvGwgEqubzmvOTkuQA2luUHA79r7OU15yXRWMbGsmgsHMASzViOxjI2lkVj4QCWaMZyNJaxsSwaCwewRDOWo7GMjWXRWDiAJZqxHI1lbCyLxsIBLNGM5WgsY2NZNBYOYIlmbBGNLbCxLBoLB7BEM7aIxhbYWBaNhQNYIhqbnTwNHh51f6r9U7Prk9ZuwjLNb2aTNPE/nx7/fBPc/vio/NGF4Lrjy62t19YPByZpsnEuvL4ZHl6Pz/Cr/wFQSwMEFAAAAAgAV2FkXXzzo9xXAgAA9gkAAA0AAAB4bC9zdHlsZXMueG1s3VbbitswEP0Vow9YJTE1UZH10ECg0JaF3Ye+KrGcCHRxJXlJ+vVlLCdpdjULS99qEzSaozN3o/CYzkY9HZVK1ckaF1tyTGn4TGncH5WV8cEPyp2s6X2wMsUHHw40DkHJLgLJGrpaLBpqpXZEcDfarU2x2vvRpZYsCBW89+6mWZKsENxJq6oXaVqykUbvgp7OSqvNOatXoNh740OVjsoqIFPB4+8ML/MOopztWO18ACXNHqYlCt5rY64BrEhWCD7IlFRwW23MxJmUb6Bqlp/Pg2rJIcjzcvWJ3AjTEgXf+dCpcJdnVgluVJ+o4EEfjrAmP1AAU/KWCt5pefBOTjFcGLMQBd8rY56gRT/7O9unvsq1/tpBmStI9SJqY2Yxm8kbsP+3tWz7n81Wg37x6cuYknfT/tfok3oMqtenaX/q7/1fXU+B3Hm/aisYjpb8gJkzNxPVbtQmaTfvjrrrlHuTWxQ8yZ1R9/YXpOpUL0eTnq9gS27yd9Xp0bLrqUdIaz51k79BD5fNdTKj4Np16qS6zbwNh90kVuGwa8lifoDwGtlOTxnBOBkrI4BhfrAIME5mYX7+p3zWaD4Zw2JbF5E1ylmjnMwqIZvpxfyUOYwxVs6UsbpuGqyim00xgg1Wt6aBX9kaFhswMD/g6WO1xruNT8j7c4D19L0JwTLFJxHLFK81IOW6AYOxcrcxP8DAuoDNDvgv+4GZKnPqGrqKxYZ9wTjCGIbALJZntGmQ6jTwlvuDfSV1zVgZAawcQV1jCHyNOIJFADFgSF1P9+Cr+4he7il6+6cn/gBQSwMEFAAAAAgAV2FkXZeKuxzAAAAAEwIAAAsAAABfcmVscy8ucmVsc53SS2oDMQyA4asM3neUptBFyGTVTXal5AKqrXkwtiVklbq3D8kmmdAX2YufT0LbN4poE+cyTlKammIunRvNZANQ/EgJS8tCuabYsya00rIOIOhnHAjWq9Uz6HXD7bbXzebwJfSfIvf95OmF/UeibN+EbyZcc0AdyDpXI3yyzu/Mc1tTdM0+dE734dHBnZaft4NEhgENwbPSgygLqU1ULpzA/lVZynliAVrfDfr7OFSNcqDwOwlFFqKnkwgWP7A7AlBLAwQUAAAACABXYWRd4pB7Z5kBAADWAwAADwAAAHhsL3dvcmtib29rLnhtbLWTwWrcMBCGX8XoASJnsw10sX1pSLrQNqEJucvyOB4iaYw0m03zAG1JDr30GHpryaWHUkqhPfRpdjd5i2AbU0Nh6WVPo/lHDN/8GiVz8uc50Xl0aY0LqaiY64mUQVdgVdiiGtylNSV5qzhskT+TofagilABsDVyFMe70ip0Ikv6XkdeDhNi0IzkZJY0winCPPytN2l0gQFzNMhvUtGeDYjIokOLV1CkIhZRqGj+nDxekWNljrUnY1Kx3RVOwTPqf+TjBvJE5aFVWOWvFSOlYjeORVSiD9zeaPsrzXgBJyrvshnTPhoGv6cYDjzNanRnTRuZJXIwRutDHzsTJ/5/bKSyRA17pGcWHHc+ejANoAsV1kFETllIxfL68/3XL8vvdw/vrpuxAHhadCOyYhgY5idYpMJPi5Zyc0T3f25XdzfTwwHNaA3NaLM0q48/lre/Fp9uFh9+Doh21hDtbJbo5eL929W33wOY8RqYcbtS/R4VUKKD4pWyEGSWaGX0kY+a0D76aPxk+6mIypkxz5TRh+4FqaJfy/5LZY9QSwMEFAAAAAgAV2FkXQFlxe7AAAAAqwMAABoAAAB4bC9fcmVscy93b3JrYm9vay54bWwucmVsc8XTsQ6CMBAG4FchfQBOER0MMLm4Gl6ggYMSWtr0zghvb8QBmji4EKbmbvj/b+hlD9SSOzuQ6hxFo9ED5UIxuysAVQqNpNg6HEajG+uNZIqtb8HJqpctQnI4XMCvM0SRrTOjcnL4T6Jtmq7Cm62eBgf+EQwv63tSiCyiUvoWORcw6mVNMD/HeDRaRPc6F/5eHwXsDUoCULI/6BSATvuD0gCUbgginjTSovnOQf15w3pWaHBpn8fvMvy1l48Bgtss3lBLAwQUAAAACABXYWRdjrCn1icBAABnBQAAEwAAAFtDb250ZW50X1R5cGVzXS54bWzNlMFOAyEQhl9lw7Up1Go8mG4v6lV78AUQZrukwBBmWrdvb3a3baKpG5s1sRc4MPN///AHFm/7BFQ0wUcqRc2cHpQiU0PQJDFBbIKvMAfNJDGvVdJmo9eg5rPZvTIYGSJPudUQy8UTVHrruXhuGCI5jKXI4EkUj31hyyqFTsk7o9lhVLtov1GmB4LM4Lsaql2iSRO8UGcJ7cnPgEPf6w5ydhaKlc78ogOUQjVeEe89kByWOOMRq8oZsGi2ASJLShm0pRqAg5e96GSYzDUE6Neb0fxOZgho0awyJlIGM1yOO0bSdk9TxgSZ3fCIJ6JOafR80KZtwf6S3Xj1gXnT5UGq28bf8deMT/oX+phfiY/bK/Fx948+3hE3f/30210G7eKRr7r/dfkJUEsBAhQDFAAAAAgAV2FkXUbHTUiXAAAAzQAAABAAAAAAAAAAAAAAAIABAAAAAGRvY1Byb3BzL2FwcC54bWxQSwECFAMUAAAACABXYWRdRXDHEe8AAAArAgAAEQAAAAAAAAAAAAAAgAHFAAAAZG9jUHJvcHMvY29yZS54bWxQSwECFAMUAAAACABXYWRdmVycIw8GAACcJwAAEwAAAAAAAAAAAAAAgAHjAQAAeGwvdGhlbWUvdGhlbWUxLnhtbFBLAQIUAxQAAAAIAFdhZF1ysud4hAIAAM8JAAAYAAAAAAAAAAAAAACAgSMIAAB4bC93b3Jrc2hlZXRzL3NoZWV0MS54bWxQSwECFAMUAAAACABXYWRdFqZ8OU4CAACIBwAAGAAAAAAAAAAAAAAAgIHdCgAAeGwvd29ya3NoZWV0cy9zaGVldDIueG1sUEsBAhQDFAAAAAgAV2FkXe/1SZM1AgAAaAYAABgAAAAAAAAAAAAAAICBYQ0AAHhsL3dvcmtzaGVldHMvc2hlZXQzLnhtbFBLAQIUAxQAAAAIAFdhZF1OknuCsAMAAM8XAAAYAAAAAAAAAAAAAACAgcwPAAB4bC93b3Jrc2hlZXRzL3NoZWV0NC54bWxQSwECFAMUAAAACABXYWRdfPOj3FcCAAD2CQAADQAAAAAAAAAAAAAAgAGyEwAAeGwvc3R5bGVzLnhtbFBLAQIUAxQAAAAIAFdhZF2XirscwAAAABMCAAALAAAAAAAAAAAAAACAATQWAABfcmVscy8ucmVsc1BLAQIUAxQAAAAIAFdhZF3ikHtnmQEAANYDAAAPAAAAAAAAAAAAAACAAR0XAAB4bC93b3JrYm9vay54bWxQSwECFAMUAAAACABXYWRdAWXF7sAAAACrAwAAGgAAAAAAAAAAAAAAgAHjGAAAeGwvX3JlbHMvd29ya2Jvb2sueG1sLnJlbHNQSwECFAMUAAAACABXYWRdjrCn1icBAABnBQAAEwAAAAAAAAAAAAAAgAHbGQAAW0NvbnRlbnRfVHlwZXNdLnhtbFBLBQYAAAAADAAMABADAAAzGwAAAAA=' };
+  // v1.9: bảng chuyền 06 có thêm sheet "J4伺服配置" với 6 trục TEST để thử màn Tỉ số servo;
+  // v1.10: thêm sheet "MT伺服数据" (6 trục TEST, trục T-6 cố ý lệch PA27) để thử mục Tham số driver
+  var PLC_MAU = { PL06: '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', PL23: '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' };
   var nhPLC = nhomPLC();
   ['PL06', 'PL23'].forEach(function (cv, i) {
     var ma = cv.slice(2), bytes = Utilities.base64Decode(PLC_MAU[cv]);
@@ -2265,6 +2327,8 @@ function gopKetQua(action, d) {
   if (d.chaySP) { D.chaySP = D.chaySP || []; upsert(D.chaySP, d.chaySP); }
   if (d.tinhDauIn) { D.tinhDauIn = D.tinhDauIn || []; upsert(D.tinhDauIn, d.tinhDauIn); }
   if (action === 'calcDelete') D.tinhDauIn = (D.tinhDauIn || []).filter((x) => x.id !== d.id);
+  if (d.tiSoServo) { D.tiSoServo = D.tiSoServo || []; upsert(D.tiSoServo, d.tiSoServo); }
+  if (action === 'servoDelete') D.tiSoServo = (D.tiSoServo || []).filter((x) => x.id !== d.id);
   if (d.ghiChuPLC) { D.ghiChuPLC = D.ghiChuPLC || []; upsert(D.ghiChuPLC, d.ghiChuPLC); }
   if (action === 'plcNoteDelete') D.ghiChuPLC = (D.ghiChuPLC || []).filter((x) => x.id !== d.id);
   if (d.sanPham) { D.sanPham = D.sanPham || []; if (d.sanPham.hoatDong === 0) D.sanPham = D.sanPham.filter((x) => x.id !== d.sanPham.id); else upsert(D.sanPham, d.sanPham); }
@@ -2343,7 +2407,12 @@ const APDUNG = {
     const c = (S.data.chuyen || []).find((x) => x.id === p.chuyen);
     if (c) { c.encoderPPR = String(p.encoderPPR); c.duongKinhTruc = String(p.duongKinh); c.soCanh = String(p.soCanh); }
   },
-  calcDelete(op, p) { S.data.tinhDauIn = (S.data.tinhDauIn || []).filter((x) => x.id !== p.id); }
+  calcDelete(op, p) { S.data.tinhDauIn = (S.data.tinhDauIn || []).filter((x) => x.id !== p.id); },
+  servoSave(op, p) {
+    S.data.tiSoServo = S.data.tiSoServo || [];
+    upsert(S.data.tiSoServo, Object.assign({}, p, { id: maTuOp('SV', op), banhRang: p.banhRang.join(','), soSP: String(p.soSP), duongKinh: String(p.duongKinh), diChuyen: String(p.diChuyen), ghiChuDich: '', lucTao: new Date(Date.now() + 7 * 3600000).toISOString().slice(0, 19).replace('T', ' '), dichTay: {}, _cho: op }));
+  },
+  servoDelete(op, p) { S.data.tiSoServo = (S.data.tiSoServo || []).filter((x) => x.id !== p.id); }
 };
 function theTu(v) { const o = [], co = {}; (Array.isArray(v) ? v : String(v || '').split(/[,;#\n]/)).forEach((t) => { t = t.trim().replace(/^#/, ''); if (t && !co[t.toLowerCase()]) { co[t.toLowerCase()] = 1; o.push(t); } }); return o.slice(0, 12); }
 
@@ -3702,9 +3771,33 @@ function chuyenChon() {
   try { const v = localStorage.getItem('gctl_pcv'); if (v && plcOf(v)) return (S.pcv = v); } catch (e) { /* bỏ qua */ }
   const b = dsBang()[0]; return (S.pcv = b ? b.chuyen : (dsCPLC()[0] || {}).id || '');
 }
-function veCT() { if (S.view === 'ct' && $('#plcTT')) { $('#plcTT').innerHTML = ttPLC(); if (ctServo()) veSV(); else veKqPLC(); } }
+function veCT() { if (S.view === 'ct' && $('#plcTT')) { $('#plcTT').innerHTML = ttPLC(); const m = $('#ctMuc'); if (m) m.innerHTML = ctMucHtml(); ctMucDang().ve(); } }
 // Màn Chương trình có hai chế độ: tra địa chỉ (như cũ) và tỉ số truyền servo (v1.9); app nhớ chế độ lần trước
-function ctServo() { if (S.ctm === undefined) { try { S.ctm = localStorage.getItem('gctl_ctm') || 'tra'; } catch (e) { S.ctm = 'tra'; } } return S.ctm === 'servo'; }
+// Màn Chương trình chia thành các ô mục. Muốn thêm mục mới: thêm một phần tử vào CT_MUC
+// (id, tên Việt / Trung, mô tả, sheet cần có trong file chương trình, html() vẽ khung, sau() gắn sự kiện, ve() vẽ lại khi bảng đọc xong).
+const CT_MUC = [
+  { id: 'io', vi: 'Kiểm tra I/O', zh: '查IO/地址', mo: 'Địa chỉ X/Y/M/D…, chú thích, ghi chú', ic: 'tim',
+    html: (c) => `<div class="search">${IC.tim}<input id="pq" type="search" placeholder="${c ? 'Chuyền ' + esc(c.ma) + ': ' : ''}X1002, M570… ${L('hoặc chữ: cảm biến', '或文字：传感器').replace(/<[^>]+>/g, ' ')}" value="${esc(S.pq || '')}" autocomplete="off"></div>`,
+    sau: () => { const i = $('#pq'); if (i) i.addEventListener('input', debounce(() => { S.pq = i.value; veKqPLC(); }, 200)); }, ve: () => veKqPLC() },
+  { id: 'tiso', vi: 'Tỉ lệ truyền động', zh: '传动比', mo: 'Z1/Z2, số nhập MT Developer2, xác nhận & lưu', ic: 'tinh', sheet: /伺服配置/,
+    html: () => '<div id="svBox"></div>', sau: () => {}, ve: () => veSV() },
+  { id: 'driver', vi: 'Tham số driver', zh: '伺服参数', mo: 'Tra trục: MT伺服数据, địa chỉ PLC, so với tỉ lệ', ic: 'set', sheet: /伺服数据/,
+    html: () => '<div id="dvBox"></div>', sau: () => {}, ve: () => veDV() }
+];
+function ctMucDang() {
+  if (S.ctm === undefined) { try { S.ctm = localStorage.getItem('gctl_ctm') || 'io'; } catch (e) { S.ctm = 'io'; } }
+  if (S.ctm === 'tra') S.ctm = 'io'; if (S.ctm === 'servo') S.ctm = 'tiso';   // tên cũ (v1.9)
+  return CT_MUC.find((m) => m.id === S.ctm) || CT_MUC[0];
+}
+function ctMucHtml() {
+  const cv = chuyenChon(), p = PLC.nap[cv], dang = ctMucDang();
+  return CT_MUC.map((m) => {
+    const sh = m.sheet && p ? (p.sheets || []).find((x) => m.sheet.test(x.name)) : null, thieu = m.sheet && p && !sh;
+    return `<button class="ctmo${m.id === dang.id ? ' on' : ''}${thieu ? ' thieu' : ''}" data-act="ctMode" data-m="${m.id}"><span class="mic">${IC[m.ic] || ''}</span>
+      <span class="t">${L(m.vi, m.zh)}</span><small>${sh ? esc(sh.name) : thieu ? L('File chưa có sheet này', '无此表') : esc(m.mo)}</small></button>`;
+  }).join('');
+}
+
 function ttPLC() {
   const cv = chuyenChon(), c = plcOf(cv), x = bangCua(cv);
   if (!c) return '';
@@ -3799,15 +3892,15 @@ VIEWS.ct = {
     const cv = chuyenChon(), c = plcOf(cv);
     return `<div class="sec" style="margin-top:0">${L('Chuyền sản xuất', '生产线')}<button class="btn sm ghost" style="padding:4px 10px" data-act="plcLines">${L('Sửa danh sách', '编辑')}</button></div>
       <div class="chips plcl">${dsCPLC().map((x) => `<button class="${x.id === cv ? 'on' : ''}${bangCua(x.id) ? '' : ' trong'}" data-act="plcCv" data-cv="${esc(x.id)}">${esc(x.ma)}</button>`).join('')}</div>
-      <div class="seg" id="ctSeg"><button class="${ctServo() ? '' : 'on'}" data-act="ctMode" data-m="tra">${L('Tra địa chỉ', '查地址')}</button><button class="${ctServo() ? 'on' : ''}" data-act="ctMode" data-m="servo">${L('Tỉ số servo', '伺服速比')}</button></div>
-      ${ctServo() ? `<div id="svBox"></div>` : `<div class="search">${IC.tim}<input id="pq" type="search" placeholder="${c ? 'Chuyền ' + esc(c.ma) + ': ' : ''}X1002, M570… ${L('hoặc chữ: cảm biến', '或文字：传感器').replace(/<[^>]+>/g, ' ')}" value="${esc(S.pq || '')}" autocomplete="off"></div>`}
+      <div class="sec">${L('Mục', '项目')}</div>
+      <div class="ctmuc" id="ctMuc">${ctMucHtml()}</div>
+      ${ctMucDang().html(c)}
       ${c && cmmsUrl() ? `<div class="btns" style="margin:8px 0 0">${nutCmms(c.ma)}</div>` : ''}
       <div id="plcKq"></div><div id="plcTT">${ttPLC()}</div>
       <button class="btn fab" id="fabPLC" data-act="plcForm" data-cv="${esc(cv)}">${IC.up}${L('Tải bảng', '上传')}</button>`;
   },
   after() {
-    const i = $('#pq'); if (i) i.addEventListener('input', debounce(() => { S.pq = i.value; veKqPLC(); }, 200));
-    if (ctServo()) veSV(); else veKqPLC();
+    const m = ctMucDang(); m.sau(); m.ve();
     plcNap();
   }
 };
@@ -3886,7 +3979,7 @@ function calcGear(p) {
 }
 // Tìm sheet cấu hình servo trong bảng của chuyền: tên có "伺服配置" và có dòng tiêu đề "代码 … 齿轮比1"
 // Cột được dò theo tiêu đề (chuyền khác có thể chèn thêm cột); không dò được thì dùng đúng vị trí cột của VKY03
-const SV_COT = { code: 'D', name: 'E', mode: 'F', amp: 'H', travel: 'J', gear: 'AX', dia: 'BG', bh: 'BH', spec: 'BK', specEnd: 'BU', bv: 'BV', bx: 'BX', bz: 'BZ', ca: 'CA', cb: 'CB', ce: 'CE', cg: 'CG', ch: 'CH' };
+const SV_COT = { no: 'A', ax: 'B', code: 'D', name: 'E', mode: 'F', amp: 'H', travel: 'J', gear: 'AX', dia: 'BG', bh: 'BH', spec: 'BK', specEnd: 'BU', bv: 'BV', bx: 'BX', bz: 'BZ', ca: 'CA', cb: 'CB', ce: 'CE', cg: 'CG', ch: 'CH' };
 const svCi = (az) => az.split('').reduce((s, ch) => s * 26 + ch.charCodeAt(0) - 64, 0) - 1;
 function svTimSheet(sheets) {
   const ds = (sheets || []).map((sh, si) => ({ sh, si })).filter((x) => /伺服配置/.test(x.sh.name));
@@ -3901,6 +3994,7 @@ function svCot(sh, hdr) {
   const c = {};
   Object.keys(SV_COT).forEach((k) => { c[k] = svCi(SV_COT[k]); });
   const dat = (k, i) => { if (i >= 0) c[k] = i; };
+  dat('no', tim((v) => v === 'NO.')); dat('ax', tim((v) => v === '轴'));
   dat('code', tim((v) => v === '代码')); dat('name', tim((v) => /^名称/.test(v))); dat('mode', tim((v) => v === '模式'));
   dat('amp', tim((v) => v === '放大器类型')); dat('travel', tim((v) => v === '一转移动量')); dat('gear', tim((v) => v === '齿轮比1'));
   dat('dia', tim((v) => /直径/.test(v))); dat('bh', tim((v) => /^速比/.test(v))); dat('bv', tim((v) => /^最高片数/.test(v)));
@@ -3928,10 +4022,10 @@ function svDoc(sheets) {
     if (gears.some((x) => x === null || x <= 0 || !Number.isInteger(x))) return;
     const bang = {}; ['bh', 'bz', 'ca', 'cb', 'ce', 'cg', 'ch', 'bv', 'bx'].forEach((k) => { bang[k] = so(r[c[k]]); });
     bang.bi = so(r[c.bh + 1]); bang.cc = so(r[c.cb + 1]); bang.cf = so(r[c.ce + 1]); bang.by = String(r[c.bx + 1] || '');
-    truc.push({ ri, code, name: String(r[c.name] || '').trim(), mode, amp: String(r[c.amp] || '').trim(), travel: so(r[c.travel]) || 360,
+    truc.push({ ri, sm: String(r[c.no] || '').trim(), ax: so(r[c.ax]), code, name: String(r[c.name] || '').trim(), mode, amp: String(r[c.amp] || '').trim(), travel: so(r[c.travel]) || 360,
       gears, dia: so(r[c.dia]) || 0, pcs: specs.map((s) => so(r[s.ci])), bang });
   });
-  return { sheet: t.sh.name, si: t.si, specs, truc, cot: c };
+  return { sheet: t.sh.name, si: t.si, specs, truc, cot: c, sh: t.sh, hdr: t.hdr };
 }
 // Tính một trục theo quy cách thứ sp (0 = quy cách đầu, là cột mà sheet dùng để tính)
 function svTinh(a, sp, sua) {
@@ -3954,6 +4048,7 @@ function svCua(cv) {
   const c = SV.cache[cv];
   if (c && c.docId === p.docId) return c.d;
   let d = null; try { d = svDoc(p.sheets); } catch (e) { d = null; }
+  try { if (d) d.mt = dvDocMT(p.sheets); } catch (e) { if (d) d.mt = null; }
   SV.cache[cv] = { docId: p.docId, d };
   return d;
 }
@@ -3961,6 +4056,18 @@ const svSo = (v) => typeof v === 'bigint' ? v.toLocaleString('vi-VN') : Number.i
 const svCoHgt = (g) => g[0] === 1 && g[1] > 1;   // hộp giảm tốc nhập ở cặp 1 dạng 1 : N (bánh răng không có 1 răng)
 const svBR = (g) => { const o = []; for (let i = 0; i < 8; i += 2) if (!(g[i] === 1 && g[i + 1] === 1)) o.push(i === 0 && svCoHgt(g) ? 'HGT 1:' + g[1] : g[i] + '/' + g[i + 1]); return o.join(' × ') || '1/1'; };
 const svSpec = (d) => { const i = Number(S.svSp) || 0; return i < d.specs.length ? i : 0; };
+// v1.10: các lần xác nhận đã lưu của một trục (cũ → mới); lần cuối là số đang dùng
+const svDaLuu = (cv, code) => (DL().tiSoServo || []).filter((t) => t.chuyen === cv && t.truc === code).sort((a, b) => String(a.lucTao + a.id).localeCompare(String(b.lucTao + b.id)));
+// Số trước đây của trục: lần xác nhận mới nhất nếu có, không thì số trong sheet. Trả về đủ đầu vào + kết quả (theo tên cột sheet) để so
+function svNen(cv, d, a, sp) {
+  const x = svDaLuu(cv, a.code).pop();
+  if (!x) return { nguon: 'sheet', mode: a.mode, amp: a.amp, gears: a.gears, pcs: a.pcs[sp], dia: a.dia, travel: a.travel, bang: a.bang };
+  const k = x.ketQua || {}, nb = (v) => v === undefined || v === '' ? null : Number(v), dv = String(k.donVi || '').split(':');
+  return { nguon: 'luu', rec: x, mode: x.cheDo, amp: x.ampli, gears: String(x.banhRang).split(',').map(Number), pcs: Number(x.soSP), dia: Number(x.duongKinh) || 0, travel: Number(x.diChuyen) || 360,
+    bang: { bh: nb(k.z1), bi: nb(k.z2), bx: dv[0] === '' ? null : nb(dv[0]), by: (dv[1] || '').trim(), bz: nb(k.xung), ca: nb(k.diVong), cb: nb(k.pa03), cc: nb(k.pa27), ce: nb(k.mtTu), cf: nb(k.mtMau), cg: nb(k.camChuKy), ch: nb(k.camHanhTrinh), bv: nb(k.toiDa) } };
+}
+const svNgay = (x) => esc(String(x.lucTao || '').slice(0, 16));
+const svNgayNgan = (x) => { const t = String(x.lucTao || ''); return esc(t.slice(8, 10) + '/' + t.slice(5, 7) + ' ' + t.slice(11, 16)); };
 function svHtml(cv) {
   const c = plcOf(cv);
   if (!bangCua(cv)) return '';
@@ -3991,11 +4098,12 @@ function svList(cv, d, kq, sp) {
   const ds = d.truc.map((a, i) => ({ a, i, o: kq[i] })).filter((x) => (!mf || x.a.mode === mf) && (!q || norm(x.a.code + ' ' + x.a.name + ' ' + x.a.mode).indexOf(q) >= 0));
   if (!ds.length) return `<div class="card empty">${TT('khongThay')}</div>`;
   return `<div class="sec">${L('Trục', '轴')}<span>${ds.length}</span></div><div class="muted" style="margin:-4px 2px 8px">${L('Bên phải: Z1/Z2 · 1转脉冲数 · 1转移动量. Bấm vào trục để xem đủ số nhập MT Developer2 và tính thử.', '右侧：速比 · 一转脉冲数 · 一转移动量。点击轴查看全部参数并试算。')}</div>` + ds.map(({ a, i, o }) => {
-    const lech = svSoBang(a, sp === 0 ? o : svTinh(a, 0)).length;
-    return `<button class="row svr" data-act="svMo" data-i="${i}"><div class="main">
-      <div class="nm"><span class="mono">${esc(a.code)}</span> ${esc(a.name)} <span class="chip">${esc(a.mode)}</span>${o.overLimit ? ` <span class="chip bad">${L('Vượt giới hạn MT', '超出MT上限')}</span>` : ''}${lech ? ` <span class="chip bad">≠ ${L('sheet', '表')}</span>` : ''}</div>
+    const lech = svSoBang(a, sp === 0 ? o : svTinh(a, 0)).length, x = svDaLuu(cv, a.code).pop(), k = x && x.ketQua || {};
+    const doi = x && (String(x.banhRang) !== a.gears.join(',') || k.z1 !== String(o.Z1) || k.z2 !== String(o.Z2));
+    return `<button class="row svr${x ? ' dxn' : ''}" data-act="svMo" data-i="${i}"><div class="main">
+      <div class="nm"><span class="mono">${esc(a.code)}</span> ${esc(a.name)} <span class="chip">${esc(a.mode)}</span>${o.overLimit ? ` <span class="chip bad">${L('Vượt giới hạn MT', '超出MT上限')}</span>` : ''}${lech ? ` <span class="chip bad">≠ ${L('sheet', '表')}</span>` : ''}${x ? ` <span class="chip ${doi ? 'warn' : 'ok'}">${doi ? L('Đã đổi so với sheet · ' + svNgayNgan(x).slice(0, 5), '已修改') : L('Đã xác nhận · ' + svNgayNgan(x).slice(0, 5), '已确认')}</span>` : ''}</div>
       <div class="sub mono">${esc(svBR(a.gears))} · ${esc(a.amp)}${a.pcs[sp] ? ' · ' + svSo(a.pcs[sp]) + ' ' + L('sp/vòng', '片/转').replace(/<[^>]+>/g, ' ').trim() : ''}${a.dia ? ' · Ø' + svSo(a.dia) : ''}</div></div>
-      <div class="svv"><b class="mono">${svSo(o.Z1)}/${svSo(o.Z2)}</b><small>${svSo(o.pulsesPerRev)} · ${svSo(o.travelPerRev)}</small></div></button>`;
+      <div class="svv"><b class="mono">${doi ? esc(k.z1 + '/' + k.z2) : svSo(o.Z1) + '/' + svSo(o.Z2)}</b><small>${doi ? esc(svSo(Number(k.xung)) + ' · ' + svSo(Number(k.diVong))) : svSo(o.pulsesPerRev) + ' · ' + svSo(o.travelPerRev)}</small>${doi ? `<small class="cu">sheet ${svSo(o.Z1)}/${svSo(o.Z2)}</small>` : ''}</div></button>`;
   }).join('');
 }
 function veSV() {
@@ -4012,11 +4120,12 @@ const SV_XANH = '#2F6FDB', SV_TIM = '#8B3FD9';
 const svNum = (v) => { const n = Number(String(v).trim()); return Number.isInteger(n) && n > 0 ? n : null; };
 function svMo(i) {
   const cv = chuyenChon(), d = svCua(cv), a = d && d.truc[i]; if (!a) return;
-  const sp = svSpec(d), amps = ['J4B', 'JEB', 'JET'].concat(['J4B', 'JEB', 'JET'].indexOf(a.amp) < 0 && a.amp ? [a.amp] : []);
-  S.svHgt = svCoHgt(a.gears);
+  const sp = svSpec(d), n = svNen(cv, d, a, sp); S.svNen = n;
+  const amps = ['J4B', 'JEB', 'JET'].concat(['J4B', 'JEB', 'JET'].indexOf(n.amp) < 0 && n.amp ? [n.amp] : []);
+  S.svHgt = svCoHgt(n.gears);
   const o = (id, nhan, v, kieu) => `<label class="f"><span class="l">${nhan}</span><input class="i sv" id="sv_${id}" inputmode="${kieu || 'numeric'}" autocomplete="off" value="${esc(v)}" data-goc="${esc(v)}"></label>`;
   const cap = (k) => {
-    const m = a.gears[k * 2], t = a.gears[k * 2 + 1], khong = m === 1 && t === 1;
+    const m = n.gears[k * 2], t = n.gears[k * 2 + 1], khong = m === 1 && t === 1;
     return `<div class="svpair${khong ? ' khong' : ''}${khong && !S.svHien ? ' an' : ''}" data-k="${k}">
       <div class="svpn"><b class="sg">${L('Cặp ' + (k + 1), '齿轮比' + (k + 1))}</b>${k ? '' : `<b class="sh">${L('Hộp giảm tốc', '减速机')}</b><span class="sh muted">齿轮比1</span>`}<span class="chip svkd">${L('Không dùng', '未用')}</span></div>
       <div class="svpi"><label class="f m"><span class="l"><span class="sg">${L('Z phía motor', '电机侧')}</span>${k ? '' : `<span class="sh">${L('Phía motor', '输入')}</span>`}</span><input class="i sv" id="sv_g${k * 2}" inputmode="numeric" autocomplete="off" value="${m}" data-goc="${m}"></label>
@@ -4032,18 +4141,19 @@ function svMo(i) {
         <span><i style="background:${SV_TIM}"></i>${L('Z phía trục (bánh bị động) → nhân vào Z2', '轴侧（从动轮）→ Z2')}</span>
         <span><i class="vang"></i>${L('Cặp không dùng: để 1 → 1. Bánh căng đai không nhập.', '未用：1→1；张紧轮不填。')}</span></div>
       ${[0, 1, 2, 3].map(cap).join('')}
-      <div class="btns"><button class="btn sm ghost" id="svAnBtn" data-act="svHien"></button><button class="btn sm ghost" data-act="svGoc" data-i="${i}">${L('Về số trong sheet', '恢复表中数值')}</button></div></div>
+      <div class="btns"><button class="btn sm ghost" id="svAnBtn" data-act="svHien"></button><button class="btn sm ghost" data-act="svGoc" data-i="${i}">${L('Về số trước đây', '恢复以前数值')}</button></div></div>
     <details class="card" id="svKhac"><summary><b>${L('Thông số khác', '其他参数')}</b> <span class="muted" id="svKhacTt"></span></summary>
-      <div class="grid2" style="margin-top:10px"><label class="f"><span class="l">${L('Chế độ', '模式')} (F)</span><select class="i sv" id="sv_mode" data-goc="${esc(a.mode)}">${SV_MODES.map((m) => `<option ${m === a.mode ? 'selected' : ''}>${m}</option>`).join('')}</select></label>
-        <label class="f"><span class="l">${L('Ampli', '放大器类型')} (H)</span><select class="i sv" id="sv_amp" data-goc="${esc(a.amp)}">${amps.map((m) => `<option ${m === a.amp ? 'selected' : ''}>${esc(m)}</option>`).join('')}<option value="" ${a.amp ? '' : 'selected'}>${L('Loại khác (262.144)', '其他').replace(/<[^>]+>/g, ' ')}</option></select></label>
-        ${o('pcs', L('Số sp mỗi vòng', '每转片数') + (d.specs[sp] ? ` <span class="muted">${esc(d.specs[sp].ten)}</span>` : ''), a.pcs[sp] === null ? '' : a.pcs[sp])}
-        ${o('dia', L('Đường kính (mm)', '直径&同步轮'), a.dia, 'decimal')}
-        ${o('travel', L('Quãng đi 1 vòng', '一转移动量') + ' (J)', a.travel)}</div></details>
-    <div id="svKq"></div>`, () => {
+      <div class="grid2" style="margin-top:10px"><label class="f"><span class="l">${L('Chế độ', '模式')} (F)</span><select class="i sv" id="sv_mode" data-goc="${esc(n.mode)}">${SV_MODES.map((m) => `<option ${m === n.mode ? 'selected' : ''}>${m}</option>`).join('')}</select></label>
+        <label class="f"><span class="l">${L('Ampli', '放大器类型')} (H)</span><select class="i sv" id="sv_amp" data-goc="${esc(n.amp)}">${amps.map((m) => `<option ${m === n.amp ? 'selected' : ''}>${esc(m)}</option>`).join('')}<option value="" ${n.amp ? '' : 'selected'}>${L('Loại khác (262.144)', '其他').replace(/<[^>]+>/g, ' ')}</option></select></label>
+        ${o('pcs', L('Số sp mỗi vòng', '每转片数') + (d.specs[sp] ? ` <span class="muted">${esc(d.specs[sp].ten)}</span>` : ''), n.pcs === null || n.pcs === undefined ? '' : n.pcs)}
+        ${o('dia', L('Đường kính (mm)', '直径&同步轮'), n.dia, 'decimal')}
+        ${o('travel', L('Quãng đi 1 vòng', '一转移动量') + ' (J)', n.travel)}</div></details>
+    <div id="svKq"></div><div id="svLuu"></div>`, () => {
     $$('#ov .sv').forEach((e) => { e.addEventListener('input', () => svKq(i)); e.addEventListener('change', () => svKq(i)); });
     $('#svHgtCk').addEventListener('change', (e) => svHgtDoi(i, e.target.checked));
     svAnHien();
     svKq(i);
+    svVeLuu(i);
   });
 }
 // Bật / tắt hộp giảm tốc. Hộp giảm tốc luôn ở cặp 1 (齿轮比1). Bật khi cặp 1 đang là bánh răng: dời các cặp xuống 1 bậc
@@ -4111,9 +4221,10 @@ function svKq(i) {
   $$('#ov .svpair').forEach((p) => { const k = Number(p.dataset.k), mot = svNum(v('g' + k * 2)) === 1 && svNum(v('g' + (k * 2 + 1))) === 1; p.classList.toggle('vang', mot && !(k === 0 && S.svHgt)); p.classList.toggle('trong', mot && k === 0 && !!S.svHgt); });
   const kt = $('#svKhacTt'); if (kt) kt.textContent = [v('mode'), v('amp') || L('khác', '其他').replace(/<[^>]+>/g, ' ').trim(), (v('pcs') || 1) + ' sp/vòng', v('travel') || 360].join(' · ');
   const gears = Array.from({ length: 8 }, (_, k) => svNum(v('g' + k)));
+  S.svTinhRa = null;
   if (gears.some((x) => x === null)) { top.innerHTML = `<div class="card" style="color:var(--bad)">${L('Bánh răng phải là số nguyên dương (cặp không dùng để 1 → 1)', '齿轮须为正整数（未用填1→1）')}</div>`; box.innerHTML = ''; return; }
   const pcs = v('pcs') === '' ? 1 : Number(v('pcs')), dia = v('dia') === '' ? 0 : Number(v('dia')), travel = v('travel') === '' ? 360 : Number(v('travel'));
-  const b = a.bang, sp = svSpec(d);
+  const n = S.svNen || { nguon: 'sheet', bang: a.bang }, b = n.bang, sp = svSpec(d), nguon = n.nguon === 'luu' ? 'đã lưu ' + svNgayNgan(n.rec) : 'sheet';
   // Tỉ số: tính được ngay từ bánh răng, không phụ thuộc thông số khác
   const dung = [0, 1, 2, 3].filter((k) => !(gears[k * 2] === 1 && gears[k * 2 + 1] === 1));
   const tu = dung.length ? dung.map((k) => gears[k * 2]) : [1], mau = dung.length ? dung.map((k) => gears[k * 2 + 1]) : [1];
@@ -4125,12 +4236,13 @@ function svKq(i) {
       <div class="svct mono"><span style="color:${SV_XANH}">(${tu.join(' × ')})</span> ÷ <span style="color:${SV_TIM}">(${mau.join(' × ')})</span>${uc !== 1n ? ` = ${svSo(tuN)}/${svSo(mauN)}` : ''} = <b>${svSo(Z1)}/${svSo(Z2)}</b></div>
       <div class="svv2"><div>${L('Motor quay 1 vòng → trục ra quay <b class="mono">' + so(360 * r, 2) + '°</b> (' + so(r, 4) + ' vòng)', '电机转1圈 → 输出轴转 ' + so(360 * r, 2) + '°')}</div>
         <div>${L('Trục ra quay 1 vòng = motor quay <b class="mono">' + so(1 / r, 4) + '</b> vòng', '输出轴转1圈 = 电机转 ' + so(1 / r, 4) + ' 圈')}</div></div>
-      ${sheetZ !== null ? `<div style="margin-top:8px"><span class="chip ${khacZ ? 'warn' : 'ok'}">${khacZ ? L('Khác sheet (' + sheetZ + ') → nhập lại ô đỏ BH/BI', '与表中（' + sheetZ + '）不同') : L('Khớp ô đỏ trong sheet', '与表中一致')}</span></div>` : ''}
+      ${sheetZ !== null ? `<div style="margin-top:8px"><span class="chip ${khacZ ? 'warn' : 'ok'}">${khacZ ? L('Khác số trước đây (' + sheetZ + ', ' + esc(nguon) + ') → nhập lại ô đỏ BH/BI', '与以前（' + sheetZ + '）不同') : L('Khớp số trước đây (' + esc(nguon) + ')', '与以前一致')}</span></div>` : ''}
     </div>
     <div class="card">${svHinh(gears, S.svHgt)}<div class="muted" style="margin-top:4px">${L('Số xanh (dưới bánh) là Z phía motor, nhân lại thành Z1. Số tím (trên bánh) là Z phía trục, nhân lại thành Z2. Hộp giảm tốc 1 : N tính như một cặp: 1 vào Z1, N vào Z2. Rút gọn ra tỉ số. Cặp không dùng không vẽ.', '蓝色（轮下）为电机侧齿数，相乘得Z1；紫色（轮上）为轴侧齿数，相乘得Z2；减速机 1:N 同样计入（1→Z1，N→Z2），约分。未用的齿轮对不画。')}</div></div>`;
   // Các số nhập MT Developer2 (cần chế độ, ampli, số sp/vòng…)
   if (!Number.isInteger(pcs) || pcs <= 0 || !Number.isInteger(travel) || travel <= 0 || !isFinite(dia) || dia < 0) { box.innerHTML = `<div class="card" style="color:var(--bad)">${L('Số sp mỗi vòng và 一转移动量 phải là số nguyên dương', '每转片数和一转移动量须为正整数')}</div>`; return; }
   let o; try { o = calcGear({ mode: v('mode'), amp: v('amp'), gears, pcsPerRev: pcs, diameter: dia, travel }); } catch (e) { box.innerHTML = `<div class="card" style="color:var(--bad)">${esc(e.message)}</div>`; return; }
+  S.svTinhRa = { i, mode: v('mode'), amp: v('amp'), gears, pcs, dia, travel, o };
   const dong = (nhan, noi, gt, bang) => {
     const khac = bang !== null && bang !== undefined && bang !== '' && String(gt) !== String(bang);
     return `<tr><th>${nhan}${noi ? `<div class="muted" style="font-weight:400">${noi}</div>` : ''}</th><td class="n${khac ? ' doi' : ''}"><b class="mono">${gt}</b></td><td class="n muted mono">${bang === null || bang === undefined || bang === '' ? '—' : bang}</td></tr>`;
@@ -4138,7 +4250,7 @@ function svKq(i) {
   const sb = (x) => x === null || x === undefined ? null : svSo(x), cap = (x, y) => x === null && y === null ? null : (sb(x) || '—') + '/' + (sb(y) || '—');
   box.innerHTML = `${o.overLimit ? `<div class="card" style="background:var(--badbg);border-color:#F3A29B;color:var(--bad)"><b>${L('Vượt giới hạn MT Developer2 (2.147.483.647)', '超出MT Developer2上限（2147483647）')}</b><div>${L('Đổi bánh răng hoặc 一转移动量 cho số nhỏ lại.', '请调整齿轮或一转移动量。')}</div></div>` : ''}
     <div class="sec">${L('Nhập vào MT Developer2', '输入MT Developer2')}</div>
-    <table class="t svt"><thead><tr><th></th><th>${L('Tính ra', '计算')}</th><th>${L('Trong sheet', '表中')}${sp ? '*' : ''}</th></tr></thead><tbody>
+    <table class="t svt"><thead><tr><th></th><th>${L('Tính ra', '计算')}</th><th>${L('Trước đây', '以前')}${sp && n.nguon === 'sheet' ? '*' : ''}<div class="muted" style="font-weight:400">${esc(nguon)}</div></th></tr></thead><tbody>
       ${dong('速比(外i) Z1/Z2', L('Ô đỏ BH/BI', 'BH/BI红色单元格'), svSo(o.Z1) + '/' + svSo(o.Z2), cap(b.bh, b.bi))}
       ${dong('单位设置', L('固定参数 → 单位设置', '固定参数 → 单位设置'), o.unitCode + ': ' + o.unitName, b.bx === null ? null : sb(b.bx) + ': ' + esc(b.by))}
       ${dong('1转脉冲数', 'BZ', svSo(o.pulsesPerRev), sb(b.bz))}
@@ -4149,14 +4261,161 @@ function svKq(i) {
       ${dong('凸轮行程量', 'CH', svSo(o.camStroke), sb(b.ch))}
       ${dong(o.maxUnit === 'm/min' ? L('Tốc độ dài tối đa', '最高线速度') : L('最高片数', '最高片数'), o.maxUnit ? o.maxUnit.replace('pcs/min', 'sp/phút · 片/分') + ' · BV' : 'BV', so(o.maxOutput, 3), b.bv === null ? null : so(b.bv, 3))}
     </tbody></table>
-    <div class="muted" style="margin-top:6px">${L('Ô cam: khác với số đang có trong sheet → cần nhập lại vào MT Developer2.', '橙色：与表中数值不同，需重新输入MT Developer2。')}${sp ? ' ' + L('* Sheet tính theo quy cách ' + esc(d.specs[0].ten) + '.', '* 表中按' + esc(d.specs[0].ten) + '计算。') : ''}</div>`;
+    <div class="muted" style="margin-top:6px">${L('Ô cam: khác với số trước đây → cần nhập lại vào MT Developer2.', '橙色：与以前数值不同，需重新输入MT Developer2。')}${sp && n.nguon === 'sheet' ? ' ' + L('* Sheet tính theo quy cách ' + esc(d.specs[0].ten) + '.', '* 表中按' + esc(d.specs[0].ten) + '计算。') : ''}</div>`;
 }
 function svGoc(i) {
   const d = svCua(chuyenChon()), a = d && d.truc[i]; if (!a) return;
   $$('#ov .sv').forEach((e) => { e.value = e.dataset.goc; });
-  S.svHgt = svCoHgt(a.gears); const ck = $('#svHgtCk'); if (ck) ck.checked = S.svHgt;
+  S.svHgt = svCoHgt((S.svNen || a).gears); const ck = $('#svHgtCk'); if (ck) ck.checked = S.svHgt;
   svAnHien();
   svKq(i);
+}
+// Xác nhận & lưu (v1.10): tính ra đúng rồi thì lưu thành một lần xác nhận; các lần trước giữ làm "số trước đây"
+function svVeLuu(i) {
+  const box = $('#svLuu'); if (!box) return;
+  const cv = chuyenChon(), d = svCua(cv), a = d && d.truc[i]; if (!a) return;
+  const ds = svDaLuu(cv, a.code).reverse(), sp = svSpec(d), o0 = svTinh(a, sp);
+  const dong = (x, j) => { const k = x.ketQua || {};
+    return `<div class="card svls"><div class="muted">${svNgay(x)}${j === 0 ? ` <span class="chip ok">${L('Đang dùng', '当前')}</span>` : ''}${x._cho ? ` <span class="chip warn">${T.choGui[0]}</span>` : ''}</div>
+      <div class="svlsv"><b class="mono">${esc(k.z1 + '/' + k.z2)}</b><span class="mono muted">${esc(svBR(String(x.banhRang).split(',').map(Number)))} · ${esc(x.cheDo)} · ${esc(svSo(Number(k.xung)))} · ${esc(svSo(Number(k.diVong)))}</span></div>
+      ${x.ghiChu ? `<div class="pre">${esc(x.ghiChu)}</div>${x.ghiChuDich ? `<div class="muted pre">${esc(x.ghiChuDich)}</div>` : ''}` : ''}
+      <div class="btns"><button class="btn sm ghost" data-act="svDung" data-i="${i}" data-id="${esc(x.id)}">${L('Dùng số này', '使用此数值')}</button>${x._cho ? '' : `<button class="btn sm bad" data-act="svXoa" data-i="${i}" data-id="${esc(x.id)}">${L(T.xoaNham[0], T.xoaNham[1])}</button>`}</div></div>`; };
+  box.innerHTML = `${d.mt && dvThamSo(d.mt, a).length ? `<div class="btns"><button class="btn sm ghost" data-act="dvMo" data-i="${i}">${IC.set}${L('Xem tham số driver của trục', '查看伺服参数')}</button></div>` : ''}
+    <div class="card xanh svxn"><b>${L('Xác nhận & lưu', '确认并保存')}</b>
+      <div class="muted" style="margin:2px 0 8px">${L('Tính ra đúng rồi thì lưu lại. Lần lưu mới thành số đang dùng; lần trước vẫn giữ trong "Số trước đây".', '计算无误后保存。新记录为当前数值，以前的记录仍保留。')}</div>
+      <label class="f"><span class="l">${L('Ghi chú (đổi gì, vì sao) · không bắt buộc', '备注（改了什么、原因）· 选填')}</span><textarea class="i" id="svGhi" style="min-height:60px"></textarea></label>
+      <div class="btns"><button class="btn wide" id="svLuuBtn" data-act="svLuu" data-i="${i}">${L('Xác nhận & lưu', '确认并保存')}</button></div></div>
+    <div class="sec">${L('Số trước đây', '以前的数值')}<span>${ds.length + 1}</span></div>
+    ${ds.map(dong).join('')}
+    <div class="card svls"><div class="muted">${L('Theo sheet ' + esc(d.sheet), '表中 ' + esc(d.sheet))}${ds.length ? '' : ` <span class="chip ok">${L('Đang dùng', '当前')}</span>`}</div>
+      <div class="svlsv"><b class="mono">${svSo(o0.Z1)}/${svSo(o0.Z2)}</b><span class="mono muted">${esc(svBR(a.gears))} · ${esc(a.mode)} · ${svSo(o0.pulsesPerRev)} · ${svSo(o0.travelPerRev)}</span></div>
+      ${ds.length ? `<div class="btns"><button class="btn sm ghost" data-act="svDung" data-i="${i}" data-id="">${L('Dùng số này', '使用此数值')}</button></div>` : ''}</div>`;
+}
+// Nạp một lần đã lưu (hoặc số trong sheet khi id rỗng) vào ô nhập để tính lại / lưu lại
+function svDung(i, id) {
+  const cv = chuyenChon(), d = svCua(cv), a = d && d.truc[i]; if (!a) return;
+  const x = id ? svDaLuu(cv, a.code).find((t) => t.id === id) : null, sp = svSpec(d);
+  const g = x ? String(x.banhRang).split(',') : a.gears.map(String);
+  g.forEach((v, k) => { $('#sv_g' + k).value = v; });
+  $('#sv_mode').value = x ? x.cheDo : a.mode; $('#sv_amp').value = x ? x.ampli : a.amp;
+  $('#sv_pcs').value = x ? x.soSP : (a.pcs[sp] === null ? '' : a.pcs[sp]); $('#sv_dia').value = x ? x.duongKinh : a.dia; $('#sv_travel').value = x ? x.diChuyen : a.travel;
+  S.svHgt = svCoHgt(g.map(Number)); const ck = $('#svHgtCk'); if (ck) ck.checked = S.svHgt;
+  svAnHien(); svKq(i);
+  $('#svTop').scrollIntoView({ block: 'start' });
+}
+async function svLuu(i) {
+  const cv = chuyenChon(), d = svCua(cv), a = d && d.truc[i], t = S.svTinhRa; if (!a) return;
+  if (!t || t.i !== i) { toast(L('Số nhập chưa hợp lệ, chưa lưu được', '输入无效，无法保存'), true); return; }
+  if (DL().phienBan && soSanhBan(DL().phienBan, '1.10.0') < 0) { toast(L('Máy chủ cũ: dán Code.gs bản 1.10.0 rồi mới lưu được tỉ số servo', '服务器版本旧：请更新 Code.gs 1.10.0'), true); return; }
+  const o = t.o, sp = svSpec(d);
+  const p = { chuyen: cv, truc: a.code, tenTruc: a.name, cheDo: t.mode, ampli: t.amp, banhRang: t.gears, soSP: t.pcs, duongKinh: t.dia, diChuyen: t.travel, quyCach: d.specs[sp] ? d.specs[sp].ten : '',
+    ketQua: { z1: String(o.Z1), z2: String(o.Z2), donVi: o.unitCode + ': ' + o.unitName, xung: String(o.pulsesPerRev), diVong: String(o.travelPerRev), pa03: String(o.PA03), pa27: String(o.PA27),
+      mtTu: String(o.mtRatio[0]), mtMau: String(o.mtRatio[1]), camChuKy: String(o.camCycle), camHanhTrinh: String(o.camStroke), toiDa: String(Math.round(o.maxOutput * 1000) / 1000), donViToiDa: o.maxUnit },
+    ghiChu: ($('#svGhi') || {}).value ? $('#svGhi').value.trim() : '' };
+  if (o.overLimit && !window.confirm('Số vượt giới hạn MT Developer2 (2.147.483.647). Vẫn lưu? · 超出MT上限，仍要保存？')) return;
+  $('#svLuuBtn').disabled = true;
+  const r = await ghi('servoSave', p, 'Tỉ số servo ' + a.code, (op) => APDUNG.servoSave(op, p));
+  if (!r.ok) { $('#svLuuBtn').disabled = false; return; }
+  if (!r.queued) tt('daLuu');
+  const l = $('#svList'); if (l) l.innerHTML = svList(cv);
+  svMo(i);
+}
+async function svXoa(i, id) {
+  if (!confirmXoa()) return;
+  const r = await ghi('servoDelete', { id }, 'Xoá tỉ số servo ' + id, (op) => APDUNG.servoDelete(op, { id }));
+  if (r.ok) { if (!r.queued) tt('daXoa'); const l = $('#svList'); if (l) l.innerHTML = svList(chuyenChon()); svMo(i); }
+}
+// ============ Chương trình → Tham số driver (v1.10) ============
+// Đọc sheet "MT伺服数据": mỗi khối có nhãn CPU ở cột B (2CPU (RMT1), 3CPU…), dòng "轴号" ở cột C cho biết trục ở cột nào,
+// các dòng dưới là tham số (单位, 一转脉冲数, 一转移动量, 凸轮…, 原点回归…, PA03/PA27), nhóm theo dòng 【…】.
+// Trục của sheet J4伺服配置 nối sang đây theo cột A (SMxx: SM01–64 ở 2CPU, SM65–128 ở 3CPU…) và cột B (轴 = số trục trong CPU đó).
+function dvDocMT(sheets) {
+  const sh = (sheets || []).find((x) => /伺服数据/.test(x.name)); if (!sh) return null;
+  const khoi = []; let cur = null, nhom = '';
+  sh.rows.forEach((r) => {
+    const b = String(r[1] || '').trim(), c = String(r[2] || '').trim();
+    if (b) { cur = { nhan: b.replace(/\s*\n\s*/g, ' '), cpu: b.split(/[\s(（]/)[0], ax: null, ts: [] }; khoi.push(cur); nhom = ''; }
+    if (!cur || !c) return;
+    if (/^【/.test(c)) { nhom = c; return; }
+    if (c === '轴号') { if (!cur.ax) { cur.ax = {}; for (let j = 3; j < r.length; j++) { const v = String(r[j] === undefined ? '' : r[j]).trim(); if (v !== '' && cur.ax[String(Number(v))] === undefined) cur.ax[String(Number(v))] = j; } } return; }
+    cur.ts.push({ ten: c, nhom, r });
+  });
+  return { sheet: sh.name, khoi: khoi.filter((k) => k.ax && k.ts.length) };
+}
+const dvCpu = (a) => { const m = /(\d+)/.exec(a.sm || ''); return m ? (2 + Math.floor((Number(m[1]) - 1) / 64)) + 'CPU' : ''; };
+// Tham số của một trục trong MT伺服数据, theo thứ tự trong sheet
+function dvThamSo(mt, a) {
+  const cpu = dvCpu(a), o = [];
+  if (!mt || !cpu || a.ax === null || a.ax === undefined) return o;
+  mt.khoi.forEach((k) => {
+    if (k.cpu !== cpu) return;
+    const j = k.ax[String(a.ax)]; if (j === undefined) return;
+    k.ts.forEach((t) => { const v = String(t.r[j] === undefined ? '' : t.r[j]).trim(); if (v !== '') o.push({ khoi: k.nhan, nhom: t.nhom, ten: t.ten, v }); });
+  });
+  return o;
+}
+// Số tính từ tỉ lệ truyền động đang dùng (lần xác nhận mới nhất, không có thì theo sheet J4) để so với MT伺服数据
+function dvTheoTiLe(cv, d, a) {
+  const x = svDaLuu(cv, a.code).pop();
+  if (x) { const k = x.ketQua || {}; return { nguon: 'đã lưu ' + svNgayNgan(x), z: k.z1 + '/' + k.z2, ts: { '单位': String(k.donVi || '').split(':')[0].trim(), '一转脉冲数': k.xung, '一转移动量': k.diVong, '凸轮一周期长度': k.camChuKy, '凸轮行程量': k.camHanhTrinh, PA03: k.pa03, PA27: k.pa27 } }; }
+  const o = svTinh(a, 0);
+  return { nguon: 'sheet', z: String(o.Z1) + '/' + String(o.Z2), ts: { '单位': String(o.unitCode), '一转脉冲数': String(o.pulsesPerRev), '一转移动量': String(o.travelPerRev), '凸轮一周期长度': String(o.camCycle), '凸轮行程量': String(o.camStroke), PA03: String(o.PA03), PA27: String(o.PA27) } };
+}
+const dvLech = (ts, tl) => ts.filter((t) => tl.ts[t.ten] !== undefined && tl.ts[t.ten] !== null && String(Number(t.v)) !== String(Number(tl.ts[t.ten])));
+function dvHtml(cv) {
+  const c = plcOf(cv);
+  if (!bangCua(cv)) return '';
+  if (!PLC.nap[cv]) return `<div class="card empty">${PLC.loi[cv] ? errMsg(PLC.loi[cv]) : L('Đang đọc bảng…', '正在读取…')}</div>`;
+  const d = svCua(cv);
+  if (!d || !d.truc.length) return `<div class="card empty">${L('Bảng chương trình chuyền ' + esc(c.ma) + ' không có sheet J4伺服配置 nên chưa tra được trục.', esc(c.ma) + '号线程序表中没有J4伺服配置。')}</div>`;
+  const mt = d.mt, co = d.truc.filter((a) => dvThamSo(mt, a).length), khop = co.filter((a) => !dvLech(dvThamSo(mt, a), dvTheoTiLe(cv, d, a)).length).length;
+  return `<div class="card"><b>${L('Tham số driver · chuyền ' + esc(c.ma), esc(c.ma) + '号线伺服参数')}</b>
+      <div class="muted">${mt ? esc(mt.sheet) + ' · ' + co.length + ' trục có tham số · 轴' : L('File chưa có sheet MT伺服数据: chỉ xem được địa chỉ PLC của trục', '无MT伺服数据表，仅显示轴的PLC地址')}</div>
+      ${mt && co.length ? `<div style="margin-top:6px"><span class="chip ${khop === co.length ? 'ok' : 'warn'}">${khop === co.length ? '✓ ' : '≠ '}${L('Khớp tỉ lệ truyền động: ' + khop + '/' + co.length, '与传动比一致：' + khop + '/' + co.length).replace(/<span class="zh">/, '<span class="zh" style="display:inline;margin-left:6px">')}</span></div>` : ''}</div>
+    <div class="search">${IC.tim}<input id="dvq" type="search" placeholder="${esc(L('Mã trục 1-18, số trục 18, hoặc tên', '轴代码、轴号或名称').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim())}" value="${esc(S.dvq || '')}" autocomplete="off"></div>
+    <div id="dvList">${dvList(cv, d)}</div>`;
+}
+function dvList(cv, d) {
+  d = d || svCua(cv); if (!d) return '';
+  const q = String(S.dvq || '').trim(), qn = norm(q), so = /^\d+$/.test(q);
+  const ds = d.truc.map((a, i) => ({ a, i })).filter(({ a }) => !q || (so ? String(a.ax) === q || a.code.split('-').pop() === q || String(Number((/(\d+)/.exec(a.sm) || [])[1])) === q : norm(a.code + ' ' + a.name + ' ' + a.sm + ' ' + a.mode).indexOf(qn) >= 0));
+  if (!ds.length) return `<div class="card empty">${TT('khongThay')}</div>`;
+  return `<div class="sec">${L('Trục', '轴')}<span>${ds.length}</span></div>` + ds.slice(0, 200).map(({ a, i }) => {
+    const ts = dvThamSo(d.mt, a), lech = dvLech(ts, dvTheoTiLe(cv, d, a)).length, g = (t) => (ts.find((x) => x.ten === t) || {}).v;
+    return `<button class="row svr" data-act="dvMo" data-i="${i}"><div class="main">
+      <div class="nm"><span class="mono">${esc(a.code)}</span> ${esc(a.name)} <span class="chip">${esc(a.mode)}</span>${lech ? ` <span class="chip warn">≠ ${L('tỉ lệ (' + lech + ')', '传动比')}</span>` : ''}</div>
+      <div class="sub mono">${esc(a.sm || '—')} · ${esc(dvCpu(a) || '—')} · ${L('trục', '轴').replace(/<[^>]+>/g, ' ').trim()} ${a.ax === null ? '—' : esc(a.ax)}</div></div>
+      <div class="svv">${ts.length ? `<b class="mono">${esc(svSo(Number(g('一转脉冲数'))))}</b><small>${esc(g('一转移动量') || '')}${g('单位') ? ' · ' + L('đơn vị', '单位').replace(/<[^>]+>/g, ' ').trim() + ' ' + esc(g('单位')) : ''}</small>` : `<small>${L('không có trong MT', '无MT数据')}</small>`}</div></button>`;
+  }).join('');
+}
+function veDV() {
+  const box = $('#dvBox'); if (!box) return;
+  const cv = chuyenChon(), i = $('#dvq'), p = i && document.activeElement === i ? i.selectionStart : null;
+  box.innerHTML = dvHtml(cv);
+  const j = $('#dvq');
+  if (j) { j.addEventListener('input', debounce(() => { S.dvq = j.value; const l = $('#dvList'); if (l) l.innerHTML = dvList(chuyenChon()); }, 150)); if (p !== null) { j.focus(); j.setSelectionRange(p, p); } }
+}
+// Bấm một trục: tham số MT伺服数据 so với tỉ lệ truyền động, và các địa chỉ PLC của trục (bấm để tra I/O)
+function dvMo(i) {
+  const cv = chuyenChon(), d = svCua(cv), a = d && d.truc[i]; if (!a) return;
+  const ts = dvThamSo(d.mt, a), tl = dvTheoTiLe(cv, d, a), lech = dvLech(ts, tl).map((t) => t.ten);
+  const nhomTs = []; ts.forEach((t) => { const k = t.khoi + ' ' + t.nhom; let g = nhomTs.find((x) => x.k === k); if (!g) { g = { k, khoi: t.khoi, nhom: t.nhom, ds: [] }; nhomTs.push(g); } g.ds.push(t); });
+  const r = d.sh.rows[a.ri] || [], h = d.sh.rows[d.hdr] || [], dc = [];
+  for (let j = 2; j < d.cot.gear; j++) { if (j === d.cot.code || j === d.cot.name || j === d.cot.mode || j === d.cot.amp || j === d.cot.travel) continue; const v = String(r[j] === undefined ? '' : r[j]).trim(); if (v && h[j]) dc.push({ ten: String(h[j]).trim(), v }); }
+  const laDC = (v) => /^[A-Z]{1,2}[0-9A-F]+$/i.test(v) && /\d/.test(v);
+  sheet(`<span class="mono">${esc(a.code)}</span> ${esc(a.name)}`, `<div class="card">
+      <div class="chips" style="margin:0"><span class="chip">${esc(a.mode)}</span><span class="chip">${esc(a.amp || '—')}</span><span class="chip mono">${esc(a.sm || '—')}</span><span class="chip">${esc(dvCpu(a) || '—')} · ${L('trục', '轴').replace(/<[^>]+>/g, ' ').trim()} ${a.ax === null ? '—' : esc(a.ax)}</span></div>
+      <div class="svdvz"><div><div class="muted">${L('Tỉ lệ truyền động', '传动比')} · ${esc(tl.nguon)}</div><b class="mono">${esc(tl.z)}</b></div>
+        <button class="btn sm" data-act="svMo" data-i="${i}">${L('Mở tính tỉ lệ', '打开传动比')}</button></div></div>
+    ${d.mt ? (ts.length ? `<div class="sec">${esc(d.mt.sheet)}${lech.length ? `<span class="chip warn">${L(lech.length + ' số khác tỉ lệ', lech.length + '项不同')}</span>` : `<span class="chip ok">${L('Khớp tỉ lệ', '一致')}</span>`}</div>
+      ${nhomTs.map((g) => { const so3 = g.ds.some((t) => tl.ts[t.ten] !== undefined); return `<table class="t svt"><thead><tr><th>${esc(g.khoi)}<div class="muted" style="font-weight:400">${esc(g.nhom)}</div></th><th>MT</th>${so3 ? `<th>${L('Theo tỉ lệ', '按传动比')}</th>` : ''}</tr></thead><tbody>
+        ${g.ds.map((t) => { const x = tl.ts[t.ten], khac = lech.indexOf(t.ten) >= 0 && x !== undefined; return `<tr><th>${esc(t.ten)}</th><td class="n mono${khac ? ' doi' : ''}"><b>${esc(/^\d+$/.test(t.v) ? svSo(Number(t.v)) : t.v)}</b></td>${so3 ? `<td class="n mono muted">${x === undefined || x === null ? '' : esc(/^\d+$/.test(String(x)) ? svSo(Number(x)) : x)}</td>` : ''}</tr>`; }).join('')}</tbody></table>`; }).join('<div style="height:8px"></div>')}
+      ${lech.length ? `<div class="muted" style="margin-top:6px">${L('Ô cam: số trong MT伺服数据 khác số tính từ tỉ lệ truyền động đang dùng → kiểm tra lại trong MT Developer2.', '橙色：MT数据与传动比计算值不同，请在MT Developer2中检查。')}</div>` : ''}`
+      : `<div class="card empty">${L('Không thấy trục này trong ' + esc(d.mt.sheet) + ' (' + esc(dvCpu(a) || '?') + ', trục ' + esc(a.ax === null ? '?' : a.ax) + ')', '在MT数据中找不到此轴')}</div>`)
+    : `<div class="card empty">${L('File chưa có sheet MT伺服数据', '无MT伺服数据表')}</div>`}
+    ${dc.length ? `<div class="sec">${L('Địa chỉ PLC của trục', '轴的PLC地址')}<span>${esc(d.sheet)}</span></div>
+      <div class="card"><table class="t"><tbody>${dc.map((x) => `<tr><th>${esc(x.ten)}</th><td>${laDC(x.v) ? `<button class="btn sm ghost mono" data-act="goPLC" data-cv="${esc(cv)}" data-dc="${esc(x.v)}">${esc(x.v)}</button>` : esc(x.v)}</td></tr>`).join('')}</tbody></table>
+      <div class="muted" style="margin-top:6px">${L('Bấm địa chỉ để mở mục Kiểm tra I/O.', '点击地址打开IO查询。')}</div></div>` : ''}`);
 }
 // Danh sách chuyền PLC: thêm chuyền mới, sửa mã, ngừng dùng (chuyền còn bảng thì phải gỡ bảng trước)
 function plcLines() {
@@ -4202,7 +4461,7 @@ VIEWS.cai = {
 // ============ Trang chủ (v1.6): lời chào, ô tổng quan bấm vào mở thẳng từng phần, nút Cập nhật ============
 // Bản Code.gs cũ nhất mà app này chạy được. Bản app chỉ đổi giao diện (như v1.7.0) không cần dán lại Code.gs,
 // nên chỉ nhắc khi máy chủ cũ hơn số này. Lần nào Code.gs có thay đổi thật thì nâng số này lên đúng bản đó.
-const MAY_CHU_CAN = '1.6.1';
+const MAY_CHU_CAN = '1.10.0';
 const soSanhBan = (a, b) => { const x = String(a).split('.').map(Number), y = String(b).split('.').map(Number); for (let i = 0; i < 3; i++) { if ((x[i] || 0) !== (y[i] || 0)) return (x[i] || 0) - (y[i] || 0); } return 0; };
 const THU = [['Chủ nhật', '星期日'], ['Thứ Hai', '星期一'], ['Thứ Ba', '星期二'], ['Thứ Tư', '星期三'], ['Thứ Năm', '星期四'], ['Thứ Sáu', '星期五'], ['Thứ Bảy', '星期六']];
 const gioPhut = (t) => { const d = new Date(t + 7 * 3600000); return d.toISOString().slice(11, 16) + ' ' + d.toISOString().slice(8, 10) + '/' + d.toISOString().slice(5, 7); };
@@ -4468,7 +4727,7 @@ const ACT = {
   lineAddSp: (b) => lineAddSp(b.dataset.id), lineAddSpOk: (b) => lineAddSpOk(b.dataset.cv, $('#addSp').value), lineProdOff: (b) => lineProdOff(b.dataset.cv, b.dataset.sp),
   spView: (b) => spView(b.dataset.id), spEdit: (b) => spEdit(b.dataset.id, b.dataset.cv), spSave: (b) => spSave(b.dataset.id, b.dataset.cv),
   ctMode: (b) => { S.ctm = b.dataset.m; try { localStorage.setItem('gctl_ctm', S.ctm); } catch (e) { /* bỏ qua */ } render(); },
-  svMode: (b) => { S.svM = b.dataset.m; veSV(); }, svMo: (b) => svMo(Number(b.dataset.i)), svHien: () => { S.svHien = !S.svHien; svAnHien(); }, svGoc: (b) => svGoc(Number(b.dataset.i)),
+  svMode: (b) => { S.svM = b.dataset.m; veSV(); }, svMo: (b) => svMo(Number(b.dataset.i)), dvMo: (b) => dvMo(Number(b.dataset.i)), svLuu: (b) => svLuu(Number(b.dataset.i)), svXoa: (b) => svXoa(Number(b.dataset.i), b.dataset.id), svDung: (b) => svDung(Number(b.dataset.i), b.dataset.id), svHien: () => { S.svHien = !S.svHien; svAnHien(); }, svGoc: (b) => svGoc(Number(b.dataset.i)),
   sub: (b) => go(b.dataset.v), plcCv: (b) => chonCPLC(b.dataset.cv), gcpForm: (b) => gcpForm(b.dataset.cv, b.dataset.dc), gcpSave: (b) => gcpSave(b.dataset.cv, b.dataset.dc), gcpDel: (b) => gcpDel(b.dataset.id, b.dataset.cv, b.dataset.dc), plcLines, plcLineAdd: () => plcLineSave({ ma: $('#plcLineMa').value.trim() }),
   plcLineOff: (b) => { const c = plcOf(b.dataset.id); if (c && confirmXoa()) plcLineSave({ id: c.id, ma: c.ma, hoatDong: 0 }); }, plcForm: (b) => plcForm(b.dataset.cv), plcSave, plcDel: (b) => plcDel(b.dataset.id),
   plcDich: (b) => plcDich(b.dataset.k), plcMo: (b) => { const h = keyHit(b.dataset.k); plcMo(h.cv, h.si, h.ri, h.ci); },
@@ -4477,7 +4736,7 @@ const ACT = {
   timLoai: (b) => { S.timLoai = b.dataset.v; render(); },
   plcDiaChi: (b) => { S.pq = b.dataset.dc; const i = $('#pq'); if (i) i.value = S.pq; veKqPLC(); },
   goTinh: (b) => { S.tcv = b.dataset.cv; try { localStorage.setItem('gctl_tcv', S.tcv); } catch (e) { /* bỏ qua */ } go('tinh'); },
-  goPLC: (b) => { S.pcv = b.dataset.cv; S.pq = b.dataset.dc; S.ctm = 'tra'; try { localStorage.setItem('gctl_ctm', 'tra'); } catch (e) { /* bỏ qua */ } try { localStorage.setItem('gctl_pcv', S.pcv); } catch (e) { /* bỏ qua */ } go('ct'); },
+  goPLC: (b) => { if ($('#ov')) closeSheet(); S.pcv = b.dataset.cv; S.pq = b.dataset.dc; S.ctm = 'io'; try { localStorage.setItem('gctl_ctm', 'io'); } catch (e) { /* bỏ qua */ } try { localStorage.setItem('gctl_pcv', S.pcv); } catch (e) { /* bỏ qua */ } go('ct'); },
   tcvChon: (b) => { S.tcv = b.dataset.cv; try { localStorage.setItem('gctl_tcv', S.tcv); } catch (e) { /* bỏ qua */ } render(); },
   tSave: (b) => tSave(b.dataset.cv), tDel: (b) => tDel(b.dataset.id), tDungLai: (b) => tDungLai(b.dataset.id),
   qSend: () => { S.Q.forEach((q) => { q.err = ''; }); guiHangCho(true).then(render); },

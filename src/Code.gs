@@ -15,7 +15,7 @@
  * App chỉ có MỘT người dùng (chủ app), nên không chia vai trò. Mọi thao tác trừ ping/đăng nhập vẫn phải có
  * token hợp lệ: link /exec là công khai, không kiểm token thì ai biết link cũng đọc được tài liệu.
  */
-var PHIEN_BAN = '1.9.1';
+var PHIEN_BAN = '1.10.0';
 var TZ = 'Asia/Ho_Chi_Minh';
 var HAN_PHIEN_NGAY = 30;            // đăng nhập giữ 30 ngày
 var TEP_TOI_DA = 25 * 1024 * 1024;  // 25 MB/tệp: Apps Script nhận tối đa ~50 MB mỗi lần gửi, base64 làm to thêm 1/3
@@ -79,14 +79,16 @@ var BANG = {
   // mỗi lần lưu một dòng mới. Các cột số là đúng các ô xanh của bảng tính. ThucTe = JA1–8 đang đặt trên máy,
   // TinhRa = JA1–8 bảng tính ra lúc lưu (giữ lại để sau này đối chiếu dù công thức có đổi).
   TinhDauIn: ['ID', 'Chuyen', 'SanPham', 'EncoderPPR', 'DuongKinh', 'SoCanh', 'Divider', 'KheHoPB1', 'LechPB2', 'DaiSP', 'TocDo',
-    'DpiMoi', 'DpiLapTrinh', 'ThucTe', 'TinhRa', 'GhiChu', 'GhiChuDich', 'LucTao', 'OpId', 'Xoa', 'DichTay']
+    'DpiMoi', 'DpiLapTrinh', 'ThucTe', 'TinhRa', 'GhiChu', 'GhiChuDich', 'LucTao', 'OpId', 'Xoa', 'DichTay'],
+  // v1.10: tỉ số truyền servo đã xác nhận theo chuyền PLC và mã trục (mỗi lần xác nhận là một dòng mới, giữ lịch sử)
+  TiSoServo: ['ID', 'Chuyen', 'Truc', 'TenTruc', 'CheDo', 'Ampli', 'BanhRang', 'SoSP', 'DuongKinh', 'DiChuyen', 'QuyCach', 'KetQua', 'GhiChu', 'GhiChuDich', 'LucTao', 'OpId', 'Xoa', 'DichTay']
 };
 // Cột lưu dạng số (còn lại để dạng chữ "@" — tránh Sheets tự đổi "1-2" thành ngày, "007" thành 7)
 var COT_SO = {
   NguoiDung: ['HoatDong'], GhiChu: ['Xoa'], NhomTL: ['ThuTu', 'HoatDong'], TaiLieu: ['KichThuoc', 'PhienBan', 'HienHanh', 'Xoa'],
   DayDien: ['Trang', 'Xoa'], CauHinhMay: ['EncoderPPR', 'DuongKinh', 'SoCanh', 'Divider', 'DaiSP', 'TocDo', 'KhoangJA', 'KhoangPB', 'BuPB', 'GioiHan', 'Xoa'],
   NhatKy: [], Chuyen: ['SoMau', 'ThuTu', 'HoatDong'], SanPham: ['HoatDong'], ChuyenSP: ['HoatDong'], ChaySP: ['Xoa'], ThongSo: ['SoMau', 'Xoa'], BangMay: ['Xoa'], ChuyenPLC: ['ThuTu', 'HoatDong'], GhiChuPLC: ['Xoa'], TinhDauIn: ['Xoa'],
-  MachDien: ['Trang', 'Xoa'], DongTo: ['TuDong', 'DenDong', 'Trang', 'Xoa']
+  MachDien: ['Trang', 'Xoa'], DongTo: ['TuDong', 'DenDong', 'Trang', 'Xoa'], TiSoServo: ['Xoa']
 };
 var COT_DD = { CauHinhMay: { DuongKinh: '0.###', KhoangJA: '0.####', KhoangPB: '0.####', BuPB: '0.###', GioiHan: '0.##', DaiSP: '0.##' } };
 var HANH_DONG_GHI = ['changePin', 'noteSave', 'noteDelete', 'groupSave', 'docUpload', 'docLink', 'docSave', 'docCurrent', 'docDelete',
@@ -180,6 +182,8 @@ function dieuHuong(a, p, req) {
     case 'plcNoteDelete': return xoaGhiChuPLC(p);
     case 'calcSave': return luuTinhDauIn(p, op);
     case 'calcDelete': return xoaTinhDauIn(p);
+    case 'servoSave': return luuTiSoServo(p, op);
+    case 'servoDelete': return xoaTiSoServo(p);
     case 'translate': return dichMotDong(p);
   }
   throw loi('KHONG_HIEU', 'Máy chủ chưa hiểu yêu cầu này · 服务器无法识别: ' + a);
@@ -395,7 +399,7 @@ function apDich(x, cu, p, truong, truongDich, dichTay) {
 
 // ===================== Dữ liệu tổng =====================
 function layDuLieu() {
-  ['GhiChu', 'NhomTL', 'TaiLieu', 'DayDien', 'CauHinhMay', 'NhatKy', 'Chuyen', 'SanPham', 'ChuyenSP', 'ChaySP', 'ThongSo', 'BangMay', 'ChuyenPLC', 'GhiChuPLC', 'TinhDauIn', 'MachDien', 'DongTo'].forEach(trang);
+  ['GhiChu', 'NhomTL', 'TaiLieu', 'DayDien', 'CauHinhMay', 'NhatKy', 'Chuyen', 'SanPham', 'ChuyenSP', 'ChaySP', 'ThongSo', 'BangMay', 'ChuyenPLC', 'GhiChuPLC', 'TinhDauIn', 'MachDien', 'DongTo', 'TiSoServo'].forEach(trang);
   var chuyenPLC = docBang('ChuyenPLC');
   if (!chuyenPLC.length) chuyenPLC = taoChuyenPLC();
   chuyenPLC = doiBangMayCu(chuyenPLC);
@@ -419,6 +423,7 @@ function layDuLieu() {
     thongSo: docBang('ThongSo').filter(function (x) { return !x.xoa; }).map(sachTS),
     bangMay: docBang('BangMay').filter(function (x) { return !x.xoa; }).map(congKhai),
     tinhDauIn: docBang('TinhDauIn').filter(function (x) { return !x.xoa; }).map(sachGCP),
+    tiSoServo: docBang('TiSoServo').filter(function (x) { return !x.xoa; }).map(sachTSV),
     ghiChuPLC: docBang('GhiChuPLC').filter(function (x) { return !x.xoa; }).map(sachGCP),
     chuyenPLC: chuyenPLC.filter(function (x) { return x.hoatDong; }).map(sachCPLC).sort(function (a, b) { return a.thuTu - b.thuTu; }),
     machDien: dsMach(),
@@ -1092,6 +1097,56 @@ function xoaTinhDauIn(p) {
   x.xoa = 1;
   suaDong('TinhDauIn', x._r, thanhDong('TinhDauIn', x));
   ghiNhatKy('xoa', 'TinhDauIn', x.id, truoc, null);
+  return { id: x.id };
+}
+
+// ===================== Tỉ số truyền servo đã xác nhận (v1.10) =====================
+// App tính trong máy (logic sheet J4伺服配置); ở đây chỉ kiểm tra số hợp lệ và lưu thành một lần xác nhận mới.
+// Lần mới nhất của (chuyền PLC, mã trục) là số đang dùng; các lần trước là "số trước đây".
+var SV_CHE_DO = ['速度', '位置', '凸轮1', '凸轮2', '定位', '张力'];
+var SV_KET_QUA = ['z1', 'z2', 'donVi', 'xung', 'diVong', 'pa03', 'pa27', 'mtTu', 'mtMau', 'camChuKy', 'camHanhTrinh', 'toiDa', 'donViToiDa'];
+function sachTSV(x) { var o = congKhai(x); o.ketQua = docJson(x.ketQua, {}); o.dichTay = docJson(x.dichTay, {}); return o; }
+function soNguyenDuong(v, max, ten) {
+  var t = s(v), n = Number(t);
+  if (!/^\d+$/.test(t) || n <= 0 || n > max) throw loi('SO', ten + ' phải là số nguyên dương · ' + ten + ' 须为正整数');
+  return String(n);
+}
+function luuTiSoServo(p, op) {
+  var ds = docBang('TiSoServo');
+  if (op) { var t = ds.filter(function (x) { return x.opId === op; })[0]; if (t) return { dup: true, tiSoServo: sachTSV(t) }; }
+  var cv = timChuyenPLC(p.chuyen), truc = s(p.truc).slice(0, 40);
+  if (!truc) throw loi('TRONG', 'Thiếu mã trục · 缺少轴代码');
+  if (SV_CHE_DO.indexOf(s(p.cheDo)) < 0) throw loi('SO', 'Chế độ không hợp lệ · 模式无效');
+  var br = Array.isArray(p.banhRang) ? p.banhRang : s(p.banhRang).split(',');
+  if (br.length !== 8) throw loi('SO', 'Cần đủ 8 số bánh răng · 需要8个齿数');
+  br = br.map(function (v) { return soNguyenDuong(v, 100000, 'Bánh răng'); });
+  var dk = s(p.duongKinh).replace(',', '.'), nDk = Number(dk || 0);
+  if (!isFinite(nDk) || nDk < 0 || nDk > 100000) throw loi('SO', 'Đường kính không hợp lệ · 直径无效');
+  var kq = {}, kqVao = p.ketQua && typeof p.ketQua === 'object' ? p.ketQua : {};
+  SV_KET_QUA.forEach(function (k) { if (kqVao[k] !== undefined && kqVao[k] !== null) kq[k] = s(kqVao[k]).slice(0, 30); });
+  if (!kq.z1 || !kq.z2) throw loi('TRONG', 'Thiếu tỉ số Z1/Z2 · 缺少速比');
+  var x = { id: op ? maTuOp('SV', op) : idMoi('SV', dsIdCo(ds)), chuyen: cv.id, truc: truc, tenTruc: s(p.tenTruc).slice(0, 100), cheDo: s(p.cheDo),
+    ampli: s(p.ampli).slice(0, 20), banhRang: br.join(','), soSP: soNguyenDuong(p.soSP || 1, 100000, 'Số sp mỗi vòng'), duongKinh: dk ? String(nDk) : '0',
+    diChuyen: soNguyenDuong(p.diChuyen || 360, 1000000000, '一转移动量'), quyCach: s(p.quyCach).slice(0, 60), ketQua: JSON.stringify(kq),
+    ghiChu: catNhieuDong(p.ghiChu, 500) };
+  var dichTay = {};
+  apDich(x, null, p, 'ghiChu', 'ghiChuDich', dichTay);
+  x.dichTay = Object.keys(dichTay).length ? JSON.stringify(dichTay) : '';
+  x.lucTao = thoiGianStr(); x.opId = op || ''; x.xoa = 0;
+  themNhieu('TiSoServo', [thanhDong('TiSoServo', x)]);
+  var sau = sachTSV(x);
+  ghiNhatKy('tao', 'TiSoServo', x.id, null, sau);
+  return { tiSoServo: sau };
+}
+// Xoá một lần xác nhận nhầm: chỉ đánh dấu, lần trước đó tự thành số đang dùng
+function xoaTiSoServo(p) {
+  var ds = docBang('TiSoServo'), x = ds.filter(function (t) { return t.id === s(p.id); })[0];
+  if (!x) throw loi('KHONG_THAY', 'Không thấy lần lưu · 找不到记录');
+  if (x.xoa) return { id: x.id, dup: true };
+  var truoc = sachTSV(x);
+  x.xoa = 1;
+  suaDong('TiSoServo', x._r, thanhDong('TiSoServo', x));
+  ghiNhatKy('xoa', 'TiSoServo', x.id, truoc, null);
   return { id: x.id };
 }
 
