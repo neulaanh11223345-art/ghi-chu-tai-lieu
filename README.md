@@ -1,6 +1,6 @@
-# Ghi chú & Tra cứu tài liệu · 笔记与资料查询 (v1.8.0)
+# Ghi chú & Tra cứu tài liệu · 笔记与资料查询 (v1.9.0)
 
-App riêng cho một người dùng: ghi chú ngay tại máy, tra cứu tài liệu (sổ tay, bản vẽ, quy trình), tra số dây điện theo bản vẽ, lưu thông số máy in theo từng chuyền và sản phẩm, tính DPI, tần số phun, delay, và tra bảng chương trình PLC của từng chuyền.
+App riêng cho một người dùng: ghi chú ngay tại máy, tra cứu tài liệu (sổ tay, bản vẽ, quy trình), tra số dây điện theo bản vẽ, lưu thông số máy in theo từng chuyền và sản phẩm, tính DPI, tần số phun, delay, tra bảng chương trình PLC của từng chuyền, và tính tỉ số truyền servo theo biểu của từng chuyền.
 
 - **iPhone:** dùng dạng PWA. Mở bằng Safari rồi chọn "Thêm vào Màn hình chính". Mất mạng vẫn xem và ghi được.
 - **Máy tính:** mở cùng địa chỉ bằng trình duyệt.
@@ -77,7 +77,7 @@ Thanh dưới có 5 nút: **Trang chủ · Ghi chú · Tìm (nút tròn ở gi�
 | **Ghi chú · 笔记** | Tiêu đề, nội dung, thẻ, mã máy và tối đa 6 ảnh chụp tại chỗ (ảnh tự thu nhỏ). Lọc theo thẻ. Lúc mất mạng vẫn ghi và sửa được |
 | **Tài liệu · 资料** | Tải lên PDF, Word, Excel hoặc ảnh (tối đa 25 MB), hoặc dán link Google Drive cho tệp lớn hơn. Một tài liệu có nhiều phiên bản, và đúng một bản **Đang hiệu lực**. Bấm **Lưu xem khi mất mạng** để mở được cả khi không có sóng |
 | **Máy in · 喷码机** | Gom ba màn của máy in phun, chọn ở thanh trên: **Thông số**, **Tính toán**, **Tra dây** |
-| **Chương trình · PLC程序** | Chọn chuyền sản xuất (16 chuyền, danh sách riêng với máy in), gõ đúng địa chỉ như `M570` là ra ngay địa chỉ đó ứng với gì, kèm ghi chú của bạn và lịch sử sửa (xem Điểm mới của v1.4.0) |
+| **Chương trình · PLC程序** | Chọn chuyền sản xuất (16 chuyền, danh sách riêng với máy in). Hai chế độ: **Tra địa chỉ** (gõ đúng địa chỉ như `M570` là ra ngay địa chỉ đó ứng với gì, kèm ghi chú của bạn và lịch sử sửa, xem v1.4.0) và **Tỉ số servo** (xem v1.9.0) |
 | ↳ **Thông số** | Thông số máy in theo chuyền → sản phẩm, chia đúng các màn hình bộ điều khiển Merlin D CE. Mỗi lần đổi là một lần ghi mới có ngày và lý do. Xem chi tiết ở phần Điểm mới của v1.1.0 |
 | ↳ **Tra dây** | Tra theo **mạch**: gõ hàng kẹp, cầu chì, mã cáp hoặc điện áp là ra cả đường đi và dây về; gõ số dòng là ra tờ nào. Vẫn tìm theo số dây, điểm đầu/cuối, tín hiệu như cũ. Nút **Mở bản vẽ** mở thẳng PDF ở đúng trang (xem Điểm mới của v1.6.0) |
 | ↳ **Tính toán** | Bảng tính Encoder / Delay / Alignment của nhà cung cấp, đúng từng công thức. Nhập các ô xanh, ra delay JA1–8 để nhập máy, so với JA đang đặt trên máy; lưu theo từng đầu in, có lịch sử |
@@ -116,6 +116,48 @@ Ký hiệu trong ngoặc là ô tương ứng trong file Excel.
 App làm đúng như file để số trùng với Excel. Lưu ý hai điểm của file:
 - Số PB2 có thể lẻ vì độ lệch PB2 không được làm tròn. App hiện cả số lẻ ("Tính ra") và số đã làm tròn ("Nhập máy").
 - Số ở DPI mới được nhân tỉ lệ từ số đã làm tròn, nên có thể lệch 1 chấm so với tính thẳng từ khoảng cách.
+
+## Điểm mới của v1.9.0: Tỉ số truyền servo trong màn Chương trình
+
+Màn **Chương trình** có thêm thanh chọn **Tra địa chỉ · 查地址 | Tỉ số servo · 伺服速比**. App nhớ chế độ mở lần trước.
+
+**Lấy số từ đâu**
+
+Không cần tải thêm gì. App đọc thẳng sheet **`J4伺服配置`** trong bảng chương trình đã tải của chuyền đang chọn (ví dụ file `VKY03-H2508` của chuyền 03). Chuyền nào có bảng chứa sheet này là dùng được ngay.
+- Cột được dò theo tiêu đề (`代码`, `模式`, `放大器类型`, `齿轮比1`, `直径&同步轮`, nhóm `【规格每转片数】`…), nên file chuyền khác có chèn thêm cột vẫn đọc đúng. Không dò được thì dùng đúng vị trí cột của VKY03 (D, F, H, J, AX…BE, BG, BK…).
+- Chỉ lấy dòng có mã trục, chế độ hợp lệ (`速度 / 位置 / 凸轮1 / 凸轮2 / 定位 / 张力`) và đủ 8 số bánh răng nguyên dương.
+- Số máy thật chỉ nằm trong file bạn tải lên (Drive riêng); repo công khai chỉ có sheet mẫu `TEST` trong bảng mẫu chuyền 06.
+
+**Danh sách trục**
+- Mỗi trục: mã, tên, chế độ, bánh răng (ví dụ `1/4 × 50/186`), ampli, số sp/vòng; bên phải là **Z1/Z2**, **1转脉冲数**, **1转移动量**.
+- Đầu màn có dòng **Khớp số trong sheet: n/N**: app tính lại mọi trục và so với số đang có trong sheet (BH/BI, BZ, CA, CB/CC, CE/CF, CG, CH, BV). Trục nào lệch có chip đỏ **≠ sheet**. File VKY03 khớp **112/112**.
+- Lọc theo mã / tên, hoặc theo chế độ.
+- **Quy cách sản phẩm**: chọn cột số sp mỗi vòng (`UT280_NO_WING`, `MIXI320_WING`…). Sheet tính theo quy cách đầu (cột BK); chọn quy cách khác thì app tính theo cột đó và nhắc rằng cột "Trong sheet" chỉ để tham khảo.
+
+**Bấm một trục: tính thử**
+- Sửa chế độ, ampli, 4 cặp bánh răng (Z phía motor / Z phía trục; cặp không dùng để 1/1, hộp giảm tốc 1:4 nhập 1/4, bánh căng đai không nhập), số sp/vòng, đường kính, 一转移动量.
+- Kết quả là các số nhập **MT Developer2**, kèm cột **Trong sheet**. Ô nào khác sheet được tô cam, tức là cần nhập lại:
+
+| Mục | Cột sheet | Nhập vào |
+|---|---|---|
+| 速比(外i) Z1/Z2 | BH/BI | ô đỏ trong biểu |
+| 单位设置 | BX/BY | 固定参数 → 单位设置 |
+| 1转脉冲数 / 1转移动量 | BZ / CA | 固定参数 |
+| PA03 / PA27 | CB / CC | tham số servo |
+| MT速比 分子/分母 | CE / CF | dữ liệu đồng bộ trục ra |
+| 凸轮一周期长度 / 凸轮行程量 | CG / CH | cam |
+| 最高片数 / tốc độ dài | BV | sp/phút hoặc m/phút |
+
+- Số vượt giới hạn MT Developer2 (2.147.483.647) thì báo đỏ.
+- **Về số trong sheet** để trả lại số ban đầu. Phần tính thử không lưu, không sửa file.
+
+Công thức chép 1:1 từ sheet (gói `gearCalc.js`), dùng số nguyên lớn (BigInt) nên tích `I·Z2` vượt 2^31 vẫn đúng:
+- Z1/Z2 = (AX·AZ·BB·BD) ÷ (AY·BA·BC·BE), rút gọn bằng ƯCLN. I = độ phân giải encoder (J4B/JET 4.194.304, JEB 131.072, loại khác 262.144), J = 一转移动量.
+- 位置: G = ƯCLN(I·Z2, J·Z1) → 1转脉冲数 = I·Z2/G, 1转移动量 = J·Z1/G. 凸轮1: thay J·Z1 bằng J·Z1·片数. 凸轮2: I·Z2 và 直径·Z1·片数·1000. 速度/定位/张力: = I.
+- MT速比: 速度 = Z2/Z1; 位置 = 1/片数; 定位 = Z2/1; còn lại 1/1.
+- 最高片数 = 2000·Z1/Z2·片数 (位置/凸轮), hoặc 2000·Z1/Z2·直径·π/1000 m/phút (速度/定位/张力).
+
+**Nâng cấp từ v1.8.0:** chỉ đổi app, **không cần dán lại Code.gs** (số phiên bản trong Code.gs đổi cho khớp, dán lại cũng không sao). Gộp PR xong, mở app bấm **Cập nhật**, vào **Chương trình → chuyền 03 → Tỉ số servo**. Nếu chuyền 03 chưa có bảng, tải file `VKY03-H2508` bằng nút **Tải bảng**.
 
 ## Điểm mới của v1.8.0: nối với app Bảo dưỡng (CMMS)
 
