@@ -778,10 +778,23 @@ try {
   await wait();
   assert.match(await text('#svKq'), /25\/372/);
   assert.equal(await page.locator('#svKq td.doi').count(), 0, 'chưa đổi gì thì khớp sheet');
+  // v1.9.1: kết quả tỉ số ở đầu kèm phép tính bằng số; hình bộ truyền; cặp không dùng (1/1) ẩn, có nút hiện / ẩn
+  assert.match(await text('#svTop'), /\(1 × 50\) ÷ \(4 × 186\) = 50\/744 = 25\/372/);
+  assert.match(await text('#svTop'), /Khớp ô đỏ trong sheet/);
+  assert.equal(await page.locator('#svTop .svhinh svg').count(), 1);
+  assert.equal(await page.locator('#ov .svpair.an').count(), 2, 'cặp 3, 4 không dùng bị ẩn');
+  assert.match(await text('#svAnBtn'), /Hiện cặp không dùng \(2\)/);
+  await page.click('#svAnBtn');
+  assert.equal(await page.locator('#ov .svpair.an').count(), 0);
+  assert.equal(await page.locator('#ov .svpair.vang').count(), 2, 'cặp không dùng tô vàng');
+  await shot('14b2-servo-hien-cap');
+  await page.click('#svAnBtn');
+  assert.equal(await page.locator('#ov .svpair.an').count(), 2);
   // Đổi 50/186 → 50/200: 1/4 × 50/200 = 1/16 → 1转脉冲数 8.388.608, 1转移动量 45
   await page.fill('#sv_g3', '200');
   await wait();
   assert.match(await text('#svKq'), /1\/16/);
+  assert.match(await text('#svTop'), /Khác sheet \(25\/372\)/);
   assert.match(await text('#svKq'), /8\.388\.608/);
   assert.ok(await page.locator('#svKq td.doi').count() >= 3, 'ô khác sheet được tô');
   assert.equal(await page.locator('#sv_g3.chg').count(), 1);
@@ -791,7 +804,7 @@ try {
   assert.match(await text('#svKq'), /25\/372/);
   await page.fill('#sv_g0', '0');
   await wait();
-  assert.match(await text('#svKq'), /số nguyên dương/);
+  assert.match(await text('#svTop'), /số nguyên dương/);
   await page.click('#ov [data-act="close"]');
   // Quy cách khác (cột BL): tính theo số sp/vòng của quy cách đó, nhắc sheet tính theo quy cách đầu
   await page.selectOption('#svSp', '1');

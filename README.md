@@ -1,4 +1,4 @@
-# Ghi chú & Tra cứu tài liệu · 笔记与资料查询 (v1.9.0)
+# Ghi chú & Tra cứu tài liệu · 笔记与资料查询 (v1.9.1)
 
 App riêng cho một người dùng: ghi chú ngay tại máy, tra cứu tài liệu (sổ tay, bản vẽ, quy trình), tra số dây điện theo bản vẽ, lưu thông số máy in theo từng chuyền và sản phẩm, tính DPI, tần số phun, delay, tra bảng chương trình PLC của từng chuyền, và tính tỉ số truyền servo theo biểu của từng chuyền.
 
@@ -116,6 +116,17 @@ Ký hiệu trong ngoặc là ô tương ứng trong file Excel.
 App làm đúng như file để số trùng với Excel. Lưu ý hai điểm của file:
 - Số PB2 có thể lẻ vì độ lệch PB2 không được làm tròn. App hiện cả số lẻ ("Tính ra") và số đã làm tròn ("Nhập máy").
 - Số ở DPI mới được nhân tỉ lệ từ số đã làm tròn, nên có thể lệch 1 chấm so với tính thẳng từ khoảng cách.
+
+## Điểm mới của v1.9.1: màn tính thử tỉ số servo dễ đọc hơn
+
+Khi bấm vào một trục ở **Chương trình → Tỉ số servo**:
+- **Kết quả tỉ số nằm đầu tiên**: Z1 (xanh) / Z2 (tím) cỡ chữ lớn, số thập phân, và phép tính bằng số thật, ví dụ `(1 × 36) ÷ (4 × 40) = 36/160 = 9/40`. Kèm: motor quay 1 vòng thì trục ra quay bao nhiêu độ, trục ra quay 1 vòng thì motor quay bao nhiêu vòng. Có chip cho biết tỉ số khớp hay khác ô đỏ BH/BI trong sheet.
+- **Hình bộ truyền**: Motor → từng cặp bánh răng đang dùng → Trục ra. Bánh phía motor màu xanh (số ghi dưới bánh), nhân lại thành **Z1**. Bánh phía trục màu tím (số ghi trên bánh), nhân lại thành **Z2**. Các cặp nối nhau bằng nét đứt "cùng trục". Hình đổi ngay khi sửa số.
+- **Cặp không dùng (1 → 1)** được tô vàng, có chip **Không dùng**, và **ẩn mặc định**. Nút **Hiện cặp không dùng (n)** / **Ẩn cặp không dùng** để hiện hoặc ẩn. Đang gõ thì cặp không tự biến mất; app chỉ ẩn lại khi mở trục hoặc bấm nút.
+- Ô nhập ghi rõ **Z phía motor → Z phía trục**, viền xanh / tím giống màu trong hình.
+- Chế độ, ampli, số sp/vòng, đường kính, 一转移动量 gom vào mục **Thông số khác** (bấm để mở). Các mục này chỉ ảnh hưởng tới số nhập MT Developer2, không ảnh hưởng tới tỉ số.
+
+**Nâng cấp từ v1.9.0:** chỉ đổi app, không cần dán lại Code.gs. Gộp PR, mở app bấm **Cập nhật**.
 
 ## Điểm mới của v1.9.0: Tỉ số truyền servo trong màn Chương trình
 
