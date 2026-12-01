@@ -758,20 +758,20 @@ try {
   await page.waitForFunction(() => /6 sheet/.test((document.querySelector('#plcTT') || {}).textContent || ''), null, { timeout: 15000 });
   assert.equal(await page.locator('#ctMuc .ctmo').count(), 3, 'ô mục: Kiểm tra I/O, Tỉ lệ truyền động, Tham số driver');
   await page.click('#ctMuc [data-m="tiso"]');
-  await page.waitForFunction(() => document.querySelectorAll('#svBox .row.svr').length === 6, null, { timeout: 15000 });
+  await page.waitForFunction(() => document.querySelectorAll('#svBox .row.svr2').length === 6, null, { timeout: 15000 });
   assert.equal(await page.locator('#pq').count(), 0, 'chế độ servo không có ô tra địa chỉ');
-  assert.match(await text('#svBox'), /Khớp số trong sheet: 6\/6/);
-  const t1 = () => page.locator('#svBox .row.svr', { hasText: 'T-1' });
+  assert.match(await text('#svBox .ckpi.ok'), /6\/6/, 'ô số tóm tắt: khớp sheet 6/6');
+  const t1 = () => page.locator('#svBox .row.svr2', { hasText: 'T-1' });
   assert.match(await t1().textContent(), /25\/372/);
   assert.match(await t1().textContent(), /65\.011\.712/);
   await page.fill('#svq', 'T-3');
   await wait(400);
-  assert.equal(await page.locator('#svBox .row.svr').count(), 1);
+  assert.equal(await page.locator('#svBox .row.svr2').count(), 1);
   await page.fill('#svq', '');
   await wait(400);
   await page.click('#svBox .chips button[data-m="凸轮1"]');
   await wait();
-  assert.equal(await page.locator('#svBox .row.svr').count(), 1);
+  assert.equal(await page.locator('#svBox .row.svr2').count(), 1);
   await page.click('#svBox .chips button[data-m=""]');
   await wait();
   await shot('14b-ti-so-servo');
@@ -782,7 +782,7 @@ try {
   // v1.9.1: kết quả tỉ số ở đầu kèm phép tính bằng số; hình bộ truyền; cặp không dùng (1/1) ẩn, có nút hiện / ẩn
   assert.match(await text('#svTop'), /\(1 × 50\) ÷ \(4 × 186\) = 50\/744 = 25\/372/);
   assert.match(await text('#svTop'), /Khớp số trước đây \(sheet\)/);
-  assert.equal(await page.locator('#svTop .svhinh svg').count(), 1);
+  assert.equal(await page.locator('#svHinh .svhinh svg').count(), 1);
   assert.equal(await page.locator('#ov .svpair.an').count(), 2, 'cặp 3, 4 không dùng bị ẩn');
   assert.match(await text('#svAnBtn'), /Hiện cặp không dùng \(2\)/);
   await page.click('#svAnBtn');
@@ -794,7 +794,7 @@ try {
   // Hộp giảm tốc: cặp 1 dạng 1 : N được nhận là hộp giảm tốc (vẽ hộp sau motor); tắt thì bỏ hộp, dời các cặp lên; bật lại thì dời xuống
   assert.equal(await page.locator('#svHgtCk').isChecked(), true);
   assert.equal(await page.locator('#ov .svpair.hgt').count(), 1);
-  assert.match(await text('#svTop .svhinh'), /Hộp giảm tốc/);
+  assert.match(await text('#svHinh .svhinh'), /Hộp giảm tốc/);
   await page.click('#svHgtCk');
   await wait();
   assert.equal(await page.inputValue('#sv_g0'), '50');
@@ -824,6 +824,7 @@ try {
   assert.equal(await page.locator('#svLuu .svls').count(), 1, 'chưa lưu: chỉ có số trong sheet');
   await page.fill('#sv_g3', '200');
   await wait();
+  await page.click('#ov [data-act="dTab"][data-p="luu"]');
   await page.fill('#svGhi', 'Đổi bánh răng 50/200');
   await page.click('#svLuuBtn');
   await page.waitForFunction(() => document.querySelectorAll('#svLuu .svls').length === 2, null, { timeout: 15000 });
@@ -840,13 +841,17 @@ try {
   await t1().click();
   await wait();
   assert.equal(await page.inputValue('#sv_g3'), '200');
+  assert.equal(await page.locator('#ov .dtabs button.on[data-p="br"]').count(), 1, 'mở trục từ danh sách: thẻ Bánh răng');
+  await page.click('#ov [data-act="dTab"][data-p="luu"]');
   await page.click('#svLuu [data-act="svDung"][data-id=""]');
   await wait();
   assert.equal(await page.inputValue('#sv_g3'), '186');
   assert.match(await text('#svTop'), /Khác số trước đây \(1\/16/);
+  await page.click('#ov [data-act="dTab"][data-p="luu"]');
   await page.click('#svLuu [data-act="svXoa"]');
   await page.waitForFunction(() => document.querySelectorAll('#svLuu .svls').length === 1, null, { timeout: 15000 });
   assert.equal(await page.inputValue('#sv_g3'), '186', 'xoá lần lưu thì về số trong sheet');
+  await page.click('#ov [data-act="dTab"][data-p="br"]');
   await page.fill('#sv_g0', '0');
   await wait();
   assert.match(await text('#svTop'), /số nguyên dương/);
@@ -858,21 +863,22 @@ try {
   await page.selectOption('#svSp', '0');
   // v1.10 Tham số driver: nối trục J4 (SMxx, 轴) với cột trục trong MT伺服数据, so với tỉ lệ truyền động, địa chỉ PLC bấm sang Kiểm tra I/O
   await page.click('#ctMuc [data-m="driver"]');
-  await page.waitForFunction(() => document.querySelectorAll('#dvBox .row.svr').length === 6, null, { timeout: 15000 });
-  assert.match(await text('#dvBox'), /Khớp tỉ lệ truyền động: 5\/6/);
-  assert.match(await page.locator('#dvBox .row.svr', { hasText: 'T-6' }).textContent(), /≠ tỉ lệ \(1\)/);
+  await page.waitForFunction(() => document.querySelectorAll('#dvBox .row.svr2').length === 6, null, { timeout: 15000 });
+  assert.match(await text('#dvBox .ckpi.warn'), /5\/6/, 'khớp tỉ lệ 5/6');
+  assert.match(await page.locator('#dvBox .row.svr2', { hasText: 'T-6' }).textContent(), /≠ tỉ lệ \(1\)/);
   await page.fill('#dvq', '3');
   await wait(400);
-  assert.equal(await page.locator('#dvBox .row.svr').count(), 1, 'gõ số trục 3 ra trục T-3');
+  assert.equal(await page.locator('#dvBox .row.svr2').count(), 1, 'gõ số trục 3 ra trục T-3');
   await page.fill('#dvq', '');
   await wait(400);
-  await page.locator('#dvBox .row.svr', { hasText: 'T-1' }).click();
+  await page.locator('#dvBox .row.svr2', { hasText: 'T-1' }).click();
   await wait();
   assert.match(await text('#ov'), /SM01/);
   assert.match(await text('#ov'), /25\/372/);
   assert.match(await text('#ov'), /65\.011\.712/);
   assert.match(await text('#ov'), /Khớp tỉ lệ/);
   await shot('14d-tham-so-driver');
+  await page.click('#ov [data-act="dTab"][data-p="dc"]');
   await page.click('#ov [data-act="goPLC"][data-dc="L5000"]');
   await wait();
   assert.equal(await page.locator('#ov').count(), 0);

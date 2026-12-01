@@ -1,4 +1,4 @@
-# Ghi chú & Tra cứu tài liệu · 笔记与资料查询 (v1.10.0)
+# Ghi chú & Tra cứu tài liệu · 笔记与资料查询 (v1.11.0)
 
 App riêng cho một người dùng: ghi chú ngay tại máy, tra cứu tài liệu (sổ tay, bản vẽ, quy trình), tra số dây điện theo bản vẽ, lưu thông số máy in theo từng chuyền và sản phẩm, tính DPI, tần số phun, delay, tra bảng chương trình PLC của từng chuyền, và tính tỉ số truyền servo theo biểu của từng chuyền.
 
@@ -116,6 +116,28 @@ Ký hiệu trong ngoặc là ô tương ứng trong file Excel.
 App làm đúng như file để số trùng với Excel. Lưu ý hai điểm của file:
 - Số PB2 có thể lẻ vì độ lệch PB2 không được làm tròn. App hiện cả số lẻ ("Tính ra") và số đã làm tròn ("Nhập máy").
 - Số ở DPI mới được nhân tỉ lệ từ số đã làm tròn, nên có thể lệch 1 chấm so với tính thẳng từ khoảng cách.
+
+## Điểm mới của v1.11.0: sắp xếp lại màn Chương trình
+
+Màn **Chương trình** chia làm ba tầng, gọn hơn trước:
+1. **Chuyền**: một hàng cuộn ngang; chuyền đang chọn tự cuộn vào giữa. Nút bánh răng ở cuối hàng để sửa danh sách chuyền.
+2. **Thanh mục**: ba thẻ **Kiểm tra I/O · Tỉ lệ truyền động · Tham số driver**. Dưới thanh có một dòng ghi mục đó làm gì và đọc sheet nào (xanh: file có sheet; đỏ: file chưa có).
+3. **Nội dung mục**:
+   - Hàng **số tóm tắt**:
+     - Tỉ lệ: số trục, khớp sheet, đã xác nhận, có giảm tốc.
+     - Driver: trục có tham số, khớp tỉ lệ, cần kiểm tra, số CPU.
+   - **Khung lọc**: ô tìm, chip chế độ cuộn ngang kèm số trục mỗi chế độ, và ô chọn quy cách.
+   - **Danh sách trục**: mã trục trong ô màu bên trái (xanh lá nếu đã xác nhận); tên; hàng nhãn nhỏ (chế độ, bánh răng / CPU, trục, SM…); hàng trạng thái; số chính bên phải.
+
+**Khung chi tiết của một trục chia thẻ** thay vì một trang dài:
+- **Tỉ lệ truyền động**: kết quả Z1/Z2 luôn ở trên cùng (kèm nút sang Tham số driver). Dưới là ba thẻ:
+  - **Bánh răng**: hình bộ truyền, nhập bánh răng / hộp giảm tốc, thông số khác;
+  - **Số nhập MT**: bảng so với số trước đây. Số trên thẻ là số ô khác;
+  - **Lưu · lịch sử**: xác nhận & lưu, số trước đây. Số trên thẻ là số lần đã lưu.
+  - Lưu hoặc xoá xong thì app mở lại đúng thẻ Lưu · lịch sử. Bấm **Dùng số này** thì về thẻ Bánh răng.
+- **Tham số driver**: hai thẻ **Tham số MT** (số trên thẻ là số ô khác tỉ lệ) và **Địa chỉ PLC**.
+
+Chỉ đổi app, **không cần dán lại Code.gs** (số phiên bản trong Code.gs đổi cho khớp).
 
 ## Điểm mới của v1.10.0: màn Chương trình chia ô mục; lưu tỉ lệ truyền động; Tham số driver
 
