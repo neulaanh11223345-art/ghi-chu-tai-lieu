@@ -64,7 +64,19 @@ details.card summary{cursor:pointer}
 .card.gcp.gon{margin:8px 0 0;padding:8px 10px}.traloi b{color:var(--pri)}
 .card.plch.dung{border-color:#9BD3B5}
 .svv{flex:none;text-align:right}.svv b{display:block;font-size:17px;color:var(--pri)}.svv small{display:block;font-size:12px;color:var(--sub);font-variant-numeric:tabular-nums}
-.svbr{display:grid;grid-template-columns:1fr 1fr;gap:4px 12px;margin-bottom:4px}.svp{display:flex;align-items:center;gap:6px}.svp label.f{flex:1;margin:0 0 8px}.svp input{text-align:center}.svp>span{margin-bottom:8px;color:var(--sub)}
+.svtop .svz{display:flex;align-items:flex-end;gap:6px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-weight:800;font-size:40px;line-height:1.05;margin:6px 0 4px}
+.svz>span{display:inline-flex;flex-direction:column}.svz small{font-size:11px;font-weight:700;opacity:.85;font-family:inherit}.svz em{font-style:normal;color:var(--sub);font-size:32px}.svz .svx{font-size:16px;color:var(--sub);font-weight:600;margin-left:8px}
+.svct{font-size:14px;margin:2px 0 8px;overflow-wrap:anywhere}.svv2{font-size:14px;display:grid;gap:6px}.svhd .zh,.svpn .zh{display:inline;margin-left:4px}
+.svhinh{overflow-x:auto;-webkit-overflow-scrolling:touch}.svhinh svg{display:block}
+.svhd{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
+.svlg{display:grid;gap:4px;font-size:13px;color:var(--sub);margin-bottom:10px}.svlg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}.svlg i.vang{background:#FFF3B0;border:1px solid #E5C84A}
+.svpair{border:1px solid var(--line);border-radius:12px;padding:8px 10px 0;margin-bottom:8px}.svpair.vang{background:#FFF8D6;border-color:#E5C84A}.svpair.an{display:none}
+.svpn{display:flex;align-items:center;gap:8px;margin-bottom:4px}.svpair .sh{display:none}.svpair.hgt .sh{display:inline}.svpair.hgt .sg{display:none}.svpair.hgt{background:#EEF3FB;border-color:#9FB4D6}.svpair.hgt .svpn .sh.muted{font-size:12px}.svpair.hgt .svmt{font-weight:800}
+.svpair .svhgtg{display:none!important;color:var(--warn);font-size:13px;margin:-2px 0 8px}.svpair.hgt.trong .svhgtg{display:block!important}
+.svck{display:flex;align-items:center;gap:8px;margin:0 0 10px;font-size:14px;font-weight:600}.svck input{width:20px;height:20px;accent-color:#1E3A5F;flex:none}.svck .zh{display:inline;margin-left:4px}
+.svpair .svkd{display:none;background:#FFF3B0;color:#7A5B00}.svpair.vang .svkd{display:inline-flex}.svpair .svkd .zh{display:inline;margin-left:4px;vertical-align:baseline;position:static;font-size:11px}
+.svpi{display:flex;align-items:flex-end;gap:8px}.svpi label.f{flex:1;min-width:0}.svpi input{text-align:center;font-size:18px;font-weight:700}
+.svpi .m input{border-color:#2F6FDB;color:#2F6FDB}.svpi .t input{border-color:#8B3FD9;color:#8B3FD9}.svpi .m .l{color:#2F6FDB}.svpi .t .l{color:#8B3FD9}.svmt{padding-bottom:22px;color:var(--sub);font-size:20px}
 table.svt td.n{white-space:nowrap}table.svt th .zh{display:inline;margin-left:4px}
 .chips.plcl{flex-wrap:wrap}.chips.plcl button{min-width:48px;font-variant-numeric:tabular-nums}.chips.plcl button.trong:not(.on){color:#9AA6B8;border-style:dashed}
 .dichkq:not(:empty){margin-top:6px;background:#F6F8FC;border-left:3px solid #9DB4D8;padding:6px 8px;border-radius:6px;color:#33475F}
@@ -247,7 +259,7 @@ a.cmms{color:var(--acc,#1e5eea)}
 <script>
 const API_URL = "";
 const MODE = "demo";
-const APP_VER = "1.9.0";
+const APP_VER = "1.9.1";
 const DemoBackend = (function () {
 // ===== Giả lập dịch vụ Google Apps Script (dùng cho bản xem thử và kiểm tra) =====
 // SpreadsheetApp, CacheService, LockService, PropertiesService, Utilities,
@@ -644,7 +656,7 @@ var DriveApp = (function () {
  * App chỉ có MỘT người dùng (chủ app), nên không chia vai trò. Mọi thao tác trừ ping/đăng nhập vẫn phải có
  * token hợp lệ: link /exec là công khai, không kiểm token thì ai biết link cũng đọc được tài liệu.
  */
-var PHIEN_BAN = '1.9.0';
+var PHIEN_BAN = '1.9.1';
 var TZ = 'Asia/Ho_Chi_Minh';
 var HAN_PHIEN_NGAY = 30;            // đăng nhập giữ 30 ngày
 var TEP_TOI_DA = 25 * 1024 * 1024;  // 25 MB/tệp: Apps Script nhận tối đa ~50 MB mỗi lần gửi, base64 làm to thêm 1/3
@@ -3946,7 +3958,8 @@ function svCua(cv) {
   return d;
 }
 const svSo = (v) => typeof v === 'bigint' ? v.toLocaleString('vi-VN') : Number.isInteger(v) ? so(v, 0) : so(v, 3);
-const svBR = (g) => { const o = []; for (let i = 0; i < 8; i += 2) if (!(g[i] === 1 && g[i + 1] === 1)) o.push(g[i] + '/' + g[i + 1]); return o.join(' × ') || '1/1'; };
+const svCoHgt = (g) => g[0] === 1 && g[1] > 1;   // hộp giảm tốc nhập ở cặp 1 dạng 1 : N (bánh răng không có 1 răng)
+const svBR = (g) => { const o = []; for (let i = 0; i < 8; i += 2) if (!(g[i] === 1 && g[i + 1] === 1)) o.push(i === 0 && svCoHgt(g) ? 'HGT 1:' + g[1] : g[i] + '/' + g[i + 1]); return o.join(' × ') || '1/1'; };
 const svSpec = (d) => { const i = Number(S.svSp) || 0; return i < d.specs.length ? i : 0; };
 function svHtml(cv) {
   const c = plcOf(cv);
@@ -3993,62 +4006,156 @@ function veSV() {
   if (j) { j.addEventListener('input', debounce(() => { S.svq = j.value; const l = $('#svList'); if (l) l.innerHTML = svList(chuyenChon()); }, 150)); if (p !== null) { j.focus(); j.setSelectionRange(p, p); } }
   const k = $('#svSp'); if (k) k.addEventListener('change', () => { S.svSp = Number(k.value); veSV(); });
 }
-// Bấm một trục: sửa bánh răng / chế độ / quy cách để tính thử, xem số cần nhập MT Developer2 và so với sheet
+// Bấm một trục: kết quả tỉ số ở đầu (có phép tính bằng số và hình bộ truyền), rồi tới các cặp bánh răng để sửa;
+// cặp không dùng (1/1) tô vàng và ẩn đi, có nút ẩn / hiện. Phía dưới là các số nhập MT Developer2 so với sheet.
+const SV_XANH = '#2F6FDB', SV_TIM = '#8B3FD9';
+const svNum = (v) => { const n = Number(String(v).trim()); return Number.isInteger(n) && n > 0 ? n : null; };
 function svMo(i) {
   const cv = chuyenChon(), d = svCua(cv), a = d && d.truc[i]; if (!a) return;
   const sp = svSpec(d), amps = ['J4B', 'JEB', 'JET'].concat(['J4B', 'JEB', 'JET'].indexOf(a.amp) < 0 && a.amp ? [a.amp] : []);
+  S.svHgt = svCoHgt(a.gears);
   const o = (id, nhan, v, kieu) => `<label class="f"><span class="l">${nhan}</span><input class="i sv" id="sv_${id}" inputmode="${kieu || 'numeric'}" autocomplete="off" value="${esc(v)}" data-goc="${esc(v)}"></label>`;
-  sheet(`<span class="mono">${esc(a.code)}</span> ${esc(a.name)}`, `<div class="card xanh">
-      <div class="grid2"><label class="f"><span class="l">${L('Chế độ', '模式')} (F)</span><select class="i sv" id="sv_mode" data-goc="${esc(a.mode)}">${SV_MODES.map((m) => `<option ${m === a.mode ? 'selected' : ''}>${m}</option>`).join('')}</select></label>
-        <label class="f"><span class="l">${L('Ampli', '放大器类型')} (H)</span><select class="i sv" id="sv_amp" data-goc="${esc(a.amp)}">${amps.map((m) => `<option ${m === a.amp ? 'selected' : ''}>${esc(m)}</option>`).join('')}<option value="" ${a.amp ? '' : 'selected'}>${L('Loại khác (262.144)', '其他').replace(/<[^>]+>/g, ' ')}</option></select></label></div>
-      <div class="sec" style="margin-top:4px">${L('Bánh răng: Z phía motor / Z phía trục', '齿轮：电机侧Z / 轴侧Z')}</div>
-      <div class="muted" style="margin:-4px 0 6px">${L('Cặp không dùng để 1/1. Hộp giảm tốc 1:4 nhập 1/4. Bánh căng đai không nhập.', '未用的齿轮对填1/1；1:4减速机填1/4；张紧轮不填。')}</div>
-      <div class="svbr">${[0, 1, 2, 3].map((k) => `<div><span class="muted">${L('Cặp ' + (k + 1), '齿轮比' + (k + 1))}</span><div class="svp">${o('g' + (k * 2), '', a.gears[k * 2])}<span>/</span>${o('g' + (k * 2 + 1), '', a.gears[k * 2 + 1])}</div></div>`).join('')}</div>
-      <div class="grid2">${o('pcs', L('Số sp mỗi vòng', '每转片数') + (d.specs[sp] ? ` <span class="muted">${esc(d.specs[sp].ten)}</span>` : ''), a.pcs[sp] === null ? '' : a.pcs[sp])}
+  const cap = (k) => {
+    const m = a.gears[k * 2], t = a.gears[k * 2 + 1], khong = m === 1 && t === 1;
+    return `<div class="svpair${khong ? ' khong' : ''}${khong && !S.svHien ? ' an' : ''}" data-k="${k}">
+      <div class="svpn"><b class="sg">${L('Cặp ' + (k + 1), '齿轮比' + (k + 1))}</b>${k ? '' : `<b class="sh">${L('Hộp giảm tốc', '减速机')}</b><span class="sh muted">齿轮比1</span>`}<span class="chip svkd">${L('Không dùng', '未用')}</span></div>
+      <div class="svpi"><label class="f m"><span class="l"><span class="sg">${L('Z phía motor', '电机侧')}</span>${k ? '' : `<span class="sh">${L('Phía motor', '输入')}</span>`}</span><input class="i sv" id="sv_g${k * 2}" inputmode="numeric" autocomplete="off" value="${m}" data-goc="${m}"></label>
+        <span class="svmt"><span class="sg">→</span>${k ? '' : '<span class="sh">:</span>'}</span>
+        <label class="f t"><span class="l"><span class="sg">${L('Z phía trục', '轴侧')}</span>${k ? '' : `<span class="sh">${L('Phía ra', '输出')}</span>`}</span><input class="i sv" id="sv_g${k * 2 + 1}" inputmode="numeric" autocomplete="off" value="${t}" data-goc="${t}"></label></div>
+      ${k ? '' : `<div class="sh svhgtg">${L('Nhập tỉ số hộp giảm tốc, ví dụ 1 : 4 (motor quay 4 vòng, đầu ra quay 1 vòng).', '请输入减速比，例如 1 : 4。')}</div>`}</div>`;
+  };
+  sheet(`<span class="mono">${esc(a.code)}</span> ${esc(a.name)}`, `<div id="svTop"></div>
+    <div class="card">
+      <div class="svhd"><b>${L('Hộp giảm tốc và bánh răng', '减速机与齿轮')}</b></div>
+      <label class="svck"><input type="checkbox" id="svHgtCk" ${S.svHgt ? 'checked' : ''}> <span>${L('Motor có hộp giảm tốc (nhập ở cặp 1 dạng 1 : N)', '电机带减速机（齿轮比1填 1 : N）')}</span></label>
+      <div class="svlg"><span><i style="background:${SV_XANH}"></i>${L('Z phía motor (bánh chủ động) → nhân vào Z1', '电机侧（主动轮）→ Z1')}</span>
+        <span><i style="background:${SV_TIM}"></i>${L('Z phía trục (bánh bị động) → nhân vào Z2', '轴侧（从动轮）→ Z2')}</span>
+        <span><i class="vang"></i>${L('Cặp không dùng: để 1 → 1. Bánh căng đai không nhập.', '未用：1→1；张紧轮不填。')}</span></div>
+      ${[0, 1, 2, 3].map(cap).join('')}
+      <div class="btns"><button class="btn sm ghost" id="svAnBtn" data-act="svHien"></button><button class="btn sm ghost" data-act="svGoc" data-i="${i}">${L('Về số trong sheet', '恢复表中数值')}</button></div></div>
+    <details class="card" id="svKhac"><summary><b>${L('Thông số khác', '其他参数')}</b> <span class="muted" id="svKhacTt"></span></summary>
+      <div class="grid2" style="margin-top:10px"><label class="f"><span class="l">${L('Chế độ', '模式')} (F)</span><select class="i sv" id="sv_mode" data-goc="${esc(a.mode)}">${SV_MODES.map((m) => `<option ${m === a.mode ? 'selected' : ''}>${m}</option>`).join('')}</select></label>
+        <label class="f"><span class="l">${L('Ampli', '放大器类型')} (H)</span><select class="i sv" id="sv_amp" data-goc="${esc(a.amp)}">${amps.map((m) => `<option ${m === a.amp ? 'selected' : ''}>${esc(m)}</option>`).join('')}<option value="" ${a.amp ? '' : 'selected'}>${L('Loại khác (262.144)', '其他').replace(/<[^>]+>/g, ' ')}</option></select></label>
+        ${o('pcs', L('Số sp mỗi vòng', '每转片数') + (d.specs[sp] ? ` <span class="muted">${esc(d.specs[sp].ten)}</span>` : ''), a.pcs[sp] === null ? '' : a.pcs[sp])}
         ${o('dia', L('Đường kính (mm)', '直径&同步轮'), a.dia, 'decimal')}
-        ${o('travel', L('Quãng đi 1 vòng', '一转移动量') + ' (J)', a.travel)}</div>
-      <div class="btns"><button class="btn sm ghost" data-act="svGoc" data-i="${i}">${L('Về số trong sheet', '恢复表中数值')}</button></div></div>
+        ${o('travel', L('Quãng đi 1 vòng', '一转移动量') + ' (J)', a.travel)}</div></details>
     <div id="svKq"></div>`, () => {
     $$('#ov .sv').forEach((e) => { e.addEventListener('input', () => svKq(i)); e.addEventListener('change', () => svKq(i)); });
+    $('#svHgtCk').addEventListener('change', (e) => svHgtDoi(i, e.target.checked));
+    svAnHien();
     svKq(i);
   });
 }
+// Bật / tắt hộp giảm tốc. Hộp giảm tốc luôn ở cặp 1 (齿轮比1). Bật khi cặp 1 đang là bánh răng: dời các cặp xuống 1 bậc
+// (cần cặp 4 còn trống). Tắt khi cặp 1 đang là 1 : N: bỏ hộp giảm tốc, dời các cặp lên.
+function svHgtDoi(i, on) {
+  const g = Array.from({ length: 8 }, (_, k) => $('#sv_g' + k).value.trim()), dat = (arr) => arr.forEach((v, k) => { $('#sv_g' + k).value = v; });
+  const c1 = svNum(g[0]) === 1 && svNum(g[1]) === 1, c4 = svNum(g[6]) === 1 && svNum(g[7]) === 1;
+  if (on && !c1) {
+    if (!c4) { $('#svHgtCk').checked = false; toast(L('Đã dùng đủ 4 cặp, không còn chỗ cho hộp giảm tốc', '4组齿轮比已满，无法添加减速机')); return; }
+    dat(['1', '1'].concat(g.slice(0, 6)));
+  }
+  if (!on && !c1 && svNum(g[0]) === 1) dat(g.slice(2).concat(['1', '1']));
+  S.svHgt = on;
+  svAnHien(); svKq(i);
+  if (on) { const e = $('#sv_g1'); e.focus(); e.select(); }
+}
+// Ẩn / hiện cặp không dùng. Chỉ tính lại khi mở trục hoặc bấm nút, không tính lại lúc đang gõ (để cặp không biến mất giữa chừng)
+function svAnHien() {
+  $$('#ov .svpair').forEach((p) => {
+    const k = Number(p.dataset.k), khong = !(k === 0 && S.svHgt) && svNum($('#sv_g' + k * 2).value) === 1 && svNum($('#sv_g' + (k * 2 + 1)).value) === 1;
+    p.classList.toggle('khong', khong); p.classList.toggle('an', khong && !S.svHien); p.classList.toggle('hgt', k === 0 && !!S.svHgt);
+  });
+  const n = $$('#ov .svpair.khong').length, b = $('#svAnBtn');
+  if (b) { b.style.display = n ? '' : 'none'; b.innerHTML = S.svHien ? L('Ẩn cặp không dùng', '隐藏未用') : L('Hiện cặp không dùng (' + n + ')', '显示未用（' + n + '）'); }
+}
+// Hình bộ truyền: motor → các cặp đang dùng (bánh chủ động xanh, bánh bị động tím, cùng trục nối nét đứt) → trục ra
+function svHinh(g, hgt) {
+  const caps = [0, 1, 2, 3].filter((k) => !(hgt && k === 0) && !(g[k * 2] === 1 && g[k * 2 + 1] === 1)).map((k) => ({ k, m: g[k * 2], t: g[k * 2 + 1] }));
+  const R = (z) => Math.round(16 + 24 * Math.sqrt(Math.min(z, 200) / 200)), cy = 74, H = 150;
+  let x = 8, s = '';
+  const hop = (x0, nhan, zh) => `<rect x="${x0}" y="${cy - 20}" width="62" height="40" rx="8" fill="#F3F6FB" stroke="#5B6B82"/><text x="${x0 + 31}" y="${cy - 3}" text-anchor="middle" font-size="12" font-weight="700" fill="#14213D">${nhan}</text><text x="${x0 + 31}" y="${cy + 12}" text-anchor="middle" font-size="10" fill="#5B6B82">${zh}</text>`;
+  const banh = (cx, r, mau) => `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${mau}22" stroke="${mau}" stroke-width="5" stroke-dasharray="3 3"/><circle cx="${cx}" cy="${cy}" r="4" fill="${mau}"/>`;
+  const truc = (x1, x2, dut) => `<line x1="${x1}" y1="${cy}" x2="${x2}" y2="${cy}" stroke="#5B6B82" stroke-width="4"${dut ? ' stroke-dasharray="6 4"' : ''}/>`;
+  s += hop(x, 'Motor', '电机'); x += 62;
+  if (hgt) {
+    // Hộp giảm tốc gắn liền motor: 1 vào Z1 (xanh), N vào Z2 (tím)
+    const w = 92;
+    s += `<rect x="${x}" y="${cy - 30}" width="${w}" height="60" rx="6" fill="#E8EEF8" stroke="#1E3A5F" stroke-width="2"/>
+      <text x="${x + w / 2}" y="${cy - 12}" text-anchor="middle" font-size="11" font-weight="700" fill="#14213D">Hộp giảm tốc</text>
+      <text x="${x + w / 2}" y="${cy + 2}" text-anchor="middle" font-size="10" fill="#5B6B82">减速机</text>
+      <text x="${x + w / 2}" y="${cy + 21}" text-anchor="middle" font-size="14" font-weight="800"><tspan fill="${SV_XANH}">${g[0]}</tspan><tspan fill="#14213D"> : </tspan><tspan fill="${SV_TIM}">${g[1]}</tspan></text>
+      <text x="${x + w / 2}" y="${H - 6}" text-anchor="middle" font-size="11" fill="#14213D">齿轮比1</text>`;
+    x += w;
+  }
+  if (!caps.length) { s += truc(x, x + 60) + (hgt ? '' : `<text x="${x + 30}" y="${cy - 8}" text-anchor="middle" font-size="11" fill="#5B6B82">1/1</text>`); x += 60; }
+  caps.forEach((c, j) => {
+    const rm = R(c.m), rt = R(c.t), cm = x + (j ? 78 : 24) + rm, ct = cm + rm + rt + 2;
+    s += truc(x, cm, j > 0);
+    if (j) s += `<text x="${(x + cm - rm) / 2}" y="${cy + 16}" text-anchor="middle" font-size="9" fill="#5B6B82">cùng trục</text><text x="${(x + cm - rm) / 2}" y="${cy + 27}" text-anchor="middle" font-size="9" fill="#5B6B82">同轴</text>`;
+    s += banh(cm, rm, SV_XANH) + banh(ct, rt, SV_TIM);
+    s += `<text x="${cm}" y="${cy + rm + 16}" text-anchor="middle" font-size="12" font-weight="700" fill="${SV_XANH}">${c.m}</text>`;
+    s += `<text x="${ct}" y="${cy - rt - 8}" text-anchor="middle" font-size="12" font-weight="700" fill="${SV_TIM}">${c.t}</text>`;
+    s += `<text x="${(cm + ct) / 2}" y="${H - 6}" text-anchor="middle" font-size="11" fill="#14213D">Cặp ${c.k + 1} · 齿轮比${c.k + 1}</text>`;
+    x = ct;
+  });
+  if (caps.length) { s += truc(x, x + 30); x += 30; }
+  s += hop(x, 'Trục ra', '输出轴'); x += 70;
+  return `<div class="svhinh"><svg width="${x}" height="${H}" viewBox="0 0 ${x} ${H}" style="width:100%;height:auto;max-width:${x}px" role="img" aria-label="Sơ đồ bộ truyền">${s}</svg></div>`;
+}
 function svKq(i) {
-  const box = $('#svKq'); if (!box) return;
+  const box = $('#svKq'), top = $('#svTop'); if (!box || !top) return;
   const cv = chuyenChon(), d = svCua(cv), a = d && d.truc[i]; if (!a) return;
   const v = (id) => { const e = $('#sv_' + id); return e ? e.value.trim().replace(',', '.') : ''; };
   $$('#ov .sv').forEach((e) => e.classList.toggle('chg', String(e.value).trim() !== String(e.dataset.goc).trim()));
-  const gears = Array.from({ length: 8 }, (_, k) => Number(v('g' + k)));
-  if (gears.some((x) => !Number.isInteger(x) || x <= 0)) { box.innerHTML = `<div class="card" style="color:var(--bad)">${L('Bánh răng phải là số nguyên dương (cặp không dùng để 1/1)', '齿轮须为正整数（未用填1/1）')}</div>`; return; }
+  $$('#ov .svpair').forEach((p) => { const k = Number(p.dataset.k), mot = svNum(v('g' + k * 2)) === 1 && svNum(v('g' + (k * 2 + 1))) === 1; p.classList.toggle('vang', mot && !(k === 0 && S.svHgt)); p.classList.toggle('trong', mot && k === 0 && !!S.svHgt); });
+  const kt = $('#svKhacTt'); if (kt) kt.textContent = [v('mode'), v('amp') || L('khác', '其他').replace(/<[^>]+>/g, ' ').trim(), (v('pcs') || 1) + ' sp/vòng', v('travel') || 360].join(' · ');
+  const gears = Array.from({ length: 8 }, (_, k) => svNum(v('g' + k)));
+  if (gears.some((x) => x === null)) { top.innerHTML = `<div class="card" style="color:var(--bad)">${L('Bánh răng phải là số nguyên dương (cặp không dùng để 1 → 1)', '齿轮须为正整数（未用填1→1）')}</div>`; box.innerHTML = ''; return; }
   const pcs = v('pcs') === '' ? 1 : Number(v('pcs')), dia = v('dia') === '' ? 0 : Number(v('dia')), travel = v('travel') === '' ? 360 : Number(v('travel'));
-  if (!Number.isInteger(pcs) || pcs <= 0 || !Number.isInteger(travel) || travel <= 0 || !isFinite(dia) || dia < 0) { box.innerHTML = `<div class="card" style="color:var(--bad)">${L('Số sp mỗi vòng và 一转移动量 phải là số nguyên dương', '每转片数和一转移动量须为正整数')}</div>`; return; }
-  let r; try { r = calcGear({ mode: v('mode'), amp: v('amp'), gears, pcsPerRev: pcs, diameter: dia, travel }); } catch (e) { box.innerHTML = `<div class="card" style="color:var(--bad)">${esc(e.message)}</div>`; return; }
   const b = a.bang, sp = svSpec(d);
+  // Tỉ số: tính được ngay từ bánh răng, không phụ thuộc thông số khác
+  const dung = [0, 1, 2, 3].filter((k) => !(gears[k * 2] === 1 && gears[k * 2 + 1] === 1));
+  const tu = dung.length ? dung.map((k) => gears[k * 2]) : [1], mau = dung.length ? dung.map((k) => gears[k * 2 + 1]) : [1];
+  const tuN = tu.reduce((p, x) => p * BigInt(x), 1n), mauN = mau.reduce((p, x) => p * BigInt(x), 1n), uc = svGcd(tuN, mauN), Z1 = tuN / uc, Z2 = mauN / uc, r = Number(Z1) / Number(Z2);
+  const sheetZ = b.bh !== null && b.bi !== null ? b.bh + '/' + b.bi : null, khacZ = sheetZ !== null && sheetZ !== String(Z1) + '/' + String(Z2);
+  top.innerHTML = `<div class="card svtop">
+      <div class="muted">Tỉ số truyền · 速比(外i) Z1/Z2</div>
+      <div class="svz"><span style="color:${SV_XANH}"><small>Z1</small>${svSo(Z1)}</span><em>/</em><span style="color:${SV_TIM}"><small>Z2</small>${svSo(Z2)}</span><span class="svx mono">≈ ${so(r, 4)}</span></div>
+      <div class="svct mono"><span style="color:${SV_XANH}">(${tu.join(' × ')})</span> ÷ <span style="color:${SV_TIM}">(${mau.join(' × ')})</span>${uc !== 1n ? ` = ${svSo(tuN)}/${svSo(mauN)}` : ''} = <b>${svSo(Z1)}/${svSo(Z2)}</b></div>
+      <div class="svv2"><div>${L('Motor quay 1 vòng → trục ra quay <b class="mono">' + so(360 * r, 2) + '°</b> (' + so(r, 4) + ' vòng)', '电机转1圈 → 输出轴转 ' + so(360 * r, 2) + '°')}</div>
+        <div>${L('Trục ra quay 1 vòng = motor quay <b class="mono">' + so(1 / r, 4) + '</b> vòng', '输出轴转1圈 = 电机转 ' + so(1 / r, 4) + ' 圈')}</div></div>
+      ${sheetZ !== null ? `<div style="margin-top:8px"><span class="chip ${khacZ ? 'warn' : 'ok'}">${khacZ ? L('Khác sheet (' + sheetZ + ') → nhập lại ô đỏ BH/BI', '与表中（' + sheetZ + '）不同') : L('Khớp ô đỏ trong sheet', '与表中一致')}</span></div>` : ''}
+    </div>
+    <div class="card">${svHinh(gears, S.svHgt)}<div class="muted" style="margin-top:4px">${L('Số xanh (dưới bánh) là Z phía motor, nhân lại thành Z1. Số tím (trên bánh) là Z phía trục, nhân lại thành Z2. Hộp giảm tốc 1 : N tính như một cặp: 1 vào Z1, N vào Z2. Rút gọn ra tỉ số. Cặp không dùng không vẽ.', '蓝色（轮下）为电机侧齿数，相乘得Z1；紫色（轮上）为轴侧齿数，相乘得Z2；减速机 1:N 同样计入（1→Z1，N→Z2），约分。未用的齿轮对不画。')}</div></div>`;
+  // Các số nhập MT Developer2 (cần chế độ, ampli, số sp/vòng…)
+  if (!Number.isInteger(pcs) || pcs <= 0 || !Number.isInteger(travel) || travel <= 0 || !isFinite(dia) || dia < 0) { box.innerHTML = `<div class="card" style="color:var(--bad)">${L('Số sp mỗi vòng và 一转移动量 phải là số nguyên dương', '每转片数和一转移动量须为正整数')}</div>`; return; }
+  let o; try { o = calcGear({ mode: v('mode'), amp: v('amp'), gears, pcsPerRev: pcs, diameter: dia, travel }); } catch (e) { box.innerHTML = `<div class="card" style="color:var(--bad)">${esc(e.message)}</div>`; return; }
   const dong = (nhan, noi, gt, bang) => {
     const khac = bang !== null && bang !== undefined && bang !== '' && String(gt) !== String(bang);
     return `<tr><th>${nhan}${noi ? `<div class="muted" style="font-weight:400">${noi}</div>` : ''}</th><td class="n${khac ? ' doi' : ''}"><b class="mono">${gt}</b></td><td class="n muted mono">${bang === null || bang === undefined || bang === '' ? '—' : bang}</td></tr>`;
   };
   const sb = (x) => x === null || x === undefined ? null : svSo(x), cap = (x, y) => x === null && y === null ? null : (sb(x) || '—') + '/' + (sb(y) || '—');
-  box.innerHTML = `${r.overLimit ? `<div class="card" style="background:var(--badbg);border-color:#F3A29B;color:var(--bad)"><b>${L('Vượt giới hạn MT Developer2 (2.147.483.647)', '超出MT Developer2上限（2147483647）')}</b><div>${L('Đổi bánh răng hoặc 一转移动量 cho số nhỏ lại.', '请调整齿轮或一转移动量。')}</div></div>` : ''}
-    <div class="kpis"><div class="kpi"><div class="k">速比(外i) Z1/Z2</div><div class="big mono" style="color:var(--bad)">${svSo(r.Z1)}/${svSo(r.Z2)}</div></div>
-      <div class="kpi"><div class="k">${L('Motor 1 vòng → trục ra', '电机一转→输出轴')}</div><div class="big mono">${so(r.degPerMotorRev, 4)}°</div></div></div>
+  box.innerHTML = `${o.overLimit ? `<div class="card" style="background:var(--badbg);border-color:#F3A29B;color:var(--bad)"><b>${L('Vượt giới hạn MT Developer2 (2.147.483.647)', '超出MT Developer2上限（2147483647）')}</b><div>${L('Đổi bánh răng hoặc 一转移动量 cho số nhỏ lại.', '请调整齿轮或一转移动量。')}</div></div>` : ''}
     <div class="sec">${L('Nhập vào MT Developer2', '输入MT Developer2')}</div>
     <table class="t svt"><thead><tr><th></th><th>${L('Tính ra', '计算')}</th><th>${L('Trong sheet', '表中')}${sp ? '*' : ''}</th></tr></thead><tbody>
-      ${dong('速比(外i) Z1/Z2', L('Ô đỏ BH/BI', 'BH/BI红色单元格'), svSo(r.Z1) + '/' + svSo(r.Z2), cap(b.bh, b.bi))}
-      ${dong('单位设置', L('固定参数 → 单位设置', '固定参数 → 单位设置'), r.unitCode + ': ' + r.unitName, b.bx === null ? null : sb(b.bx) + ': ' + esc(b.by))}
-      ${dong('1转脉冲数', 'BZ', svSo(r.pulsesPerRev), sb(b.bz))}
-      ${dong('1转移动量', 'CA', svSo(r.travelPerRev), sb(b.ca))}
-      ${dong('PA03 / PA27', L('Tham số servo', '伺服参数'), r.PA03 + '/' + r.PA27, cap(b.cb, b.cc))}
-      ${dong('MT速比', L('分子 / 分母', '分子 / 分母'), svSo(r.mtRatio[0]) + '/' + svSo(r.mtRatio[1]), cap(b.ce, b.cf))}
-      ${dong('凸轮一周期长度', 'CG', svSo(r.camCycle), sb(b.cg))}
-      ${dong('凸轮行程量', 'CH', svSo(r.camStroke), sb(b.ch))}
-      ${dong(r.maxUnit === 'm/min' ? L('Tốc độ dài tối đa', '最高线速度') : L('最高片数', '最高片数'), r.maxUnit ? r.maxUnit.replace('pcs/min', 'sp/phút · 片/分') + ' · BV' : 'BV', so(r.maxOutput, 3), b.bv === null ? null : so(b.bv, 3))}
+      ${dong('速比(外i) Z1/Z2', L('Ô đỏ BH/BI', 'BH/BI红色单元格'), svSo(o.Z1) + '/' + svSo(o.Z2), cap(b.bh, b.bi))}
+      ${dong('单位设置', L('固定参数 → 单位设置', '固定参数 → 单位设置'), o.unitCode + ': ' + o.unitName, b.bx === null ? null : sb(b.bx) + ': ' + esc(b.by))}
+      ${dong('1转脉冲数', 'BZ', svSo(o.pulsesPerRev), sb(b.bz))}
+      ${dong('1转移动量', 'CA', svSo(o.travelPerRev), sb(b.ca))}
+      ${dong('PA03 / PA27', L('Tham số servo', '伺服参数'), o.PA03 + '/' + o.PA27, cap(b.cb, b.cc))}
+      ${dong('MT速比', L('分子 / 分母', '分子 / 分母'), svSo(o.mtRatio[0]) + '/' + svSo(o.mtRatio[1]), cap(b.ce, b.cf))}
+      ${dong('凸轮一周期长度', 'CG', svSo(o.camCycle), sb(b.cg))}
+      ${dong('凸轮行程量', 'CH', svSo(o.camStroke), sb(b.ch))}
+      ${dong(o.maxUnit === 'm/min' ? L('Tốc độ dài tối đa', '最高线速度') : L('最高片数', '最高片数'), o.maxUnit ? o.maxUnit.replace('pcs/min', 'sp/phút · 片/分') + ' · BV' : 'BV', so(o.maxOutput, 3), b.bv === null ? null : so(b.bv, 3))}
     </tbody></table>
     <div class="muted" style="margin-top:6px">${L('Ô cam: khác với số đang có trong sheet → cần nhập lại vào MT Developer2.', '橙色：与表中数值不同，需重新输入MT Developer2。')}${sp ? ' ' + L('* Sheet tính theo quy cách ' + esc(d.specs[0].ten) + '.', '* 表中按' + esc(d.specs[0].ten) + '计算。') : ''}</div>`;
 }
 function svGoc(i) {
   const d = svCua(chuyenChon()), a = d && d.truc[i]; if (!a) return;
   $$('#ov .sv').forEach((e) => { e.value = e.dataset.goc; });
+  S.svHgt = svCoHgt(a.gears); const ck = $('#svHgtCk'); if (ck) ck.checked = S.svHgt;
+  svAnHien();
   svKq(i);
 }
 // Danh sách chuyền PLC: thêm chuyền mới, sửa mã, ngừng dùng (chuyền còn bảng thì phải gỡ bảng trước)
@@ -4361,7 +4468,7 @@ const ACT = {
   lineAddSp: (b) => lineAddSp(b.dataset.id), lineAddSpOk: (b) => lineAddSpOk(b.dataset.cv, $('#addSp').value), lineProdOff: (b) => lineProdOff(b.dataset.cv, b.dataset.sp),
   spView: (b) => spView(b.dataset.id), spEdit: (b) => spEdit(b.dataset.id, b.dataset.cv), spSave: (b) => spSave(b.dataset.id, b.dataset.cv),
   ctMode: (b) => { S.ctm = b.dataset.m; try { localStorage.setItem('gctl_ctm', S.ctm); } catch (e) { /* bỏ qua */ } render(); },
-  svMode: (b) => { S.svM = b.dataset.m; veSV(); }, svMo: (b) => svMo(Number(b.dataset.i)), svGoc: (b) => svGoc(Number(b.dataset.i)),
+  svMode: (b) => { S.svM = b.dataset.m; veSV(); }, svMo: (b) => svMo(Number(b.dataset.i)), svHien: () => { S.svHien = !S.svHien; svAnHien(); }, svGoc: (b) => svGoc(Number(b.dataset.i)),
   sub: (b) => go(b.dataset.v), plcCv: (b) => chonCPLC(b.dataset.cv), gcpForm: (b) => gcpForm(b.dataset.cv, b.dataset.dc), gcpSave: (b) => gcpSave(b.dataset.cv, b.dataset.dc), gcpDel: (b) => gcpDel(b.dataset.id, b.dataset.cv, b.dataset.dc), plcLines, plcLineAdd: () => plcLineSave({ ma: $('#plcLineMa').value.trim() }),
   plcLineOff: (b) => { const c = plcOf(b.dataset.id); if (c && confirmXoa()) plcLineSave({ id: c.id, ma: c.ma, hoatDong: 0 }); }, plcForm: (b) => plcForm(b.dataset.cv), plcSave, plcDel: (b) => plcDel(b.dataset.id),
   plcDich: (b) => plcDich(b.dataset.k), plcMo: (b) => { const h = keyHit(b.dataset.k); plcMo(h.cv, h.si, h.ri, h.ci); },
