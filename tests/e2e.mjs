@@ -83,10 +83,10 @@ try {
   assert.equal(await page.locator('#capNhatBtn[disabled]').count(), 0, 'xong thì nút bấm lại được');
   // Nhắc dán lại Code.gs chỉ khi máy chủ cũ hơn bản app cần (bản chỉ đổi giao diện thì không nhắc)
   assert.equal(await page.locator('#lechBan').count(), 0);
-  await page.evaluate(() => { S.data.phienBan = '1.6.0'; render(); });
-  assert.match(await text('#lechBan'), /Máy chủ đang chạy bản 1\.6\.0, app cần từ bản 1\.6\.1/);
-  await page.evaluate(() => { S.data.phienBan = '1.6.1'; render(); });
-  assert.equal(await page.locator('#lechBan').count(), 0, 'Code.gs 1.6.1 vẫn dùng được với app 1.7.0');
+  await page.evaluate(() => { S.data.phienBan = '1.9.1'; render(); });
+  assert.match(await text('#lechBan'), /Máy chủ đang chạy bản 1\.9\.1, app cần từ bản 1\.10\.0/);
+  await page.evaluate(() => { S.data.phienBan = '1.10.0'; render(); });
+  assert.equal(await page.locator('#lechBan').count(), 0, 'Code.gs 1.10.0 (có bảng TiSoServo) thì không nhắc');
   ok('Trang chủ kiểu app bảo dưỡng: ô tổng quan, thanh dưới 5 nút, nút Cập nhật tải lại dữ liệu');
 
   // 2. Trang Tìm: gõ không dấu ra cả ghi chú, tài liệu, dây
@@ -780,7 +780,7 @@ try {
   assert.equal(await page.locator('#svKq td.doi').count(), 0, 'chưa đổi gì thì khớp sheet');
   // v1.9.1: kết quả tỉ số ở đầu kèm phép tính bằng số; hình bộ truyền; cặp không dùng (1/1) ẩn, có nút hiện / ẩn
   assert.match(await text('#svTop'), /\(1 × 50\) ÷ \(4 × 186\) = 50\/744 = 25\/372/);
-  assert.match(await text('#svTop'), /Khớp ô đỏ trong sheet/);
+  assert.match(await text('#svTop'), /Khớp số trước đây \(sheet\)/);
   assert.equal(await page.locator('#svTop .svhinh svg').count(), 1);
   assert.equal(await page.locator('#ov .svpair.an').count(), 2, 'cặp 3, 4 không dùng bị ẩn');
   assert.match(await text('#svAnBtn'), /Hiện cặp không dùng \(2\)/);
@@ -805,13 +805,13 @@ try {
   await page.fill('#sv_g1', '4');
   await wait();
   assert.match(await text('#svTop'), /25\/372/);
-  assert.match(await text('#svTop'), /Khớp ô đỏ trong sheet/);
+  assert.match(await text('#svTop'), /Khớp số trước đây \(sheet\)/);
   await shot('14b3-servo-hop-giam-toc');
   // Đổi 50/186 → 50/200: 1/4 × 50/200 = 1/16 → 1转脉冲数 8.388.608, 1转移动量 45
   await page.fill('#sv_g3', '200');
   await wait();
   assert.match(await text('#svKq'), /1\/16/);
-  assert.match(await text('#svTop'), /Khác sheet \(25\/372\)/);
+  assert.match(await text('#svTop'), /Khác số trước đây \(25\/372, sheet\)/);
   assert.match(await text('#svKq'), /8\.388\.608/);
   assert.ok(await page.locator('#svKq td.doi').count() >= 3, 'ô khác sheet được tô');
   assert.equal(await page.locator('#sv_g3.chg').count(), 1);
@@ -819,6 +819,33 @@ try {
   await page.click('#ov [data-act="svGoc"]');
   await wait();
   assert.match(await text('#svKq'), /25\/372/);
+  // v1.10 Xác nhận & lưu: lưu thành số đang dùng, số trong sheet thành "số trước đây"; dùng lại số cũ; xoá lần lưu nhầm
+  assert.equal(await page.locator('#svLuu .svls').count(), 1, 'chưa lưu: chỉ có số trong sheet');
+  await page.fill('#sv_g3', '200');
+  await wait();
+  await page.fill('#svGhi', 'Đổi bánh răng 50/200');
+  await page.click('#svLuuBtn');
+  await page.waitForFunction(() => document.querySelectorAll('#svLuu .svls').length === 2, null, { timeout: 15000 });
+  assert.equal(await page.inputValue('#sv_g3'), '200', 'mở lại theo số vừa lưu');
+  assert.match(await text('#svTop'), /Khớp số trước đây \(đã lưu/);
+  assert.match(await text('#svLuu'), /Đang dùng/);
+  assert.match(await text('#svLuu'), /1\/16/);
+  assert.match(await text('#svLuu'), /Đổi bánh răng 50\/200/);
+  await shot('14c2-servo-da-luu');
+  await page.click('#ov [data-act="close"]');
+  await wait();
+  assert.match(await t1().textContent(), /Đã đổi so với sheet/);
+  assert.match(await t1().textContent(), /1\/16/);
+  await t1().click();
+  await wait();
+  assert.equal(await page.inputValue('#sv_g3'), '200');
+  await page.click('#svLuu [data-act="svDung"][data-id=""]');
+  await wait();
+  assert.equal(await page.inputValue('#sv_g3'), '186');
+  assert.match(await text('#svTop'), /Khác số trước đây \(1\/16/);
+  await page.click('#svLuu [data-act="svXoa"]');
+  await page.waitForFunction(() => document.querySelectorAll('#svLuu .svls').length === 1, null, { timeout: 15000 });
+  assert.equal(await page.inputValue('#sv_g3'), '186', 'xoá lần lưu thì về số trong sheet');
   await page.fill('#sv_g0', '0');
   await wait();
   assert.match(await text('#svTop'), /số nguyên dương/);

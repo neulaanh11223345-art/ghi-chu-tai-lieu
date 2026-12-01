@@ -73,6 +73,8 @@ details.card summary{cursor:pointer}
 .svpair{border:1px solid var(--line);border-radius:12px;padding:8px 10px 0;margin-bottom:8px}.svpair.vang{background:#FFF8D6;border-color:#E5C84A}.svpair.an{display:none}
 .svpn{display:flex;align-items:center;gap:8px;margin-bottom:4px}.svpair .sh{display:none}.svpair.hgt .sh{display:inline}.svpair.hgt .sg{display:none}.svpair.hgt{background:#EEF3FB;border-color:#9FB4D6}.svpair.hgt .svpn .sh.muted{font-size:12px}.svpair.hgt .svmt{font-weight:800}
 .svpair .svhgtg{display:none!important;color:var(--warn);font-size:13px;margin:-2px 0 8px}.svpair.hgt.trong .svhgtg{display:block!important}
+.svls .svlsv{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;margin:4px 0}.svls .svlsv b{font-size:20px;color:var(--pri)}.svls .btns{margin-top:6px}.svxn .btns{margin-top:4px}
+.svtop .chip{white-space:normal;height:auto}.svv small.cu{color:var(--warn);text-decoration:line-through}
 .svck{display:flex;align-items:center;gap:8px;margin:0 0 10px;font-size:14px;font-weight:600}.svck input{width:20px;height:20px;accent-color:#1E3A5F;flex:none}.svck .zh{display:inline;margin-left:4px}
 .svpair .svkd{display:none;background:#FFF3B0;color:#7A5B00}.svpair.vang .svkd{display:inline-flex}.svpair .svkd .zh{display:inline;margin-left:4px;vertical-align:baseline;position:static;font-size:11px}
 .svpi{display:flex;align-items:flex-end;gap:8px}.svpi label.f{flex:1;min-width:0}.svpi input{text-align:center;font-size:18px;font-weight:700}
@@ -259,7 +261,7 @@ a.cmms{color:var(--acc,#1e5eea)}
 <script>
 const API_URL = "";
 const MODE = "live";
-const APP_VER = "1.9.1";
+const APP_VER = "1.10.0";
 const DemoBackend = null;
 'use strict';
 // ============ Tiện ích chung ============
@@ -486,6 +488,8 @@ function gopKetQua(action, d) {
   if (d.chaySP) { D.chaySP = D.chaySP || []; upsert(D.chaySP, d.chaySP); }
   if (d.tinhDauIn) { D.tinhDauIn = D.tinhDauIn || []; upsert(D.tinhDauIn, d.tinhDauIn); }
   if (action === 'calcDelete') D.tinhDauIn = (D.tinhDauIn || []).filter((x) => x.id !== d.id);
+  if (d.tiSoServo) { D.tiSoServo = D.tiSoServo || []; upsert(D.tiSoServo, d.tiSoServo); }
+  if (action === 'servoDelete') D.tiSoServo = (D.tiSoServo || []).filter((x) => x.id !== d.id);
   if (d.ghiChuPLC) { D.ghiChuPLC = D.ghiChuPLC || []; upsert(D.ghiChuPLC, d.ghiChuPLC); }
   if (action === 'plcNoteDelete') D.ghiChuPLC = (D.ghiChuPLC || []).filter((x) => x.id !== d.id);
   if (d.sanPham) { D.sanPham = D.sanPham || []; if (d.sanPham.hoatDong === 0) D.sanPham = D.sanPham.filter((x) => x.id !== d.sanPham.id); else upsert(D.sanPham, d.sanPham); }
@@ -564,7 +568,12 @@ const APDUNG = {
     const c = (S.data.chuyen || []).find((x) => x.id === p.chuyen);
     if (c) { c.encoderPPR = String(p.encoderPPR); c.duongKinhTruc = String(p.duongKinh); c.soCanh = String(p.soCanh); }
   },
-  calcDelete(op, p) { S.data.tinhDauIn = (S.data.tinhDauIn || []).filter((x) => x.id !== p.id); }
+  calcDelete(op, p) { S.data.tinhDauIn = (S.data.tinhDauIn || []).filter((x) => x.id !== p.id); },
+  servoSave(op, p) {
+    S.data.tiSoServo = S.data.tiSoServo || [];
+    upsert(S.data.tiSoServo, Object.assign({}, p, { id: maTuOp('SV', op), banhRang: p.banhRang.join(','), soSP: String(p.soSP), duongKinh: String(p.duongKinh), diChuyen: String(p.diChuyen), ghiChuDich: '', lucTao: new Date(Date.now() + 7 * 3600000).toISOString().slice(0, 19).replace('T', ' '), dichTay: {}, _cho: op }));
+  },
+  servoDelete(op, p) { S.data.tiSoServo = (S.data.tiSoServo || []).filter((x) => x.id !== p.id); }
 };
 function theTu(v) { const o = [], co = {}; (Array.isArray(v) ? v : String(v || '').split(/[,;#\n]/)).forEach((t) => { t = t.trim().replace(/^#/, ''); if (t && !co[t.toLowerCase()]) { co[t.toLowerCase()] = 1; o.push(t); } }); return o.slice(0, 12); }
 
@@ -2182,6 +2191,18 @@ const svSo = (v) => typeof v === 'bigint' ? v.toLocaleString('vi-VN') : Number.i
 const svCoHgt = (g) => g[0] === 1 && g[1] > 1;   // hộp giảm tốc nhập ở cặp 1 dạng 1 : N (bánh răng không có 1 răng)
 const svBR = (g) => { const o = []; for (let i = 0; i < 8; i += 2) if (!(g[i] === 1 && g[i + 1] === 1)) o.push(i === 0 && svCoHgt(g) ? 'HGT 1:' + g[1] : g[i] + '/' + g[i + 1]); return o.join(' × ') || '1/1'; };
 const svSpec = (d) => { const i = Number(S.svSp) || 0; return i < d.specs.length ? i : 0; };
+// v1.10: các lần xác nhận đã lưu của một trục (cũ → mới); lần cuối là số đang dùng
+const svDaLuu = (cv, code) => (DL().tiSoServo || []).filter((t) => t.chuyen === cv && t.truc === code).sort((a, b) => String(a.lucTao + a.id).localeCompare(String(b.lucTao + b.id)));
+// Số trước đây của trục: lần xác nhận mới nhất nếu có, không thì số trong sheet. Trả về đủ đầu vào + kết quả (theo tên cột sheet) để so
+function svNen(cv, d, a, sp) {
+  const x = svDaLuu(cv, a.code).pop();
+  if (!x) return { nguon: 'sheet', mode: a.mode, amp: a.amp, gears: a.gears, pcs: a.pcs[sp], dia: a.dia, travel: a.travel, bang: a.bang };
+  const k = x.ketQua || {}, nb = (v) => v === undefined || v === '' ? null : Number(v), dv = String(k.donVi || '').split(':');
+  return { nguon: 'luu', rec: x, mode: x.cheDo, amp: x.ampli, gears: String(x.banhRang).split(',').map(Number), pcs: Number(x.soSP), dia: Number(x.duongKinh) || 0, travel: Number(x.diChuyen) || 360,
+    bang: { bh: nb(k.z1), bi: nb(k.z2), bx: dv[0] === '' ? null : nb(dv[0]), by: (dv[1] || '').trim(), bz: nb(k.xung), ca: nb(k.diVong), cb: nb(k.pa03), cc: nb(k.pa27), ce: nb(k.mtTu), cf: nb(k.mtMau), cg: nb(k.camChuKy), ch: nb(k.camHanhTrinh), bv: nb(k.toiDa) } };
+}
+const svNgay = (x) => esc(String(x.lucTao || '').slice(0, 16));
+const svNgayNgan = (x) => { const t = String(x.lucTao || ''); return esc(t.slice(8, 10) + '/' + t.slice(5, 7) + ' ' + t.slice(11, 16)); };
 function svHtml(cv) {
   const c = plcOf(cv);
   if (!bangCua(cv)) return '';
@@ -2212,11 +2233,12 @@ function svList(cv, d, kq, sp) {
   const ds = d.truc.map((a, i) => ({ a, i, o: kq[i] })).filter((x) => (!mf || x.a.mode === mf) && (!q || norm(x.a.code + ' ' + x.a.name + ' ' + x.a.mode).indexOf(q) >= 0));
   if (!ds.length) return `<div class="card empty">${TT('khongThay')}</div>`;
   return `<div class="sec">${L('Trục', '轴')}<span>${ds.length}</span></div><div class="muted" style="margin:-4px 2px 8px">${L('Bên phải: Z1/Z2 · 1转脉冲数 · 1转移动量. Bấm vào trục để xem đủ số nhập MT Developer2 và tính thử.', '右侧：速比 · 一转脉冲数 · 一转移动量。点击轴查看全部参数并试算。')}</div>` + ds.map(({ a, i, o }) => {
-    const lech = svSoBang(a, sp === 0 ? o : svTinh(a, 0)).length;
-    return `<button class="row svr" data-act="svMo" data-i="${i}"><div class="main">
-      <div class="nm"><span class="mono">${esc(a.code)}</span> ${esc(a.name)} <span class="chip">${esc(a.mode)}</span>${o.overLimit ? ` <span class="chip bad">${L('Vượt giới hạn MT', '超出MT上限')}</span>` : ''}${lech ? ` <span class="chip bad">≠ ${L('sheet', '表')}</span>` : ''}</div>
+    const lech = svSoBang(a, sp === 0 ? o : svTinh(a, 0)).length, x = svDaLuu(cv, a.code).pop(), k = x && x.ketQua || {};
+    const doi = x && (String(x.banhRang) !== a.gears.join(',') || k.z1 !== String(o.Z1) || k.z2 !== String(o.Z2));
+    return `<button class="row svr${x ? ' dxn' : ''}" data-act="svMo" data-i="${i}"><div class="main">
+      <div class="nm"><span class="mono">${esc(a.code)}</span> ${esc(a.name)} <span class="chip">${esc(a.mode)}</span>${o.overLimit ? ` <span class="chip bad">${L('Vượt giới hạn MT', '超出MT上限')}</span>` : ''}${lech ? ` <span class="chip bad">≠ ${L('sheet', '表')}</span>` : ''}${x ? ` <span class="chip ${doi ? 'warn' : 'ok'}">${doi ? L('Đã đổi so với sheet · ' + svNgayNgan(x).slice(0, 5), '已修改') : L('Đã xác nhận · ' + svNgayNgan(x).slice(0, 5), '已确认')}</span>` : ''}</div>
       <div class="sub mono">${esc(svBR(a.gears))} · ${esc(a.amp)}${a.pcs[sp] ? ' · ' + svSo(a.pcs[sp]) + ' ' + L('sp/vòng', '片/转').replace(/<[^>]+>/g, ' ').trim() : ''}${a.dia ? ' · Ø' + svSo(a.dia) : ''}</div></div>
-      <div class="svv"><b class="mono">${svSo(o.Z1)}/${svSo(o.Z2)}</b><small>${svSo(o.pulsesPerRev)} · ${svSo(o.travelPerRev)}</small></div></button>`;
+      <div class="svv"><b class="mono">${doi ? esc(k.z1 + '/' + k.z2) : svSo(o.Z1) + '/' + svSo(o.Z2)}</b><small>${doi ? esc(svSo(Number(k.xung)) + ' · ' + svSo(Number(k.diVong))) : svSo(o.pulsesPerRev) + ' · ' + svSo(o.travelPerRev)}</small>${doi ? `<small class="cu">sheet ${svSo(o.Z1)}/${svSo(o.Z2)}</small>` : ''}</div></button>`;
   }).join('');
 }
 function veSV() {
@@ -2233,11 +2255,12 @@ const SV_XANH = '#2F6FDB', SV_TIM = '#8B3FD9';
 const svNum = (v) => { const n = Number(String(v).trim()); return Number.isInteger(n) && n > 0 ? n : null; };
 function svMo(i) {
   const cv = chuyenChon(), d = svCua(cv), a = d && d.truc[i]; if (!a) return;
-  const sp = svSpec(d), amps = ['J4B', 'JEB', 'JET'].concat(['J4B', 'JEB', 'JET'].indexOf(a.amp) < 0 && a.amp ? [a.amp] : []);
-  S.svHgt = svCoHgt(a.gears);
+  const sp = svSpec(d), n = svNen(cv, d, a, sp); S.svNen = n;
+  const amps = ['J4B', 'JEB', 'JET'].concat(['J4B', 'JEB', 'JET'].indexOf(n.amp) < 0 && n.amp ? [n.amp] : []);
+  S.svHgt = svCoHgt(n.gears);
   const o = (id, nhan, v, kieu) => `<label class="f"><span class="l">${nhan}</span><input class="i sv" id="sv_${id}" inputmode="${kieu || 'numeric'}" autocomplete="off" value="${esc(v)}" data-goc="${esc(v)}"></label>`;
   const cap = (k) => {
-    const m = a.gears[k * 2], t = a.gears[k * 2 + 1], khong = m === 1 && t === 1;
+    const m = n.gears[k * 2], t = n.gears[k * 2 + 1], khong = m === 1 && t === 1;
     return `<div class="svpair${khong ? ' khong' : ''}${khong && !S.svHien ? ' an' : ''}" data-k="${k}">
       <div class="svpn"><b class="sg">${L('Cặp ' + (k + 1), '齿轮比' + (k + 1))}</b>${k ? '' : `<b class="sh">${L('Hộp giảm tốc', '减速机')}</b><span class="sh muted">齿轮比1</span>`}<span class="chip svkd">${L('Không dùng', '未用')}</span></div>
       <div class="svpi"><label class="f m"><span class="l"><span class="sg">${L('Z phía motor', '电机侧')}</span>${k ? '' : `<span class="sh">${L('Phía motor', '输入')}</span>`}</span><input class="i sv" id="sv_g${k * 2}" inputmode="numeric" autocomplete="off" value="${m}" data-goc="${m}"></label>
@@ -2253,18 +2276,19 @@ function svMo(i) {
         <span><i style="background:${SV_TIM}"></i>${L('Z phía trục (bánh bị động) → nhân vào Z2', '轴侧（从动轮）→ Z2')}</span>
         <span><i class="vang"></i>${L('Cặp không dùng: để 1 → 1. Bánh căng đai không nhập.', '未用：1→1；张紧轮不填。')}</span></div>
       ${[0, 1, 2, 3].map(cap).join('')}
-      <div class="btns"><button class="btn sm ghost" id="svAnBtn" data-act="svHien"></button><button class="btn sm ghost" data-act="svGoc" data-i="${i}">${L('Về số trong sheet', '恢复表中数值')}</button></div></div>
+      <div class="btns"><button class="btn sm ghost" id="svAnBtn" data-act="svHien"></button><button class="btn sm ghost" data-act="svGoc" data-i="${i}">${L('Về số trước đây', '恢复以前数值')}</button></div></div>
     <details class="card" id="svKhac"><summary><b>${L('Thông số khác', '其他参数')}</b> <span class="muted" id="svKhacTt"></span></summary>
-      <div class="grid2" style="margin-top:10px"><label class="f"><span class="l">${L('Chế độ', '模式')} (F)</span><select class="i sv" id="sv_mode" data-goc="${esc(a.mode)}">${SV_MODES.map((m) => `<option ${m === a.mode ? 'selected' : ''}>${m}</option>`).join('')}</select></label>
-        <label class="f"><span class="l">${L('Ampli', '放大器类型')} (H)</span><select class="i sv" id="sv_amp" data-goc="${esc(a.amp)}">${amps.map((m) => `<option ${m === a.amp ? 'selected' : ''}>${esc(m)}</option>`).join('')}<option value="" ${a.amp ? '' : 'selected'}>${L('Loại khác (262.144)', '其他').replace(/<[^>]+>/g, ' ')}</option></select></label>
-        ${o('pcs', L('Số sp mỗi vòng', '每转片数') + (d.specs[sp] ? ` <span class="muted">${esc(d.specs[sp].ten)}</span>` : ''), a.pcs[sp] === null ? '' : a.pcs[sp])}
-        ${o('dia', L('Đường kính (mm)', '直径&同步轮'), a.dia, 'decimal')}
-        ${o('travel', L('Quãng đi 1 vòng', '一转移动量') + ' (J)', a.travel)}</div></details>
-    <div id="svKq"></div>`, () => {
+      <div class="grid2" style="margin-top:10px"><label class="f"><span class="l">${L('Chế độ', '模式')} (F)</span><select class="i sv" id="sv_mode" data-goc="${esc(n.mode)}">${SV_MODES.map((m) => `<option ${m === n.mode ? 'selected' : ''}>${m}</option>`).join('')}</select></label>
+        <label class="f"><span class="l">${L('Ampli', '放大器类型')} (H)</span><select class="i sv" id="sv_amp" data-goc="${esc(n.amp)}">${amps.map((m) => `<option ${m === n.amp ? 'selected' : ''}>${esc(m)}</option>`).join('')}<option value="" ${n.amp ? '' : 'selected'}>${L('Loại khác (262.144)', '其他').replace(/<[^>]+>/g, ' ')}</option></select></label>
+        ${o('pcs', L('Số sp mỗi vòng', '每转片数') + (d.specs[sp] ? ` <span class="muted">${esc(d.specs[sp].ten)}</span>` : ''), n.pcs === null || n.pcs === undefined ? '' : n.pcs)}
+        ${o('dia', L('Đường kính (mm)', '直径&同步轮'), n.dia, 'decimal')}
+        ${o('travel', L('Quãng đi 1 vòng', '一转移动量') + ' (J)', n.travel)}</div></details>
+    <div id="svKq"></div><div id="svLuu"></div>`, () => {
     $$('#ov .sv').forEach((e) => { e.addEventListener('input', () => svKq(i)); e.addEventListener('change', () => svKq(i)); });
     $('#svHgtCk').addEventListener('change', (e) => svHgtDoi(i, e.target.checked));
     svAnHien();
     svKq(i);
+    svVeLuu(i);
   });
 }
 // Bật / tắt hộp giảm tốc. Hộp giảm tốc luôn ở cặp 1 (齿轮比1). Bật khi cặp 1 đang là bánh răng: dời các cặp xuống 1 bậc
@@ -2332,9 +2356,10 @@ function svKq(i) {
   $$('#ov .svpair').forEach((p) => { const k = Number(p.dataset.k), mot = svNum(v('g' + k * 2)) === 1 && svNum(v('g' + (k * 2 + 1))) === 1; p.classList.toggle('vang', mot && !(k === 0 && S.svHgt)); p.classList.toggle('trong', mot && k === 0 && !!S.svHgt); });
   const kt = $('#svKhacTt'); if (kt) kt.textContent = [v('mode'), v('amp') || L('khác', '其他').replace(/<[^>]+>/g, ' ').trim(), (v('pcs') || 1) + ' sp/vòng', v('travel') || 360].join(' · ');
   const gears = Array.from({ length: 8 }, (_, k) => svNum(v('g' + k)));
+  S.svTinhRa = null;
   if (gears.some((x) => x === null)) { top.innerHTML = `<div class="card" style="color:var(--bad)">${L('Bánh răng phải là số nguyên dương (cặp không dùng để 1 → 1)', '齿轮须为正整数（未用填1→1）')}</div>`; box.innerHTML = ''; return; }
   const pcs = v('pcs') === '' ? 1 : Number(v('pcs')), dia = v('dia') === '' ? 0 : Number(v('dia')), travel = v('travel') === '' ? 360 : Number(v('travel'));
-  const b = a.bang, sp = svSpec(d);
+  const n = S.svNen || { nguon: 'sheet', bang: a.bang }, b = n.bang, sp = svSpec(d), nguon = n.nguon === 'luu' ? 'đã lưu ' + svNgayNgan(n.rec) : 'sheet';
   // Tỉ số: tính được ngay từ bánh răng, không phụ thuộc thông số khác
   const dung = [0, 1, 2, 3].filter((k) => !(gears[k * 2] === 1 && gears[k * 2 + 1] === 1));
   const tu = dung.length ? dung.map((k) => gears[k * 2]) : [1], mau = dung.length ? dung.map((k) => gears[k * 2 + 1]) : [1];
@@ -2346,12 +2371,13 @@ function svKq(i) {
       <div class="svct mono"><span style="color:${SV_XANH}">(${tu.join(' × ')})</span> ÷ <span style="color:${SV_TIM}">(${mau.join(' × ')})</span>${uc !== 1n ? ` = ${svSo(tuN)}/${svSo(mauN)}` : ''} = <b>${svSo(Z1)}/${svSo(Z2)}</b></div>
       <div class="svv2"><div>${L('Motor quay 1 vòng → trục ra quay <b class="mono">' + so(360 * r, 2) + '°</b> (' + so(r, 4) + ' vòng)', '电机转1圈 → 输出轴转 ' + so(360 * r, 2) + '°')}</div>
         <div>${L('Trục ra quay 1 vòng = motor quay <b class="mono">' + so(1 / r, 4) + '</b> vòng', '输出轴转1圈 = 电机转 ' + so(1 / r, 4) + ' 圈')}</div></div>
-      ${sheetZ !== null ? `<div style="margin-top:8px"><span class="chip ${khacZ ? 'warn' : 'ok'}">${khacZ ? L('Khác sheet (' + sheetZ + ') → nhập lại ô đỏ BH/BI', '与表中（' + sheetZ + '）不同') : L('Khớp ô đỏ trong sheet', '与表中一致')}</span></div>` : ''}
+      ${sheetZ !== null ? `<div style="margin-top:8px"><span class="chip ${khacZ ? 'warn' : 'ok'}">${khacZ ? L('Khác số trước đây (' + sheetZ + ', ' + esc(nguon) + ') → nhập lại ô đỏ BH/BI', '与以前（' + sheetZ + '）不同') : L('Khớp số trước đây (' + esc(nguon) + ')', '与以前一致')}</span></div>` : ''}
     </div>
     <div class="card">${svHinh(gears, S.svHgt)}<div class="muted" style="margin-top:4px">${L('Số xanh (dưới bánh) là Z phía motor, nhân lại thành Z1. Số tím (trên bánh) là Z phía trục, nhân lại thành Z2. Hộp giảm tốc 1 : N tính như một cặp: 1 vào Z1, N vào Z2. Rút gọn ra tỉ số. Cặp không dùng không vẽ.', '蓝色（轮下）为电机侧齿数，相乘得Z1；紫色（轮上）为轴侧齿数，相乘得Z2；减速机 1:N 同样计入（1→Z1，N→Z2），约分。未用的齿轮对不画。')}</div></div>`;
   // Các số nhập MT Developer2 (cần chế độ, ampli, số sp/vòng…)
   if (!Number.isInteger(pcs) || pcs <= 0 || !Number.isInteger(travel) || travel <= 0 || !isFinite(dia) || dia < 0) { box.innerHTML = `<div class="card" style="color:var(--bad)">${L('Số sp mỗi vòng và 一转移动量 phải là số nguyên dương', '每转片数和一转移动量须为正整数')}</div>`; return; }
   let o; try { o = calcGear({ mode: v('mode'), amp: v('amp'), gears, pcsPerRev: pcs, diameter: dia, travel }); } catch (e) { box.innerHTML = `<div class="card" style="color:var(--bad)">${esc(e.message)}</div>`; return; }
+  S.svTinhRa = { i, mode: v('mode'), amp: v('amp'), gears, pcs, dia, travel, o };
   const dong = (nhan, noi, gt, bang) => {
     const khac = bang !== null && bang !== undefined && bang !== '' && String(gt) !== String(bang);
     return `<tr><th>${nhan}${noi ? `<div class="muted" style="font-weight:400">${noi}</div>` : ''}</th><td class="n${khac ? ' doi' : ''}"><b class="mono">${gt}</b></td><td class="n muted mono">${bang === null || bang === undefined || bang === '' ? '—' : bang}</td></tr>`;
@@ -2359,7 +2385,7 @@ function svKq(i) {
   const sb = (x) => x === null || x === undefined ? null : svSo(x), cap = (x, y) => x === null && y === null ? null : (sb(x) || '—') + '/' + (sb(y) || '—');
   box.innerHTML = `${o.overLimit ? `<div class="card" style="background:var(--badbg);border-color:#F3A29B;color:var(--bad)"><b>${L('Vượt giới hạn MT Developer2 (2.147.483.647)', '超出MT Developer2上限（2147483647）')}</b><div>${L('Đổi bánh răng hoặc 一转移动量 cho số nhỏ lại.', '请调整齿轮或一转移动量。')}</div></div>` : ''}
     <div class="sec">${L('Nhập vào MT Developer2', '输入MT Developer2')}</div>
-    <table class="t svt"><thead><tr><th></th><th>${L('Tính ra', '计算')}</th><th>${L('Trong sheet', '表中')}${sp ? '*' : ''}</th></tr></thead><tbody>
+    <table class="t svt"><thead><tr><th></th><th>${L('Tính ra', '计算')}</th><th>${L('Trước đây', '以前')}${sp && n.nguon === 'sheet' ? '*' : ''}<div class="muted" style="font-weight:400">${esc(nguon)}</div></th></tr></thead><tbody>
       ${dong('速比(外i) Z1/Z2', L('Ô đỏ BH/BI', 'BH/BI红色单元格'), svSo(o.Z1) + '/' + svSo(o.Z2), cap(b.bh, b.bi))}
       ${dong('单位设置', L('固定参数 → 单位设置', '固定参数 → 单位设置'), o.unitCode + ': ' + o.unitName, b.bx === null ? null : sb(b.bx) + ': ' + esc(b.by))}
       ${dong('1转脉冲数', 'BZ', svSo(o.pulsesPerRev), sb(b.bz))}
@@ -2370,14 +2396,68 @@ function svKq(i) {
       ${dong('凸轮行程量', 'CH', svSo(o.camStroke), sb(b.ch))}
       ${dong(o.maxUnit === 'm/min' ? L('Tốc độ dài tối đa', '最高线速度') : L('最高片数', '最高片数'), o.maxUnit ? o.maxUnit.replace('pcs/min', 'sp/phút · 片/分') + ' · BV' : 'BV', so(o.maxOutput, 3), b.bv === null ? null : so(b.bv, 3))}
     </tbody></table>
-    <div class="muted" style="margin-top:6px">${L('Ô cam: khác với số đang có trong sheet → cần nhập lại vào MT Developer2.', '橙色：与表中数值不同，需重新输入MT Developer2。')}${sp ? ' ' + L('* Sheet tính theo quy cách ' + esc(d.specs[0].ten) + '.', '* 表中按' + esc(d.specs[0].ten) + '计算。') : ''}</div>`;
+    <div class="muted" style="margin-top:6px">${L('Ô cam: khác với số trước đây → cần nhập lại vào MT Developer2.', '橙色：与以前数值不同，需重新输入MT Developer2。')}${sp && n.nguon === 'sheet' ? ' ' + L('* Sheet tính theo quy cách ' + esc(d.specs[0].ten) + '.', '* 表中按' + esc(d.specs[0].ten) + '计算。') : ''}</div>`;
 }
 function svGoc(i) {
   const d = svCua(chuyenChon()), a = d && d.truc[i]; if (!a) return;
   $$('#ov .sv').forEach((e) => { e.value = e.dataset.goc; });
-  S.svHgt = svCoHgt(a.gears); const ck = $('#svHgtCk'); if (ck) ck.checked = S.svHgt;
+  S.svHgt = svCoHgt((S.svNen || a).gears); const ck = $('#svHgtCk'); if (ck) ck.checked = S.svHgt;
   svAnHien();
   svKq(i);
+}
+// Xác nhận & lưu (v1.10): tính ra đúng rồi thì lưu thành một lần xác nhận; các lần trước giữ làm "số trước đây"
+function svVeLuu(i) {
+  const box = $('#svLuu'); if (!box) return;
+  const cv = chuyenChon(), d = svCua(cv), a = d && d.truc[i]; if (!a) return;
+  const ds = svDaLuu(cv, a.code).reverse(), sp = svSpec(d), o0 = svTinh(a, sp);
+  const dong = (x, j) => { const k = x.ketQua || {};
+    return `<div class="card svls"><div class="muted">${svNgay(x)}${j === 0 ? ` <span class="chip ok">${L('Đang dùng', '当前')}</span>` : ''}${x._cho ? ` <span class="chip warn">${T.choGui[0]}</span>` : ''}</div>
+      <div class="svlsv"><b class="mono">${esc(k.z1 + '/' + k.z2)}</b><span class="mono muted">${esc(svBR(String(x.banhRang).split(',').map(Number)))} · ${esc(x.cheDo)} · ${esc(svSo(Number(k.xung)))} · ${esc(svSo(Number(k.diVong)))}</span></div>
+      ${x.ghiChu ? `<div class="pre">${esc(x.ghiChu)}</div>${x.ghiChuDich ? `<div class="muted pre">${esc(x.ghiChuDich)}</div>` : ''}` : ''}
+      <div class="btns"><button class="btn sm ghost" data-act="svDung" data-i="${i}" data-id="${esc(x.id)}">${L('Dùng số này', '使用此数值')}</button>${x._cho ? '' : `<button class="btn sm bad" data-act="svXoa" data-i="${i}" data-id="${esc(x.id)}">${L(T.xoaNham[0], T.xoaNham[1])}</button>`}</div></div>`; };
+  box.innerHTML = `<div class="card xanh svxn"><b>${L('Xác nhận & lưu', '确认并保存')}</b>
+      <div class="muted" style="margin:2px 0 8px">${L('Tính ra đúng rồi thì lưu lại. Lần lưu mới thành số đang dùng; lần trước vẫn giữ trong "Số trước đây".', '计算无误后保存。新记录为当前数值，以前的记录仍保留。')}</div>
+      <label class="f"><span class="l">${L('Ghi chú (đổi gì, vì sao) · không bắt buộc', '备注（改了什么、原因）· 选填')}</span><textarea class="i" id="svGhi" style="min-height:60px"></textarea></label>
+      <div class="btns"><button class="btn wide" id="svLuuBtn" data-act="svLuu" data-i="${i}">${L('Xác nhận & lưu', '确认并保存')}</button></div></div>
+    <div class="sec">${L('Số trước đây', '以前的数值')}<span>${ds.length + 1}</span></div>
+    ${ds.map(dong).join('')}
+    <div class="card svls"><div class="muted">${L('Theo sheet ' + esc(d.sheet), '表中 ' + esc(d.sheet))}${ds.length ? '' : ` <span class="chip ok">${L('Đang dùng', '当前')}</span>`}</div>
+      <div class="svlsv"><b class="mono">${svSo(o0.Z1)}/${svSo(o0.Z2)}</b><span class="mono muted">${esc(svBR(a.gears))} · ${esc(a.mode)} · ${svSo(o0.pulsesPerRev)} · ${svSo(o0.travelPerRev)}</span></div>
+      ${ds.length ? `<div class="btns"><button class="btn sm ghost" data-act="svDung" data-i="${i}" data-id="">${L('Dùng số này', '使用此数值')}</button></div>` : ''}</div>`;
+}
+// Nạp một lần đã lưu (hoặc số trong sheet khi id rỗng) vào ô nhập để tính lại / lưu lại
+function svDung(i, id) {
+  const cv = chuyenChon(), d = svCua(cv), a = d && d.truc[i]; if (!a) return;
+  const x = id ? svDaLuu(cv, a.code).find((t) => t.id === id) : null, sp = svSpec(d);
+  const g = x ? String(x.banhRang).split(',') : a.gears.map(String);
+  g.forEach((v, k) => { $('#sv_g' + k).value = v; });
+  $('#sv_mode').value = x ? x.cheDo : a.mode; $('#sv_amp').value = x ? x.ampli : a.amp;
+  $('#sv_pcs').value = x ? x.soSP : (a.pcs[sp] === null ? '' : a.pcs[sp]); $('#sv_dia').value = x ? x.duongKinh : a.dia; $('#sv_travel').value = x ? x.diChuyen : a.travel;
+  S.svHgt = svCoHgt(g.map(Number)); const ck = $('#svHgtCk'); if (ck) ck.checked = S.svHgt;
+  svAnHien(); svKq(i);
+  $('#svTop').scrollIntoView({ block: 'start' });
+}
+async function svLuu(i) {
+  const cv = chuyenChon(), d = svCua(cv), a = d && d.truc[i], t = S.svTinhRa; if (!a) return;
+  if (!t || t.i !== i) { toast(L('Số nhập chưa hợp lệ, chưa lưu được', '输入无效，无法保存'), true); return; }
+  if (DL().phienBan && soSanhBan(DL().phienBan, '1.10.0') < 0) { toast(L('Máy chủ cũ: dán Code.gs bản 1.10.0 rồi mới lưu được tỉ số servo', '服务器版本旧：请更新 Code.gs 1.10.0'), true); return; }
+  const o = t.o, sp = svSpec(d);
+  const p = { chuyen: cv, truc: a.code, tenTruc: a.name, cheDo: t.mode, ampli: t.amp, banhRang: t.gears, soSP: t.pcs, duongKinh: t.dia, diChuyen: t.travel, quyCach: d.specs[sp] ? d.specs[sp].ten : '',
+    ketQua: { z1: String(o.Z1), z2: String(o.Z2), donVi: o.unitCode + ': ' + o.unitName, xung: String(o.pulsesPerRev), diVong: String(o.travelPerRev), pa03: String(o.PA03), pa27: String(o.PA27),
+      mtTu: String(o.mtRatio[0]), mtMau: String(o.mtRatio[1]), camChuKy: String(o.camCycle), camHanhTrinh: String(o.camStroke), toiDa: String(Math.round(o.maxOutput * 1000) / 1000), donViToiDa: o.maxUnit },
+    ghiChu: ($('#svGhi') || {}).value ? $('#svGhi').value.trim() : '' };
+  if (o.overLimit && !window.confirm('Số vượt giới hạn MT Developer2 (2.147.483.647). Vẫn lưu? · 超出MT上限，仍要保存？')) return;
+  $('#svLuuBtn').disabled = true;
+  const r = await ghi('servoSave', p, 'Tỉ số servo ' + a.code, (op) => APDUNG.servoSave(op, p));
+  if (!r.ok) { $('#svLuuBtn').disabled = false; return; }
+  if (!r.queued) tt('daLuu');
+  const l = $('#svList'); if (l) l.innerHTML = svList(cv);
+  svMo(i);
+}
+async function svXoa(i, id) {
+  if (!confirmXoa()) return;
+  const r = await ghi('servoDelete', { id }, 'Xoá tỉ số servo ' + id, (op) => APDUNG.servoDelete(op, { id }));
+  if (r.ok) { if (!r.queued) tt('daXoa'); const l = $('#svList'); if (l) l.innerHTML = svList(chuyenChon()); svMo(i); }
 }
 // Danh sách chuyền PLC: thêm chuyền mới, sửa mã, ngừng dùng (chuyền còn bảng thì phải gỡ bảng trước)
 function plcLines() {
@@ -2423,7 +2503,7 @@ VIEWS.cai = {
 // ============ Trang chủ (v1.6): lời chào, ô tổng quan bấm vào mở thẳng từng phần, nút Cập nhật ============
 // Bản Code.gs cũ nhất mà app này chạy được. Bản app chỉ đổi giao diện (như v1.7.0) không cần dán lại Code.gs,
 // nên chỉ nhắc khi máy chủ cũ hơn số này. Lần nào Code.gs có thay đổi thật thì nâng số này lên đúng bản đó.
-const MAY_CHU_CAN = '1.6.1';
+const MAY_CHU_CAN = '1.10.0';
 const soSanhBan = (a, b) => { const x = String(a).split('.').map(Number), y = String(b).split('.').map(Number); for (let i = 0; i < 3; i++) { if ((x[i] || 0) !== (y[i] || 0)) return (x[i] || 0) - (y[i] || 0); } return 0; };
 const THU = [['Chủ nhật', '星期日'], ['Thứ Hai', '星期一'], ['Thứ Ba', '星期二'], ['Thứ Tư', '星期三'], ['Thứ Năm', '星期四'], ['Thứ Sáu', '星期五'], ['Thứ Bảy', '星期六']];
 const gioPhut = (t) => { const d = new Date(t + 7 * 3600000); return d.toISOString().slice(11, 16) + ' ' + d.toISOString().slice(8, 10) + '/' + d.toISOString().slice(5, 7); };
@@ -2689,7 +2769,7 @@ const ACT = {
   lineAddSp: (b) => lineAddSp(b.dataset.id), lineAddSpOk: (b) => lineAddSpOk(b.dataset.cv, $('#addSp').value), lineProdOff: (b) => lineProdOff(b.dataset.cv, b.dataset.sp),
   spView: (b) => spView(b.dataset.id), spEdit: (b) => spEdit(b.dataset.id, b.dataset.cv), spSave: (b) => spSave(b.dataset.id, b.dataset.cv),
   ctMode: (b) => { S.ctm = b.dataset.m; try { localStorage.setItem('gctl_ctm', S.ctm); } catch (e) { /* bỏ qua */ } render(); },
-  svMode: (b) => { S.svM = b.dataset.m; veSV(); }, svMo: (b) => svMo(Number(b.dataset.i)), svHien: () => { S.svHien = !S.svHien; svAnHien(); }, svGoc: (b) => svGoc(Number(b.dataset.i)),
+  svMode: (b) => { S.svM = b.dataset.m; veSV(); }, svMo: (b) => svMo(Number(b.dataset.i)), svLuu: (b) => svLuu(Number(b.dataset.i)), svXoa: (b) => svXoa(Number(b.dataset.i), b.dataset.id), svDung: (b) => svDung(Number(b.dataset.i), b.dataset.id), svHien: () => { S.svHien = !S.svHien; svAnHien(); }, svGoc: (b) => svGoc(Number(b.dataset.i)),
   sub: (b) => go(b.dataset.v), plcCv: (b) => chonCPLC(b.dataset.cv), gcpForm: (b) => gcpForm(b.dataset.cv, b.dataset.dc), gcpSave: (b) => gcpSave(b.dataset.cv, b.dataset.dc), gcpDel: (b) => gcpDel(b.dataset.id, b.dataset.cv, b.dataset.dc), plcLines, plcLineAdd: () => plcLineSave({ ma: $('#plcLineMa').value.trim() }),
   plcLineOff: (b) => { const c = plcOf(b.dataset.id); if (c && confirmXoa()) plcLineSave({ id: c.id, ma: c.ma, hoatDong: 0 }); }, plcForm: (b) => plcForm(b.dataset.cv), plcSave, plcDel: (b) => plcDel(b.dataset.id),
   plcDich: (b) => plcDich(b.dataset.k), plcMo: (b) => { const h = keyHit(b.dataset.k); plcMo(h.cv, h.si, h.ri, h.ci); },
