@@ -326,7 +326,7 @@ a.cmms{color:var(--acc,#1e5eea)}
 <script>
 const API_URL = "";
 const MODE = "demo";
-const APP_VER = "1.14.0";
+const APP_VER = "1.14.1";
 const DemoBackend = (function () {
 // ===== Giả lập dịch vụ Google Apps Script (dùng cho bản xem thử và kiểm tra) =====
 // SpreadsheetApp, CacheService, LockService, PropertiesService, Utilities,
@@ -723,7 +723,7 @@ var DriveApp = (function () {
  * App chỉ có MỘT người dùng (chủ app), nên không chia vai trò. Mọi thao tác trừ ping/đăng nhập vẫn phải có
  * token hợp lệ: link /exec là công khai, không kiểm token thì ai biết link cũng đọc được tài liệu.
  */
-var PHIEN_BAN = '1.14.0';
+var PHIEN_BAN = '1.14.1';
 var TZ = 'Asia/Ho_Chi_Minh';
 var HAN_PHIEN_NGAY = 30;            // đăng nhập giữ 30 ngày
 var TEP_TOI_DA = 25 * 1024 * 1024;  // 25 MB/tệp: Apps Script nhận tối đa ~50 MB mỗi lần gửi, base64 làm to thêm 1/3
@@ -4976,7 +4976,10 @@ async function spChayDat(id) {
 }
 // Dòng trạng thái đồng bộ với app Bảo dưỡng trên thẻ sản phẩm đang chạy
 function cmmsDongBo(cv) {
-  const cm = DL().cmms; if (!cm || !cm.lienKet) return '';
+  const cm = DL().cmms;
+  // Chưa bật đồng bộ (hoặc máy chủ chưa có tính năng này): nhắc rõ để người dùng biết vì sao hai app khác nhau
+  if (!cm) return `<div class="cth-sync bad">⚠ ${L('Chưa đồng bộ với app Bảo dưỡng: máy chủ chưa cập nhật Code.gs bản mới', '未与保养APP同步：服务器未更新 Code.gs')}</div>`;
+  if (!cm.lienKet) return `<button class="cth-sync bad" data-act="cmmsForm" style="background:none;border:0;padding:0;text-align:left">⚠ ${L('Chưa bật đồng bộ với app Bảo dưỡng — bấm để bật', '未开启与保养APP同步——点此开启')}</button>`;
   const lech = (cm.lech || []).find((x) => x.chuyen === cv);
   if (!cm.ok) return `<div class="cth-sync bad">⚠ ${L('Chưa đồng bộ được với app Bảo dưỡng', '未能与保养APP同步')}<small>${esc(cm.loi || '')}</small></div>`;
   if (lech) return `<div class="cth-sync bad">⚠ ${lech.huong === 'den' ? L('Bên app Bảo dưỡng đang chạy', '保养APP当前产品') + ` <b>${esc(lech.ten)}</b> — ` + L('chưa có trong danh mục ở đây', '本APP目录中没有')
@@ -5107,7 +5110,7 @@ VIEWS.cai = {
 // ============ Trang chủ (v1.6): lời chào, ô tổng quan bấm vào mở thẳng từng phần, nút Cập nhật ============
 // Bản Code.gs cũ nhất mà app này chạy được. Bản app chỉ đổi giao diện (như v1.7.0) không cần dán lại Code.gs,
 // nên chỉ nhắc khi máy chủ cũ hơn số này. Lần nào Code.gs có thay đổi thật thì nâng số này lên đúng bản đó.
-const MAY_CHU_CAN = '1.12.0';
+const MAY_CHU_CAN = '1.14.0';
 const soSanhBan = (a, b) => { const x = String(a).split('.').map(Number), y = String(b).split('.').map(Number); for (let i = 0; i < 3; i++) { if ((x[i] || 0) !== (y[i] || 0)) return (x[i] || 0) - (y[i] || 0); } return 0; };
 const THU = [['Chủ nhật', '星期日'], ['Thứ Hai', '星期一'], ['Thứ Ba', '星期二'], ['Thứ Tư', '星期三'], ['Thứ Năm', '星期四'], ['Thứ Sáu', '星期五'], ['Thứ Bảy', '星期六']];
 const gioPhut = (t) => { const d = new Date(t + 7 * 3600000); return d.toISOString().slice(11, 16) + ' ' + d.toISOString().slice(8, 10) + '/' + d.toISOString().slice(5, 7); };

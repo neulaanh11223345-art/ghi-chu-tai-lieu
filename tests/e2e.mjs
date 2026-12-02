@@ -85,10 +85,10 @@ try {
   assert.equal(await page.locator('#capNhatBtn[disabled]').count(), 0, 'xong thì nút bấm lại được');
   // Nhắc dán lại Code.gs chỉ khi máy chủ cũ hơn bản app cần (bản chỉ đổi giao diện thì không nhắc)
   assert.equal(await page.locator('#lechBan').count(), 0);
-  await page.evaluate(() => { S.data.phienBan = '1.11.0'; render(); });
-  assert.match(await text('#lechBan'), /Máy chủ đang chạy bản 1\.11\.0, app cần từ bản 1\.12\.0/);
   await page.evaluate(() => { S.data.phienBan = '1.12.0'; render(); });
-  assert.equal(await page.locator('#lechBan').count(), 0, 'Code.gs 1.12.0 (có bảng SanPhamPLC) thì không nhắc');
+  assert.match(await text('#lechBan'), /Máy chủ đang chạy bản 1\.12\.0, app cần từ bản 1\.14\.0/);
+  await page.evaluate(() => { S.data.phienBan = '1.14.0'; render(); });
+  assert.equal(await page.locator('#lechBan').count(), 0, 'Code.gs 1.14.0 (đồng bộ app Bảo dưỡng, ghi chú sửa PLC) thì không nhắc');
   ok('Trang chủ kiểu app bảo dưỡng: ô tổng quan, thanh dưới 5 nút, nút Cập nhật tải lại dữ liệu');
 
   // 2. Trang Tìm: gõ không dấu ra cả ghi chú, tài liệu, dây
