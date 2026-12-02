@@ -1,4 +1,4 @@
-# Ghi chú & Tra cứu tài liệu · 笔记与资料查询 (v1.15.0)
+# Ghi chú & Tra cứu tài liệu · 笔记与资料查询 (v1.16.0)
 
 App riêng cho một người dùng: ghi chú ngay tại máy, tra cứu tài liệu (sổ tay, bản vẽ, quy trình), tra số dây điện theo bản vẽ, lưu thông số máy in theo từng chuyền và sản phẩm, tính DPI, tần số phun, delay, tra bảng chương trình PLC của từng chuyền, và tính tỉ số truyền servo theo biểu của từng chuyền.
 
@@ -116,6 +116,23 @@ Ký hiệu trong ngoặc là ô tương ứng trong file Excel.
 App làm đúng như file để số trùng với Excel. Lưu ý hai điểm của file:
 - Số PB2 có thể lẻ vì độ lệch PB2 không được làm tròn. App hiện cả số lẻ ("Tính ra") và số đã làm tròn ("Nhập máy").
 - Số ở DPI mới được nhân tỉ lệ từ số đã làm tròn, nên có thể lệch 1 chấm so với tính thẳng từ khoảng cách.
+
+## Điểm mới của v1.16.0: nhập kế hoạch sản xuất hằng ngày
+
+**Trang chủ → Chuyền sản xuất → Nhập kế hoạch:** chọn file Excel kế hoạch hằng ngày.
+
+- **Sheet được đọc:** app chỉ đọc sheet `当天`. Nếu không có sheet đó, app đọc sheet đang mở lúc lưu file. File có hàng trăm sheet vẫn đọc nhanh.
+- **Cách đọc sheet:** app tìm cột mã chuyền (VKY01…), rồi đọc từng ca theo cột "Mã sản phẩm | 产品" và "Bán thành phẩm | 半成品". Tên ca (CA ĐÊM / CA NGÀY) và ngày lấy từ phía trên cột. Ghi chú trong cột "Hướng dẫn | 说明" được hiện kèm.
+- **Ca được chọn sẵn:** theo giờ hiện tại, ca ngày 07:30–19:30, ca đêm phần còn lại. Bạn bấm để đổi sang ca khác.
+- **Chuyền có 2 sản phẩm trong một ca:** bấm chọn sản phẩm đang chạy.
+- **Khớp với danh mục**, trong các sản phẩm của chuyền đó:
+  1. trùng tên;
+  2. trùng phần đuôi tên;
+  3. trùng nhiều chữ nhất, và mọi con số phải có mặt.
+
+  Nếu không khớp được, bạn chọn tay. App nhớ lựa chọn theo **mã sản phẩm**, lần sau tự chọn lại.
+- **Áp dụng:** đổi sản phẩm đang chạy cho các chuyền có đánh dấu "Đổi". App Bảo dưỡng sẽ đổi theo.
+- Dữ liệu file chỉ được đọc trên máy, không lưu file lên máy chủ. Không cần dán lại Code.gs.
 
 ## Điểm mới của v1.15.0: trang chủ theo chuyền, đầu trang giống app Bảo dưỡng
 
