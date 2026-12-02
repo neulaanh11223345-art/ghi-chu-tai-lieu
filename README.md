@@ -1,4 +1,4 @@
-# Ghi chú & Tra cứu tài liệu · 笔记与资料查询 (v1.16.0)
+# Ghi chú & Tra cứu tài liệu · 笔记与资料查询 (v1.16.1)
 
 App riêng cho một người dùng: ghi chú ngay tại máy, tra cứu tài liệu (sổ tay, bản vẽ, quy trình), tra số dây điện theo bản vẽ, lưu thông số máy in theo từng chuyền và sản phẩm, tính DPI, tần số phun, delay, tra bảng chương trình PLC của từng chuyền, và tính tỉ số truyền servo theo biểu của từng chuyền.
 
@@ -125,6 +125,7 @@ App làm đúng như file để số trùng với Excel. Lưu ý hai điểm c�
 - **Cách đọc sheet:** app tìm cột mã chuyền (VKY01…), rồi đọc từng ca theo cột "Mã sản phẩm | 产品" và "Bán thành phẩm | 半成品". Tên ca (CA ĐÊM / CA NGÀY) và ngày lấy từ phía trên cột. Ghi chú trong cột "Hướng dẫn | 说明" được hiện kèm.
 - **Ca được chọn sẵn:** theo giờ hiện tại, ca ngày 07:30–19:30, ca đêm phần còn lại. Bạn bấm để đổi sang ca khác.
 - **Chuyền có 2 sản phẩm trong một ca:** bấm chọn sản phẩm đang chạy.
+- **Ô mã sản phẩm tô vàng** (từ v1.16.1): nghĩa là hôm nay chuyền đổi mã từ mã không tô sang mã tô vàng. App gắn nhãn *Đổi mã hôm nay* cho mã đó và mặc định giữ mã đang chạy trước khi đổi. Đổi mã xong, bạn bấm vào mã vàng rồi Áp dụng.
 - **Khớp với danh mục**, trong các sản phẩm của chuyền đó:
   1. trùng tên;
   2. trùng phần đuôi tên;
