@@ -1047,6 +1047,41 @@ try {
   await page.fill('#q', '');
   ok('Tìm bằng ghi chú ở mọi mục (thông số, PLC…), bấm vào mở đúng chỗ; lọc "Chỉ ghi chú"');
 
+  // 19a. v1.16 Nhập kế hoạch sản xuất hằng ngày: chỉ đọc sheet 当天, chọn ca, khớp danh mục, chọn tay, áp dụng
+  await page.click('.tabs .tab[data-v="home"]'); await wait();
+  await page.click('#khBtn'); await wait();
+  await page.setInputFiles('#khFile', join(ROOT, 'tests/fixtures/TEST-ke-hoach.xlsx'));
+  await page.waitForSelector('#khCa', { timeout: 10000 });
+  assert.match(await text('#khXem'), /sheet 当天/, 'đọc sheet 当天 dù file đang mở sheet khác');
+  assert.deepEqual(await page.locator('#khCa button').evaluateAll((a) => a.map((x) => x.textContent.replace(/\s+/g, ' ').trim())), ['CA ĐÊM 夜班 · 02/12', 'CA NGÀY 白班 · 03/12']);
+  await page.click('#khCa [data-i="1"]'); await wait(300);
+  assert.equal(await page.locator('#khXem .khc').count(), 3, 'chuyền VKYC4 không có trong danh sách thì bỏ qua');
+  assert.match(await text('#khXem .ckpis'), /3[\s\S]*2[\s\S]*1/);
+  assert.equal(await page.inputValue('#khXem select[data-khsp="PL06"]'), 'SQTEST02', 'test-size b khớp TEST SIZE B');
+  assert.match(await text('#khXem .khc:has(select[data-khsp="PL06"])'), /TEST đổi sang SIZE B/);
+  await page.click('#khXem [data-act="khSp"][data-cv="PL06"][data-j="1"]'); await wait(200);
+  assert.match(await text('#khXem .khc:has(select[data-khsp="PL06"])'), /đang chạy/, 'chọn sản phẩm thứ 2 của ca = đang chạy');
+  await page.click('#khXem [data-act="khSp"][data-cv="PL06"][data-j="0"]'); await wait(200);
+  assert.match(await text('#khXem .khc:has(select[data-khsp="PL23"])'), /chưa khớp/);
+  await page.selectOption('#khXem select[data-khsp="PL23"]', 'SQTEST03'); await wait(200);
+  await page.uncheck('#khXem input[data-khbo="PL09"]'); await wait(200);
+  assert.match(await text('#khApDung'), /đổi 2 chuyền/);
+  await shot('19a-nhap-ke-hoach');
+  await page.click('#khApDung');
+  await page.waitForSelector('.toast:has-text("theo kế hoạch")', { timeout: 10000 }); await wait(500);
+  assert.match(await text('#main .lnc[data-cv="PL06"]'), /TEST SIZE B/);
+  assert.match(await text('#main .lnc[data-cv="PL23"]'), /TEST SP chung/);
+  assert.match(await text('#main .lnc[data-cv="PL09"]'), /Chưa chọn/);
+  // Lần sau: mã T009 đã nhớ là TEST SP chung (chọn tay lần trước)
+  await page.click('#khBtn'); await wait();
+  await page.setInputFiles('#khFile', join(ROOT, 'tests/fixtures/TEST-ke-hoach.xlsx'));
+  await page.waitForSelector('#khCa', { timeout: 10000 });
+  await page.click('#khCa [data-i="1"]'); await wait(300);
+  assert.equal(await page.inputValue('#khXem select[data-khsp="PL23"]'), 'SQTEST03');
+  assert.match(await text('#khXem .khc:has(select[data-khsp="PL23"])'), /đang chạy[\s\S]*đã chọn tay/);
+  await page.click('#ov [data-act="close"]'); await wait(300);
+  ok('Nhập kế hoạch sản xuất: đọc sheet 当天, chọn ca, khớp gần đúng / chọn tay (nhớ theo mã), đổi nhiều chuyền một lần');
+
   // 19b. v1.13 Đồng bộ sản phẩm đang chạy (máy chủ mở file Google Sheet của app Bảo dưỡng): tắt / bật lại bằng link
   await page.click('#caiBtn'); await wait();
   await page.click('[data-act="cmmsForm"]'); await wait();
