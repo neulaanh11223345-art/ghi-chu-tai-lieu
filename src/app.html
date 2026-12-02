@@ -296,6 +296,7 @@ a.cmms{color:var(--acc,#1e5eea)}
 .cth-k{margin-top:14px;font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:#9FB4D6}.cth-k .zh{display:inline;margin-left:6px;text-transform:none;letter-spacing:0}
 .cth-ten{font-size:24px;font-weight:800;line-height:1.2;margin-top:4px;overflow-wrap:anywhere}.cth-ten.mo{font-size:18px;color:#DCE6F5}.cth-ten .zh{display:block;font-size:13px;font-weight:600}
 .cth-meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:6px;font-size:13px;color:#C9D6EA}.cth-meta .zh{display:inline;margin-left:4px}
+.cth-sync{margin-top:8px;font-size:12.5px;color:#A8E6C1}.cth-sync.bad{color:#FFD58A}.cth-sync small{display:block;color:#C9D6EA;margin-top:2px}.cth-sync b{color:#fff}
 .cth-meta .pill{background:rgba(255,255,255,.16);border-radius:999px;padding:2px 10px;color:#fff;font-weight:600}
 .cth-facts{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin-top:12px}.cthf{background:rgba(255,255,255,.08);border-radius:12px;padding:8px 10px;min-width:0}
 .cthf span{display:block;font-size:11px;color:#9FB4D6}.cthf span .zh{display:inline;margin-left:4px}.cthf b{display:block;font-size:13px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cthf b .zh{display:inline;font-weight:500}
@@ -2714,10 +2715,11 @@ function ctHero(cv, c) {
       <div class="cth-file">${b ? `<span class="dot ${p ? 'ok' : ''}"></span>${p ? L('Bảng chương trình · ' + (p.sheets || []).length + ' sheet', '程序表 · ' + (p.sheets || []).length + '个表') : L('Đang đọc bảng…', '读取中…')}` : `<span class="dot"></span>${L('Chưa có bảng chương trình', '无程序表')}`}</div></div>
     <div class="cth-k">${L('Sản phẩm đang chạy', '当前产品')}</div>
     ${sp ? `<div class="cth-ten">${esc(sp.ten)}</div>
-      <div class="cth-meta">${sp.nhom ? `<span class="pill">${esc(sp.nhom)}</span>` : ''}<span>${L('từ ' + spNgay(ch.lan), '自 ' + spNgay(ch.lan))}</span></div>
+      <div class="cth-meta">${sp.nhom ? `<span class="pill">${esc(sp.nhom)}</span>` : ''}<span>${L('từ ' + spNgay(ch.lan), '自 ' + spNgay(ch.lan))}</span>${/^Theo app Bảo dưỡng/.test(ch.lan.ghiChu || '') ? `<span>· ${L('đổi bên app Bảo dưỡng', '在保养APP更换')}</span>` : ''}</div>
       ${facts.length ? `<div class="cth-facts">${facts.join('')}</div>` : ''}`
     : `<div class="cth-ten mo">${sps.length ? L('Chưa chọn sản phẩm', '未选择产品') : L('Chưa có danh mục sản phẩm', '无产品目录')}</div>
       <div class="cth-meta"><span>${sps.length ? L(sps.length + ' sản phẩm của chuyền này', '本线' + sps.length + '个产品') : L('Nhập danh mục từ file Excel để chọn sản phẩm', '请从Excel导入产品目录')}</span></div>`}
+    ${cmmsDongBo(cv)}
     <div class="cth-btns">${sps.length ? `<button class="btn cth-btn" data-act="spChon">${sp ? L('Đổi sản phẩm', '换产品') : L('Chọn sản phẩm', '选择产品')}</button>` : `<button class="btn cth-btn" data-act="spDanhMuc">${L('Nhập danh mục', '导入目录')}</button>`}</div>
   </div>`;
 }
@@ -2820,7 +2822,21 @@ async function spChayDat(id) {
   const r = await ghi('plcRun', p, 'Đổi sản phẩm ' + sp.ten, (op) => APDUNG.plcRun(op, p));
   if (!r.ok) { $('#spChayBtn').disabled = false; return; }
   if (!r.queued) tt('daLuu');
+  const cm = r.data && r.data.cmms;
+  if (cm && cm.lienKet) {
+    if (cm.ok) toast(L('Đã lưu · app Bảo dưỡng cũng đổi theo', '已保存 · 保养APP已同步'));
+    else toast(L('Đã lưu ở đây, nhưng chưa đổi được bên app Bảo dưỡng: ', '已保存，但保养APP未同步：') + (cm.loi || ''), true);
+  }
   closeSheet(); render();
+}
+// Dòng trạng thái đồng bộ với app Bảo dưỡng trên thẻ sản phẩm đang chạy
+function cmmsDongBo(cv) {
+  const cm = DL().cmms; if (!cm || !cm.lienKet) return '';
+  const lech = (cm.lech || []).find((x) => x.chuyen === cv);
+  if (!cm.ok) return `<div class="cth-sync bad">⚠ ${L('Chưa đồng bộ được với app Bảo dưỡng', '未能与保养APP同步')}<small>${esc(cm.loi || '')}</small></div>`;
+  if (lech) return `<div class="cth-sync bad">⚠ ${lech.huong === 'den' ? L('Bên app Bảo dưỡng đang chạy', '保养APP当前产品') + ` <b>${esc(lech.ten)}</b> — ` + L('chưa có trong danh mục ở đây', '本APP目录中没有')
+    : L('App Bảo dưỡng chưa có sản phẩm này', '保养APP没有此产品')}</div>`;
+  return `<div class="cth-sync">⇄ ${L('Đồng bộ với app Bảo dưỡng', '与保养APP同步')}</div>`;
 }
 function spChon() {
   const cv = chuyenChon(), sps = spCua(cv), ch = spChay(cv);
@@ -2934,7 +2950,7 @@ VIEWS.cai = {
       <button class="row" data-act="groups">${IC.tl}<div class="main"><div class="nm">${TT('nhomTL')}</div><div class="sub">${S.data.nhom.length}</div></div></button>
       <button class="row" data-act="audit">${IC.gc}<div class="main"><div class="nm">${TT('nhatKy')}</div></div></button>
       <div class="sec">${L('Nối app', '应用连接')}</div>
-      <button class="row" data-act="cmmsForm">${IC.link}<div class="main"><div class="nm">${L('Nối với app Bảo dưỡng', '连接保养APP')}</div><div class="sub mono">${cmmsUrl() ? esc(cmmsUrl().slice(0, 60)) : L('Chưa nối', '未连接')}</div></div></button>
+      <button class="row" data-act="cmmsForm">${IC.link}<div class="main"><div class="nm">${L('Nối với app Bảo dưỡng', '连接保养APP')}</div><div class="sub mono">${cmmsUrl() ? esc(cmmsUrl().slice(0, 60)) : L('Chưa nối', '未连接')}</div><div class="sub">${DL().cmms && DL().cmms.lienKet ? L('⇄ Đồng bộ sản phẩm đang chạy: bật', '⇄ 当前产品同步：开') : L('Đồng bộ sản phẩm đang chạy: tắt', '当前产品同步：关')}</div></div></button>
       <div class="sec">${L('Tài khoản', '账户')}</div>
       <button class="row" data-act="pinChange">${IC.cai}<div class="main"><div class="nm">${TT('doiPin')}</div></div></button>
       ${IS_DEMO ? `<button class="row" data-act="simOff">${IC.link}<div class="main"><div class="nm">${TT('giaLap')}</div><div class="sub" id="simSt">${S.simOff ? 'BẬT · 开' : 'TẮT · 关'}</div></div></button>` : ''}
@@ -3292,7 +3308,30 @@ function cmmsForm() {
     <label class="f"><span class="l">${L('Địa chỉ app Bảo dưỡng', '保养APP地址')}</span><input class="i mono" id="cmmsIn" value="${esc(cmmsUrl())}" placeholder="https://…/B-o-d-ng/" autocomplete="off"></label>
     <div id="cmmsErr" style="color:var(--bad)"></div></div>
     <div class="btns"><button class="btn" data-act="cmmsLuu">${L(T.luu ? T.luu[0] : 'Lưu', T.luu ? T.luu[1] : '保存')}</button>
-    ${cmmsUrl() ? `<button class="btn bad" data-act="cmmsBo">${L('Bỏ nối', '取消连接')}</button>` : ''}</div>`);
+    ${cmmsUrl() ? `<button class="btn bad" data-act="cmmsBo">${L('Bỏ nối', '取消连接')}</button>` : ''}</div>
+    ${cmmsSyncHtml()}`);
+}
+// Đồng bộ sản phẩm đang chạy: lưu trên máy chủ (mọi máy dùng chung), máy chủ mở thẳng file Google Sheet của app Bảo dưỡng
+function cmmsSyncHtml() {
+  const cm = DL().cmms || {};
+  return `<div class="sec" style="margin-top:16px">${L('Đồng bộ sản phẩm đang chạy', '同步当前产品')}</div>
+  <div class="card">
+    <p class="muted" style="margin:0 0 10px">${L('Đổi sản phẩm đang chạy của một chuyền ở app này thì app Bảo dưỡng đổi theo, và ngược lại. Dán link file Google Sheet dữ liệu của app Bảo dưỡng (hai app phải cùng một tài khoản Google). Sản phẩm khớp theo tên, chuyền khớp theo mã (03 = VKY03).',
+      '在本APP更换产线当前产品，保养APP同步更换，反之亦然。请粘贴保养APP的数据表格链接（两个APP须为同一Google账号）。产品按名称匹配，产线按编号匹配（03 = VKY03）。')}</p>
+    ${cm.lienKet ? `<div class="cth-sync" style="color:var(--ok,#1a7f4b);margin:0 0 10px">⇄ ${L('Đang bật', '已开启')}${cm.ok === false ? ` — <span style="color:var(--bad)">${esc(cm.loi || '')}</span>` : ''}</div>` : ''}
+    <label class="f"><span class="l">${L('Link Google Sheet của app Bảo dưỡng', '保养APP表格链接')}</span><input class="i mono" id="cmmsSheet" placeholder="https://docs.google.com/spreadsheets/d/…" autocomplete="off"></label>
+    <div id="cmmsSyncErr" style="color:var(--bad)"></div></div>
+  <div class="btns"><button class="btn" data-act="cmmsSyncLuu">${L('Bật đồng bộ', '开启同步')}</button>
+  ${cm.lienKet ? `<button class="btn bad" data-act="cmmsSyncBo">${L('Tắt đồng bộ', '关闭同步')}</button>` : ''}</div>`;
+}
+async function cmmsSync(p) {
+  if (DL().phienBan && soSanhBan(DL().phienBan, '1.13.0') < 0) { $('#cmmsSyncErr').textContent = 'Máy chủ cũ: dán Code.gs bản 1.13.0 trước · 服务器版本旧：请先更新 Code.gs 1.13.0'; return; }
+  try {
+    const d = await api('cmmsLink', p);
+    await refresh(true);
+    closeSheet(); render();
+    toast(p.bo ? L('Đã tắt đồng bộ', '已关闭同步') : L('Đã bật đồng bộ với file ', '已与文件同步：') + (d.tenFile || '') + ` (${d.soChuyen} ${L('chuyền', '产线')}, ${d.soSanPham} ${L('sản phẩm', '产品')})`);
+  } catch (e) { const el = $('#cmmsSyncErr'); if (el) el.textContent = errMsg(e); else toast(errMsg(e), true); }
 }
 Object.assign(ACT, {
   cmmsForm,
@@ -3301,7 +3340,9 @@ Object.assign(ACT, {
     if (!linkHopLe(v)) { $('#cmmsErr').textContent = 'Địa chỉ phải bắt đầu bằng https:// · 地址须以 https:// 开头'; return; }
     datCmms(v); closeSheet(); toast(L('Đã nối với app Bảo dưỡng', '已连接保养APP')); render();
   },
-  cmmsBo: () => { datCmms(''); closeSheet(); toast(L('Đã bỏ nối', '已取消连接')); render(); }
+  cmmsBo: () => { datCmms(''); closeSheet(); toast(L('Đã bỏ nối', '已取消连接')); render(); },
+  cmmsSyncLuu: () => { const v = $('#cmmsSheet').value.trim(); if (!v) { $('#cmmsSyncErr').textContent = L('Dán link file Google Sheet trước', '请先粘贴表格链接'); return; } cmmsSync({ link: v }); },
+  cmmsSyncBo: () => cmmsSync({ bo: 1 })
 });
 
 // ============ Khởi động ============

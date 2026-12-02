@@ -15,7 +15,7 @@
  * App chỉ có MỘT người dùng (chủ app), nên không chia vai trò. Mọi thao tác trừ ping/đăng nhập vẫn phải có
  * token hợp lệ: link /exec là công khai, không kiểm token thì ai biết link cũng đọc được tài liệu.
  */
-var PHIEN_BAN = '1.12.0';
+var PHIEN_BAN = '1.13.0';
 var TZ = 'Asia/Ho_Chi_Minh';
 var HAN_PHIEN_NGAY = 30;            // đăng nhập giữ 30 ngày
 var TEP_TOI_DA = 25 * 1024 * 1024;  // 25 MB/tệp: Apps Script nhận tối đa ~50 MB mỗi lần gửi, base64 làm to thêm 1/3
@@ -98,7 +98,8 @@ var COT_SO = {
 };
 var COT_DD = { CauHinhMay: { DuongKinh: '0.###', KhoangJA: '0.####', KhoangPB: '0.####', BuPB: '0.###', GioiHan: '0.##', DaiSP: '0.##' } };
 var HANH_DONG_GHI = ['changePin', 'noteSave', 'noteDelete', 'groupSave', 'docUpload', 'docLink', 'docSave', 'docCurrent', 'docDelete',
-  'wireSave', 'wireImport', 'wireDelete', 'cfgSave', 'cfgDelete', 'lineSave', 'productSave', 'lineProduct', 'runSet', 'paramSave', 'paramDelete', 'plcUpload', 'plcDelete', 'plcLineSave', 'plcNoteSave', 'plcNoteDelete', 'calcSave', 'calcDelete', 'circuitSave', 'circuitDelete'];
+  'wireSave', 'wireImport', 'wireDelete', 'cfgSave', 'cfgDelete', 'lineSave', 'productSave', 'lineProduct', 'runSet', 'paramSave', 'paramDelete', 'plcUpload', 'plcDelete', 'plcLineSave', 'plcNoteSave', 'plcNoteDelete', 'calcSave', 'calcDelete', 'circuitSave', 'circuitDelete',
+  'servoSave', 'servoDelete', 'plcSpImport', 'plcSpSave', 'plcRun', 'cmmsLink'];
 var KIEU_TL = ['FILE', 'LINK'];
 var NHOM_MAU = [['Sổ tay thiết bị', '设备手册'], ['Bản vẽ điện', '电气图纸'], ['Quy trình', '操作规程'], ['Khác', '其他']];
 // Thông số máy in hiện tại (đầu in Galaxy 80 HM, bộ điều khiển Merlin D CE). Khoảng cách JA/PB lấy theo bảng tính của nhà cung cấp.
@@ -155,7 +156,7 @@ function dieuHuong(a, p, req) {
   if (a === 'login') return dangNhap(p, req.device);
   var u = xacThuc(req.token), op = s(req.opId);
   switch (a) {
-    case 'data': var dl = layDuLieu(); dl.toi = { ten: u.ten }; return dl;
+    case 'data': var dl = layDuLieu(u); dl.toi = { ten: u.ten }; return dl;
     case 'changePin': return doiPin(u, p);
     case 'noteSave': return luuGhiChu(p, op);
     case 'noteDelete': return xoaGhiChu(p);
@@ -192,7 +193,8 @@ function dieuHuong(a, p, req) {
     case 'servoDelete': return xoaTiSoServo(p);
     case 'plcSpImport': return nhapSanPhamPLC(p);
     case 'plcSpSave': return luuSanPhamPLC(p, op);
-    case 'plcRun': return chaySanPhamPLC(p, op);
+    case 'plcRun': return chaySanPhamPLC(p, op, u);
+    case 'cmmsLink': return noiCmms(p, u);
     case 'translate': return dichMotDong(p);
   }
   throw loi('KHONG_HIEU', 'Máy chủ chưa hiểu yêu cầu này · 服务器无法识别: ' + a);
@@ -407,7 +409,8 @@ function apDich(x, cu, p, truong, truongDich, dichTay) {
 }
 
 // ===================== Dữ liệu tổng =====================
-function layDuLieu() {
+function layDuLieu(u) {
+  var cmms = keoCmms(u);
   ['GhiChu', 'NhomTL', 'TaiLieu', 'DayDien', 'CauHinhMay', 'NhatKy', 'Chuyen', 'SanPham', 'ChuyenSP', 'ChaySP', 'ThongSo', 'BangMay', 'ChuyenPLC', 'GhiChuPLC', 'TinhDauIn', 'MachDien', 'DongTo', 'TiSoServo', 'SanPhamPLC', 'ChaySPPLC'].forEach(trang);
   var chuyenPLC = docBang('ChuyenPLC');
   if (!chuyenPLC.length) chuyenPLC = taoChuyenPLC();
@@ -438,7 +441,8 @@ function layDuLieu() {
     ghiChuPLC: docBang('GhiChuPLC').filter(function (x) { return !x.xoa; }).map(sachGCP),
     chuyenPLC: chuyenPLC.filter(function (x) { return x.hoatDong; }).map(sachCPLC).sort(function (a, b) { return a.thuTu - b.thuTu; }),
     machDien: dsMach(),
-    dongTo: dsDongTo()
+    dongTo: dsDongTo(),
+    cmms: cmms
   };
 }
 
@@ -1170,7 +1174,7 @@ function luuSanPhamPLC(p, op) {
   return { sanPhamPLC: sau };
 }
 // Đổi sản phẩm đang chạy của một chuyền PLC (giữ lịch sử)
-function chaySanPhamPLC(p, op) {
+function chaySanPhamPLC(p, op, u) {
   var ds = docBang('ChaySPPLC');
   if (op) { var t = ds.filter(function (x) { return x.opId === op; })[0]; if (t) return { dup: true, chaySPPLC: congKhai(t) }; }
   var cv = timChuyenPLC(p.chuyen), sp = docBang('SanPhamPLC').filter(function (x) { return x.id === s(p.sanPham) && x.hoatDong; })[0];
@@ -1178,7 +1182,148 @@ function chaySanPhamPLC(p, op) {
   var x = { id: op ? maTuOp('CQ', op) : idMoi('CQ', dsIdCo(ds)), chuyen: cv.id, sanPham: sp.id, ten: sp.ten, ghiChu: catNhieuDong(p.ghiChu, 300), lucTao: thoiGianStr(), opId: op || '', xoa: 0 };
   themNhieu('ChaySPPLC', [thanhDong('ChaySPPLC', x)]);
   ghiNhatKy('chay', 'ChaySPPLC', x.id, null, x);
-  return { chaySPPLC: congKhai(x) };
+  return { chaySPPLC: congKhai(x), cmms: dayCmms(cv, sp.ten, u) };
+}
+
+// ===================== Đồng bộ sản phẩm đang chạy với app Bảo dưỡng (v1.13) =====================
+// App Bảo dưỡng (CMMS) lưu sản phẩm đang chạy ở trang Chuyen (cột SpDang = ID sản phẩm, SpTu = "lúc · người"),
+// danh mục ở trang SanPham (Ma = tên sản phẩm, Chuyen = "VKY01, VKY02"). Hai app dùng chung một tài khoản Google
+// nên máy chủ này mở thẳng file Google Sheet của app Bảo dưỡng:
+//  - Đổi sản phẩm ở đây → ghi luôn sang bên kia (kèm nhật ký DOI_SP_CHUYEN).
+//  - Đổi bên kia → lần tải dữ liệu tiếp theo ở đây thấy bên kia mới hơn thì ghi theo.
+// Khớp sản phẩm theo tên (bỏ dấu cách, ký tự lạ, không phân biệt hoa thường), ưu tiên sản phẩm của đúng chuyền.
+var CMMS_NGUON = 'Ghi chú & TL';
+function cmmsId() { return s(PropertiesService.getScriptProperties().getProperty('CMMS_SHEET')); }
+function idTuLink(t) {
+  t = s(t);
+  var m = /\/d\/([a-zA-Z0-9_-]{20,})/.exec(t);
+  if (m) return m[1];
+  return /^[a-zA-Z0-9_-]{20,}$/.test(t) ? t : '';
+}
+function chuanTenSP(t) { return s(t).toUpperCase().replace(/[^0-9A-Z]/g, '').replace(/NONWING/g, 'NOWING'); }
+function maChuyenCmms(ma) { var m = s(ma).toUpperCase().replace(/\s+/g, ''); return /^\d{1,3}$/.test(m) ? 'VKY' + pad2(m) : m; }
+function dsChuyenSP(v) { return s(v).toUpperCase().split(/[\s,，;、\/]+/).filter(function (x) { return x; }); }
+// Đọc một trang của file bên kia theo dòng tiêu đề (không phụ thuộc thứ tự cột)
+function bangCmms(ss, ten, can) {
+  var sh = ss.getSheetByName(ten);
+  if (!sh) throw loi('CMMS', 'File app Bảo dưỡng thiếu trang ' + ten + ' · 保养APP文件缺少表 ' + ten);
+  var v = sh.getDataRange().getValues(), h = {};
+  (v[0] || []).forEach(function (x, i) { if (s(x)) h[s(x)] = i; });
+  can.forEach(function (c) { if (h[c] === undefined) throw loi('CMMS', 'Trang ' + ten + ' bên app Bảo dưỡng thiếu cột ' + c + ' · 缺少列 ' + c); });
+  return { sh: sh, h: h, rows: v.slice(1) };
+}
+function moCmms(id) {
+  try { return SpreadsheetApp.openById(id); }
+  catch (e) { throw loi('CMMS', 'Không mở được file Google Sheet của app Bảo dưỡng (sai link hoặc chưa cấp quyền) · 无法打开保养APP的表格'); }
+}
+function docCmms(id) {
+  var ss = moCmms(id);
+  var ch = bangCmms(ss, 'Chuyen', ['Ma', 'SpDang', 'SpTu']), sp = bangCmms(ss, 'SanPham', ['ID', 'Ma', 'Chuyen']);
+  var dsSp = sp.rows.filter(function (r) { return s(r[sp.h.ID]) && !(sp.h.Xoa !== undefined && hd(r[sp.h.Xoa]) && s(r[sp.h.Xoa])); })
+    .map(function (r) { return { id: s(r[sp.h.ID]), ten: boNhay(r[sp.h.Ma]), chuyen: dsChuyenSP(r[sp.h.Chuyen]) }; });
+  var chuyen = {};
+  ch.rows.forEach(function (r, i) {
+    var ma = s(r[ch.h.Ma]).toUpperCase(); if (!ma) return;
+    var id = s(r[ch.h.SpDang]), tu = s(r[ch.h.SpTu]), x = dsSp.filter(function (y) { return y.id === id; })[0];
+    chuyen[ma] = { r: i + 2, spDang: id, ten: x ? x.ten : '', luc: /^\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}/.test(tu) ? tu.slice(0, 19) : '', tu: tu };
+  });
+  return { ss: ss, ch: ch, sanPham: dsSp, chuyen: chuyen };
+}
+// Tìm sản phẩm cùng tên trong một danh sách {ten, chuyen[]}; có nhiều thì lấy cái thuộc đúng chuyền
+function khopTenSP(ten, maCv, ds) {
+  var k = chuanTenSP(ten); if (!k) return null;
+  var cung = ds.filter(function (x) { return chuanTenSP(x.ten) === k; });
+  return cung.filter(function (x) { return x.chuyen.indexOf(maCv) >= 0; })[0] || cung[0] || null;
+}
+function ghiSpCmms(c, maCv, sp, u) {
+  var dong = c.chuyen[maCv], h = c.ch.h, bay = thoiGianStr();
+  var tu = bay + ' · ' + catChu((u && u.ten) || '', 40) + ' (' + CMMS_NGUON + ')';
+  c.ch.sh.getRange(dong.r, h.SpDang + 1).setValue(sp.id);
+  c.ch.sh.getRange(dong.r, h.SpTu + 1).setValue(anToan(tu));
+  if (h.CapNhat !== undefined) c.ch.sh.getRange(dong.r, h.CapNhat + 1).setValue(bay);
+  var nk = c.ss.getSheetByName('NhatKy');
+  if (nk) {
+    try {
+      nk.appendRow(['NK' + Utilities.formatDate(bayGio(), TZ, 'yyMMddHHmmss') + Math.floor(100 + Math.random() * 900), bay, '',
+        anToan(catChu((u && u.ten) || '', 60) + ' (' + CMMS_NGUON + ')'), 'DOI_SP_CHUYEN', 'Chuyen', maCv, dong.spDang, sp.id,
+        'Đổi từ app Ghi chú & Tài liệu · 来自笔记资料APP']);
+    } catch (e) { /* nhật ký bên kia lỗi thì thôi, sản phẩm đã ghi */ }
+  }
+  dong.spDang = sp.id; dong.ten = sp.ten; dong.luc = bay; dong.tu = tu;
+}
+// Đổi ở đây → ghi sang app Bảo dưỡng. Không làm hỏng việc lưu ở đây: lỗi thì trả lời để app báo.
+function dayCmms(cv, ten, u) {
+  var id = cmmsId(); if (!id) return { lienKet: false };
+  try {
+    var c = docCmms(id), maCv = maChuyenCmms(cv.ma);
+    if (!c.chuyen[maCv]) return { lienKet: true, ok: false, loi: 'App Bảo dưỡng chưa có chuyền ' + maCv + ' · 保养APP没有产线 ' + maCv };
+    var sp = khopTenSP(ten, maCv, c.sanPham);
+    if (!sp) return { lienKet: true, ok: false, loi: 'App Bảo dưỡng chưa có sản phẩm "' + ten + '" · 保养APP没有该产品' };
+    if (c.chuyen[maCv].spDang !== sp.id) ghiSpCmms(c, maCv, sp, u);
+    CacheService.getScriptCache().remove('CMMS_KEO');
+    return { lienKet: true, ok: true };
+  } catch (e) { return { lienKet: true, ok: false, loi: String((e && e.message) || e) }; }
+}
+// Mỗi lần tải dữ liệu: so từng chuyền, bên nào đổi sau thì bên kia theo. Kết quả giữ 20 giây cho đỡ chậm.
+function keoCmms(u) {
+  var id = cmmsId(); if (!id) return { lienKet: false };
+  var cache = CacheService.getScriptCache(), cu = cache.get('CMMS_KEO');
+  if (cu) { try { return JSON.parse(cu); } catch (e) { /* đọc lại */ } }
+  var kq = { lienKet: true, ok: true, luc: thoiGianStr(), theo: [], day: [], lech: [] }, lock = null;
+  try {
+    lock = LockService.getScriptLock();
+    if (!lock.tryLock(8000)) { lock = null; return { lienKet: true, ok: true, luc: kq.luc, theo: [], day: [], lech: [], ban: true }; }
+    var c = docCmms(id), chay = docBang('ChaySPPLC').filter(function (x) { return !x.xoa; });
+    var spp = docBang('SanPhamPLC').filter(function (x) { return x.hoatDong; }).map(function (x) { return { id: x.id, ten: x.ten, chuyen: dsChuyenSP(x.chuyen) }; });
+    var them = [];
+    docBang('ChuyenPLC').filter(function (x) { return x.hoatDong; }).forEach(function (cv) {
+      var maCv = maChuyenCmms(cv.ma), ben = c.chuyen[maCv]; if (!ben) return;
+      var moi = chay.filter(function (x) { return x.chuyen === cv.id; }).sort(function (a, b) { return a.lucTao < b.lucTao ? -1 : a.lucTao > b.lucTao ? 1 : 0; }).pop();
+      if (!ben.spDang && !moi) return;
+      if (moi && ben.ten && chuanTenSP(moi.ten) === chuanTenSP(ben.ten)) return; // đã giống nhau
+      if (ben.ten && (!moi || (ben.luc && ben.luc > s(moi.lucTao)))) {
+        // Bên kia đổi sau → ghi theo ở đây
+        var sp = khopTenSP(ben.ten, maCv, spp);
+        if (!sp) { kq.lech.push({ chuyen: cv.id, ma: maCv, ten: ben.ten, huong: 'den' }); return; }
+        var luc = ben.luc || thoiGianStr(), nguoi = s(ben.tu.slice(19)).replace(/^·\s*/, '');
+        var x = { id: idMoi('CQ', dsIdCo(chay.concat(them))), chuyen: cv.id, sanPham: sp.id, ten: sp.ten,
+          ghiChu: catChu('Theo app Bảo dưỡng · 来自保养APP' + (nguoi ? ' · ' + nguoi : ''), 300), lucTao: luc, opId: '', xoa: 0 };
+        them.push(x); kq.theo.push({ chuyen: cv.id, ma: maCv, ten: sp.ten });
+      } else if (moi) {
+        // Ở đây đổi sau (hoặc bên kia chưa chọn) → đẩy sang
+        var sp2 = khopTenSP(moi.ten, maCv, c.sanPham);
+        if (!sp2) { kq.lech.push({ chuyen: cv.id, ma: maCv, ten: moi.ten, huong: 'di' }); return; }
+        ghiSpCmms(c, maCv, sp2, { ten: 'Đồng bộ' });
+        kq.day.push({ chuyen: cv.id, ma: maCv, ten: moi.ten });
+      }
+    });
+    if (them.length) {
+      themNhieu('ChaySPPLC', them.map(function (x) { return thanhDong('ChaySPPLC', x); }));
+      them.forEach(function (x) { ghiNhatKy('dongbo', 'ChaySPPLC', x.id, null, x); });
+    }
+  } catch (e) {
+    kq = { lienKet: true, ok: false, luc: kq.luc, loi: String((e && e.message) || e) };
+  } finally {
+    if (lock) { try { lock.releaseLock(); } catch (x) { /* bỏ qua */ } }
+  }
+  cache.put('CMMS_KEO', JSON.stringify(kq), 20);
+  return kq;
+}
+// Lưu / bỏ link file Google Sheet của app Bảo dưỡng (dùng chung cho mọi máy)
+function noiCmms(p, u) {
+  var ps = PropertiesService.getScriptProperties(), cache = CacheService.getScriptCache();
+  if (p.bo) { ps.deleteProperty('CMMS_SHEET'); cache.remove('CMMS_KEO'); ghiNhatKy('sua', 'CauHinh', 'CMMS_SHEET', null, { bo: 1 }); return { cmms: { lienKet: false } }; }
+  var id = idTuLink(p.link);
+  if (!id) throw loi('CMMS', 'Dán link file Google Sheet dữ liệu của app Bảo dưỡng (dạng https://docs.google.com/spreadsheets/d/…) · 请粘贴保养APP数据表格链接');
+  var c = docCmms(id);
+  ps.setProperty('CMMS_SHEET', id); cache.remove('CMMS_KEO');
+  ghiNhatKy('sua', 'CauHinh', 'CMMS_SHEET', null, { ten: c.ss.getName() });
+  return { tenFile: c.ss.getName(), soChuyen: Object.keys(c.chuyen).length, soSanPham: c.sanPham.length };
+}
+// Chạy tay một lần trong trình sửa Apps Script để Google hỏi cấp quyền mở file Google Sheet khác
+function capQuyenCmms() {
+  var id = cmmsId();
+  if (id) Logger.log(SpreadsheetApp.openById(id).getName()); else Logger.log(SpreadsheetApp.getActive().getName() + ' · chưa nối app Bảo dưỡng');
 }
 
 // ===================== Tỉ số truyền servo đã xác nhận (v1.10) =====================

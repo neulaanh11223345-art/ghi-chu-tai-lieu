@@ -766,6 +766,7 @@ try {
   // v1.12 Sản phẩm: thẻ đầu màn hiện sản phẩm đang chạy; đổi sản phẩm liệt kê việc phải làm (thông số, trục đổi số sp/vòng, thay bánh răng)
   assert.match(await text('#ctHeroBox'), /TEST SIZE A/);
   assert.match(await text('#ctHeroBox'), /TEST_SIZE_A/, 'khớp quy cách J4 theo tên sản phẩm');
+  assert.match(await text('#ctHeroBox .cth-sync'), /Đồng bộ với app Bảo dưỡng/, 'v1.13: bản xem thử nối sẵn file TEST của app Bảo dưỡng');
   await page.click('#ctMuc [data-m="sp"]');
   await wait();
   assert.equal(await page.locator('#spBox .row.spc').count(), 3);
@@ -780,6 +781,7 @@ try {
   await shot('14a-doi-san-pham');
   await page.fill('#spGhi', 'đổi thử');
   await page.click('#spChayBtn');
+  await page.waitForSelector('.toast:has-text("app Bảo dưỡng cũng đổi theo")', { timeout: 5000 });
   await wait(800);
   assert.equal(await page.locator('#ov').count(), 0);
   assert.match(await text('#ctHeroBox'), /TEST SIZE B/);
@@ -1005,6 +1007,25 @@ try {
   await page.click('#timLoai button[data-v=""]');
   await page.fill('#q', '');
   ok('Tìm bằng ghi chú ở mọi mục (thông số, PLC…), bấm vào mở đúng chỗ; lọc "Chỉ ghi chú"');
+
+  // 19b. v1.13 Đồng bộ sản phẩm đang chạy (máy chủ mở file Google Sheet của app Bảo dưỡng): tắt / bật lại bằng link
+  await page.click('#caiBtn'); await wait();
+  await page.click('[data-act="cmmsForm"]'); await wait();
+  assert.match(await text('#ov'), /Đang bật/);
+  await shot('11b-dong-bo-san-pham');
+  await page.click('#ov [data-act="cmmsSyncBo"]');
+  await page.waitForSelector('.toast:has-text("Đã tắt đồng bộ")', { timeout: 5000 }); await wait(300);
+  await page.click('[data-act="cmmsForm"]'); await wait();
+  assert.doesNotMatch(await text('#ov'), /Đang bật/);
+  await page.fill('#cmmsSheet', 'abc');
+  await page.click('#ov [data-act="cmmsSyncLuu"]'); await wait(400);
+  assert.match(await text('#cmmsSyncErr'), /Dán link file Google Sheet/);
+  await page.fill('#cmmsSheet', 'https://docs.google.com/spreadsheets/d/DEMOCMMS' + 'x'.repeat(30) + '/edit');
+  await page.click('#ov [data-act="cmmsSyncLuu"]');
+  await page.waitForSelector('.toast:has-text("Đã bật đồng bộ")', { timeout: 5000 });
+  assert.match(await text('.toast'), /TEST app Bảo dưỡng \(2 chuyền/);
+  await page.click('#ov [data-act="close"]').catch(() => {}); await wait(300);
+  ok('Đồng bộ sản phẩm đang chạy với app Bảo dưỡng: tắt, báo link sai, bật lại');
 
   // 16. Xuất Excel song ngữ
   await page.click('#caiBtn');
