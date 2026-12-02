@@ -801,6 +801,23 @@ try {
   await page.click('#ctMuc [data-m="tiso"]');
   await page.waitForFunction(() => document.querySelectorAll('#svBox .row.svr2').length === 6, null, { timeout: 15000 });
   assert.equal(await page.inputValue('#svSp'), '1', 'quy cách theo sản phẩm đang chạy');
+  // v1.17 Tốc độ trục theo tốc độ máy / tốc độ motor
+  const td = await page.evaluate(() => [svTocDo({ mode: '位置', r: 1 / 8, pcs: 4, dia: 0, S: 1000 }), svTocDo({ mode: '凸轮1', r: 0.5, pcs: 2, dia: 100, S: 1200 }),
+    svTocDo({ mode: '张力', r: 0.45, pcs: 1, dia: 125, S: 1700, L: 300, nIn: 2000 })]);
+  assert.equal(td[0].truc, 250); assert.equal(td[0].n, 2000); assert.equal(td[0].v, undefined, 'không có đường kính thì không ra mm/s');
+  assert.equal(td[1].n, 1200); assert.ok(Math.abs(td[1].v - 600 * Math.PI * 100 / 60) < 1e-6); assert.ok(Math.abs(td[1].mmSp - 50 * Math.PI) < 1e-6);
+  assert.equal(td[2].v, 8500, 'trục 张力: tốc độ máy × chiều dài liệu ÷ 60'); assert.ok(Math.abs(td[2].tuMotor.v - 2000 * 0.45 * Math.PI * 125 / 60) < 1e-6);
+  await page.fill('#svTdS', '1000'); await wait(600);
+  assert.match(await text('#svBox .svleg'), /1\.000 sp\/phút/);
+  assert.ok(await page.locator('#svBox .row.svr2 .tg.pri, #svBox .row.svr2 .tg.bad').count() > 0, 'danh sách trục hiện vòng/phút motor ở tốc độ máy');
+  await page.click('#svBox .row.svr2 >> nth=0'); await wait();
+  await page.click('#ov [data-act="dTab"][data-p="td"]'); await wait(300);
+  assert.equal(await page.inputValue('#tdS'), '1000', 'tốc độ máy nhớ theo chuyền');
+  await page.fill('#tdN', '1500'); await wait(300);
+  assert.match(await text('#svTd'), /Motor 1\.500 vòng\/phút[\s\S]*Trục ra/);
+  await shot('14g-toc-do-truc');
+  await page.click('#ov [data-act="close"]'); await wait(300);
+  await page.fill('#svTdS', ''); await wait(600);
   await page.click('#ctMuc [data-m="sp"]');
   await page.locator('#spBox .row.spc', { hasText: 'TEST SIZE A' }).click();
   await wait();
