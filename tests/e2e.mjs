@@ -24,6 +24,8 @@ page.on('dialog', (d) => d.accept());
 const shot = async (n) => { if (SHOTS) { await page.waitForTimeout(250); await page.screenshot({ path: join(SHOTS, n + '.png') }); } };
 const wait = (ms) => page.waitForTimeout(ms || 400);
 const text = (sel) => page.textContent(sel);
+// v1.12: chọn chuyền PLC qua thẻ đầu màn Chương trình (bảng chọn chuyền)
+const chonCv = async (cv) => { await page.click('#ctHeroBox [data-act="ctLinePick"]'); await page.click(`#ov [data-act="ctLineSet"][data-cv="${cv}"]`); await wait(); };
 let step = 0;
 const ok = (msg) => console.log(`✓ ${++step}. ${msg}`);
 // Thông số / Tính toán / Tra dây nằm trong tab "Máy in" (màn con chọn ở thanh trên).
@@ -83,10 +85,10 @@ try {
   assert.equal(await page.locator('#capNhatBtn[disabled]').count(), 0, 'xong thì nút bấm lại được');
   // Nhắc dán lại Code.gs chỉ khi máy chủ cũ hơn bản app cần (bản chỉ đổi giao diện thì không nhắc)
   assert.equal(await page.locator('#lechBan').count(), 0);
-  await page.evaluate(() => { S.data.phienBan = '1.9.1'; render(); });
-  assert.match(await text('#lechBan'), /Máy chủ đang chạy bản 1\.9\.1, app cần từ bản 1\.10\.0/);
-  await page.evaluate(() => { S.data.phienBan = '1.10.0'; render(); });
-  assert.equal(await page.locator('#lechBan').count(), 0, 'Code.gs 1.10.0 (có bảng TiSoServo) thì không nhắc');
+  await page.evaluate(() => { S.data.phienBan = '1.11.0'; render(); });
+  assert.match(await text('#lechBan'), /Máy chủ đang chạy bản 1\.11\.0, app cần từ bản 1\.12\.0/);
+  await page.evaluate(() => { S.data.phienBan = '1.12.0'; render(); });
+  assert.equal(await page.locator('#lechBan').count(), 0, 'Code.gs 1.12.0 (có bảng SanPhamPLC) thì không nhắc');
   ok('Trang chủ kiểu app bảo dưỡng: ô tổng quan, thanh dưới 5 nút, nút Cập nhật tải lại dữ liệu');
 
   // 2. Trang Tìm: gõ không dấu ra cả ghi chú, tài liệu, dây
@@ -650,11 +652,16 @@ try {
   await tab('ct');
   assert.match(await text('header.bar h1'), /Chương trình/);
   assert.equal(await page.locator('.tabs .tab.on[data-v="them"]').count(), 1);
-  assert.equal(await page.locator('.chips.plcl button').count(), 16);
-  assert.match(await page.locator('.chips.plcl').textContent(), /01.*02.*03.*04.*09.*10.*15.*21.*23.*06.*08.*12.*17.*18.*16.*13/);
+  await page.click('#ctHeroBox [data-act="ctLinePick"]');
+  assert.equal(await page.locator('#ov .ctlc').count(), 16);
+  assert.match((await text('#ov .ctlg')).replace(/\s+/g, ' '), /01.*02.*03.*04.*09.*10.*15.*21.*23.*06.*08.*12.*17.*18.*16.*13/);
+  await page.click('#ov [data-act="close"]');
+  // v1.12: mục mặc định là Sản phẩm; tra địa chỉ ở mục Kiểm tra I/O
+  assert.equal(await page.locator('#ctMuc .ctmo').count(), 4, 'ô mục: Sản phẩm, Kiểm tra I/O, Tỉ lệ truyền động, Tham số driver');
+  await page.click('#ctMuc [data-m="io"]');
   assert.equal(await page.locator('#psheet').count(), 0, 'không còn ô chọn sheet');
-  await page.click('.chips.plcl button[data-cv="PL06"]');
-  await page.waitForFunction(() => /6 sheet/.test((document.querySelector('#plcTT') || {}).textContent || ''), null, { timeout: 15000 });
+  await chonCv('PL06');
+  await page.waitForFunction(() => /7 sheet/.test((document.querySelector('#plcTT') || {}).textContent || ''), null, { timeout: 15000 });
   await page.fill('#pq', 'x1002');
   await wait(600);
   assert.equal(await page.locator('#plcKq .plch').count(), 1, 'chỉ tìm trong chuyền đang chọn');
@@ -670,18 +677,18 @@ try {
   assert.equal(await page.locator('#ov table.plct td.on').textContent(), 'X1002');
   await page.click('#ov [data-act="close"]');
   // Đổi sang chuyền 23: cùng chữ đang gõ, ra kết quả của chuyền 23; chuyền chưa có bảng thì mời tải bảng
-  await page.click('.chips.plcl button[data-cv="PL23"]');
+  await chonCv('PL23');
   await page.waitForFunction(() => document.querySelectorAll('#plcKq .plch').length === 1, null, { timeout: 15000 });
   assert.match(await text('#plcTT'), /Chuyền 23/);
-  await page.click('.chips.plcl button[data-cv="PL01"]');
+  await chonCv('PL01');
   await wait();
   assert.match(await text('#plcTT'), /chưa có bảng/);
   assert.equal(await page.isDisabled('#pq'), false, 'chuyền chưa có bảng vẫn gõ được để ghi chú địa chỉ');
   ok('Chương trình: 16 chuyền PLC riêng, chọn chuyền rồi tra địa chỉ ra chú thích, dịch, mở đúng ô');
 
   // 20b2. Tra đúng tên: M1 chỉ ra ô "M1" (không ra M10, M11, M100…); ghi chú theo địa chỉ có lịch sử
-  await page.click('.chips.plcl button[data-cv="PL06"]');
-  await page.waitForFunction(() => /6 sheet/.test((document.querySelector('#plcTT') || {}).textContent || ''), null, { timeout: 15000 });
+  await chonCv('PL06');
+  await page.waitForFunction(() => /7 sheet/.test((document.querySelector('#plcTT') || {}).textContent || ''), null, { timeout: 15000 });
   await page.fill('#pq', 'm1');
   await wait(600);
   const oKhop = await page.locator('#plcKq .plch .cell.on').allTextContents();
@@ -749,14 +756,55 @@ try {
   await wait(600);
   assert.equal(await page.inputValue('#pqZh'), '风机', 'nhớ chữ Trung đã sửa');
   await page.fill('#pq', '');
-  await page.click('.chips.plcl button[data-cv="PL01"]');
+  await chonCv('PL01');
   await wait();
   ok('Tra đúng tên (M1 không ra M10); tìm theo chữ mô tả (tự dịch sang tiếng Trung); ghi chú địa chỉ có lịch sử; địa chỉ mới vẫn ghi chú được');
 
   // 20b3. v1.9 Tỉ số servo: đọc sheet J4伺服配置 trong bảng chuyền 06, tính lại từng trục, so với số trong sheet; bấm trục để đổi bánh răng tính thử
-  await page.click('.chips.plcl button[data-cv="PL06"]');
-  await page.waitForFunction(() => /6 sheet/.test((document.querySelector('#plcTT') || {}).textContent || ''), null, { timeout: 15000 });
-  assert.equal(await page.locator('#ctMuc .ctmo').count(), 3, 'ô mục: Kiểm tra I/O, Tỉ lệ truyền động, Tham số driver');
+  await chonCv('PL06');
+  await page.waitForFunction(() => /7 sheet/.test((document.querySelector('#plcTT') || {}).textContent || ''), null, { timeout: 15000 });
+  // v1.12 Sản phẩm: thẻ đầu màn hiện sản phẩm đang chạy; đổi sản phẩm liệt kê việc phải làm (thông số, trục đổi số sp/vòng, thay bánh răng)
+  assert.match(await text('#ctHeroBox'), /TEST SIZE A/);
+  assert.match(await text('#ctHeroBox'), /TEST_SIZE_A/, 'khớp quy cách J4 theo tên sản phẩm');
+  await page.click('#ctMuc [data-m="sp"]');
+  await wait();
+  assert.equal(await page.locator('#spBox .row.spc').count(), 3);
+  assert.match(await text('#spBox'), /TEST-周封A 网格/);
+  await page.locator('#spBox .row.spc', { hasText: 'TEST SIZE B' }).click();
+  await wait();
+  assert.match(await text('#ov .spviec'), /6 việc/);
+  assert.match(await text('#ov .spviec'), /T-1/);
+  assert.match(await text('#ov .spviec'), /TEST-工位1/);
+  assert.match(await text('#ov .spviec'), /60\/40/);
+  assert.match(await text('#ov .spviec'), /50\/40/);
+  await shot('14a-doi-san-pham');
+  await page.fill('#spGhi', 'đổi thử');
+  await page.click('#spChayBtn');
+  await wait(800);
+  assert.equal(await page.locator('#ov').count(), 0);
+  assert.match(await text('#ctHeroBox'), /TEST SIZE B/);
+  assert.match(await text('#spBox .splog'), /đổi thử/);
+  await page.click('#ctMuc [data-m="tiso"]');
+  await page.waitForFunction(() => document.querySelectorAll('#svBox .row.svr2').length === 6, null, { timeout: 15000 });
+  assert.equal(await page.inputValue('#svSp'), '1', 'quy cách theo sản phẩm đang chạy');
+  await page.click('#ctMuc [data-m="sp"]');
+  await page.locator('#spBox .row.spc', { hasText: 'TEST SIZE A' }).click();
+  await wait();
+  await page.click('#spChayBtn');
+  await wait(800);
+  assert.match(await text('#ctHeroBox'), /TEST SIZE A/);
+  // Nhập danh mục từ Excel: cùng tên + chuyền thì cập nhật, chưa có thì thêm
+  await page.click('#ctMuc [data-m="sp"]');
+  await page.click('#spBox [data-act="spDanhMuc"]');
+  await wait();
+  await page.setInputFiles('#spFile', join(ROOT, 'tests/fixtures/TEST-san-pham.xlsx'));
+  await page.waitForSelector('#spNhapBtn', { timeout: 15000 });
+  assert.match(await text('#spXem'), /2 sản phẩm, 3 chuyền/);
+  await page.click('#spNhapBtn');
+  await page.waitForFunction(() => !document.querySelector('#ov'), null, { timeout: 15000 });
+  await wait(600);
+  assert.match(await text('#spBox'), /TEST-周封A 网格 \(mới\)/, 'cập nhật sản phẩm cũ');
+  assert.equal(await page.locator('#spBox .row.spc').count(), 3, 'sản phẩm nhập cho chuyền 23 / 01 không hiện ở chuyền 06');
   await page.click('#ctMuc [data-m="tiso"]');
   await page.waitForFunction(() => document.querySelectorAll('#svBox .row.svr2').length === 6, null, { timeout: 15000 });
   assert.equal(await page.locator('#pq').count(), 0, 'chế độ servo không có ô tra địa chỉ');
@@ -885,7 +933,7 @@ try {
   assert.equal(await page.inputValue('#pq'), 'L5000', 'bấm địa chỉ thì mở Kiểm tra I/O');
   assert.equal(await page.locator('#ctMuc .ctmo.on[data-m="io"]').count(), 1);
   await page.fill('#pq', '');
-  await page.click('.chips.plcl button[data-cv="PL01"]');
+  await chonCv('PL01');
   await wait();
   ok('Tỉ số servo: đọc sheet J4伺服配置, khớp sheet 6/6, lọc trục, đổi bánh răng tính thử, quy cách khác');
 
@@ -901,17 +949,20 @@ try {
   await page.click('#plcSave');
   await page.waitForFunction(() => !document.querySelector('#ov'), null, { timeout: 15000 });
   await wait(600);
-  assert.equal(await page.locator('.chips.plcl button.on').textContent(), '01');
+  assert.equal(await text('#ctHeroBox .cth-line b'), '01');
   await page.fill('#pq', 'TEST-201');
   await wait(600);
   assert.match(await text('#plcKq'), /K1-13/);
-  await page.click('[data-act="plcLines"]');
+  await page.click('#ctHeroBox [data-act="ctLinePick"]');
+  await page.click('#ov [data-act="plcLines"]');
   await wait();
   await page.fill('#plcLineMa', '30');
   await page.click('#plcLineAdd');
   await wait(600);
   await page.click('#ov [data-act="close"]');
-  assert.equal(await page.locator('.chips.plcl button').count(), 17);
+  await page.click('#ctHeroBox [data-act="ctLinePick"]');
+  assert.equal(await page.locator('#ov .ctlc').count(), 17);
+  await page.click('#ov [data-act="close"]');
   ok('Tải bảng chương trình cho chuyền 01; file hỏng bị chặn; thêm chuyền PLC mới');
 
   // 20d. Ô Tìm chung cũng ra kết quả bảng chương trình

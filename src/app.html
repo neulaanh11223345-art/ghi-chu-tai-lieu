@@ -263,7 +263,7 @@ a.cmms{color:var(--acc,#1e5eea)}
 .ctline{display:flex;align-items:center;gap:8px;margin:0 -2px 10px}.ctline .ctlb{font-size:12px;font-weight:700;color:var(--sub);text-transform:uppercase;letter-spacing:.04em;flex:none}.ctline .ctlb .zh{display:none}
 .ctline .chips.plcl{flex:1;flex-wrap:nowrap;overflow-x:auto;margin:0;padding:2px;scrollbar-width:none;-webkit-overflow-scrolling:touch}.ctline .chips.plcl::-webkit-scrollbar{display:none}.ctline .chips.plcl button{flex:none}
 .ctline .ctedit{flex:none;width:40px;height:40px;padding:0;justify-content:center}.ctline .ctedit svg{width:18px;height:18px}
-.cttabs{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:#E7EDF6;border-radius:16px;padding:4px;margin-bottom:8px}
+.cttabs{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;background:#E7EDF6;border-radius:16px;padding:4px;margin-bottom:8px}
 .cttabs .ctmo{min-height:0;border:0;background:transparent;border-radius:12px;padding:8px 4px;align-items:center;text-align:center;gap:2px;color:var(--sub)}
 .cttabs .ctmo .mic{width:28px;height:28px;background:transparent}.cttabs .ctmo .t{font-size:13px}.cttabs .ctmo .tz{font-size:11px;color:inherit;opacity:.8}
 .cttabs .ctmo.on{background:var(--card);color:var(--pri);box-shadow:0 1px 4px rgba(20,33,61,.12)}.cttabs .ctmo.on .mic{background:#EAF1FD;color:var(--pri2)}.cttabs .ctmo.thieu{opacity:.45}
@@ -284,6 +284,35 @@ a.cmms{color:var(--acc,#1e5eea)}
 .dtabs button .zh{font-size:11px;font-weight:600;display:block}.dtabs button.on{background:var(--card);color:var(--pri);box-shadow:0 1px 4px rgba(20,33,61,.12)}
 .dtabs .bd:empty{display:none}.dtabs .bd{position:absolute;top:2px;right:6px;min-width:18px;height:18px;border-radius:9px;background:var(--pri);color:#fff;font-size:11px;line-height:18px;padding:0 5px}.dtabs .bd.warn{background:var(--warn)}
 .dpane{display:none}.dpane.on{display:block}
+
+/* v1.12: thẻ đầu màn Chương trình (chuyền + sản phẩm đang chạy), mục Sản phẩm */
+.cthero{background:linear-gradient(135deg,#14284A 0%,#1E3A5F 55%,#2A5286 100%);color:#fff;border-radius:22px;padding:14px 16px 16px;margin-bottom:12px;box-shadow:0 8px 24px rgba(20,40,74,.25)}
+.cthero .zh{color:#BFD0EA}
+.cth-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.cth-line{display:flex;align-items:baseline;gap:8px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);color:#fff;border-radius:14px;padding:6px 12px}
+.cth-line .k{font-size:11px;text-transform:uppercase;letter-spacing:.06em;opacity:.8}.cth-line .k .zh{display:none}.cth-line b{font-size:22px;letter-spacing:.02em}.cth-line .dd{opacity:.7}
+.cth-file{display:flex;align-items:center;gap:6px;font-size:12px;color:#C9D6EA;text-align:right}.cth-file .zh{display:none}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#8A97AB;flex:none}.dot.ok{background:#3DD68C}
+.cth-k{margin-top:14px;font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:#9FB4D6}.cth-k .zh{display:inline;margin-left:6px;text-transform:none;letter-spacing:0}
+.cth-ten{font-size:24px;font-weight:800;line-height:1.2;margin-top:4px;overflow-wrap:anywhere}.cth-ten.mo{font-size:18px;color:#DCE6F5}.cth-ten .zh{display:block;font-size:13px;font-weight:600}
+.cth-meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:6px;font-size:13px;color:#C9D6EA}.cth-meta .zh{display:inline;margin-left:4px}
+.cth-meta .pill{background:rgba(255,255,255,.16);border-radius:999px;padding:2px 10px;color:#fff;font-weight:600}
+.cth-facts{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin-top:12px}.cthf{background:rgba(255,255,255,.08);border-radius:12px;padding:8px 10px;min-width:0}
+.cthf span{display:block;font-size:11px;color:#9FB4D6}.cthf span .zh{display:inline;margin-left:4px}.cthf b{display:block;font-size:13px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cthf b .zh{display:inline;font-weight:500}
+.cth-btns{margin-top:12px;display:flex;gap:8px}.cth-btn{background:#fff;color:var(--pri);border:0;font-weight:800}.cth-btn .zh{color:var(--sub)}
+.ctlg{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:12px}.ctlc{display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.ctlc b{font-size:20px}.ctlc .sp{font-size:12px;color:var(--ink);min-height:16px}.ctlc .sp .zh{display:none}.ctlc .st{font-size:11px;color:var(--sub);display:flex;align-items:center;gap:5px}.ctlc .st .zh{display:none}
+.ctlc.on{border-color:var(--pri);box-shadow:0 0 0 2px var(--pri) inset}
+.cttabs .ctmo .t{font-size:12px}
+.sph{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}.sph .zh{display:inline;margin-left:6px;font-weight:600}
+.spdl{display:grid;gap:0;border:1px solid var(--line);border-radius:12px;overflow:hidden}.spr{display:grid;grid-template-columns:92px 1fr;border-top:1px solid var(--line)}.spr:first-child{border-top:0}
+.spk{background:var(--bg);padding:8px 10px}.spk b{display:block;font-size:14px}.spk span{display:block;font-size:11px;color:var(--sub)}.spv{padding:8px 10px;font-size:14px;line-height:1.45;min-width:0;overflow-wrap:anywhere}
+.spv s{display:block;color:var(--sub);font-size:12px}.spr.doi .spv{background:var(--warnbg)}.spr.doi .spk{background:#FBE7C6}
+.spg{font-size:12px;font-weight:800;color:var(--pri2);margin:12px 4px 6px;text-transform:uppercase;letter-spacing:.04em}
+.row.spc{display:flex;align-items:center;gap:10px}.row.spc .main{min-width:0;flex:1}.row.spc .nm{font-weight:700}.row.spc.on{border-color:#9ED9B8;background:#F2FBF6}.chev{font-size:22px;color:var(--sub);flex:none}
+.splog>div{display:flex;flex-wrap:wrap;gap:4px 10px;padding:6px 0;border-top:1px solid var(--line);font-size:13px}.splog>div:first-child{border-top:0}.splog i{color:var(--sub);font-style:normal;flex-basis:100%}
+.spviec{border-color:#F3C37E}.spviec>b{display:block;font-size:15px}.sph2{display:flex;align-items:center;gap:8px;font-weight:800;font-size:13px;margin:14px 0 8px;color:var(--warn)}.sph2 .zh{display:inline;font-weight:600}.sph2>span:last-child{background:var(--warn);color:#fff;border-radius:9px;padding:0 7px;font-size:11px}
+.spax{margin:8px 0 4px;font-size:14px}.spxem{display:grid;gap:4px;margin:8px 0;font-size:13px}.spxem>div{display:flex;justify-content:space-between;gap:8px}.spxem span{color:var(--sub)}
 </style>
 </head>
 <body>
@@ -516,6 +545,8 @@ function gopKetQua(action, d) {
   if (d.tinhDauIn) { D.tinhDauIn = D.tinhDauIn || []; upsert(D.tinhDauIn, d.tinhDauIn); }
   if (action === 'calcDelete') D.tinhDauIn = (D.tinhDauIn || []).filter((x) => x.id !== d.id);
   if (d.tiSoServo) { D.tiSoServo = D.tiSoServo || []; upsert(D.tiSoServo, d.tiSoServo); }
+  if (d.sanPhamPLC) { if (Array.isArray(d.sanPhamPLC)) D.sanPhamPLC = d.sanPhamPLC; else { D.sanPhamPLC = D.sanPhamPLC || []; upsert(D.sanPhamPLC, d.sanPhamPLC); } }
+  if (d.chaySPPLC) { D.chaySPPLC = D.chaySPPLC || []; upsert(D.chaySPPLC, d.chaySPPLC); }
   if (action === 'servoDelete') D.tiSoServo = (D.tiSoServo || []).filter((x) => x.id !== d.id);
   if (d.ghiChuPLC) { D.ghiChuPLC = D.ghiChuPLC || []; upsert(D.ghiChuPLC, d.ghiChuPLC); }
   if (action === 'plcNoteDelete') D.ghiChuPLC = (D.ghiChuPLC || []).filter((x) => x.id !== d.id);
@@ -600,7 +631,9 @@ const APDUNG = {
     S.data.tiSoServo = S.data.tiSoServo || [];
     upsert(S.data.tiSoServo, Object.assign({}, p, { id: maTuOp('SV', op), banhRang: p.banhRang.join(','), soSP: String(p.soSP), duongKinh: String(p.duongKinh), diChuyen: String(p.diChuyen), ghiChuDich: '', lucTao: new Date(Date.now() + 7 * 3600000).toISOString().slice(0, 19).replace('T', ' '), dichTay: {}, _cho: op }));
   },
-  servoDelete(op, p) { S.data.tiSoServo = (S.data.tiSoServo || []).filter((x) => x.id !== p.id); }
+  servoDelete(op, p) { S.data.tiSoServo = (S.data.tiSoServo || []).filter((x) => x.id !== p.id); },
+  plcRun(op, p) { S.data.chaySPPLC = S.data.chaySPPLC || []; upsert(S.data.chaySPPLC, { id: maTuOp('CQ', op), chuyen: p.chuyen, sanPham: p.sanPham, ten: p.ten, ghiChu: p.ghiChu, lucTao: new Date(Date.now() + 7 * 3600000).toISOString().slice(0, 19).replace('T', ' '), _cho: op }); },
+  plcSpSave(op, p) { S.data.sanPhamPLC = S.data.sanPhamPLC || []; upsert(S.data.sanPhamPLC, Object.assign({ thuTu: 999 }, p, { id: p.id || maTuOp('SQ', op), chuyen: String(p.chuyen || '').toUpperCase().split(/[,，/;\s]+/).filter(Boolean).join(','), hoatDong: p.hoatDong === 0 ? 0 : 1, _cho: op })); }
 };
 function theTu(v) { const o = [], co = {}; (Array.isArray(v) ? v : String(v || '').split(/[,;#\n]/)).forEach((t) => { t = t.trim().replace(/^#/, ''); if (t && !co[t.toLowerCase()]) { co[t.toLowerCase()] = 1; o.push(t); } }); return o.slice(0, 12); }
 
@@ -1959,11 +1992,13 @@ function chuyenChon() {
   try { const v = localStorage.getItem('gctl_pcv'); if (v && plcOf(v)) return (S.pcv = v); } catch (e) { /* bỏ qua */ }
   const b = dsBang()[0]; return (S.pcv = b ? b.chuyen : (dsCPLC()[0] || {}).id || '');
 }
-function veCT() { if (S.view === 'ct' && $('#plcTT')) { $('#plcTT').innerHTML = ttPLC(); const m = $('#ctMuc'); if (m) m.innerHTML = ctMucHtml(); const t = $('#ctDesc'); if (t) t.innerHTML = ctMucMoTa(); ctMucDang().ve(); } }
+function veCT() { if (S.view === 'ct' && $('#plcTT')) { $('#plcTT').innerHTML = ttPLC(); const hb = $('#ctHeroBox'); if (hb) hb.innerHTML = ctHero(chuyenChon(), plcOf(chuyenChon())); const m = $('#ctMuc'); if (m) m.innerHTML = ctMucHtml(); const t = $('#ctDesc'); if (t) t.innerHTML = ctMucMoTa(); ctMucDang().ve(); } }
 // Màn Chương trình có hai chế độ: tra địa chỉ (như cũ) và tỉ số truyền servo (v1.9); app nhớ chế độ lần trước
 // Màn Chương trình chia thành các ô mục. Muốn thêm mục mới: thêm một phần tử vào CT_MUC
 // (id, tên Việt / Trung, mô tả, sheet cần có trong file chương trình, html() vẽ khung, sau() gắn sự kiện, ve() vẽ lại khi bảng đọc xong).
 const CT_MUC = [
+  { id: 'sp', vi: 'Sản phẩm', zh: '产品', mo: 'Thông số sản phẩm đang chạy, đổi sản phẩm và việc phải làm khi đổi', ic: 'tl',
+    html: () => '<div id="spBox"></div>', sau: () => {}, ve: () => veSP() },
   { id: 'io', vi: 'Kiểm tra I/O', zh: '查IO/地址', mo: 'Địa chỉ X/Y/M/D…, chú thích, ghi chú', ic: 'tim',
     html: (c) => `<div class="search">${IC.tim}<input id="pq" type="search" placeholder="${c ? 'Chuyền ' + esc(c.ma) + ': ' : ''}X1002, M570… ${L('hoặc chữ: cảm biến', '或文字：传感器').replace(/<[^>]+>/g, ' ')}" value="${esc(S.pq || '')}" autocomplete="off"></div>`,
     sau: () => { const i = $('#pq'); if (i) i.addEventListener('input', debounce(() => { S.pq = i.value; veKqPLC(); }, 200)); }, ve: () => veKqPLC() },
@@ -1973,7 +2008,7 @@ const CT_MUC = [
     html: () => '<div id="dvBox"></div>', sau: () => {}, ve: () => veDV() }
 ];
 function ctMucDang() {
-  if (S.ctm === undefined) { try { S.ctm = localStorage.getItem('gctl_ctm') || 'io'; } catch (e) { S.ctm = 'io'; } }
+  if (S.ctm === undefined) { try { S.ctm = localStorage.getItem('gctl_ctm') || 'sp'; } catch (e) { S.ctm = 'sp'; } }
   if (S.ctm === 'tra') S.ctm = 'io'; if (S.ctm === 'servo') S.ctm = 'tiso';   // tên cũ (v1.9)
   return CT_MUC.find((m) => m.id === S.ctm) || CT_MUC[0];
 }
@@ -2083,9 +2118,7 @@ function veKqChu(box, cv, q) {
 VIEWS.ct = {
   html() {
     const cv = chuyenChon(), c = plcOf(cv);
-    return `<div class="ctline"><span class="ctlb">${L('Chuyền', '产线')}</span>
-        <div class="chips plcl">${dsCPLC().map((x) => `<button class="${x.id === cv ? 'on' : ''}${bangCua(x.id) ? '' : ' trong'}" data-act="plcCv" data-cv="${esc(x.id)}">${esc(x.ma)}</button>`).join('')}</div>
-        <button class="btn sm ghost ctedit" data-act="plcLines" aria-label="Sửa danh sách chuyền" title="Sửa danh sách chuyền · 编辑产线">${IC.cai}</button></div>
+    return `<div id="ctHeroBox">${ctHero(cv, c)}</div>
       <div class="cttabs" id="ctMuc">${ctMucHtml()}</div>
       <div id="ctDesc">${ctMucMoTa()}</div>
       ${ctMucDang().html(c)}
@@ -2095,7 +2128,6 @@ VIEWS.ct = {
   },
   after() {
     const m = ctMucDang(); m.sau(); m.ve();
-    const on = $('.ctline .plcl .on'); if (on) on.scrollIntoView({ block: 'nearest', inline: 'center' });
     plcNap();
   }
 };
@@ -2244,13 +2276,16 @@ function svCua(cv) {
   if (c && c.docId === p.docId) return c.d;
   let d = null; try { d = svDoc(p.sheets); } catch (e) { d = null; }
   try { if (d) d.mt = dvDocMT(p.sheets); } catch (e) { if (d) d.mt = null; }
+  if (d) d.cv = cv;
   SV.cache[cv] = { docId: p.docId, d };
   return d;
 }
 const svSo = (v) => typeof v === 'bigint' ? v.toLocaleString('vi-VN') : Number.isInteger(v) ? so(v, 0) : so(v, 3);
 const svCoHgt = (g) => g[0] === 1 && g[1] > 1;   // hộp giảm tốc nhập ở cặp 1 dạng 1 : N (bánh răng không có 1 răng)
 const svBR = (g) => { const o = []; for (let i = 0; i < 8; i += 2) if (!(g[i] === 1 && g[i + 1] === 1)) o.push(i === 0 && svCoHgt(g) ? 'HGT 1:' + g[1] : g[i] + '/' + g[i + 1]); return o.join(' × ') || '1/1'; };
-const svSpec = (d) => { const i = Number(S.svSp) || 0; return i < d.specs.length ? i : 0; };
+// Quy cách dùng để tính: theo sản phẩm đang chạy của chuyền (v1.12); người dùng chọn tay ở ô Quy cách thì dùng cột đó cho chuyền này
+const svSpecSP = (d) => { const ch = d && d.cv ? spChay(d.cv) : null, i = ch && ch.sp ? spQuyCach(ch.sp, d.specs) : -1; return i; };
+const svSpec = (d) => { if (S.svSpTay && S.svSpTay.cv === d.cv && S.svSpTay.i < d.specs.length) return S.svSpTay.i; const i = svSpecSP(d); return i >= 0 ? i : 0; };
 // v1.10: các lần xác nhận đã lưu của một trục (cũ → mới); lần cuối là số đang dùng
 const svDaLuu = (cv, code) => (DL().tiSoServo || []).filter((t) => t.chuyen === cv && t.truc === code).sort((a, b) => String(a.lucTao + a.id).localeCompare(String(b.lucTao + b.id)));
 // Số trước đây của trục: lần xác nhận mới nhất nếu có, không thì số trong sheet. Trả về đủ đầu vào + kết quả (theo tên cột sheet) để so
@@ -2294,7 +2329,7 @@ function svHtml(cv) {
     <div class="card svtool">
       <div class="search">${IC.tim}<input id="svq" type="search" placeholder="${L('Mã hoặc tên trục', '轴代码或名称').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim()}" value="${esc(S.svq || '')}" autocomplete="off"></div>
       <div class="chips scr"><button class="${mf ? '' : 'on'}" data-act="svMode" data-m="">${L('Tất cả', '全部')}</button>${modes.map((m) => `<button class="${mf === m ? 'on' : ''}" data-act="svMode" data-m="${esc(m)}">${esc(m)} <small>${d.truc.filter((a) => a.mode === m).length}</small></button>`).join('')}</div>
-      ${d.specs.length > 1 ? `<label class="svspl"><span>${L('Quy cách', '规格')}</span><select class="i" id="svSp">${d.specs.map((s, i) => `<option value="${i}" ${i === sp ? 'selected' : ''}>${esc(s.ten)}${i === 0 ? ' · ' + L('cột sheet dùng để tính', '表中计算用').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim() : ''}</option>`).join('')}</select></label>
+      ${d.specs.length > 1 ? `<label class="svspl"><span>${L('Quy cách', '规格')}</span><select class="i" id="svSp">${d.specs.map((s, i) => `<option value="${i}" ${i === sp ? 'selected' : ''}>${esc(s.ten)}${i === svSpecSP(d) ? ' · ' + L('sản phẩm đang chạy', '当前产品').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim() : ''}${i === 0 ? ' · ' + L('cột sheet dùng để tính', '表中计算用').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim() : ''}</option>`).join('')}</select></label>
       ${sp ? `<div class="svnote">${L('Số trong sheet tính theo quy cách đầu (' + esc(d.specs[0].ten) + '); đang tính theo ' + esc(d.specs[sp].ten) + '.', '表中按第一个规格（' + esc(d.specs[0].ten) + '）计算，当前按' + esc(d.specs[sp].ten) + '计算。')}</div>` : ''}` : ''}
     </div>
     <div id="svList">${svList(cv, d, kq, sp)}</div>
@@ -2326,7 +2361,7 @@ function veSV() {
   box.innerHTML = svHtml(cv);
   const j = $('#svq');
   if (j) { j.addEventListener('input', debounce(() => { S.svq = j.value; const l = $('#svList'); if (l) l.innerHTML = svList(chuyenChon()); }, 150)); if (p !== null) { j.focus(); j.setSelectionRange(p, p); } }
-  const k = $('#svSp'); if (k) k.addEventListener('change', () => { S.svSp = Number(k.value); veSV(); });
+  const k = $('#svSp'); if (k) k.addEventListener('change', () => { S.svSpTay = { cv: chuyenChon(), i: Number(k.value) }; veSV(); });
 }
 // Bấm một trục: kết quả tỉ số ở đầu (có phép tính bằng số và hình bộ truyền), rồi tới các cặp bánh răng để sửa;
 // cặp không dùng (1/1) tô vàng và ẩn đi, có nút ẩn / hiện. Phía dưới là các số nhập MT Developer2 so với sheet.
@@ -2577,7 +2612,7 @@ function dvThamSo(mt, a) {
 function dvTheoTiLe(cv, d, a) {
   const x = svDaLuu(cv, a.code).pop();
   if (x) { const k = x.ketQua || {}; return { nguon: 'đã lưu ' + svNgayNgan(x), z: k.z1 + '/' + k.z2, ts: { '单位': String(k.donVi || '').split(':')[0].trim(), '一转脉冲数': k.xung, '一转移动量': k.diVong, '凸轮一周期长度': k.camChuKy, '凸轮行程量': k.camHanhTrinh, PA03: k.pa03, PA27: k.pa27 } }; }
-  const o = svTinh(a, 0);
+  const o = svTinh(a, svSpec(d));
   return { nguon: 'sheet', z: String(o.Z1) + '/' + String(o.Z2), ts: { '单位': String(o.unitCode), '一转脉冲数': String(o.pulsesPerRev), '一转移动量': String(o.travelPerRev), '凸轮一周期长度': String(o.camCycle), '凸轮行程量': String(o.camStroke), PA03: String(o.PA03), PA27: String(o.PA27) } };
 }
 const dvLech = (ts, tl) => ts.filter((t) => tl.ts[t.ten] !== undefined && tl.ts[t.ten] !== null && String(Number(t.v)) !== String(Number(tl.ts[t.ten])));
@@ -2640,6 +2675,233 @@ function dvMo(i) {
       <div class="card"><table class="t"><tbody>${dc.map((x) => `<tr><th>${esc(x.ten)}</th><td>${laDC(x.v) ? `<button class="btn sm ghost mono" data-act="goPLC" data-cv="${esc(cv)}" data-dc="${esc(x.v)}">${esc(x.v)}</button>` : esc(x.v)}</td></tr>`).join('')}</tbody></table>
       <div class="muted" style="margin-top:6px">${L('Bấm địa chỉ để mở mục Kiểm tra I/O.', '点击地址打开IO查询。')}</div></div>` : `<div class="card empty">${L('Không có địa chỉ PLC', '无PLC地址')}</div>`}</div>`);
 }
+// ============ Chương trình → Sản phẩm của chuyền (v1.12) ============
+// Danh mục sản phẩm của các chuyền PLC nằm trong Google Sheet (bảng SanPhamPLC), nhập từ file Excel trong app — không có trong repo.
+// Sản phẩm đang chạy của mỗi chuyền (ChaySPPLC) quyết định cột quy cách dùng cho Tỉ lệ truyền động / Tham số driver / Thay bánh răng.
+const SPP_MUC = [['胶', 'Keo'], ['导流', 'Lớp dẫn lưu'], ['压花', 'Dập hoa văn'], ['周封', 'Ép biên'], ['成型', 'Thành hình'], ['棉芯', 'Lõi bông'], ['O切', 'Cắt chữ O'], ['其他', 'Khác'], ['备注', 'Ghi chú']];
+const spMa = (v) => String(v || '').toUpperCase().replace(/[^0-9A-Z]/g, '').replace(/^VKY/, '');
+const spDs = () => (DL().sanPhamPLC || []).filter((x) => x.hoatDong !== 0);
+function spCua(cv) {
+  const c = plcOf(cv); if (!c) return [];
+  const m = spMa(c.ma);
+  return spDs().filter((x) => String(x.chuyen || '').split(',').some((t) => spMa(t) === m)).sort((a, b) => (Number(a.thuTu) || 0) - (Number(b.thuTu) || 0));
+}
+const spChayDs = (cv) => (DL().chaySPPLC || []).filter((x) => x.chuyen === cv).sort((a, b) => String(a.lucTao + a.id).localeCompare(String(b.lucTao + b.id)));
+function spChay(cv) {
+  const x = spChayDs(cv).pop(); if (!x) return null;
+  return { lan: x, sp: spDs().find((s) => s.id === x.sanPham) || null };
+}
+// Cột quy cách trong J4伺服配置 / 齿轮更换 của sản phẩm: lấy cột ghi ở danh mục (cột Quy cách J4), không có thì khớp theo tên
+// (bỏ dấu cách / gạch, "Non-Wing" = "NO_WING"; tên sản phẩm kết thúc bằng tên quy cách cũng tính là khớp)
+const spChuan = (t) => String(t || '').toUpperCase().replace(/[^0-9A-Z]/g, '').replace(/NONWING/g, 'NOWING');
+function spQuyCach(sp, specs) {
+  if (!sp || !specs || !specs.length) return -1;
+  if (sp.quyCach) { const i = specs.findIndex((s) => s.ten === sp.quyCach || spChuan(s.ten) === spChuan(sp.quyCach)); if (i >= 0) return i; }
+  const k = spChuan(sp.ten), i = specs.findIndex((s) => spChuan(s.ten) === k);
+  return i >= 0 ? i : specs.findIndex((s) => { const t = spChuan(s.ten); return t.length >= 4 && k.endsWith(t); });
+}
+const spNgan = (v, n) => { const t = String(v || '').replace(/\s+/g, ' ').trim(); return t.length > (n || 40) ? t.slice(0, n || 40) + '…' : t; };
+const spNgay = (x) => { const t = String(x.lucTao || ''); return t.slice(8, 10) + '/' + t.slice(5, 7) + ' ' + t.slice(11, 16); };
+
+// ---- Thẻ đầu màn: chuyền + sản phẩm đang chạy ----
+function ctHero(cv, c) {
+  const p = PLC.nap[cv], b = bangCua(cv), ch = spChay(cv), sps = spCua(cv), d = p ? svCua(cv) : null;
+  const sp = ch && ch.sp, qi = sp && d ? spQuyCach(sp, d.specs) : -1;
+  const facts = sp ? ['周封', '成型', '导流', 'O切'].filter((k) => sp.thuocTinh && sp.thuocTinh[k]).slice(0, 3).map((k) => `<div class="cthf"><span>${k}</span><b>${esc(spNgan(sp.thuocTinh[k], 28))}</b></div>`) : [];
+  if (sp && d) facts.push(`<div class="cthf"><span>${L('Quy cách J4', 'J4规格')}</span><b>${qi >= 0 ? esc(d.specs[qi].ten) : L('chưa khớp', '未匹配')}</b></div>`);
+  return `<div class="cthero">
+    <div class="cth-top"><button class="cth-line" data-act="ctLinePick"><span class="k">${L('Chuyền', '产线')}</span><b>${esc(c ? c.ma : '—')}</b><span class="dd">▾</span></button>
+      <div class="cth-file">${b ? `<span class="dot ${p ? 'ok' : ''}"></span>${p ? L('Bảng chương trình · ' + (p.sheets || []).length + ' sheet', '程序表 · ' + (p.sheets || []).length + '个表') : L('Đang đọc bảng…', '读取中…')}` : `<span class="dot"></span>${L('Chưa có bảng chương trình', '无程序表')}`}</div></div>
+    <div class="cth-k">${L('Sản phẩm đang chạy', '当前产品')}</div>
+    ${sp ? `<div class="cth-ten">${esc(sp.ten)}</div>
+      <div class="cth-meta">${sp.nhom ? `<span class="pill">${esc(sp.nhom)}</span>` : ''}<span>${L('từ ' + spNgay(ch.lan), '自 ' + spNgay(ch.lan))}</span></div>
+      ${facts.length ? `<div class="cth-facts">${facts.join('')}</div>` : ''}`
+    : `<div class="cth-ten mo">${sps.length ? L('Chưa chọn sản phẩm', '未选择产品') : L('Chưa có danh mục sản phẩm', '无产品目录')}</div>
+      <div class="cth-meta"><span>${sps.length ? L(sps.length + ' sản phẩm của chuyền này', '本线' + sps.length + '个产品') : L('Nhập danh mục từ file Excel để chọn sản phẩm', '请从Excel导入产品目录')}</span></div>`}
+    <div class="cth-btns">${sps.length ? `<button class="btn cth-btn" data-act="spChon">${sp ? L('Đổi sản phẩm', '换产品') : L('Chọn sản phẩm', '选择产品')}</button>` : `<button class="btn cth-btn" data-act="spDanhMuc">${L('Nhập danh mục', '导入目录')}</button>`}</div>
+  </div>`;
+}
+function ctLinePick() {
+  const cv = chuyenChon();
+  sheet(L('Chọn chuyền', '选择产线'), `<div class="ctlg">${dsCPLC().map((x) => { const ch = spChay(x.id), n = spCua(x.id).length;
+      return `<button class="ctlc${x.id === cv ? ' on' : ''}" data-act="ctLineSet" data-cv="${esc(x.id)}"><b>${esc(x.ma)}</b>
+        <span class="sp">${ch && ch.sp ? esc(spNgan(ch.sp.ten, 26)) : n ? L(n + ' sản phẩm', n + '个产品') : '—'}</span>
+        <span class="st"><i class="dot ${bangCua(x.id) ? 'ok' : ''}"></i>${bangCua(x.id) ? L('Có bảng', '有程序表') : L('Chưa có bảng', '无程序表')}</span></button>`; }).join('')}</div>
+    <div class="btns"><button class="btn ghost" data-act="plcLines">${L('Sửa danh sách chuyền', '编辑产线')}</button><button class="btn ghost" data-act="spDanhMuc">${L('Danh mục sản phẩm', '产品目录')}</button></div>`);
+}
+
+// ---- Mục Sản phẩm ----
+function spBangTT(sp, so) {
+  const tt = sp.thuocTinh || {}, ds = SPP_MUC.filter(([k]) => tt[k] || (so && so.thuocTinh && so.thuocTinh[k]));
+  if (!ds.length) return `<div class="muted">${L('Sản phẩm chưa có thông số', '无参数')}</div>`;
+  return `<div class="spdl">${ds.map(([k, vi]) => { const v = tt[k] || '', c = so ? ((so.thuocTinh || {})[k] || '') : null, khac = so && c !== v;
+    return `<div class="spr${khac ? ' doi' : ''}"><div class="spk"><b>${k}</b><span>${vi}</span></div><div class="spv">${khac ? `<s>${esc(c || '—')}</s>` : ''}<span class="pre">${esc(v || '—')}</span></div></div>`; }).join('')}</div>`;
+}
+function spHtml(cv) {
+  const c = plcOf(cv), sps = spCua(cv), ch = spChay(cv), sp = ch && ch.sp;
+  if (!sps.length) return `<div class="card empty">${L('Chuyền ' + esc(c ? c.ma : '') + ' chưa có sản phẩm trong danh mục.', '本线无产品。')}<div class="btns" style="justify-content:center;margin-top:10px"><button class="btn" data-act="spDanhMuc">${L('Nhập danh mục sản phẩm (Excel)', '导入产品目录（Excel）')}</button></div></div>`;
+  const nhom = []; sps.forEach((x) => { let g = nhom.find((n) => n.ten === (x.nhom || '')); if (!g) { g = { ten: x.nhom || '', ds: [] }; nhom.push(g); } g.ds.push(x); });
+  const ls = spChayDs(cv).reverse().slice(0, 8);
+  return `${sp ? `<div class="card"><div class="sph"><b>${L('Thông số sản phẩm đang chạy', '当前产品参数')}</b></div>${spBangTT(sp)}</div>` : ''}
+    <div class="sec">${L('Sản phẩm của chuyền', '本线产品')}<span>${sps.length}</span></div>
+    ${nhom.map((g) => `${g.ten ? `<div class="spg">${esc(g.ten)}</div>` : ''}${g.ds.map((x) => { const on = sp && sp.id === x.id, tt = x.thuocTinh || {};
+      return `<button class="row spc${on ? ' on' : ''}" data-act="spMo" data-id="${esc(x.id)}"><div class="main"><div class="nm">${esc(x.ten)}</div>
+        <div class="tags">${on ? ctTag(L('Đang chạy', '运行中'), 'ok') : ''}${tt['周封'] ? ctTag('周封 ' + esc(spNgan(tt['周封'], 22))) : ''}${tt['成型'] ? ctTag('成型 ' + esc(spNgan(tt['成型'], 22))) : ''}${tt['O切'] ? ctTag('O切 ' + esc(spNgan(tt['O切'], 18))) : ''}</div></div><span class="chev">›</span></button>`; }).join('')}`).join('')}
+    ${ls.length ? `<div class="sec">${L('Lịch sử đổi sản phẩm', '换产记录')}</div><div class="card splog">${ls.map((x) => `<div><span class="mono">${esc(spNgay(x))}</span><b>${esc(x.ten)}</b>${x.ghiChu ? `<i>${esc(x.ghiChu)}</i>` : ''}</div>`).join('')}</div>` : ''}
+    <div class="btns"><button class="btn ghost" data-act="spDanhMuc">${L('Danh mục sản phẩm · nhập Excel', '产品目录 · 导入Excel')}</button></div>`;
+}
+function veSP() { const b = $('#spBox'); if (b) b.innerHTML = spHtml(chuyenChon()); }
+
+// ---- Đổi sản phẩm: những gì phải làm (thông số khác, trục đổi số sp/vòng, bánh răng 齿轮更换) ----
+function spThayBR(sheets) {
+  const sh = (sheets || []).find((x) => /齿轮更换/.test(x.name)); if (!sh) return null;
+  const ds = []; let h = null, tram = '';
+  sh.rows.forEach((r) => {
+    if (String(r[0] || '').trim() === '工位名称' && String(r[1] || '').trim() === '产品规格') { h = r.map((v) => String(v || '').replace(/\s+/g, ' ').trim()); return; }
+    if (!h) return;
+    if (String(r[0] || '').trim()) tram = String(r[0]).trim();
+    const qc = String(r[1] || '').trim(); if (!qc) return;
+    const o = {};
+    for (let j = 2; j < h.length; j++) { if (!h[j]) continue; let v = String(r[j] === undefined ? '' : r[j]).trim(); if (/比/.test(h[j]) && !h[j + 1] && String(r[j + 1] || '').trim() !== '') v = v + '/' + String(r[j + 1]).trim(); if (v !== '') o[h[j]] = /^-?\d+\.\d{4,}$/.test(v) ? String(Math.round(Number(v) * 100) / 100) : v; }
+    ds.push({ tram, qc, o });
+  });
+  return { sheet: sh.name, ds };
+}
+function spViec(cv, tu, den) {
+  const p = PLC.nap[cv], d = p ? svCua(cv) : null, o = { tt: [], truc: [], br: [], qcTu: '', qcDen: '' };
+  SPP_MUC.forEach(([k, vi]) => { const a = ((tu && tu.thuocTinh) || {})[k] || '', b = (den.thuocTinh || {})[k] || ''; if (a !== b) o.tt.push({ k, vi, a, b }); });
+  if (!d) return o;
+  const i0 = tu ? spQuyCach(tu, d.specs) : -1, i1 = spQuyCach(den, d.specs);
+  o.qcTu = i0 >= 0 ? d.specs[i0].ten : ''; o.qcDen = i1 >= 0 ? d.specs[i1].ten : '';
+  if (i0 >= 0 && i1 >= 0 && i0 !== i1) {
+    d.truc.forEach((a) => {
+      if (a.pcs[i0] === a.pcs[i1]) return;
+      const x = svTinh(a, i0), y = svTinh(a, i1), doi = [];
+      [['片数', a.pcs[i0], a.pcs[i1]], ['1转脉冲数', x.pulsesPerRev, y.pulsesPerRev], ['1转移动量', x.travelPerRev, y.travelPerRev], ['MT速比', x.mtRatio.join('/'), y.mtRatio.join('/')], ['凸轮行程量', x.camStroke, y.camStroke]]
+        .forEach(([k, u, v]) => { const f = (x) => typeof x === 'bigint' || typeof x === 'number' ? svSo(x) : String(x); if (String(u) !== String(v)) doi.push({ k, u: f(u), v: f(v) }); });
+      if (doi.length) o.truc.push({ a, doi });
+    });
+    const br = spThayBR(p.sheets);
+    if (br) {
+      const tram = Array.from(new Set(br.ds.map((x) => x.tram)));
+      tram.forEach((t) => { const u = br.ds.find((x) => x.tram === t && x.qc === o.qcTu), v = br.ds.find((x) => x.tram === t && x.qc === o.qcDen); if (!u || !v) return;
+        const doi = Object.keys(Object.assign({}, u.o, v.o)).filter((k) => u.o[k] !== v.o[k]).map((k) => ({ k, u: u.o[k] || '—', v: v.o[k] || '—' }));
+        if (doi.length) o.br.push({ tram: t, doi }); });
+      o.brSheet = br.sheet;
+    }
+  }
+  return o;
+}
+function spMo(id) {
+  const cv = chuyenChon(), sp = spDs().find((x) => x.id === id); if (!sp) return;
+  const ch = spChay(cv), cu = ch && ch.sp, on = cu && cu.id === sp.id, v = on ? null : spViec(cv, cu, sp), d = PLC.nap[cv] ? svCua(cv) : null, qi = d ? spQuyCach(sp, d.specs) : -1;
+  const bang = (ds, cot) => `<table class="t svt"><thead><tr><th></th><th>${L('Hiện tại', '当前')}</th><th>${L('Sau khi đổi', '更换后')}</th></tr></thead><tbody>${ds.map((x) => `<tr><th>${esc(x.k)}</th><td class="n mono muted">${esc(x.u)}</td><td class="n mono doi"><b>${esc(x.v)}</b></td></tr>`).join('')}</tbody></table>`;
+  const nViec = v ? v.tt.length + v.truc.length + v.br.length : 0;
+  sheet(esc(sp.ten), `<div class="card spmo"><div class="tags" style="margin:0">${on ? ctTag(L('Đang chạy', '运行中'), 'ok') : ''}${sp.nhom ? ctTag(esc(sp.nhom), 'md') : ''}${ctTag(esc(sp.chuyen))}${d ? ctTag(L('Quy cách J4: ', 'J4规格：') + (qi >= 0 ? esc(d.specs[qi].ten) : L('chưa khớp', '未匹配')), qi >= 0 ? '' : 'warn') : ''}</div>
+      ${sp.ghiChu ? `<div class="pre muted" style="margin-top:8px">${esc(sp.ghiChu)}</div>` : ''}</div>
+    ${v ? `<div class="card spviec"><b>${cu ? L('Đổi từ ' + esc(cu.ten) + ' sang sản phẩm này: ' + nViec + ' việc', '从' + esc(cu.ten) + '换到本产品：' + nViec + '项') : L('Chuyền chưa có sản phẩm đang chạy', '本线尚未设置当前产品')}</b>
+      ${cu && !nViec ? `<div class="muted" style="margin-top:6px">${L('Không có thông số nào khác.', '无参数变化。')}</div>` : ''}
+      ${v.tt.length ? `<div class="sph2">${L('Thông số sản phẩm khác', '产品参数不同')}<span>${v.tt.length}</span></div>${spBangTT(sp, cu)}` : ''}
+      ${v.truc.length ? `<div class="sph2">${L('Trục servo đổi số sp/vòng', '伺服轴每转片数变化')}<span>${v.truc.length}</span></div><div class="muted" style="margin:-4px 0 6px">${esc(v.qcTu)} → ${esc(v.qcDen)} · ${L('sửa trong MT Developer2', '在MT Developer2中修改')}</div>
+        ${v.truc.map((t) => `<div class="spax"><b class="mono">${esc(t.a.code)}</b> ${esc(t.a.name)}</div>${bang(t.doi)}`).join('')}` : ''}
+      ${v.br.length ? `<div class="sph2">${L('Thay bánh răng · ' + esc(v.brSheet), '更换齿轮 · ' + esc(v.brSheet))}<span>${v.br.length}</span></div>
+        ${v.br.map((t) => `<div class="spax"><b>${esc(t.tram)}</b></div>${bang(t.doi)}`).join('')}` : ''}
+      ${cu && d && (!v.qcTu || !v.qcDen) ? `<div class="svnote">${L('Chưa khớp được quy cách J4 của ' + (!v.qcTu ? 'sản phẩm đang chạy' : 'sản phẩm này') + ' nên chưa so được trục và bánh răng. Sửa sản phẩm để chọn cột quy cách.', '未匹配J4规格，无法比较轴和齿轮。')}</div>` : ''}</div>` : ''}
+    <div class="card"><div class="sph"><b>${L('Thông số sản phẩm', '产品参数')}</b></div>${spBangTT(sp)}</div>
+    ${on ? '' : `<div class="card xanh"><label class="f"><span class="l">${L('Ghi chú khi đổi (không bắt buộc)', '换产备注（选填）')}</span><input class="i" id="spGhi" autocomplete="off"></label>
+      <div class="btns"><button class="btn wide" id="spChayBtn" data-act="spChay" data-id="${esc(sp.id)}">${L('Đặt làm sản phẩm đang chạy', '设为当前产品')}</button></div></div>`}
+    <div class="btns"><button class="btn ghost" data-act="spSua" data-id="${esc(sp.id)}">${L('Sửa sản phẩm', '编辑产品')}</button></div>`);
+}
+async function spChayDat(id) {
+  const cv = chuyenChon(), sp = spDs().find((x) => x.id === id); if (!sp) return;
+  if (DL().phienBan && soSanhBan(DL().phienBan, '1.12.0') < 0) { toast(L('Máy chủ cũ: dán Code.gs bản 1.12.0 rồi mới lưu được sản phẩm đang chạy', '服务器版本旧：请更新 Code.gs 1.12.0'), true); return; }
+  const p = { chuyen: cv, sanPham: id, ten: sp.ten, ghiChu: ($('#spGhi') || {}).value || '' };
+  $('#spChayBtn').disabled = true;
+  const r = await ghi('plcRun', p, 'Đổi sản phẩm ' + sp.ten, (op) => APDUNG.plcRun(op, p));
+  if (!r.ok) { $('#spChayBtn').disabled = false; return; }
+  if (!r.queued) tt('daLuu');
+  closeSheet(); render();
+}
+function spChon() {
+  const cv = chuyenChon(), sps = spCua(cv), ch = spChay(cv);
+  sheet(L('Chọn sản phẩm đang chạy', '选择当前产品'), `<div class="muted" style="margin-bottom:10px">${L('Bấm một sản phẩm để xem những gì phải đổi, rồi xác nhận.', '点击产品查看需更换的项目，再确认。')}</div>
+    ${sps.map((x) => `<button class="row spc${ch && ch.sp && ch.sp.id === x.id ? ' on' : ''}" data-act="spMo" data-id="${esc(x.id)}"><div class="main"><div class="nm">${esc(x.ten)}</div><div class="tags">${x.nhom ? ctTag(esc(x.nhom), 'md') : ''}${ch && ch.sp && ch.sp.id === x.id ? ctTag(L('Đang chạy', '运行中'), 'ok') : ''}</div></div><span class="chev">›</span></button>`).join('')}`);
+}
+
+// ---- Danh mục sản phẩm: nhập Excel, sửa ----
+// File Excel: một sheet có dòng tiêu đề gồm cột Chuyền/产线, Nhóm/分组, Sản phẩm/品项, các cột 胶 导流 压花 周封 成型 棉芯 O切 其他 备注, Quy cách J4/规格
+const SPP_COT = { chuyen: /^(chuyền|chuyen|产线|线别|line)/i, nhom: /^(nhóm|nhom|分组|系列|group)/i, ten: /^(sản phẩm|san pham|品项|产品名称|product)/i, quyCach: /^(quy cách|quy cach|规格|j4)/i, ghiChu: /^(lưu ý|luu y|注意)/i };
+function spDocFile(sheets) {
+  for (const sh of sheets || []) {
+    const hi = sh.rows.findIndex((r, i) => i < 10 && r.some((v) => SPP_COT.ten.test(String(v || '').trim())) && r.some((v) => SPP_COT.chuyen.test(String(v || '').trim())));
+    if (hi < 0) continue;
+    const h = sh.rows[hi].map((v) => String(v || '').trim()), cot = {};
+    Object.keys(SPP_COT).forEach((k) => { cot[k] = h.findIndex((v) => SPP_COT[k].test(v)); });
+    const tt = {}; SPP_MUC.forEach(([k]) => { tt[k] = h.findIndex((v) => v === k || v.split(/[\s·(（]/)[0] === k); });
+    const rows = sh.rows.slice(hi + 1).map((r) => {
+      const g = (j) => j >= 0 ? String(r[j] === undefined ? '' : r[j]).trim() : '';
+      const o = { chuyen: g(cot.chuyen), nhom: g(cot.nhom), ten: g(cot.ten), quyCach: g(cot.quyCach), ghiChu: g(cot.ghiChu), thuocTinh: {} };
+      SPP_MUC.forEach(([k]) => { if (g(tt[k])) o.thuocTinh[k] = g(tt[k]); });
+      return o;
+    }).filter((o) => o.ten);
+    if (rows.length) return { sheet: sh.name, rows };
+  }
+  return null;
+}
+function spDanhMuc() {
+  const ds = spDs(), ma = Array.from(new Set(ds.flatMap((x) => String(x.chuyen || '').split(',')).filter(Boolean)));
+  sheet(L('Danh mục sản phẩm', '产品目录'), `${ctKpi([{ so: ds.length, nhan: ctNhan('Sản phẩm', '产品') }, { so: ma.length, nhan: ctNhan('Chuyền', '产线') }])}
+    <div class="card xanh"><b>${L('Nhập từ file Excel', '从Excel导入')}</b>
+      <div class="muted" style="margin:4px 0 8px">${L('Dòng tiêu đề cần có cột Chuyền, Sản phẩm; thêm các cột Nhóm, 胶, 导流, 压花, 周封, 成型, 棉芯, O切, 其他, Quy cách J4 nếu có. Cùng tên + chuyền thì cập nhật, chưa có thì thêm. Danh mục chỉ lưu trong Google Sheet của bạn.', '标题行需有：产线、品项；可选：分组、胶、导流、压花、周封、成型、棉芯、O切、其他、规格。资料只保存在您的Google表格。')}</div>
+      <label class="f"><span class="l">${L('File .xlsx', 'Excel文件')}</span><input class="i" type="file" id="spFile" accept=".xlsx"></label>
+      <div id="spXem"></div></div>
+    ${ds.length ? `<div class="sec">${L('Theo chuyền', '按产线')}</div>${ma.sort().map((m) => `<div class="spg">${esc(m)}</div>${ds.filter((x) => String(x.chuyen).split(',').indexOf(m) >= 0).map((x) => `<button class="row spc" data-act="spSua" data-id="${esc(x.id)}"><div class="main"><div class="nm">${esc(x.ten)}</div><div class="tags">${x.nhom ? ctTag(esc(x.nhom), 'md') : ''}${x.quyCach ? ctTag('J4 ' + esc(x.quyCach)) : ''}</div></div><span class="chev">›</span></button>`).join('')}`).join('')}` : ''}
+    <div class="btns"><button class="btn ghost" data-act="spSua" data-id="">${L('Thêm một sản phẩm', '添加产品')}</button></div>`, () => {
+    $('#spFile').addEventListener('change', async (e) => {
+      const f = e.target.files[0], box = $('#spXem'); if (!f) return;
+      box.innerHTML = `<div class="muted">${L('Đang đọc…', '读取中…')}</div>`;
+      try {
+        const kq = spDocFile(await docXlsxAll(await f.arrayBuffer()));
+        if (!kq) { box.innerHTML = `<div class="svnote">${L('Không thấy dòng tiêu đề có cột Chuyền và Sản phẩm.', '找不到含“产线”和“品项”的标题行。')}</div>`; return; }
+        S.spNhap = kq.rows;
+        box.innerHTML = `<div class="svnote" style="background:#EAF1FD;color:var(--ink)">${L('Sheet ' + esc(kq.sheet) + ': ' + kq.rows.length + ' sản phẩm, ' + new Set(kq.rows.flatMap((r) => r.chuyen.split(/[,，/;\s]+/).filter(Boolean))).size + ' chuyền', '工作表' + esc(kq.sheet) + '：' + kq.rows.length + '个产品')}</div>
+          <div class="spxem">${kq.rows.slice(0, 6).map((r) => `<div><b>${esc(r.ten)}</b><span>${esc(r.chuyen)}${r.nhom ? ' · ' + esc(r.nhom) : ''}</span></div>`).join('')}${kq.rows.length > 6 ? `<div class="muted">… +${kq.rows.length - 6}</div>` : ''}</div>
+          <label class="svck"><input type="checkbox" id="spThay"> <span>${L('Ẩn sản phẩm không có trong file', '隐藏文件中没有的产品')}</span></label>
+          <div class="btns"><button class="btn wide" id="spNhapBtn" data-act="spNhap">${L('Nhập ' + kq.rows.length + ' sản phẩm', '导入' + kq.rows.length + '个产品')}</button></div>`;
+      } catch (err) { box.innerHTML = `<div class="svnote">${esc(err.message || String(err))}</div>`; }
+    });
+  });
+}
+async function spNhap() {
+  if (!S.spNhap) return;
+  if (DL().phienBan && soSanhBan(DL().phienBan, '1.12.0') < 0) { toast(L('Máy chủ cũ: dán Code.gs bản 1.12.0 rồi mới nhập được', '服务器版本旧：请更新 Code.gs 1.12.0'), true); return; }
+  const b = $('#spNhapBtn'); b.disabled = true;
+  try {
+    const r = await api('plcSpImport', { rows: S.spNhap, thayHet: !!($('#spThay') || {}).checked });
+    if (r.sanPhamPLC) S.data.sanPhamPLC = r.sanPhamPLC;
+    await saveSnap();
+    toast(L('Đã nhập: thêm ' + r.them + ', cập nhật ' + r.sua + (r.an ? ', ẩn ' + r.an : '') + (r.loiDong && r.loiDong.length ? ', lỗi ' + r.loiDong.length + ' dòng' : ''), '已导入：新增' + r.them + '，更新' + r.sua));
+    S.spNhap = null; closeSheet(); render();
+  } catch (e) { b.disabled = false; toast(errMsg(e), true); }
+}
+function spSua(id) {
+  const x = spDs().find((t) => t.id === id) || { chuyen: (plcOf(chuyenChon()) || {}).ma ? 'VKY' + spMa(plcOf(chuyenChon()).ma) : '', thuocTinh: {} }, tt = x.thuocTinh || {};
+  const o = (k, nhan, v) => `<label class="f"><span class="l">${nhan}</span><input class="i" id="spf_${k}" autocomplete="off" value="${esc(v || '')}"></label>`;
+  sheet(id ? L('Sửa sản phẩm', '编辑产品') : L('Thêm sản phẩm', '添加产品'), `<div class="card">${o('ten', L('Tên sản phẩm', '品项'), x.ten)}
+      <div class="grid2">${o('chuyen', L('Chuyền (vd VKY03,VKY04)', '产线'), x.chuyen)}${o('nhom', L('Nhóm', '分组'), x.nhom)}</div>
+      ${o('quyCach', L('Cột quy cách trong J4伺服配置 (để trống: tự khớp)', 'J4规格列（空=自动匹配）'), x.quyCach)}</div>
+    <div class="card">${SPP_MUC.map(([k, vi]) => `<label class="f"><span class="l">${k} · ${vi}</span><textarea class="i" id="spf_t_${k}" style="min-height:44px">${esc(tt[k] || '')}</textarea></label>`).join('')}</div>
+    <div class="btns"><button class="btn wide" data-act="spLuu" data-id="${esc(id || '')}">${L('Lưu', '保存')}</button>${id ? `<button class="btn ghost bad" data-act="spAn" data-id="${esc(id)}">${L('Ẩn sản phẩm', '隐藏产品')}</button>` : ''}</div>`);
+}
+async function spLuu(id, an) {
+  const g = (k) => ($('#spf_' + k) || {}).value || '';
+  const cu = spDs().find((t) => t.id === id);
+  const p = an && cu ? Object.assign({}, cu, { hoatDong: 0 }) : { id: id || '', ten: g('ten').trim(), chuyen: g('chuyen'), nhom: g('nhom'), quyCach: g('quyCach'), thuocTinh: Object.fromEntries(SPP_MUC.map(([k]) => [k, g('t_' + k)]).filter(([, v]) => v.trim())) };
+  if (an && !confirmXoa()) return;
+  if (!an && (!p.ten || !p.chuyen.trim())) { toast(L('Nhập tên sản phẩm và chuyền', '请输入品项和产线'), true); return; }
+  const r = await ghi('plcSpSave', p, (an ? 'Ẩn ' : 'Lưu ') + 'sản phẩm ' + (p.ten || ''), (op) => APDUNG.plcSpSave(op, p));
+  if (r.ok) { if (!r.queued) tt('daLuu'); closeSheet(); render(); }
+}
 // Danh sách chuyền PLC: thêm chuyền mới, sửa mã, ngừng dùng (chuyền còn bảng thì phải gỡ bảng trước)
 function plcLines() {
   sheet(L('Chuyền sản xuất (PLC)', '生产线（PLC）'), `<div class="card muted">${L('Danh sách này riêng cho phần Chương trình, không ảnh hưởng 9 chuyền của máy in.', '此列表仅用于PLC程序，与喷码机产线无关。')}</div>
@@ -2684,7 +2946,7 @@ VIEWS.cai = {
 // ============ Trang chủ (v1.6): lời chào, ô tổng quan bấm vào mở thẳng từng phần, nút Cập nhật ============
 // Bản Code.gs cũ nhất mà app này chạy được. Bản app chỉ đổi giao diện (như v1.7.0) không cần dán lại Code.gs,
 // nên chỉ nhắc khi máy chủ cũ hơn số này. Lần nào Code.gs có thay đổi thật thì nâng số này lên đúng bản đó.
-const MAY_CHU_CAN = '1.10.0';
+const MAY_CHU_CAN = '1.12.0';
 const soSanhBan = (a, b) => { const x = String(a).split('.').map(Number), y = String(b).split('.').map(Number); for (let i = 0; i < 3; i++) { if ((x[i] || 0) !== (y[i] || 0)) return (x[i] || 0) - (y[i] || 0); } return 0; };
 const THU = [['Chủ nhật', '星期日'], ['Thứ Hai', '星期一'], ['Thứ Ba', '星期二'], ['Thứ Tư', '星期三'], ['Thứ Năm', '星期四'], ['Thứ Sáu', '星期五'], ['Thứ Bảy', '星期六']];
 const gioPhut = (t) => { const d = new Date(t + 7 * 3600000); return d.toISOString().slice(11, 16) + ' ' + d.toISOString().slice(8, 10) + '/' + d.toISOString().slice(5, 7); };
@@ -2950,7 +3212,9 @@ const ACT = {
   lineAddSp: (b) => lineAddSp(b.dataset.id), lineAddSpOk: (b) => lineAddSpOk(b.dataset.cv, $('#addSp').value), lineProdOff: (b) => lineProdOff(b.dataset.cv, b.dataset.sp),
   spView: (b) => spView(b.dataset.id), spEdit: (b) => spEdit(b.dataset.id, b.dataset.cv), spSave: (b) => spSave(b.dataset.id, b.dataset.cv),
   ctMode: (b) => { S.ctm = b.dataset.m; try { localStorage.setItem('gctl_ctm', S.ctm); } catch (e) { /* bỏ qua */ } render(); },
-  svMode: (b) => { S.svM = b.dataset.m; veSV(); }, svMo: (b) => svMo(Number(b.dataset.i)), dTab: (b) => ctMoTab(b.dataset.nhom, b.dataset.p), dvMo: (b) => dvMo(Number(b.dataset.i)), svLuu: (b) => svLuu(Number(b.dataset.i)), svXoa: (b) => svXoa(Number(b.dataset.i), b.dataset.id), svDung: (b) => svDung(Number(b.dataset.i), b.dataset.id), svHien: () => { S.svHien = !S.svHien; svAnHien(); }, svGoc: (b) => svGoc(Number(b.dataset.i)),
+  svMode: (b) => { S.svM = b.dataset.m; veSV(); }, svMo: (b) => svMo(Number(b.dataset.i)), ctLinePick: () => ctLinePick(), ctLineSet: (b) => { closeSheet(); chonCPLC(b.dataset.cv); },
+  spChon: () => spChon(), spMo: (b) => spMo(b.dataset.id), spChay: (b) => spChayDat(b.dataset.id), spDanhMuc: () => spDanhMuc(), spNhap: () => spNhap(),
+  spSua: (b) => spSua(b.dataset.id), spLuu: (b) => spLuu(b.dataset.id), spAn: (b) => spLuu(b.dataset.id, true), dTab: (b) => ctMoTab(b.dataset.nhom, b.dataset.p), dvMo: (b) => dvMo(Number(b.dataset.i)), svLuu: (b) => svLuu(Number(b.dataset.i)), svXoa: (b) => svXoa(Number(b.dataset.i), b.dataset.id), svDung: (b) => svDung(Number(b.dataset.i), b.dataset.id), svHien: () => { S.svHien = !S.svHien; svAnHien(); }, svGoc: (b) => svGoc(Number(b.dataset.i)),
   sub: (b) => go(b.dataset.v), plcCv: (b) => chonCPLC(b.dataset.cv), gcpForm: (b) => gcpForm(b.dataset.cv, b.dataset.dc), gcpSave: (b) => gcpSave(b.dataset.cv, b.dataset.dc), gcpDel: (b) => gcpDel(b.dataset.id, b.dataset.cv, b.dataset.dc), plcLines, plcLineAdd: () => plcLineSave({ ma: $('#plcLineMa').value.trim() }),
   plcLineOff: (b) => { const c = plcOf(b.dataset.id); if (c && confirmXoa()) plcLineSave({ id: c.id, ma: c.ma, hoatDong: 0 }); }, plcForm: (b) => plcForm(b.dataset.cv), plcSave, plcDel: (b) => plcDel(b.dataset.id),
   plcDich: (b) => plcDich(b.dataset.k), plcMo: (b) => { const h = keyHit(b.dataset.k); plcMo(h.cv, h.si, h.ri, h.ci); },
