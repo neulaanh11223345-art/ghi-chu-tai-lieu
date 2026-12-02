@@ -15,7 +15,7 @@
  * App chỉ có MỘT người dùng (chủ app), nên không chia vai trò. Mọi thao tác trừ ping/đăng nhập vẫn phải có
  * token hợp lệ: link /exec là công khai, không kiểm token thì ai biết link cũng đọc được tài liệu.
  */
-var PHIEN_BAN = '1.13.0';
+var PHIEN_BAN = '1.14.0';
 var TZ = 'Asia/Ho_Chi_Minh';
 var HAN_PHIEN_NGAY = 30;            // đăng nhập giữ 30 ngày
 var TEP_TOI_DA = 25 * 1024 * 1024;  // 25 MB/tệp: Apps Script nhận tối đa ~50 MB mỗi lần gửi, base64 làm to thêm 1/3
@@ -26,7 +26,7 @@ var THE_TOI_DA = 12;
 var BANG = {
   NguoiDung: ['ID', 'Ten', 'PinHash', 'HoatDong', 'NgayTao'],
   // The, Anh: JSON. DichTay: JSON {tieuDe:1, noiDung:1} — trường nào đã sửa bản dịch bằng tay thì không dịch đè
-  GhiChu: ['ID', 'TieuDe', 'TieuDeDich', 'NoiDung', 'NoiDungDich', 'The', 'Anh', 'MaMay', 'LucTao', 'CapNhat', 'OpId', 'Xoa', 'DichTay'],
+  GhiChu: ['ID', 'TieuDe', 'TieuDeDich', 'NoiDung', 'NoiDungDich', 'The', 'Anh', 'MaMay', 'LucTao', 'CapNhat', 'OpId', 'Xoa', 'DichTay', 'Loai', 'Chuyen'],
   NhomTL: ['ID', 'Ten', 'TenZh', 'ThuTu', 'HoatDong', 'CapNhat', 'OpId'],
   // MaTL: các phiên bản của cùng một tài liệu dùng chung MaTL; chỉ một bản HienHanh = 1
   TaiLieu: ['ID', 'MaTL', 'Ten', 'TenDich', 'Nhom', 'Kieu', 'FileId', 'Mime', 'KichThuoc', 'Url', 'PhienBan', 'HienHanh',
@@ -447,9 +447,19 @@ function layDuLieu(u) {
 }
 
 // ===================== Ghi chú =====================
+var LOAI_GC = ['', 'PLC', 'HMI'];
+// Giờ máy điện thoại lúc bấm Lưu (ghi khi mất mạng thì gửi sau): nhận nếu đúng dạng, không quá 7 ngày trước, không ở tương lai
+function lucNhapHopLe(v) {
+  v = s(v);
+  if (!/^\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}$/.test(v)) return '';
+  var bay = thoiGianStr(), tuan = Utilities.formatDate(new Date(bayGio().getTime() - 7 * 86400000), TZ, 'yyyy-MM-dd HH:mm:ss');
+  var sau10 = Utilities.formatDate(new Date(bayGio().getTime() + 10 * 60000), TZ, 'yyyy-MM-dd HH:mm:ss');
+  return v >= tuan && v <= sau10 ? (v > bay ? bay : v) : '';
+}
 function sachGC(x) {
   var o = congKhai(x);
   o.the = docJson(x.the, []); o.anh = docJson(x.anh, []); o.dichTay = docJson(x.dichTay, {});
+  o.loai = s(x.loai); o.chuyen = s(x.chuyen);
   return o;
 }
 function luuAnhVaoDrive(ds, tien) {
@@ -482,6 +492,12 @@ function luuGhiChu(p, op) {
   apDich(x, truoc, p, 'tieuDe', 'tieuDeDich', dichTay);
   apDich(x, truoc, p, 'noiDung', 'noiDungDich', dichTay);
   x.the = dsThe(p.the); x.maMay = catChu(p.maMay, 40);
+  // v1.14: ghi chú sửa chương trình PLC / HMI gắn với một chuyền PLC; ngày sửa = lúc nhập (LucTao, không đổi khi sửa lại ghi chú)
+  if (p.loai !== undefined) {
+    x.loai = LOAI_GC.indexOf(s(p.loai)) >= 0 ? s(p.loai) : '';
+    x.chuyen = x.loai ? timChuyenPLC(p.chuyen).id : '';
+  }
+  if (!cu) x.lucTao = lucNhapHopLe(p.lucNhap) || bay;
   // Ảnh: giữ các ảnh cũ còn trong danh sách gửi lên (xoá bớt được), thêm ảnh mới chụp
   var giu = Array.isArray(p.anh) ? p.anh.filter(function (f) { return (x.anh || []).indexOf(f) >= 0; }) : (x.anh || []);
   var moi = luuAnhVaoDrive(p.anhMoi, x.id);
@@ -489,7 +505,7 @@ function luuGhiChu(p, op) {
   x.capNhat = bay; x.opId = op || x.opId || ''; x.xoa = 0;
   var dong = thanhDong('GhiChu', { id: x.id, tieuDe: x.tieuDe, tieuDeDich: x.tieuDeDich, noiDung: x.noiDung, noiDungDich: x.noiDungDich,
     the: x.the.length ? JSON.stringify(x.the) : '', anh: x.anh.length ? JSON.stringify(x.anh) : '', maMay: x.maMay, lucTao: x.lucTao,
-    capNhat: bay, opId: x.opId, xoa: 0, dichTay: Object.keys(dichTay).length ? JSON.stringify(dichTay) : '' });
+    capNhat: bay, opId: x.opId, xoa: 0, dichTay: Object.keys(dichTay).length ? JSON.stringify(dichTay) : '', loai: x.loai || '', chuyen: x.chuyen || '' });
   if (cu) suaDong('GhiChu', cu._r, dong); else themNhieu('GhiChu', [dong]);
   var sau = sachGC(tuDong('GhiChu', dong, -1));
   ghiNhatKy(cu ? 'sua' : 'tao', 'GhiChu', x.id, truoc, sau);

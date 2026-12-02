@@ -657,7 +657,7 @@ try {
   assert.match((await text('#ov .ctlg')).replace(/\s+/g, ' '), /01.*02.*03.*04.*09.*10.*15.*21.*23.*06.*08.*12.*17.*18.*16.*13/);
   await page.click('#ov [data-act="close"]');
   // v1.12: mục mặc định là Sản phẩm; tra địa chỉ ở mục Kiểm tra I/O
-  assert.equal(await page.locator('#ctMuc .ctmo').count(), 4, 'ô mục: Sản phẩm, Kiểm tra I/O, Tỉ lệ truyền động, Tham số driver');
+  assert.equal(await page.locator('#ctMuc .ctmo').count(), 5, 'ô mục: Sản phẩm, Kiểm tra I/O, Tỉ lệ truyền động, Tham số driver, Lịch sử sửa');
   await page.click('#ctMuc [data-m="io"]');
   assert.equal(await page.locator('#psheet').count(), 0, 'không còn ô chọn sheet');
   await chonCv('PL06');
@@ -795,6 +795,33 @@ try {
   await page.click('#spChayBtn');
   await wait(800);
   assert.match(await text('#ctHeroBox'), /TEST SIZE A/);
+  // v1.14 Lịch sử sửa: ghi lần sửa PLC / HMI của chuyền; ngày sửa tự lấy lúc nhập; hiện cả ở mục Ghi chú
+  await page.click('#ctMuc [data-m="sua"]'); await wait();
+  assert.match(await text('#suaBox'), /Chưa ghi lần sửa nào/);
+  await page.click('#suaBox [data-act="noteSuaPLC"][data-loai="PLC"]'); await wait();
+  assert.equal(await page.inputValue('#nCv'), 'PL06', 'chuyền đang xem được chọn sẵn');
+  assert.match(await text('#nSuaBox'), /Ngày sửa[\s\S]*\d{4}-\d{2}-\d{2} \d{2}:\d{2}/);
+  await page.fill('#nTitle', 'TEST thêm bước chờ trục T-1');
+  await page.fill('#nBody', 'TEST M570 → M571');
+  await page.fill('#nMay', 'TEST trạm 1');
+  await shot('14e-ghi-sua-plc');
+  await page.click('#nSave'); await wait(800);
+  await page.click('#suaBox [data-act="noteSuaPLC"][data-loai="HMI"]'); await wait();
+  await page.click('#ov [data-act="nLoai"][data-v=""]');
+  assert.equal(await page.locator('#nSuaBox').isHidden(), true, 'chọn Ghi chú thường thì ẩn ô chuyền / ngày sửa');
+  await page.click('#ov [data-act="nLoai"][data-v="HMI"]');
+  await page.fill('#nTitle', 'TEST đổi nút màn hình chính');
+  await page.click('#nSave'); await wait(800);
+  assert.equal(await page.locator('#suaBox .sui').count(), 2);
+  assert.match(await text('#suaBox'), /2 lần sửa · PLC 1 · HMI 1/);
+  assert.match(await text('#suaBox .sui.plc'), /Sửa PLC · Chuyền 06/);
+  await shot('14f-lich-su-sua');
+  await tab('gc');
+  await page.click('.chips [data-act="theChon"][data-t="§sua"]'); await wait();
+  assert.equal(await page.locator('#main .row.note').count(), 2, 'lọc Sửa PLC / HMI ở mục Ghi chú');
+  assert.match(await text('#main .row.note'), /Sửa (PLC|HMI) · Chuyền 06/);
+  await page.click('.chips [data-act="theChon"][data-t=""]'); await wait();
+  await tab('ct'); await wait(600);
   // Nhập danh mục từ Excel: cùng tên + chuyền thì cập nhật, chưa có thì thêm
   await page.click('#ctMuc [data-m="sp"]');
   await page.click('#spBox [data-act="spDanhMuc"]');

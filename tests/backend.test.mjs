@@ -74,10 +74,10 @@ test('nâng cấp: trang cũ thiếu cột cuối được thêm cột, dữ li�
   sh.data[0] = sh.data[0].slice(0, 12);
   sh.data[1] = ['GCCU0001', 'Ghi chú cũ', '', 'nội dung', '', '', '', '', '2026-01-01 08:00:00', '2026-01-01 08:00:00', '', 0];
   const d = ok(b.call('data', {}, b.tk));
-  assert.equal(sh.data[0].length, 13);
-  assert.equal(sh.data[0][12], 'DichTay');
+  assert.equal(sh.data[0].length, 15);
+  assert.equal(sh.data[0][12], 'DichTay'); assert.equal(sh.data[0][14], 'Chuyen', 'v1.14 thêm cột Loai, Chuyen');
   assert.equal(d.ghiChu[0].tieuDe, 'Ghi chú cũ');
-  assert.deepEqual(d.ghiChu[0].dichTay, {});
+  assert.deepEqual(d.ghiChu[0].dichTay, {}); assert.equal(d.ghiChu[0].loai, '');
 });
 
 test('ghi chú: tự dịch tiêu đề và nội dung sang tiếng Trung, thẻ không trùng', () => {
@@ -545,6 +545,31 @@ test('sản phẩm PLC: nhập danh mục (thêm / sửa theo tên + chuyền, �
   err(b.call('plcSpImport', { rows: [] }, b.tk), 'TRONG');
   err(b.call('plcSpSave', { chuyen: 'VKY06', ten: ' ' }, b.tk), 'TRONG');
   for (const a of ['plcSpImport', 'plcSpSave', 'plcRun']) err(b.call(a, {}, 'gia.mao'), 'HET_PHIEN');
+});
+
+// ===== v1.14.0: ghi chú sửa chương trình PLC / HMI — gắn chuyền, ngày sửa = lúc nhập =====
+test('ghi chú sửa PLC/HMI: bắt buộc chuyền, ngày sửa lấy lúc nhập (giờ máy khi gửi sau), sửa lại không đổi ngày; ghi chú thường giữ nguyên', () => {
+  const b = setup('demo');
+  err(b.call('noteSave', { tieuDe: 'TEST sửa PLC', loai: 'PLC' }, b.tk), 'KHONG_THAY');
+  const a = ok(b.call('noteSave', { tieuDe: 'TEST thêm bước chờ trục T-1', noiDung: 'Sửa gì: TEST', loai: 'PLC', chuyen: 'PL06', maMay: 'TEST trạm 1' }, b.tk, 'op-p1')).ghiChu;
+  assert.equal(a.loai, 'PLC'); assert.equal(a.chuyen, 'PL06'); assert.equal(a.lucTao, '2026-10-20 10:00:00');
+  // Ghi khi mất mạng lúc 09:30, gửi lúc 10:00 → ngày sửa là 09:30; giờ lạ / quá cũ / tương lai thì lấy giờ máy chủ
+  const h = ok(b.call('noteSave', { tieuDe: 'TEST đổi màn HMI', loai: 'HMI', chuyen: 'PL06', lucNhap: '2026-10-20 09:30:00' }, b.tk)).ghiChu;
+  assert.equal(h.lucTao, '2026-10-20 09:30:00'); assert.equal(h.loai, 'HMI');
+  assert.equal(ok(b.call('noteSave', { tieuDe: 'x', loai: 'HMI', chuyen: 'PL06', lucNhap: '2026-09-01 09:30:00' }, b.tk)).ghiChu.lucTao, '2026-10-20 10:00:00');
+  assert.equal(ok(b.call('noteSave', { tieuDe: 'y', loai: 'HMI', chuyen: 'PL06', lucNhap: '2026-10-21 09:30:00' }, b.tk)).ghiChu.lucTao, '2026-10-20 10:00:00');
+  assert.equal(ok(b.call('noteSave', { tieuDe: 'z', lucNhap: 'hôm nay' }, b.tk)).ghiChu.lucTao, '2026-10-20 10:00:00');
+  b.setNow('2026-10-22T03:00:00Z');
+  const a2 = ok(b.call('noteSave', { id: a.id, tieuDe: 'TEST thêm bước chờ trục T-1 (bổ sung)', loai: 'PLC', chuyen: 'PL06', lucNhap: '2026-10-22 10:00:00' }, b.tk)).ghiChu;
+  assert.equal(a2.lucTao, '2026-10-20 10:00:00', 'sửa lại ghi chú không đổi ngày sửa chương trình'); assert.equal(a2.capNhat, '2026-10-22 10:00:00');
+  const a3 = ok(b.call('noteSave', { id: a.id, tieuDe: 'TEST app cũ không gửi loại' }, b.tk)).ghiChu;
+  assert.equal(a3.loai, 'PLC', 'app cũ không gửi loại thì giữ'); assert.equal(a3.chuyen, 'PL06');
+  const a4 = ok(b.call('noteSave', { id: a.id, tieuDe: 'TEST thành ghi chú thường', loai: '' }, b.tk)).ghiChu;
+  assert.equal(a4.loai, ''); assert.equal(a4.chuyen, '');
+  assert.equal(ok(b.call('noteSave', { tieuDe: 'TEST loại lạ', loai: 'ABC', chuyen: 'PL06' }, b.tk)).ghiChu.loai, '');
+  const d = ok(b.call('data', {}, b.tk));
+  assert.equal(d.ghiChu.find((x) => x.id === h.id).chuyen, 'PL06');
+  assert.ok(d.ghiChu.every((x) => typeof x.loai === 'string'), 'ghi chú cũ có loai rỗng');
 });
 
 // ===== v1.13.0: đồng bộ sản phẩm đang chạy với app Bảo dưỡng (mở thẳng file Google Sheet bên kia) =====
