@@ -1,4 +1,4 @@
-# Ghi chú & Tra cứu tài liệu · 笔记与资料查询 (v1.10.0)
+# Ghi chú & Tra cứu tài liệu · 笔记与资料查询 (v1.12.0)
 
 App riêng cho một người dùng: ghi chú ngay tại máy, tra cứu tài liệu (sổ tay, bản vẽ, quy trình), tra số dây điện theo bản vẽ, lưu thông số máy in theo từng chuyền và sản phẩm, tính DPI, tần số phun, delay, tra bảng chương trình PLC của từng chuyền, và tính tỉ số truyền servo theo biểu của từng chuyền.
 
@@ -117,6 +117,62 @@ App làm đúng như file để số trùng với Excel. Lưu ý hai điểm c�
 - Số PB2 có thể lẻ vì độ lệch PB2 không được làm tròn. App hiện cả số lẻ ("Tính ra") và số đã làm tròn ("Nhập máy").
 - Số ở DPI mới được nhân tỉ lệ từ số đã làm tròn, nên có thể lệch 1 chấm so với tính thẳng từ khoảng cách.
 
+## Điểm mới của v1.12.0: sản phẩm theo chuyền; thẻ đầu màn Chương trình
+
+**Bảo mật danh mục sản phẩm.** Danh mục sản phẩm của các chuyền chỉ nằm trong Google Sheet của bạn (bảng `SanPhamPLC`). Bạn nhập vào từ file Excel ngay trong app; file không đi qua repo. Repo công khai và bản xem thử chỉ có sản phẩm mẫu `TEST`.
+
+**Thẻ đầu màn Chương trình.** Thẻ này thay cho hàng chip chuyền và hiện:
+- **Chuyền** đang chọn. Bấm vào để mở bảng chọn chuyền: lưới các chuyền, mỗi ô ghi sản phẩm đang chạy và chuyền đã có bảng chương trình chưa. Bảng này có thêm nút sửa danh sách chuyền và mở danh mục sản phẩm.
+- **Sản phẩm đang chạy**, gồm: tên, nhóm (vd 280mm), từ lúc nào, 周封, 成型, cột **Quy cách J4** khớp với sản phẩm.
+- Nút **Đổi sản phẩm** (hoặc **Nhập danh mục** nếu chuyền chưa có sản phẩm).
+
+**Mục mới "Sản phẩm · 产品"** (thẻ đầu tiên của thanh mục):
+- Thông số của sản phẩm đang chạy: 胶 (keo), 导流 (lớp dẫn lưu), 压花 (dập hoa văn), 周封 (ép biên), 成型 (thành hình), 棉芯 (lõi bông), O切 (cắt chữ O), 其他 (khác), 备注 (ghi chú).
+- Các sản phẩm của chuyền, nhóm theo dòng nhóm.
+- Lịch sử đổi sản phẩm.
+
+**Đổi sản phẩm: app liệt kê việc phải làm.** Bấm một sản phẩm khác thì app so với sản phẩm đang chạy:
+- **Thông số sản phẩm khác**: số cũ gạch ngang, số mới tô cam.
+- **Trục servo đổi số sp/vòng**: theo cột quy cách của hai sản phẩm trong `J4伺服配置`. Mỗi trục ghi 片数, 1转脉冲数, 1转移动量, MT速比, 凸轮行程量 trước / sau, để sửa trong MT Developer2.
+- **Thay bánh răng** theo sheet `齿轮更换` của file chương trình: mỗi trạm ghi tỉ số HMI, chiều dài chạy, bánh răng, đường kính lô… trước / sau.
+- Bấm **Đặt làm sản phẩm đang chạy** (kèm ghi chú) để lưu lần đổi vào bảng `ChaySPPLC`; lịch sử đổi vẫn được giữ.
+
+**Các mục khác đi theo sản phẩm đang chạy.** Ô Quy cách của **Tỉ lệ truyền động** tự chọn cột của sản phẩm đang chạy (vẫn chọn tay được). **Tham số driver** so tham số MT với số tính theo quy cách đó.
+
+**Danh mục sản phẩm · nhập Excel.**
+- File cần một dòng tiêu đề có cột **Chuyền** và **Sản phẩm**. Các cột thêm được: Nhóm, 胶, 导流, 压花, 周封, 成型, 棉芯, O切, 其他, 备注, **Quy cách J4**.
+- Cột Chuyền ghi nhiều chuyền cách nhau dấu phẩy, ví dụ `VKY03, VKY04`. App khớp với mã chuyền PLC, bỏ chữ VKY.
+- Sản phẩm trùng tên và trùng chuyền thì được cập nhật, sản phẩm mới thì được thêm. Ô "Ẩn sản phẩm không có trong file" ẩn những sản phẩm cũ không còn trong file.
+- Cột **Quy cách J4** để trống thì app tự khớp theo tên: bỏ dấu cách / gạch, `Non-Wing` = `NO_WING`, tên sản phẩm kết thúc bằng tên cột quy cách. Có thể sửa từng sản phẩm trong app.
+
+**Nâng cấp từ v1.11.0: cần dán lại Code.gs** (thêm bảng `SanPhamPLC`, `ChaySPPLC` và lệnh `plcSpImport`, `plcSpSave`, `plcRun`).
+1. Dán đè Code.gs.
+2. Triển khai → Phiên bản mới.
+3. Bấm Cập nhật.
+4. Nhập danh mục sản phẩm: Chương trình → bấm tên chuyền → **Danh mục sản phẩm** → chọn file Excel.
+
+## Điểm mới của v1.11.0: sắp xếp lại màn Chương trình
+
+Màn **Chương trình** chia làm ba tầng, gọn hơn trước:
+1. **Chuyền**: một hàng cuộn ngang; chuyền đang chọn tự cuộn vào giữa. Nút bánh răng ở cuối hàng để sửa danh sách chuyền.
+2. **Thanh mục**: ba thẻ **Kiểm tra I/O · Tỉ lệ truyền động · Tham số driver**. Dưới thanh có một dòng ghi mục đó làm gì và đọc sheet nào (xanh: file có sheet; đỏ: file chưa có).
+3. **Nội dung mục**:
+   - Hàng **số tóm tắt**:
+     - Tỉ lệ: số trục, khớp sheet, đã xác nhận, có giảm tốc.
+     - Driver: trục có tham số, khớp tỉ lệ, cần kiểm tra, số CPU.
+   - **Khung lọc**: ô tìm, chip chế độ cuộn ngang kèm số trục mỗi chế độ, và ô chọn quy cách.
+   - **Danh sách trục**: mã trục trong ô màu bên trái (xanh lá nếu đã xác nhận); tên; hàng nhãn nhỏ (chế độ, bánh răng / CPU, trục, SM…); hàng trạng thái; số chính bên phải.
+
+**Khung chi tiết của một trục chia thẻ** thay vì một trang dài:
+- **Tỉ lệ truyền động**: kết quả Z1/Z2 luôn ở trên cùng (kèm nút sang Tham số driver). Dưới là ba thẻ:
+  - **Bánh răng**: hình bộ truyền, nhập bánh răng / hộp giảm tốc, thông số khác;
+  - **Số nhập MT**: bảng so với số trước đây. Số trên thẻ là số ô khác;
+  - **Lưu · lịch sử**: xác nhận & lưu, số trước đây. Số trên thẻ là số lần đã lưu.
+  - Lưu hoặc xoá xong thì app mở lại đúng thẻ Lưu · lịch sử. Bấm **Dùng số này** thì về thẻ Bánh răng.
+- **Tham số driver**: hai thẻ **Tham số MT** (số trên thẻ là số ô khác tỉ lệ) và **Địa chỉ PLC**.
+
+Chỉ đổi app, **không cần dán lại Code.gs** (số phiên bản trong Code.gs đổi cho khớp).
+
 ## Điểm mới của v1.10.0: màn Chương trình chia ô mục; lưu tỉ lệ truyền động; Tham số driver
 
 **Ô mục.** Chọn chuyền xong, màn **Chương trình** hiện các ô mục. Mỗi ô ghi tên sheet nó đọc trong file chương trình; file thiếu sheet đó thì ô mờ đi.
@@ -182,7 +238,7 @@ Không cần tải thêm gì. App đọc thẳng sheet **`J4伺服配置`** tron
 - Mỗi trục: mã, tên, chế độ, bánh răng (ví dụ `1/4 × 50/186`), ampli, số sp/vòng; bên phải là **Z1/Z2**, **1转脉冲数**, **1转移动量**.
 - Đầu màn có dòng **Khớp số trong sheet: n/N**: app tính lại mọi trục và so với số đang có trong sheet (BH/BI, BZ, CA, CB/CC, CE/CF, CG, CH, BV). Trục nào lệch có chip đỏ **≠ sheet**. File VKY03 khớp **112/112**.
 - Lọc theo mã / tên, hoặc theo chế độ.
-- **Quy cách sản phẩm**: chọn cột số sp mỗi vòng (`UT280_NO_WING`, `MIXI320_WING`…). Sheet tính theo quy cách đầu (cột BK); chọn quy cách khác thì app tính theo cột đó và nhắc rằng cột "Trong sheet" chỉ để tham khảo.
+- **Quy cách sản phẩm**: chọn cột số sp mỗi vòng (các cột quy cách trong nhóm 【规格每转片数】). Sheet tính theo quy cách đầu (cột BK); chọn quy cách khác thì app tính theo cột đó và nhắc rằng cột "Trong sheet" chỉ để tham khảo.
 
 **Bấm một trục: tính thử**
 - Sửa chế độ, ampli, 4 cặp bánh răng (Z phía motor / Z phía trục; cặp không dùng để 1/1, hộp giảm tốc 1:4 nhập 1/4, bánh căng đai không nhập), số sp/vòng, đường kính, 一转移动量.

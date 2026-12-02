@@ -517,6 +517,36 @@ test('ghi chú địa chỉ PLC: chặn rỗng, chuyền không có; xoá lần 
   for (const a of ['plcNoteSave', 'plcNoteDelete']) err(b.call(a, {}, 'gia.mao'), 'HET_PHIEN');
 });
 
+// ===== v1.12.0: danh mục sản phẩm của chuyền PLC (nhập từ Excel) và sản phẩm đang chạy =====
+test('sản phẩm PLC: nhập danh mục (thêm / sửa theo tên + chuyền, ẩn cái không còn), sửa một sản phẩm, đổi sản phẩm đang chạy có lịch sử', () => {
+  const b = setup('demo');
+  const rows = [
+    { chuyen: 'VKY06', nhom: 'TEST-A', ten: 'TEST SP 1', thuocTinh: { '周封': 'TEST-周封1', '成型': 'TEST-成型1', 'la': 'bo' }, quyCach: 'TEST_SIZE_A' },
+    { chuyen: 'VKY06, VKY23', nhom: 'TEST-B', ten: 'TEST SP 2', thuocTinh: { '胶': 'TEST-胶' } },
+    { chuyen: '', ten: 'Thiếu chuyền' }
+  ];
+  const r = ok(b.call('plcSpImport', { rows }, b.tk));
+  assert.equal(r.them, 2); assert.equal(r.loiDong.length, 1); assert.equal(r.loiDong[0].dong, 3);
+  const sp1 = r.sanPhamPLC.find((x) => x.ten === 'TEST SP 1');
+  assert.equal(sp1.chuyen, 'VKY06'); assert.equal(sp1.thuocTinh['周封'], 'TEST-周封1'); assert.equal(sp1.thuocTinh.la, undefined);
+  assert.equal(r.sanPhamPLC.find((x) => x.ten === 'TEST SP 2').chuyen, 'VKY06,VKY23');
+  const r2 = ok(b.call('plcSpImport', { rows: [Object.assign({}, rows[0], { thuocTinh: { '周封': 'TEST-周封1b' } })], thayHet: true }, b.tk));
+  assert.equal(r2.them, 0); assert.equal(r2.sua, 1); assert.equal(r2.an, 4, 'TEST SP 2 + 3 sản phẩm mẫu của bản xem thử');
+  assert.deepEqual(r2.sanPhamPLC.map((x) => x.ten), ['TEST SP 1']);
+  assert.equal(r2.sanPhamPLC[0].id, sp1.id, 'cùng tên + chuyền thì sửa dòng cũ');
+  const e = ok(b.call('plcSpSave', { id: sp1.id, chuyen: 'VKY06', ten: 'TEST SP 1', nhom: 'TEST-A', thuocTinh: { '其他': 'Ghi thêm' }, quyCach: 'TEST_SIZE_B' }, b.tk)).sanPhamPLC;
+  assert.equal(e.quyCach, 'TEST_SIZE_B'); assert.equal(e.thuocTinh['其他'], 'Ghi thêm');
+  const c1 = ok(b.call('plcRun', { chuyen: 'PL06', sanPham: sp1.id, ghiChu: 'đổi ca sáng' }, b.tk, 'op-r1')).chaySPPLC;
+  assert.equal(c1.ten, 'TEST SP 1'); assert.equal(ok(b.call('plcRun', { chuyen: 'PL06', sanPham: sp1.id }, b.tk, 'op-r1')).dup, true);
+  const d = ok(b.call('data', {}, b.tk));
+  assert.equal(d.chaySPPLC.filter((x) => x.chuyen === 'PL06').length, 2, 'lần đổi mẫu + lần vừa đổi');
+  err(b.call('plcRun', { chuyen: 'PL06', sanPham: 'SQKHONG' }, b.tk), 'KHONG_THAY');
+  err(b.call('plcRun', { chuyen: 'CV06', sanPham: sp1.id }, b.tk), 'KHONG_THAY');
+  err(b.call('plcSpImport', { rows: [] }, b.tk), 'TRONG');
+  err(b.call('plcSpSave', { chuyen: 'VKY06', ten: ' ' }, b.tk), 'TRONG');
+  for (const a of ['plcSpImport', 'plcSpSave', 'plcRun']) err(b.call(a, {}, 'gia.mao'), 'HET_PHIEN');
+});
+
 // ===== v1.10.0: tỉ số truyền servo đã xác nhận, mỗi lần là một dòng (giữ số trước đây) =====
 test('tỉ số servo: lưu lần xác nhận theo chuyền PLC + mã trục, giữ lịch sử, opId không trùng, kiểm tra số, xoá chỉ đánh dấu', () => {
   const b = setup('demo');
