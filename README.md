@@ -1,4 +1,4 @@
-# Ghi chú & Tra cứu tài liệu · 笔记与资料查询 (v1.14.1)
+# Ghi chú & Tra cứu tài liệu · 笔记与资料查询 (v1.15.0)
 
 App riêng cho một người dùng: ghi chú ngay tại máy, tra cứu tài liệu (sổ tay, bản vẽ, quy trình), tra số dây điện theo bản vẽ, lưu thông số máy in theo từng chuyền và sản phẩm, tính DPI, tần số phun, delay, tra bảng chương trình PLC của từng chuyền, và tính tỉ số truyền servo theo biểu của từng chuyền.
 
@@ -116,6 +116,15 @@ Ký hiệu trong ngoặc là ô tương ứng trong file Excel.
 App làm đúng như file để số trùng với Excel. Lưu ý hai điểm của file:
 - Số PB2 có thể lẻ vì độ lệch PB2 không được làm tròn. App hiện cả số lẻ ("Tính ra") và số đã làm tròn ("Nhập máy").
 - Số ở DPI mới được nhân tỉ lệ từ số đã làm tròn, nên có thể lệch 1 chấm so với tính thẳng từ khoảng cách.
+
+## Điểm mới của v1.15.0: trang chủ theo chuyền, đầu trang giống app Bảo dưỡng
+
+- **Đầu trang mọi màn:** có nút **↻ Cập nhật**. Nút này gửi việc còn chờ, tải lại dữ liệu và lấy bản app mới nếu có. Trang con (Tài liệu, Chương trình) có thêm nút **‹ quay lại**. Khi đã đồng bộ, trên điện thoại chỉ còn chấm xanh.
+- **Trang chủ:**
+  - Lưới các chuyền sản xuất. Mỗi ô có sản phẩm đang chạy (đồng bộ với app Bảo dưỡng), lần sửa PLC/HMI gần nhất và có bảng chương trình hay chưa. Bấm một ô là mở màn Chương trình của chuyền đó.
+  - Bên dưới là *Sửa PLC/HMI gần đây*, *Lối tắt* và *Ghi chú gần đây*.
+- **Tham số driver:** cột "MT" đổi thành **Đang cài (MT)** cho dễ hiểu.
+- Không cần dán lại Code.gs. Máy chủ từ bản 1.14.0 trở lên là dùng được.
 
 ## Điểm mới của v1.14.0: ghi lại mỗi lần sửa chương trình PLC / HMI
 

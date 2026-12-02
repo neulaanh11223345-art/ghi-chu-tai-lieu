@@ -94,8 +94,9 @@ table.kvt th{width:45%}
 .tab svg{width:22px;height:22px}
 .tab.on{color:var(--pri2);font-weight:600}
 .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px;margin:0 0 12px}
-.sec{font-size:13px;font-weight:700;color:var(--sub);text-transform:uppercase;letter-spacing:.03em;margin:18px 2px 8px;display:flex;justify-content:space-between;align-items:baseline}
-.sec .zh{display:inline;margin-left:6px;text-transform:none}
+.sec{font-size:15px;font-weight:700;color:var(--ink);margin:22px 2px 10px;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.sec>span:not(.vi):not(.zh){font-weight:500;color:var(--sub);font-variant-numeric:tabular-nums}
+.sec .zh{display:inline;margin-left:6px;margin-right:auto;text-transform:none;font-weight:600;color:var(--sub);font-size:13px}
 .row{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;margin:0 0 8px}
 .row .main{flex:1;min-width:0}
 .row .nm{font-weight:600;word-break:break-word}
@@ -319,6 +320,46 @@ a.cmms{color:var(--acc,#1e5eea)}
 .splog>div{display:flex;flex-wrap:wrap;gap:4px 10px;padding:6px 0;border-top:1px solid var(--line);font-size:13px}.splog>div:first-child{border-top:0}.splog i{color:var(--sub);font-style:normal;flex-basis:100%}
 .spviec{border-color:#F3C37E}.spviec>b{display:block;font-size:15px}.sph2{display:flex;align-items:center;gap:8px;font-weight:800;font-size:13px;margin:14px 0 8px;color:var(--warn)}.sph2 .zh{display:inline;font-weight:600}.sph2>span:last-child{background:var(--warn);color:#fff;border-radius:9px;padding:0 7px;font-size:11px}
 .spax{margin:8px 0 4px;font-size:14px}.spxem{display:grid;gap:4px;margin:8px 0;font-size:13px}.spxem>div{display:flex;justify-content:space-between;gap:8px}.spxem span{color:var(--sub)}
+
+/* v1.15: đầu trang giống app Bảo dưỡng — quay lại · tiêu đề · chấm đồng bộ · ↻ cập nhật · avatar */
+header.bar .back{width:40px;height:40px;border:0;background:#E7EFFE;color:var(--pri2);border-radius:12px;display:grid;place-items:center;flex:none;padding:0}
+header.bar .back svg{width:22px;height:22px}
+header.bar button.barbtn{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--sub);display:grid;place-items:center;flex:none;padding:0}
+header.bar button.barbtn:active{background:#F0F4FA}
+header.bar button.barbtn.quay svg{animation:quay 1s linear infinite;color:var(--pri2)}
+@media (max-width:480px){#syncOk{gap:0;padding:0;width:34px;height:34px;justify-content:center}#syncOk .vi,#syncOk .zh{display:none}#syncOk i{width:10px;height:10px}}
+/* Trang chủ: lưới chuyền + sản phẩm đang chạy */
+.lnhd{display:flex;align-items:center;gap:8px;margin:-2px 2px 10px;font-size:12.5px;color:var(--sub);flex-wrap:wrap}
+.lnhd .sy{border:0;background:none;padding:0;font:inherit;color:#1E8E3E;font-weight:600}.lnhd .sy.bad{color:#B45309}
+.lnhd .lc{margin-left:auto}.lnhd .zh{display:inline;margin-left:5px;font-weight:500}
+.lng{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+@media (min-width:720px){.lng{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.lnc{display:flex;flex-direction:column;align-items:stretch;gap:4px;text-align:left;background:#fff;border:1px solid var(--line);border-radius:14px;padding:9px 10px 10px;min-height:96px;color:var(--ink);box-shadow:0 1px 2px rgba(15,27,45,.04)}
+.lnc:active{background:#F0F4FA}
+.lnc .top{display:flex;align-items:center;gap:6px}
+.lnc .ma{font-size:20px;font-weight:800;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.lnc .ma small{font-size:9.5px;font-weight:600;color:var(--sub);margin-right:2px;letter-spacing:.04em}
+.lnc .bg{margin-left:auto;white-space:nowrap;font-size:9.5px;font-weight:700;border-radius:999px;padding:2px 7px;background:#EEF2F7;color:var(--sub)}
+.lnc .bg.ok{background:#E6F4EA;color:#1E8E3E}
+.lnc .sp{font-weight:700;font-size:13.5px;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+.lnc .sp.mo{color:var(--sub);font-weight:500;font-size:12.5px}.lnc .sp .zh{font-size:11px}
+.lnc .mt{font-size:12px;color:var(--sub);margin-top:auto}
+.lnc .su{font-size:11.5px;font-weight:600;color:#1E4FB8}.lnc .su.hmi{color:#6A35B8}
+.lnc.on{border-color:var(--pri2);box-shadow:0 0 0 1px var(--pri2) inset}
+/* Lối tắt gọn: ô nhỏ 3 cột thay cho ô màu lớn */
+.mtiles.gon{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.mtiles.gon .mtile{min-height:0;border-radius:16px;padding:11px 10px 12px;gap:6px;box-shadow:none}
+.mtiles.gon .mtile .mic{width:32px;height:32px;border-radius:10px}.mtiles.gon .mtile .mic svg{width:18px;height:18px}
+.mtiles.gon .mtile .mtx>span:first-child .vi{font-size:13px}.mtiles.gon .mtile .zh{font-size:11px}
+.mtiles.gon .mtile b.so{font-size:22px}.mtiles.gon .mtile b.so small{font-size:13px}
+.mtiles.gon .mtile{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.mtiles.gon .mtile .zh{color:var(--sub)}.mtiles.gon .mtile em{display:none}
+.mtiles.gon .mtile .warnx{font-size:10.5px;line-height:1.25;padding:2px 6px;background:#FDECEA}
+.mtiles.gon .mt-blue .mic{background:#E7EFFE;color:#1E5EEA}.mtiles.gon .mt-teal .mic{background:#DFF3F3;color:#0B8A8A}
+.mtiles.gon .mt-sky .mic{background:#E3F0FD;color:#1C7FE0}.mtiles.gon .mt-cyan .mic{background:#DDF3FA;color:#0F93B8}
+.mtiles.gon .mt-purple .mic{background:#EFEAFD;color:#6E4BE0}.mtiles.gon .mt-orange .mic{background:#FEF1E4;color:#D9650B}
+.sec .btn.cn{white-space:nowrap;flex:none}.sec .btn.cn .zh{display:none}
+.hello.gon{padding:10px 14px}.hello.gon .avt{width:42px;height:42px;font-size:17px}.hello.gon .hm b{font-size:16.5px}
 </style>
 </head>
 <body>
@@ -326,7 +367,7 @@ a.cmms{color:var(--acc,#1e5eea)}
 <script>
 const API_URL = "";
 const MODE = "live";
-const APP_VER = "1.14.1";
+const APP_VER = "1.15.0";
 const DemoBackend = null;
 'use strict';
 // ============ Tiện ích chung ============
@@ -397,6 +438,7 @@ const IC = {
   up: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 16V4M7 9l5-5 5 5M5 20h14"/></svg>',
   home: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg>',
   them: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>',
+  back: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>',
   cn: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 11a8 8 0 0 0-14.3-4.9L4 8"/><path d="M4 3v5h5"/><path d="M4 13a8 8 0 0 0 14.3 4.9L20 16"/><path d="M20 21v-5h-5"/></svg>',
   set: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>',
   canh: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17v.5"/></svg>',
@@ -656,6 +698,8 @@ const TABS = ['home', 'gc', 'tim', 'mayin', 'them'];
 // Tab "Máy in" gom ba màn của máy in phun: Thông số, Tính toán, Tra dây (bản vẽ máy in); nhớ màn con mở lần trước
 const SUB_MAYIN = ['may', 'tinh', 'day'];
 const TRONG_THEM = ['tl', 'ct', 'cai', 'them'];
+// Trang con mở từ "Thêm": đầu trang có nút quay lại (giống app Bảo dưỡng)
+const CHA_VIEW = { tl: 'them', ct: 'them' };
 function go(v) { if (v === 'mayin') v = S.subMay || 'may'; if (v === 'cai') v = 'them'; if (SUB_MAYIN.indexOf(v) >= 0) S.subMay = v; S.view = v; render(); window.scrollTo(0, 0); }
 const tabCua = (v) => SUB_MAYIN.indexOf(v) >= 0 ? 'mayin' : TRONG_THEM.indexOf(v) >= 0 ? 'them' : TABS.indexOf(v) >= 0 ? v : 'home';
 // Chữ trên hình tròn: tên người Việt lấy chữ đầu của tên (từ cuối, "Bùi Văn Chung" → C); từ cuối viết thường (tên mặc định "Chủ app") thì lấy từ đầu
@@ -675,8 +719,9 @@ function render() {
   if (!S.data) { app.innerHTML = `<div class="empty" style="padding-top:40vh">${TT('dangTai')}</div>`; return; }
   const v = VIEWS[S.view] || VIEWS.home, laMay = SUB_MAYIN.indexOf(S.view) >= 0, tab = tabCua(S.view), tieuDe = laMay ? 'mayin' : T[S.view] ? S.view : tab;
   const seg = laMay ? `<div class="seg">${SUB_MAYIN.map((k) => `<button class="${S.view === k ? 'on' : ''}" data-act="sub" data-v="${k}">${L(T[k][0], T[k][1])}</button>`).join('')}</div>` : '';
-  app.innerHTML = `<header class="bar"><span class="lgo">${IC.logo}</span><h1>${IS_DEMO ? `<span class="demo">${T.demo[0]} · ${T.demo[1]}</span>` : ''}${L(T[tieuDe][0], T[tieuDe][1])}</h1>
-    <span id="netInfo"></span><button class="av" data-act="goCai" aria-label="Cài đặt · 设置" id="caiBtn">${esc(chuDau())}</button></header>
+  const cha = CHA_VIEW[S.view];
+  app.innerHTML = `<header class="bar">${cha ? `<button class="back" data-act="goBack" aria-label="Quay lại · 返回">${IC.back}</button>` : `<span class="lgo">${IC.logo}</span>`}<h1>${IS_DEMO ? `<span class="demo">${T.demo[0]} · ${T.demo[1]}</span>` : ''}${L(T[tieuDe][0], T[tieuDe][1])}</h1>
+    <span id="netInfo"></span><button class="barbtn${S.dangCN ? ' quay' : ''}" id="capNhatBtn" data-act="capNhat" aria-label="Cập nhật · 更新" title="Cập nhật · 更新">${IC.cn}</button><button class="av" data-act="goCai" aria-label="Cài đặt · 设置" id="caiBtn">${esc(chuDau())}</button></header>
     <main id="main">${seg}${v.html()}</main>
     <nav class="tabs">${TABS.map((k) => `<button class="tab${k === 'tim' ? ' sc' : ''}${tab === k ? ' on' : ''}" data-v="${k}" aria-label="${T[k][0]} · ${T[k][1]}"><span class="tic">${IC[k]}${k === 'home' ? '<span class="bdg" hidden></span>' : ''}</span>${L(T[k][0], T[k][1])}</button>`).join('')}</nav>`;
   renderBar();
@@ -2702,7 +2747,7 @@ function dvMo(i) {
         <button class="btn sm" data-act="svMo" data-i="${i}">${L('Mở tính tỉ lệ', '打开传动比')}</button></div></div>
     ${ctTabs('dv', [{ p: 'mt', nhan: L('Tham số MT', 'MT参数'), bd: lech.length || '' }, { p: 'dc', nhan: L('Địa chỉ PLC', 'PLC地址'), bd: dc.length || '' }], 'mt')}
     <div class="dpane on" data-nhom="dv" data-p="mt">${d.mt ? (ts.length ? `<div class="sec">${esc(d.mt.sheet)}${lech.length ? `<span class="chip warn">${L(lech.length + ' số khác tỉ lệ', lech.length + '项不同')}</span>` : `<span class="chip ok">${L('Khớp tỉ lệ', '一致')}</span>`}</div>
-      ${nhomTs.map((g) => { const so3 = g.ds.some((t) => tl.ts[t.ten] !== undefined); return `<table class="t svt"><thead><tr><th>${esc(g.khoi)}<div class="muted" style="font-weight:400">${esc(g.nhom)}</div></th><th>MT</th>${so3 ? `<th>${L('Theo tỉ lệ', '按传动比')}</th>` : ''}</tr></thead><tbody>
+      ${nhomTs.map((g) => { const so3 = g.ds.some((t) => tl.ts[t.ten] !== undefined); return `<table class="t svt"><thead><tr><th>${esc(g.khoi)}<div class="muted" style="font-weight:400">${esc(g.nhom)}</div></th><th>${L('Đang cài (MT)', 'MT现值')}</th>${so3 ? `<th>${L('Theo tỉ lệ', '按传动比')}</th>` : ''}</tr></thead><tbody>
         ${g.ds.map((t) => { const x = tl.ts[t.ten], khac = lech.indexOf(t.ten) >= 0 && x !== undefined; return `<tr><th>${esc(t.ten)}</th><td class="n mono${khac ? ' doi' : ''}"><b>${esc(/^\d+$/.test(t.v) ? svSo(Number(t.v)) : t.v)}</b></td>${so3 ? `<td class="n mono muted">${x === undefined || x === null ? '' : esc(/^\d+$/.test(String(x)) ? svSo(Number(x)) : x)}</td>` : ''}</tr>`; }).join('')}</tbody></table>`; }).join('<div style="height:8px"></div>')}
       ${lech.length ? `<div class="muted" style="margin-top:6px">${L('Ô cam: số trong MT伺服数据 khác số tính từ tỉ lệ truyền động đang dùng → kiểm tra lại trong MT Developer2.', '橙色：MT数据与传动比计算值不同，请在MT Developer2中检查。')}</div>` : ''}`
       : `<div class="card empty">${L('Không thấy trục này trong ' + esc(d.mt.sheet) + ' (' + esc(dvCpu(a) || '?') + ', trục ' + esc(a.ax === null ? '?' : a.ax) + ')', '在MT数据中找不到此轴')}</div>`)
@@ -3032,24 +3077,46 @@ VIEWS.home = {
     const plc = dsCPLC(), coBang = plc.filter((c) => bangCua(c.id)).length, nOff = Object.keys(S.offDocs || {}).length;
     const soLon = (n, sau) => `<b class="so">${n}${sau ? `<small>${sau}</small>` : ''}</b>`, em = (vi, zh) => `<em>${L(vi, zh)}</em>`;
     const lech = D.phienBan && soSanhBan(D.phienBan, MAY_CHU_CAN) < 0;
-    return `<div class="card hello"><span class="avt">${esc(chuDau())}</span><div class="hm"><b>${esc(ten)}</b><div class="muted">${L(T.app[0], T.app[1])}</div></div>
+    const sua = D.ghiChu.filter((x) => x.loai).sort((a, b) => String(b.lucTao).localeCompare(String(a.lucTao)));
+    const nChay = plc.filter((c) => spChay(c.id)).length;
+    return `<div class="card hello gon"><span class="avt">${esc(chuDau())}</span><div class="hm"><b>${esc(ten)}</b><div class="muted">${L(T.app[0], T.app[1])}</div></div>
       <div class="hd"><b>${homNay.slice(8, 10)}/${homNay.slice(5, 7)}/${homNay.slice(0, 4)}</b><div class="muted">${thu[0]} · ${thu[1]}</div></div></div>
       ${S.Q.length ? `<button class="alert${S.Q.some((q) => q.err) ? ' bad' : ''}" data-act="qOpen">${IC.canh}<span class="main">${L(S.Q.length + ' việc đang chờ gửi lên máy chủ', S.Q.length + '项待发送到服务器')}</span></button>` : ''}
-      ${lech ? `<div class="alert bad" id="lechBan">${IC.canh}<span class="main">${L('Máy chủ đang chạy bản ' + esc(D.phienBan) + ', app cần từ bản ' + MAY_CHU_CAN + ' — dán Code.gs mới nhất rồi bấm Cập nhật', '服务器版本 ' + esc(D.phienBan) + '，应用需要 ' + MAY_CHU_CAN + ' 以上 — 请粘贴最新 Code.gs 后点“更新”')}</span></div>` : ''}
-      <div class="sec">${L(T.tongQuan[0], T.tongQuan[1])}<button class="btn cn" id="capNhatBtn" data-act="capNhat">${IC.cn}${L(T.capNhat[0], T.capNhat[1])}</button></div>
-      ${S.lanCuoi ? `<div class="lancuoi" id="lanCuoi">${T.lanCuoi[0]} · ${T.lanCuoi[1]} ${gioPhut(S.lanCuoi)}</div>` : ''}
-      <div class="mtiles">
+      ${lech ? `<div class="alert bad" id="lechBan">${IC.canh}<span class="main">${L('Máy chủ đang chạy bản ' + esc(D.phienBan) + ', app cần từ bản ' + MAY_CHU_CAN + ' — dán Code.gs mới nhất rồi bấm ↻ Cập nhật', '服务器版本 ' + esc(D.phienBan) + '，应用需要 ' + MAY_CHU_CAN + ' 以上 — 请粘贴最新 Code.gs 后点 ↻ 更新')}</span></div>` : ''}
+      <div class="sec">${L('Chuyền sản xuất', '生产线')}<span>${nChay}/${plc.length}</span></div>
+      <div class="lnhd">${homeDongBo()}${S.lanCuoi ? `<span class="lc" id="lanCuoi">${T.lanCuoi[0]} · ${T.lanCuoi[1]} ${gioPhut(S.lanCuoi)}</span>` : ''}</div>
+      <div class="lng">${plc.map(homeLineCard).join('') || `<div class="card empty">—</div>`}</div>
+      <div class="sec">${L('Sửa PLC/HMI gần đây', '最近修改')}<button class="btn cn" data-act="noteSuaPLC" data-loai="PLC">${IC.plus}${L('Ghi lần sửa', '记录修改')}</button></div>
+      ${sua.slice(0, 4).map((x) => rowGC(x)).join('') || `<div class="card empty">${L('Chưa ghi lần sửa nào. Mỗi lần sửa chương trình PLC hoặc HMI, bấm "Ghi lần sửa" — ngày sửa tự lấy lúc nhập.', '暂无修改记录。每次修改PLC或HMI后点“记录修改”，日期自动记录。')}</div>`}
+      <div class="sec">${L('Lối tắt', '快捷入口')}</div>
+      <div class="mtiles gon">
         ${oTong('mt-blue', 'gc', IC.gc, T.gc, soLon(D.ghiChu.length), em(tuan + ' sửa trong 7 ngày', '近7天' + tuan + '条'))}
         ${oTong('mt-orange', 'tl', IC.tl, T.tl, soLon(tlNhom().length), em('đang hiệu lực' + (nOff ? ' · ' + nOff + ' xem offline' : ''), '现行' + (nOff ? ' · 离线' + nOff : '')))}
-        ${oTong('mt-teal', 'may', IC.may, ['Thông số máy in', '喷码参数'], soLon(daGhi, '/' + cvs.length), (cvs.some((c) => !coPhanCung(c)) ? `<span class="warnx">${L(cvs.filter((c) => !coPhanCung(c)).length + ' chuyền chưa có encoder', cvs.filter((c) => !coPhanCung(c)).length + '条线缺编码器')}</span>` : '') + em('chuyền đã ghi thông số', '条产线已记录'))}
+        ${oTong('mt-cyan', 'ct', IC.ct, T.ct, soLon(coBang, '/' + plc.length), em('chuyền có bảng PLC · ' + (D.ghiChuPLC || []).length + ' ghi chú', '条产线有PLC表 · 备注' + (D.ghiChuPLC || []).length))}
+        ${oTong('mt-teal', 'may', IC.may, ['Thông số máy in', '喷码参数'], soLon(daGhi, '/' + cvs.length), (cvs.some((c) => !coPhanCung(c)) ? `<span class="warnx">${L(cvs.filter((c) => !coPhanCung(c)).length + ' chuyền chưa có encoder', cvs.filter((c) => !coPhanCung(c)).length + '条线缺编码器')}</span>` : ''))}
         ${oTong('mt-sky', 'tinh', IC.tinh, T.tinh, soLon(daTinh, '/' + cvs.length), lechDau ? `<span class="warnx">${L(lechDau + ' đầu in JA lệch', lechDau + '个喷头JA偏差')}</span>` : em('đầu in đã lưu bảng tính', '个喷头已保存'))}
         ${oTong('mt-purple', 'day', IC.day, T.day, soLon(mach.length, ' mạch'), (canKT ? `<span class="warnx">${L(canKT + ' chỗ cần kiểm tra', canKT + '处待核实')}</span>` : '') + em(D.dayDien.length + ' đoạn dây', D.dayDien.length + '段线'))}
-        ${oTong('mt-cyan', 'ct', IC.ct, T.ct, soLon(coBang, '/' + plc.length), em('chuyền có bảng PLC · ' + (D.ghiChuPLC || []).length + ' ghi chú', '条产线有PLC表 · 备注' + (D.ghiChuPLC || []).length))}
       </div>
-      <div class="sec">${L(T.ganDay[0], T.ganDay[1])}</div>
-      ${D.ghiChu.slice().sort((a, b) => String(b.capNhat).localeCompare(String(a.capNhat))).slice(0, 3).map((x) => rowGC(x)).join('') || `<div class="card empty">—</div>`}`;
+      <div class="sec">${L(T.ganDay[0], T.ganDay[1])}<button class="btn cn" data-act="goV" data-v="gc">${L('Tất cả', '全部')}</button></div>
+      ${D.ghiChu.filter((x) => !x.loai).sort((a, b) => String(b.capNhat).localeCompare(String(a.capNhat))).slice(0, 3).map((x) => rowGC(x)).join('') || `<div class="card empty">—</div>`}`;
   }
 };
+// Một ô chuyền ở trang chủ: mã, sản phẩm đang chạy (đồng bộ với app Bảo dưỡng), lần sửa PLC/HMI gần nhất. Bấm → màn Chương trình của chuyền đó
+function homeLineCard(c) {
+  const ch = spChay(c.id), sp = ch && ch.sp, b = bangCua(c.id);
+  const su = (DL().ghiChu || []).filter((x) => x.loai && x.chuyen === c.id).sort((a, x) => String(x.lucTao).localeCompare(String(a.lucTao)))[0];
+  const ten = sp ? sp.ten : ch ? ch.lan.ten : '';
+  return `<button class="lnc${c.id === chuyenChon() ? ' on' : ''}" data-act="homeLine" data-cv="${esc(c.id)}">
+    <div class="top"><span class="ma">${/^\d+$/.test(String(c.ma)) ? '<small>VKY</small>' : ''}${esc(c.ma)}</span><span class="bg${b ? ' ok' : ''}" title="${b ? 'Có bảng chương trình · 有程序表' : 'Chưa có bảng chương trình · 无程序表'}">PLC</span></div>
+    <div class="sp${ten ? '' : ' mo'}">${ten ? esc(ten) : L('Chưa chọn SP', '未选产品')}</div>
+    ${su ? `<div class="su ${su.loai.toLowerCase()}">${GC_LOAI[su.loai][0]} ${esc(String(su.lucTao).slice(8, 10) + '/' + String(su.lucTao).slice(5, 7))}</div>` : ''}
+    <div class="mt">${ch ? 'từ ' + esc(spNgay(ch.lan)) : '&nbsp;'}</div></button>`;
+}
+function homeDongBo() {
+  const cm = DL().cmms;
+  if (cm && cm.lienKet && cm.ok !== false) return `<span class="sy">⇄ ${L('Đồng bộ với app Bảo dưỡng', '与保养APP同步')}</span>`;
+  return `<button class="sy bad" data-act="cmmsForm">⚠ ${cm && cm.lienKet ? L('Lỗi đồng bộ app Bảo dưỡng', '保养APP同步出错') : L('Chưa đồng bộ với app Bảo dưỡng', '未与保养APP同步')}</button>`;
+}
 VIEWS.them = {
   html() {
     const D = S.data, r = (v, ic, ten, sub) => `<button class="row" data-act="goV" data-v="${v}">${ic}<div class="main"><div class="nm">${L(ten[0], ten[1])}</div><div class="sub">${sub}</div></div></button>`;
@@ -3071,7 +3138,7 @@ VIEWS.them = {
 async function capNhat() {
   if (S.dangCN) return;
   S.dangCN = true;
-  $$('[data-act="capNhat"]').forEach((b) => { b.classList.add('quay'); b.disabled = true; b.innerHTML = IC.cn + L(T.dangCapNhat[0], T.dangCapNhat[1]); });
+  $$('[data-act="capNhat"]').forEach((b) => { b.classList.add('quay'); b.disabled = true; if (!b.classList.contains('barbtn')) b.innerHTML = IC.cn + L(T.dangCapNhat[0], T.dangCapNhat[1]); });
   try {
     if (S.Q.length) { S.Q.forEach((q) => { q.err = ''; }); await guiHangCho(true); }
     const d = await api('data');
@@ -3255,7 +3322,8 @@ function fileMauDay() {
 
 // ============ Bấm nút: một trình xử lý cho cả app ============
 const ACT = {
-  close: closeSheet, goCai: () => go('them'), qOpen: () => go('them'), goV: (b) => go(b.dataset.v), capNhat,
+  close: closeSheet, goBack: () => go(CHA_VIEW[S.view] || 'home'), homeLine: (b) => { try { localStorage.setItem('gctl_pcv', b.dataset.cv); } catch (e) { /* bỏ qua */ } S.pcv = b.dataset.cv; go('ct'); },
+  goCai: () => go('them'), qOpen: () => go('them'), goV: (b) => go(b.dataset.v), capNhat,
   theChon: (b) => { S.the = b.dataset.t; render(); }, nhomChon: (b) => { S.nhom = b.dataset.n; render(); },
   noteNew: () => noteEdit(''),
   noteSuaPLC: (b) => { S.preNote = { loai: (b && b.dataset.loai) || 'PLC', chuyen: (b && b.dataset.cv) || '' }; noteEdit(''); },

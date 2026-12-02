@@ -66,6 +66,18 @@ try {
   assert.match(await text('.mtile[data-v="ct"]'), /\/16/);
   assert.match(await text('.mtile[data-v="may"]'), /2 chuyền chưa có encoder/);
   assert.match(await text('#main .hello'), /Chủ app/);
+  // v1.15 Trang chủ: lưới chuyền với sản phẩm đang chạy; đầu trang có nút ↻ cập nhật ở mọi trang
+  assert.equal(await page.locator('#main .lnc').count(), 16);
+  assert.match(await text('#main .lnc[data-cv="PL06"]'), /TEST SIZE A/);
+  assert.match(await text('#main .lnhd'), /Đồng bộ với app Bảo dưỡng/);
+  assert.equal(await page.locator('header.bar #capNhatBtn').count(), 1);
+  assert.equal(await page.locator('header.bar .back').count(), 0, 'trang chủ không có nút quay lại');
+  await page.click('#main .lnc[data-cv="PL06"]'); await wait();
+  assert.match(await text('#ctHeroBox'), /06[\s\S]*TEST SIZE A/, 'bấm ô chuyền mở màn Chương trình đúng chuyền');
+  assert.equal(await page.locator('header.bar #capNhatBtn').count(), 1, 'trang con cũng có nút cập nhật');
+  await page.click('header.bar .back'); await wait();
+  assert.match(await text('header.bar h1'), /Thêm/);
+  await page.click('.tabs .tab[data-v="home"]'); await wait();
   assert.equal((await text('#caiBtn')).trim(), 'C');
   assert.deepEqual(await page.locator('.tabs .tab').evaluateAll((a) => a.map((x) => x.dataset.v)), ['home', 'gc', 'tim', 'mayin', 'them']);
   assert.equal(await page.locator('.tabs .tab.sc[data-v="tim"]').count(), 1, 'nút Tìm ở giữa');
