@@ -657,7 +657,7 @@ try {
   assert.match((await text('#ov .ctlg')).replace(/\s+/g, ' '), /01.*02.*03.*04.*09.*10.*15.*21.*23.*06.*08.*12.*17.*18.*16.*13/);
   await page.click('#ov [data-act="close"]');
   // v1.12: mục mặc định là Sản phẩm; tra địa chỉ ở mục Kiểm tra I/O
-  assert.equal(await page.locator('#ctMuc .ctmo').count(), 4, 'ô mục: Sản phẩm, Kiểm tra I/O, Tỉ lệ truyền động, Tham số driver');
+  assert.equal(await page.locator('#ctMuc .ctmo').count(), 5, 'ô mục: Sản phẩm, Kiểm tra I/O, Tỉ lệ truyền động, Tham số driver, Lịch sử sửa');
   await page.click('#ctMuc [data-m="io"]');
   assert.equal(await page.locator('#psheet').count(), 0, 'không còn ô chọn sheet');
   await chonCv('PL06');
@@ -766,6 +766,7 @@ try {
   // v1.12 Sản phẩm: thẻ đầu màn hiện sản phẩm đang chạy; đổi sản phẩm liệt kê việc phải làm (thông số, trục đổi số sp/vòng, thay bánh răng)
   assert.match(await text('#ctHeroBox'), /TEST SIZE A/);
   assert.match(await text('#ctHeroBox'), /TEST_SIZE_A/, 'khớp quy cách J4 theo tên sản phẩm');
+  assert.match(await text('#ctHeroBox .cth-sync'), /Đồng bộ với app Bảo dưỡng/, 'v1.13: bản xem thử nối sẵn file TEST của app Bảo dưỡng');
   await page.click('#ctMuc [data-m="sp"]');
   await wait();
   assert.equal(await page.locator('#spBox .row.spc').count(), 3);
@@ -780,6 +781,7 @@ try {
   await shot('14a-doi-san-pham');
   await page.fill('#spGhi', 'đổi thử');
   await page.click('#spChayBtn');
+  await page.waitForSelector('.toast:has-text("app Bảo dưỡng cũng đổi theo")', { timeout: 5000 });
   await wait(800);
   assert.equal(await page.locator('#ov').count(), 0);
   assert.match(await text('#ctHeroBox'), /TEST SIZE B/);
@@ -793,6 +795,33 @@ try {
   await page.click('#spChayBtn');
   await wait(800);
   assert.match(await text('#ctHeroBox'), /TEST SIZE A/);
+  // v1.14 Lịch sử sửa: ghi lần sửa PLC / HMI của chuyền; ngày sửa tự lấy lúc nhập; hiện cả ở mục Ghi chú
+  await page.click('#ctMuc [data-m="sua"]'); await wait();
+  assert.match(await text('#suaBox'), /Chưa ghi lần sửa nào/);
+  await page.click('#suaBox [data-act="noteSuaPLC"][data-loai="PLC"]'); await wait();
+  assert.equal(await page.inputValue('#nCv'), 'PL06', 'chuyền đang xem được chọn sẵn');
+  assert.match(await text('#nSuaBox'), /Ngày sửa[\s\S]*\d{4}-\d{2}-\d{2} \d{2}:\d{2}/);
+  await page.fill('#nTitle', 'TEST thêm bước chờ trục T-1');
+  await page.fill('#nBody', 'TEST M570 → M571');
+  await page.fill('#nMay', 'TEST trạm 1');
+  await shot('14e-ghi-sua-plc');
+  await page.click('#nSave'); await wait(800);
+  await page.click('#suaBox [data-act="noteSuaPLC"][data-loai="HMI"]'); await wait();
+  await page.click('#ov [data-act="nLoai"][data-v=""]');
+  assert.equal(await page.locator('#nSuaBox').isHidden(), true, 'chọn Ghi chú thường thì ẩn ô chuyền / ngày sửa');
+  await page.click('#ov [data-act="nLoai"][data-v="HMI"]');
+  await page.fill('#nTitle', 'TEST đổi nút màn hình chính');
+  await page.click('#nSave'); await wait(800);
+  assert.equal(await page.locator('#suaBox .sui').count(), 2);
+  assert.match(await text('#suaBox'), /2 lần sửa · PLC 1 · HMI 1/);
+  assert.match(await text('#suaBox .sui.plc'), /Sửa PLC · Chuyền 06/);
+  await shot('14f-lich-su-sua');
+  await tab('gc');
+  await page.click('.chips [data-act="theChon"][data-t="§sua"]'); await wait();
+  assert.equal(await page.locator('#main .row.note').count(), 2, 'lọc Sửa PLC / HMI ở mục Ghi chú');
+  assert.match(await text('#main .row.note'), /Sửa (PLC|HMI) · Chuyền 06/);
+  await page.click('.chips [data-act="theChon"][data-t=""]'); await wait();
+  await tab('ct'); await wait(600);
   // Nhập danh mục từ Excel: cùng tên + chuyền thì cập nhật, chưa có thì thêm
   await page.click('#ctMuc [data-m="sp"]');
   await page.click('#spBox [data-act="spDanhMuc"]');
@@ -1005,6 +1034,25 @@ try {
   await page.click('#timLoai button[data-v=""]');
   await page.fill('#q', '');
   ok('Tìm bằng ghi chú ở mọi mục (thông số, PLC…), bấm vào mở đúng chỗ; lọc "Chỉ ghi chú"');
+
+  // 19b. v1.13 Đồng bộ sản phẩm đang chạy (máy chủ mở file Google Sheet của app Bảo dưỡng): tắt / bật lại bằng link
+  await page.click('#caiBtn'); await wait();
+  await page.click('[data-act="cmmsForm"]'); await wait();
+  assert.match(await text('#ov'), /Đang bật/);
+  await shot('11b-dong-bo-san-pham');
+  await page.click('#ov [data-act="cmmsSyncBo"]');
+  await page.waitForSelector('.toast:has-text("Đã tắt đồng bộ")', { timeout: 5000 }); await wait(300);
+  await page.click('[data-act="cmmsForm"]'); await wait();
+  assert.doesNotMatch(await text('#ov'), /Đang bật/);
+  await page.fill('#cmmsSheet', 'abc');
+  await page.click('#ov [data-act="cmmsSyncLuu"]'); await wait(400);
+  assert.match(await text('#cmmsSyncErr'), /Dán link file Google Sheet/);
+  await page.fill('#cmmsSheet', 'https://docs.google.com/spreadsheets/d/DEMOCMMS' + 'x'.repeat(30) + '/edit');
+  await page.click('#ov [data-act="cmmsSyncLuu"]');
+  await page.waitForSelector('.toast:has-text("Đã bật đồng bộ")', { timeout: 5000 });
+  assert.match(await text('.toast'), /TEST app Bảo dưỡng \(2 chuyền/);
+  await page.click('#ov [data-act="close"]').catch(() => {}); await wait(300);
+  ok('Đồng bộ sản phẩm đang chạy với app Bảo dưỡng: tắt, báo link sai, bật lại');
 
   // 16. Xuất Excel song ngữ
   await page.click('#caiBtn');

@@ -150,6 +150,21 @@ function pdfMau(dong) {
     spp('SQTEST02', 'VKY06', 'TEST-nhóm B', 'TEST SIZE B', { '胶': 'TEST-背胶 5mm×6', '周封': 'TEST-周封B 光压', '成型': 'TEST-成型B', '其他': 'TEST-棉芯压实' }, 2),
     spp('SQTEST03', 'VKY06,VKY23', 'TEST-nhóm B', 'TEST SP chung 06/23', { '周封': 'TEST-周封C', '成型': 'TEST-成型C' }, 3)]);
   themNhieu('ChaySPPLC', [thanhDong('ChaySPPLC', { id: 'CQTEST01', chuyen: 'PL06', sanPham: 'SQTEST01', ten: 'TEST SIZE A', ghiChu: 'TEST', lucTao: bay, opId: '', xoa: 0 })]);
+  // v1.13: file Google Sheet giả của app Bảo dưỡng (TEST) đã nối sẵn để thử đồng bộ sản phẩm đang chạy
+  (function () {
+    var bk = SpreadsheetApp.create('TEST app Bảo dưỡng'), id = 'DEMOCMMS' + 'x'.repeat(30);
+    delete SpreadsheetApp.__books[bk.id]; bk.id = id; SpreadsheetApp.__books[id] = bk;
+    var ch = bk.insertSheet('Chuyen'), sp = bk.insertSheet('SanPham'), nk = bk.insertSheet('NhatKy');
+    ch.appendRow(['Ma', 'Ten', 'HoatDong', 'CapNhat', 'SpDang', 'SpTu']);
+    ch.appendRow(['VKY06', 'TEST chuyền 06', 1, bay, 'SPCTEST1', bay + ' · TEST']);
+    ch.appendRow(['VKY23', 'TEST chuyền 23', 1, bay, '', '']);
+    sp.appendRow(['ID', 'Ma', 'Nhom', 'Chuyen', 'ThongSo', 'NgaySX', 'GhiChu', 'Anh', 'NguoiSua', 'CapNhat', 'Xoa']);
+    [['SPCTEST1', 'TEST SIZE A', 'VKY06'], ['SPCTEST2', 'TEST SIZE B', 'VKY06'], ['SPCTEST3', 'TEST SP chung 06/23', 'VKY06, VKY23']].forEach(function (x) {
+      sp.appendRow([x[0], x[1], 'TEST', x[2], '[]', '', '', '', '', bay, '']);
+    });
+    nk.appendRow(['ID', 'ThoiGian', 'UID', 'Nguoi', 'HanhDong', 'Bang', 'Khoa', 'Truoc', 'Sau', 'LyDo']);
+    PropertiesService.getScriptProperties().setProperty('CMMS_SHEET', id);
+  })();
 })();
 
 return {

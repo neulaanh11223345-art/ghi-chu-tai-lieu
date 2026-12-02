@@ -74,10 +74,10 @@ test('nâng cấp: trang cũ thiếu cột cuối được thêm cột, dữ li�
   sh.data[0] = sh.data[0].slice(0, 12);
   sh.data[1] = ['GCCU0001', 'Ghi chú cũ', '', 'nội dung', '', '', '', '', '2026-01-01 08:00:00', '2026-01-01 08:00:00', '', 0];
   const d = ok(b.call('data', {}, b.tk));
-  assert.equal(sh.data[0].length, 13);
-  assert.equal(sh.data[0][12], 'DichTay');
+  assert.equal(sh.data[0].length, 15);
+  assert.equal(sh.data[0][12], 'DichTay'); assert.equal(sh.data[0][14], 'Chuyen', 'v1.14 thêm cột Loai, Chuyen');
   assert.equal(d.ghiChu[0].tieuDe, 'Ghi chú cũ');
-  assert.deepEqual(d.ghiChu[0].dichTay, {});
+  assert.deepEqual(d.ghiChu[0].dichTay, {}); assert.equal(d.ghiChu[0].loai, '');
 });
 
 test('ghi chú: tự dịch tiêu đề và nội dung sang tiếng Trung, thẻ không trùng', () => {
@@ -545,6 +545,109 @@ test('sản phẩm PLC: nhập danh mục (thêm / sửa theo tên + chuyền, �
   err(b.call('plcSpImport', { rows: [] }, b.tk), 'TRONG');
   err(b.call('plcSpSave', { chuyen: 'VKY06', ten: ' ' }, b.tk), 'TRONG');
   for (const a of ['plcSpImport', 'plcSpSave', 'plcRun']) err(b.call(a, {}, 'gia.mao'), 'HET_PHIEN');
+});
+
+// ===== v1.14.0: ghi chú sửa chương trình PLC / HMI — gắn chuyền, ngày sửa = lúc nhập =====
+test('ghi chú sửa PLC/HMI: bắt buộc chuyền, ngày sửa lấy lúc nhập (giờ máy khi gửi sau), sửa lại không đổi ngày; ghi chú thường giữ nguyên', () => {
+  const b = setup('demo');
+  err(b.call('noteSave', { tieuDe: 'TEST sửa PLC', loai: 'PLC' }, b.tk), 'KHONG_THAY');
+  const a = ok(b.call('noteSave', { tieuDe: 'TEST thêm bước chờ trục T-1', noiDung: 'Sửa gì: TEST', loai: 'PLC', chuyen: 'PL06', maMay: 'TEST trạm 1' }, b.tk, 'op-p1')).ghiChu;
+  assert.equal(a.loai, 'PLC'); assert.equal(a.chuyen, 'PL06'); assert.equal(a.lucTao, '2026-10-20 10:00:00');
+  // Ghi khi mất mạng lúc 09:30, gửi lúc 10:00 → ngày sửa là 09:30; giờ lạ / quá cũ / tương lai thì lấy giờ máy chủ
+  const h = ok(b.call('noteSave', { tieuDe: 'TEST đổi màn HMI', loai: 'HMI', chuyen: 'PL06', lucNhap: '2026-10-20 09:30:00' }, b.tk)).ghiChu;
+  assert.equal(h.lucTao, '2026-10-20 09:30:00'); assert.equal(h.loai, 'HMI');
+  assert.equal(ok(b.call('noteSave', { tieuDe: 'x', loai: 'HMI', chuyen: 'PL06', lucNhap: '2026-09-01 09:30:00' }, b.tk)).ghiChu.lucTao, '2026-10-20 10:00:00');
+  assert.equal(ok(b.call('noteSave', { tieuDe: 'y', loai: 'HMI', chuyen: 'PL06', lucNhap: '2026-10-21 09:30:00' }, b.tk)).ghiChu.lucTao, '2026-10-20 10:00:00');
+  assert.equal(ok(b.call('noteSave', { tieuDe: 'z', lucNhap: 'hôm nay' }, b.tk)).ghiChu.lucTao, '2026-10-20 10:00:00');
+  b.setNow('2026-10-22T03:00:00Z');
+  const a2 = ok(b.call('noteSave', { id: a.id, tieuDe: 'TEST thêm bước chờ trục T-1 (bổ sung)', loai: 'PLC', chuyen: 'PL06', lucNhap: '2026-10-22 10:00:00' }, b.tk)).ghiChu;
+  assert.equal(a2.lucTao, '2026-10-20 10:00:00', 'sửa lại ghi chú không đổi ngày sửa chương trình'); assert.equal(a2.capNhat, '2026-10-22 10:00:00');
+  const a3 = ok(b.call('noteSave', { id: a.id, tieuDe: 'TEST app cũ không gửi loại' }, b.tk)).ghiChu;
+  assert.equal(a3.loai, 'PLC', 'app cũ không gửi loại thì giữ'); assert.equal(a3.chuyen, 'PL06');
+  const a4 = ok(b.call('noteSave', { id: a.id, tieuDe: 'TEST thành ghi chú thường', loai: '' }, b.tk)).ghiChu;
+  assert.equal(a4.loai, ''); assert.equal(a4.chuyen, '');
+  assert.equal(ok(b.call('noteSave', { tieuDe: 'TEST loại lạ', loai: 'ABC', chuyen: 'PL06' }, b.tk)).ghiChu.loai, '');
+  const d = ok(b.call('data', {}, b.tk));
+  assert.equal(d.ghiChu.find((x) => x.id === h.id).chuyen, 'PL06');
+  assert.ok(d.ghiChu.every((x) => typeof x.loai === 'string'), 'ghi chú cũ có loai rỗng');
+});
+
+// ===== v1.13.0: đồng bộ sản phẩm đang chạy với app Bảo dưỡng (mở thẳng file Google Sheet bên kia) =====
+function taoCmms(b) {
+  const SA = b.ctx.SpreadsheetApp, bk = SA.create('CMMS TEST'), id = 'CMMSTEST' + 'x'.repeat(30);
+  delete SA.__books[bk.id]; bk.id = id; SA.__books[id] = bk;
+  const ch = bk.insertSheet('Chuyen'), sp = bk.insertSheet('SanPham'), nk = bk.insertSheet('NhatKy');
+  ch.appendRow(['Ma', 'Ten', 'HoatDong', 'CapNhat', 'SpDang', 'SpTu']);
+  ch.appendRow(['VKY06', 'Chuyền 06', 1, '', 'SPC1', '2026-10-01 08:00:00 · Tổ trưởng']);
+  ch.appendRow(['VKY23', 'Chuyền 23', 1, '', '', '']);
+  sp.appendRow(['ID', 'Ma', 'Nhom', 'Chuyen', 'ThongSo', 'NgaySX', 'GhiChu', 'Anh', 'NguoiSua', 'CapNhat', 'Xoa']);
+  sp.appendRow(['SPC1', 'TEST-SIZE-A', 'A', 'VKY06', '[]', '', '', '', '', '', '']);
+  sp.appendRow(['SPC2', 'test size b', 'B', 'VKY06', '[]', '', '', '', '', '', '']);
+  sp.appendRow(['SPC3', 'TEST SP chung 06/23', 'B', 'VKY06, VKY23', '[]', '', '', '', '', '', '']);
+  sp.appendRow(['SPC9', 'TEST SIZE B', 'B', 'VKY06', '[]', '', '', '', '', '', 1]);
+  nk.appendRow(['ID', 'ThoiGian', 'UID', 'Nguoi', 'HanhDong', 'Bang', 'Khoa', 'Truoc', 'Sau', 'LyDo']);
+  return { id, ch, sp, nk };
+}
+test('đồng bộ app Bảo dưỡng: nối bằng link, đổi ở đây ghi sang bên kia, đổi bên kia thì lần tải sau ghi theo', () => {
+  const b = setup('demo'), c = taoCmms(b);
+  assert.equal(ok(b.call('data', {}, b.tk)).cmms.ok, true, 'bản xem thử nối sẵn file TEST');
+  assert.equal(ok(b.call('cmmsLink', { bo: 1 }, b.tk)).cmms.lienKet, false);
+  assert.equal(ok(b.call('data', {}, b.tk)).cmms.lienKet, false);
+  err(b.call('cmmsLink', { link: 'abc' }, b.tk), 'CMMS');
+  err(b.call('cmmsLink', { link: 'https://docs.google.com/spreadsheets/d/' + 'z'.repeat(30) + '/edit' }, b.tk), 'CMMS');
+  const n = ok(b.call('cmmsLink', { link: 'https://docs.google.com/spreadsheets/d/' + c.id + '/edit#gid=0' }, b.tk));
+  assert.equal(n.soChuyen, 2); assert.equal(n.soSanPham, 3, 'sản phẩm đã xoá bên kia không tính');
+  // Bên kia đang chạy TEST-SIZE-A (cùng tên đã chuẩn hoá với TEST SIZE A ở đây) → không ghi gì thêm
+  let d = ok(b.call('data', {}, b.tk));
+  assert.equal(d.cmms.ok, true, JSON.stringify(d.cmms)); assert.equal(d.cmms.theo.length, 0); assert.equal(d.cmms.day.length, 0);
+  // Đổi ở đây → bên kia đổi theo + có nhật ký
+  b.setNow('2026-10-20T04:00:00Z');
+  const r = ok(b.call('plcRun', { chuyen: 'PL06', sanPham: 'SQTEST02' }, b.tk, 'op-cm1'));
+  assert.deepEqual(r.cmms, { lienKet: true, ok: true });
+  assert.equal(c.ch.data[1][4], 'SPC2', 'khớp "test size b" chưa xoá, bỏ qua bản đã xoá');
+  assert.match(c.ch.data[1][5], /^2026-10-20 11:00:00 · .*Ghi chú & TL/);
+  assert.equal(c.ch.data[1][3], '2026-10-20 11:00:00');
+  const nk = c.nk.data[c.nk.data.length - 1];
+  assert.deepEqual([nk[4], nk[5], nk[6], nk[7], nk[8]], ['DOI_SP_CHUYEN', 'Chuyen', 'VKY06', 'SPC1', 'SPC2']);
+  // Sản phẩm bên kia không có → vẫn lưu ở đây, báo lỗi đồng bộ
+  ok(b.call('plcSpSave', { chuyen: 'VKY06', ten: 'TEST chỉ có ở đây', thuocTinh: {} }, b.tk));
+  const rieng = ok(b.call('data', {}, b.tk)).sanPhamPLC.find((x) => x.ten === 'TEST chỉ có ở đây');
+  const r2 = ok(b.call('plcRun', { chuyen: 'PL06', sanPham: rieng.id }, b.tk));
+  assert.equal(r2.chaySPPLC.ten, 'TEST chỉ có ở đây'); assert.equal(r2.cmms.ok, false); assert.match(r2.cmms.loi, /chưa có sản phẩm/);
+  assert.equal(c.ch.data[1][4], 'SPC2');
+  // Đổi bên kia sau đó → lần tải sau ở đây ghi theo (giữ giờ đổi bên kia, ghi người đổi)
+  b.setNow('2026-10-20T05:00:00Z');
+  c.ch.data[1][4] = 'SPC3'; c.ch.data[1][5] = '2026-10-20 11:30:00 · Tổ trưởng B';
+  b.ctx.CacheService.getScriptCache().__clear();
+  d = ok(b.call('data', {}, b.tk));
+  assert.deepEqual(d.cmms.theo.map((x) => x.ten), ['TEST SP chung 06/23']);
+  const moi = d.chaySPPLC.filter((x) => x.chuyen === 'PL06').sort((a, b2) => a.lucTao < b2.lucTao ? -1 : 1).pop();
+  assert.equal(moi.sanPham, 'SQTEST03'); assert.equal(moi.lucTao, '2026-10-20 11:30:00'); assert.match(moi.ghiChu, /Tổ trưởng B/);
+  b.ctx.CacheService.getScriptCache().__clear();
+  d = ok(b.call('data', {}, b.tk));
+  assert.equal(d.cmms.theo.length + d.cmms.day.length, 0, 'đã giống nhau thì không ghi lặp');
+  // Chuyền 23: bên kia chưa chọn, ở đây chọn → đẩy sang
+  c.ch.data[2][0] = 'VKY23X';
+  const r3 = ok(b.call('plcRun', { chuyen: 'PL23', sanPham: 'SQTEST03' }, b.tk));
+  assert.equal(r3.cmms.ok, false); assert.match(r3.cmms.loi, /chưa có chuyền VKY23/);
+  c.ch.data[2][0] = 'VKY23';
+  b.ctx.CacheService.getScriptCache().__clear();
+  d = ok(b.call('data', {}, b.tk));
+  assert.deepEqual(d.cmms.day.map((x) => x.ma), ['VKY23']); assert.equal(c.ch.data[2][4], 'SPC3');
+  // Bên kia chọn sản phẩm không có ở đây → báo lệch, không ghi
+  c.ch.data[1][4] = 'SPC1'; c.ch.data[1][5] = '2026-10-20 12:00:00 · X';
+  c.sp.data[1][1] = 'TEST chỉ có bên kia';
+  b.ctx.CacheService.getScriptCache().__clear();
+  d = ok(b.call('data', {}, b.tk));
+  assert.equal(d.cmms.lech.length, 1); assert.equal(d.cmms.lech[0].huong, 'den'); assert.equal(d.cmms.lech[0].ma, 'VKY06');
+  // File bên kia mất trang → báo lỗi nhưng app vẫn tải được
+  c.sp.name = 'SanPham_cu';
+  b.ctx.CacheService.getScriptCache().__clear();
+  d = ok(b.call('data', {}, b.tk));
+  assert.equal(d.cmms.ok, false); assert.match(d.cmms.loi, /thiếu trang SanPham/);
+  assert.equal(ok(b.call('cmmsLink', { bo: 1 }, b.tk)).cmms.lienKet, false);
+  assert.equal(ok(b.call('data', {}, b.tk)).cmms.lienKet, false);
+  err(b.call('cmmsLink', {}, 'gia.mao'), 'HET_PHIEN');
 });
 
 // ===== v1.10.0: tỉ số truyền servo đã xác nhận, mỗi lần là một dòng (giữ số trước đây) =====

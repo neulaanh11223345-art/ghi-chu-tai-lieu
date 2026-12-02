@@ -1,4 +1,4 @@
-# Ghi chú & Tra cứu tài liệu · 笔记与资料查询 (v1.12.0)
+# Ghi chú & Tra cứu tài liệu · 笔记与资料查询 (v1.14.0)
 
 App riêng cho một người dùng: ghi chú ngay tại máy, tra cứu tài liệu (sổ tay, bản vẽ, quy trình), tra số dây điện theo bản vẽ, lưu thông số máy in theo từng chuyền và sản phẩm, tính DPI, tần số phun, delay, tra bảng chương trình PLC của từng chuyền, và tính tỉ số truyền servo theo biểu của từng chuyền.
 
@@ -116,6 +116,30 @@ Ký hiệu trong ngoặc là ô tương ứng trong file Excel.
 App làm đúng như file để số trùng với Excel. Lưu ý hai điểm của file:
 - Số PB2 có thể lẻ vì độ lệch PB2 không được làm tròn. App hiện cả số lẻ ("Tính ra") và số đã làm tròn ("Nhập máy").
 - Số ở DPI mới được nhân tỉ lệ từ số đã làm tròn, nên có thể lệch 1 chấm so với tính thẳng từ khoảng cách.
+
+## Điểm mới của v1.14.0: ghi lại mỗi lần sửa chương trình PLC / HMI
+
+- **Ghi chú có 3 loại:** khi thêm ghi chú, chọn *Ghi chú*, *Sửa PLC* hoặc *Sửa HMI*.
+- **Sửa PLC / Sửa HMI:** chọn chuyền rồi ghi *Đã sửa gì* và nội dung chi tiết (sửa ở đâu, lý do, trước → sau, đã thử chạy chưa). Bạn có thể thêm máy / trạm và ảnh như ghi chú thường.
+- **Ngày sửa = lúc nhập:** app tự lấy giờ lúc bấm Lưu, không phải gõ. Nếu ghi lúc mất mạng, app vẫn dùng giờ trên điện thoại lúc bấm Lưu (trong vòng 7 ngày). Sửa lại ghi chú sau này không làm đổi ngày sửa.
+- **Mục Ghi chú:** có chip lọc **Sửa PLC / HMI**, xếp lần sửa mới nhất lên đầu.
+- **Màn Chương trình:** có thêm ô **Lịch sử sửa**. Ô này hiện các lần sửa của chuyền đang chọn theo dòng thời gian, kèm nút *Ghi lần sửa PLC* / *Ghi lần sửa HMI*.
+- **Xuất Excel:** sheet Ghi chú có thêm cột Loại và Chuyền.
+- **Nâng cấp máy chủ:** cần dán `Code.gs` bản 1.14.0. Trang `GhiChu` tự thêm 2 cột `Loai`, `Chuyen` ở cuối, ghi chú cũ giữ nguyên.
+
+## Điểm mới của v1.13.0: đồng bộ sản phẩm đang chạy với app Bảo dưỡng
+
+**Đồng bộ hai chiều.** Khi bạn đổi sản phẩm đang chạy của một chuyền ở app này, app Bảo dưỡng (CMMS) cũng đổi theo. Khi bạn đổi bên app Bảo dưỡng, lần mở hoặc tải lại app này sẽ đổi theo. Nếu hai bên khác nhau thì bên nào đổi sau sẽ được giữ.
+
+- Máy chủ của app này mở thẳng file Google Sheet dữ liệu của app Bảo dưỡng: trang `Chuyen` (cột `SpDang` / `SpTu`) và trang `SanPham`. Bên app Bảo dưỡng không cần sửa gì. Mỗi lần đổi đều có dòng `DOI_SP_CHUYEN` trong nhật ký bên đó, ghi người đổi kèm "(Ghi chú & TL)".
+- Chuyền khớp theo mã: `03` ở đây là `VKY03` bên kia. Sản phẩm khớp theo tên, không tính dấu cách, gạch ngang hay chữ hoa / thường. Nếu một bên chưa có sản phẩm đó, app vẫn lưu ở bên này và báo ⚠ trên thẻ đầu màn Chương trình.
+- Danh mục sản phẩm vẫn chỉ nằm trong hai file Google Sheet của bạn; mã nguồn không chứa sản phẩm thật.
+
+**Cách bật (làm một lần):**
+1. Dán `Code.gs` bản 1.13.0 vào trình sửa Apps Script rồi lưu.
+2. Ở ô chọn hàm, chọn `capQuyenCmms`, bấm **Chạy** và cho phép quyền. Google sẽ hỏi thêm quyền "xem, sửa các bảng tính Google".
+3. Vào **Triển khai → Quản lý triển khai → sửa → Phiên bản mới**.
+4. Trong app, vào **Thêm → Nối với app Bảo dưỡng → Đồng bộ sản phẩm đang chạy**. Dán link file Google Sheet của app Bảo dưỡng rồi bấm **Bật đồng bộ**. Hai file phải thuộc cùng một tài khoản Google, hoặc tài khoản chạy app này phải có quyền sửa file kia.
 
 ## Điểm mới của v1.12.0: sản phẩm theo chuyền; thẻ đầu màn Chương trình
 

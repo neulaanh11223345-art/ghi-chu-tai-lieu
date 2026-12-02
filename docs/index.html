@@ -102,6 +102,11 @@ table.kvt th{width:45%}
 .row .sub{font-size:13px;color:var(--sub);margin-top:2px;word-break:break-word}
 .row svg{flex:none;width:22px;height:22px;color:var(--pri2)}
 .chip{display:inline-block;font-size:12px;padding:2px 8px;border-radius:999px;background:#EAF0FA;color:#29446B;margin:3px 4px 0 0;white-space:nowrap}
+.chip.plc{background:#E6F0FF;color:#1E4FB8;font-weight:600}.chip.hmi{background:#F1E8FF;color:#6A35B8;font-weight:600}
+.gcsua{border-left:4px solid var(--pri2,#2B6DE8);padding:12px 14px;margin:0 0 12px}.gcsua .ngay{font-size:20px;font-weight:700;color:var(--ink);margin:2px 0}
+.sutl{position:relative;padding-left:18px}.sutl:before{content:'';position:absolute;left:6px;top:6px;bottom:6px;width:2px;background:#D5DEEC}
+.sui{position:relative;margin-bottom:10px}.sui:before{content:'';position:absolute;left:-16px;top:16px;width:10px;height:10px;border-radius:50%;background:var(--pri2,#2B6DE8);box-shadow:0 0 0 3px #fff}
+.sui.hmi:before{background:#7A45C8}.sui .row{margin:0}.sudate{font-size:12.5px;font-weight:700;color:var(--sub);margin:0 0 3px 2px}
 .chip.ok{background:var(--okbg);color:var(--ok)} .chip.warn{background:var(--warnbg);color:var(--warn)} .chip.bad{background:var(--badbg);color:var(--bad)}
 .chips{display:flex;gap:6px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}
 .chips button{flex:none;border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;font-size:14px}
@@ -263,7 +268,7 @@ a.cmms{color:var(--acc,#1e5eea)}
 .ctline{display:flex;align-items:center;gap:8px;margin:0 -2px 10px}.ctline .ctlb{font-size:12px;font-weight:700;color:var(--sub);text-transform:uppercase;letter-spacing:.04em;flex:none}.ctline .ctlb .zh{display:none}
 .ctline .chips.plcl{flex:1;flex-wrap:nowrap;overflow-x:auto;margin:0;padding:2px;scrollbar-width:none;-webkit-overflow-scrolling:touch}.ctline .chips.plcl::-webkit-scrollbar{display:none}.ctline .chips.plcl button{flex:none}
 .ctline .ctedit{flex:none;width:40px;height:40px;padding:0;justify-content:center}.ctline .ctedit svg{width:18px;height:18px}
-.cttabs{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;background:#E7EDF6;border-radius:16px;padding:4px;margin-bottom:8px}
+.cttabs{display:grid;grid-template-columns:repeat(var(--n,4),1fr);gap:4px;background:#E7EDF6;border-radius:16px;padding:4px;margin-bottom:8px}
 .cttabs .ctmo{min-height:0;border:0;background:transparent;border-radius:12px;padding:8px 4px;align-items:center;text-align:center;gap:2px;color:var(--sub)}
 .cttabs .ctmo .mic{width:28px;height:28px;background:transparent}.cttabs .ctmo .t{font-size:13px}.cttabs .ctmo .tz{font-size:11px;color:inherit;opacity:.8}
 .cttabs .ctmo.on{background:var(--card);color:var(--pri);box-shadow:0 1px 4px rgba(20,33,61,.12)}.cttabs .ctmo.on .mic{background:#EAF1FD;color:var(--pri2)}.cttabs .ctmo.thieu{opacity:.45}
@@ -296,6 +301,7 @@ a.cmms{color:var(--acc,#1e5eea)}
 .cth-k{margin-top:14px;font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:#9FB4D6}.cth-k .zh{display:inline;margin-left:6px;text-transform:none;letter-spacing:0}
 .cth-ten{font-size:24px;font-weight:800;line-height:1.2;margin-top:4px;overflow-wrap:anywhere}.cth-ten.mo{font-size:18px;color:#DCE6F5}.cth-ten .zh{display:block;font-size:13px;font-weight:600}
 .cth-meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:6px;font-size:13px;color:#C9D6EA}.cth-meta .zh{display:inline;margin-left:4px}
+.cth-sync{margin-top:8px;font-size:12.5px;color:#A8E6C1}.cth-sync.bad{color:#FFD58A}.cth-sync small{display:block;color:#C9D6EA;margin-top:2px}.cth-sync b{color:#fff}
 .cth-meta .pill{background:rgba(255,255,255,.16);border-radius:999px;padding:2px 10px;color:#fff;font-weight:600}
 .cth-facts{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin-top:12px}.cthf{background:rgba(255,255,255,.08);border-radius:12px;padding:8px 10px;min-width:0}
 .cthf span{display:block;font-size:11px;color:#9FB4D6}.cthf span .zh{display:inline;margin-left:4px}.cthf b{display:block;font-size:13px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cthf b .zh{display:inline;font-weight:500}
@@ -320,7 +326,7 @@ a.cmms{color:var(--acc,#1e5eea)}
 <script>
 const API_URL = "";
 const MODE = "live";
-const APP_VER = "1.12.0";
+const APP_VER = "1.14.0";
 const DemoBackend = null;
 'use strict';
 // ============ Tiện ích chung ============
@@ -582,7 +588,9 @@ const APDUNG = {
     const D = S.data, id = p.id || maTuOp('GC', op), cu = D.ghiChu.find((x) => x.id === id);
     const x = Object.assign({ id, tieuDeDich: '', noiDungDich: '', anh: [], lucTao: '', dichTay: {} }, cu || {}, {
       tieuDe: p.tieuDe || (p.noiDung || '').split('\n')[0].slice(0, 80), noiDung: p.noiDung || '', the: theTu(p.the), maMay: p.maMay || '',
+      loai: p.loai !== undefined ? p.loai : (cu ? cu.loai : ''), chuyen: p.loai !== undefined ? p.chuyen || '' : (cu ? cu.chuyen : ''),
       capNhat: new Date().toISOString().slice(0, 19).replace('T', ' '), _cho: op });
+    if (!cu && p.lucNhap) x.lucTao = p.lucNhap;
     if (p.tieuDeDich !== undefined) x.tieuDeDich = p.tieuDeDich;
     if (p.noiDungDich !== undefined) x.noiDungDich = p.noiDungDich;
     if (Array.isArray(p.anh)) x.anh = p.anh.slice();
@@ -723,7 +731,13 @@ async function logout() {
 }
 
 // ============ Tìm kiếm chung ============
-function hayGC(x) { return norm([x.tieuDe, x.tieuDeDich, x.noiDung, x.noiDungDich, (x.the || []).join(' '), x.maMay, x.id].join(' ')); }
+function hayGC(x) { const c = x.chuyen ? plcOf(x.chuyen) : null; return norm([x.tieuDe, x.tieuDeDich, x.noiDung, x.noiDungDich, (x.the || []).join(' '), x.maMay, x.id,
+  x.loai ? 'sua ' + x.loai + ' ' + GC_LOAI[x.loai][0] : '', c ? 'chuyen ' + c.ma + ' ' + maCmms(c.ma) : ''].join(' ')); }
+// v1.14: ghi chú sửa chương trình — loại, nhãn, giờ máy lúc bấm Lưu (ngày sửa = ngày nhập)
+const GC_LOAI = { PLC: ['Sửa PLC', '改PLC'], HMI: ['Sửa HMI', '改HMI'] };
+const gioMay = () => new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 19).replace('T', ' ');
+const chipLoai = (x, khongNgay) => { if (!x.loai || !GC_LOAI[x.loai]) return ''; const c = plcOf(x.chuyen);
+  return `<span class="chip ${x.loai.toLowerCase()}" title="${GC_LOAI[x.loai][1]}">${GC_LOAI[x.loai][0]}${c ? ' · Chuyền ' + esc(c.ma) : ''}</span>${khongNgay ? '' : `<span class="chip">${esc(String(x.lucTao || '').slice(0, 16))}</span>`}`; };
 function hayTL(x) { return norm([x.ten, x.tenDich, x.tenTep, (x.the || []).join(' '), tenNhom(x.nhom), 'v' + x.phienBan].join(' ')); }
 function hayDay(x) { return norm([x.soDay, x.banVe, 'to ' + x.to, x.tuDiem, x.denDiem, x.mau, x.tinHieu, x.tinHieuZh, x.ghiChu, x.dong ? 'dong ' + x.dong : '', x.mach, x.cap, x.capVoi, x.dienAp, x.baoVe, x.canKiemTra].join(' ')); }
 function khop(hay, q) { const ws = norm(q).split(' ').filter(Boolean); return ws.every((w) => hay.indexOf(w) >= 0); }
@@ -748,9 +762,9 @@ function hl(t, q) {
   while (i < t.length) { if (marks[i]) { let j = i; while (j < t.length && marks[j]) j++; out += '<mark>' + t.slice(i, j) + '</mark>'; i = j; } else { out += t[i++]; } }
   return out;
 }
-const rowGC = (x, q) => `<button class="row note" data-act="noteView" data-id="${esc(x.id)}">${IC.gc}<div class="main"><div class="nm">${hl(x.tieuDe, q || '')}</div>
+const rowGC = (x, q, khongNgay) => `<button class="row note" data-act="noteView" data-id="${esc(x.id)}">${IC.gc}<div class="main"><div class="nm">${hl(x.tieuDe, q || '')}</div>
   ${x.tieuDeDich ? `<div class="sub">${hl(x.tieuDeDich, q || '')}</div>` : ''}<div class="sub">${esc((x.noiDung || '').slice(0, 90))}</div>
-  <div>${(x.the || []).map((t) => `<span class="chip">#${esc(t)}</span>`).join('')}${x._cho ? `<span class="chip warn">${T.choGui[0]} · ${T.choGui[1]}</span>` : ''}${(x.anh || []).length + (x._anhMoi || []).length ? `<span class="chip">${(x.anh || []).length + (x._anhMoi || []).length} ảnh</span>` : ''}</div></div></button>`;
+  <div>${chipLoai(x, khongNgay)}${(x.the || []).map((t) => `<span class="chip">#${esc(t)}</span>`).join('')}${x._cho ? `<span class="chip warn">${T.choGui[0]} · ${T.choGui[1]}</span>` : ''}${(x.anh || []).length + (x._anhMoi || []).length ? `<span class="chip">${(x.anh || []).length + (x._anhMoi || []).length} ảnh</span>` : ''}</div></div></button>`;
 const rowTL = (g, q) => { const x = g.hh; return `<button class="row doc" data-act="docView" data-matl="${esc(g.maTL)}">${x.kieu === 'LINK' ? IC.link : IC.tl}<div class="main">
   <div class="nm">${hl(x.ten, q || '')}</div>${x.tenDich ? `<div class="sub">${hl(x.tenDich, q || '')}</div>` : ''}
   <div><span class="chip">${esc(tenNhom(x.nhom))}</span><span class="chip ok">v${x.phienBan}</span>${g.ds.length > 1 ? `<span class="chip">${g.ds.length} ${T.soBan[0]}</span>` : ''}${S.offDocs[x.id] ? `<span class="chip ok">offline</span>` : ''}${(x.the || []).map((t) => `<span class="chip">#${esc(t)}</span>`).join('')}</div></div></button>`; };
@@ -823,10 +837,12 @@ VIEWS.gc = {
   html() {
     const D = S.data, tags = {};
     D.ghiChu.forEach((x) => (x.the || []).forEach((t) => { tags[t] = (tags[t] || 0) + 1; }));
-    const ds = D.ghiChu.filter((x) => !S.the || (x.the || []).indexOf(S.the) >= 0).sort((a, b) => String(b.capNhat).localeCompare(String(a.capNhat)));
-    return `<div class="chips"><button class="${!S.the ? 'on' : ''}" data-act="theChon" data-t="">${L(T.tatCa[0], T.tatCa[1])}</button>${Object.keys(tags).sort().map((t) => `<button class="${S.the === t ? 'on' : ''}" data-act="theChon" data-t="${esc(t)}">#${esc(t)} <span class="muted">${tags[t]}</span></button>`).join('')}</div>
+    const sua = S.the === '§sua', nSua = D.ghiChu.filter((x) => x.loai).length;
+    const ds = D.ghiChu.filter((x) => !S.the || (sua ? x.loai : (x.the || []).indexOf(S.the) >= 0))
+      .sort((a, b) => sua ? String(b.lucTao).localeCompare(String(a.lucTao)) : String(b.capNhat).localeCompare(String(a.capNhat)));
+    return `<div class="chips"><button class="${!S.the ? 'on' : ''}" data-act="theChon" data-t="">${L(T.tatCa[0], T.tatCa[1])}</button><button class="${sua ? 'on' : ''}" data-act="theChon" data-t="§sua">${L('Sửa PLC / HMI', '改PLC / HMI')} <span class="muted">${nSua}</span></button>${Object.keys(tags).sort().map((t) => `<button class="${S.the === t ? 'on' : ''}" data-act="theChon" data-t="${esc(t)}">#${esc(t)} <span class="muted">${tags[t]}</span></button>`).join('')}</div>
       ${ds.length ? ds.map((x) => rowGC(x)).join('') : `<div class="card empty">—</div>`}
-      <button class="btn fab" id="fabNote" data-act="noteNew">${IC.plus}${L(T.themGC[0], T.themGC[1])}</button>`;
+      <button class="btn fab" id="fabNote" data-act="${sua ? 'noteSuaPLC' : 'noteNew'}">${IC.plus}${L(T.themGC[0], T.themGC[1])}</button>`;
   }
 };
 async function anhUrl(id) {
@@ -840,7 +856,10 @@ async function napAnh(root) {
 }
 function noteView(id) {
   const x = S.data.ghiChu.find((n) => n.id === id); if (!x) return;
-  sheet(esc(x.tieuDe), `<div class="card">${x.tieuDeDich ? `<div class="zhbox"><b>${esc(x.tieuDeDich)}</b></div>` : ''}
+  const cvx = x.loai ? plcOf(x.chuyen) : null;
+  sheet(esc(x.tieuDe), `${x.loai && GC_LOAI[x.loai] ? `<div class="card gcsua"><div>${chipLoai(x)}</div>
+    <div class="muted" style="margin-top:6px">${L('Ngày sửa', '修改日期')}</div><div class="ngay">${esc(String(x.lucTao).slice(0, 16))}</div>
+    <div class="muted">${cvx ? L('Chuyền', '产线') + ' ' + esc(cvx.ma) : ''}${x.maMay ? ' · ' + esc(x.maMay) : ''}</div></div>` : ''}<div class="card">${x.tieuDeDich ? `<div class="zhbox"><b>${esc(x.tieuDeDich)}</b></div>` : ''}
     <div class="pre" style="margin-top:10px">${esc(x.noiDung)}</div>${x.noiDungDich ? `<div class="zhbox pre">${esc(x.noiDungDich)}</div>` : ''}
     <div style="margin-top:8px">${(x.the || []).map((t) => `<span class="chip">#${esc(t)}</span>`).join('')}${x.maMay ? chipMay(x.maMay) : ''}</div>
     <div class="thumbs">${(x.anh || []).map((a) => `<div class="th"><img data-anh="${esc(a)}" alt=""></div>`).join('')}${(x._anhMoi || []).map((u) => `<div class="th"><img src="${u}" alt=""></div>`).join('')}</div>
@@ -853,9 +872,17 @@ function noteEdit(id) {
   const x = id ? S.data.ghiChu.find((n) => n.id === id) : null, pre = !x && S.preNote ? S.preNote : {};
   S.preNote = null;
   ANH_MOI = []; ANH_GIU = x ? (x.anh || []).slice() : [];
+  const loai = x ? x.loai || '' : pre.loai || '', cvNote = (x && x.chuyen) || pre.chuyen || (dsCPLC().length ? chuyenChon() : '');
   sheet(x ? L(T.sua[0], T.sua[1]) : L(T.themGC[0], T.themGC[1]), `
-    <label class="f"><span class="l">${L(T.tieuDe[0], T.tieuDe[1])}</span><input class="i" id="nTitle" value="${esc(x ? x.tieuDe : pre.tieuDe || '')}" maxlength="200"></label>
-    <label class="f"><span class="l">${L(T.noiDung[0], T.noiDung[1])}</span><textarea class="i" id="nBody">${esc(x ? x.noiDung : pre.noiDung || '')}</textarea></label>
+    <div class="seg" id="nLoai">${[['', 'Ghi chú', '笔记'], ['PLC', 'Sửa PLC', '改PLC'], ['HMI', 'Sửa HMI', '改HMI']].map((v) => `<button class="${loai === v[0] ? 'on' : ''}" data-act="nLoai" data-v="${v[0]}">${L(v[1], v[2])}</button>`).join('')}</div>
+    <div class="card gcsua" id="nSuaBox"${loai ? '' : ' hidden'}>
+      <div class="muted">${L('Ngày sửa', '修改日期')}</div>
+      <div class="ngay">${esc(x ? String(x.lucTao).slice(0, 16) : gioMay().slice(0, 16))}</div>
+      <div class="muted" style="font-size:12.5px">${x ? L('lúc nhập lần đầu, không đổi khi sửa lại', '首次录入时间，修改备注不变') : L('tự lấy lúc bấm Lưu', '保存时自动记录')}</div>
+      <label class="f" style="margin:10px 0 0"><span class="l">${L('Chuyền', '产线')}</span><select class="i" id="nCv"><option value="">— ${L('Chọn chuyền', '选择产线')} —</option>${dsCPLC().map((c) => `<option value="${esc(c.id)}"${c.id === cvNote ? ' selected' : ''}>${esc(c.ma)}</option>`).join('')}</select></label>
+    </div>
+    <label class="f"><span class="l" id="nTitleL">${loai ? L('Đã sửa gì', '修改了什么') : L(T.tieuDe[0], T.tieuDe[1])}</span><input class="i" id="nTitle" value="${esc(x ? x.tieuDe : pre.tieuDe || '')}" maxlength="200" placeholder="${loai ? 'VD: thêm bước chờ trục 1-5 · 例：轴1-5增加等待步' : ''}"></label>
+    <label class="f"><span class="l">${L(T.noiDung[0], T.noiDung[1])}</span><textarea class="i" id="nBody" placeholder="${loai ? 'Sửa ở đâu (địa chỉ, màn hình)…\nLý do…\nTrước → sau…\nĐã thử chạy…' : ''}">${esc(x ? x.noiDung : pre.noiDung || '')}</textarea></label>
     <div class="grid2"><label class="f"><span class="l">${L(T.the[0], T.the[1])}</span><input class="i" id="nTags" value="${esc(x ? (x.the || []).join(', ') : (pre.the || S.the || ''))}"></label>
     <label class="f"><span class="l">${L(T.maMay[0], T.maMay[1])}</span><input class="i" id="nMay" value="${esc(x ? x.maMay : pre.maMay || '')}"></label></div>
     <div class="f"><span class="l" style="font-weight:600;font-size:14px">${L(T.anh[0], T.anh[1])}</span>
@@ -865,7 +892,7 @@ function noteEdit(id) {
     <label class="f"><span class="l">${L(T.tdZh[0], T.tdZh[1])}</span><input class="i" id="nTitleZh" value="${esc(x ? x.tieuDeDich : '')}" placeholder="${T.dichSau[0]} · ${T.dichSau[1]}"></label>
     <label class="f" style="margin:0"><span class="l">${L(T.ndZh[0], T.ndZh[1])}</span><textarea class="i" id="nBodyZh" style="min-height:70px" placeholder="${T.dichSau[0]} · ${T.dichSau[1]}">${esc(x ? x.noiDungDich : '')}</textarea></label></div>
     <div class="btns"><button class="btn wide" id="nSave" data-act="noteSave" data-id="${esc(x ? x.id : '')}">${L(T.luu[0], T.luu[1])}</button></div>`, (o) => {
-    o.dataset.zh0 = x ? x.tieuDeDich || '' : ''; o.dataset.zhb0 = x ? x.noiDungDich || '' : '';
+    o.dataset.zh0 = x ? x.tieuDeDich || '' : ''; o.dataset.zhb0 = x ? x.noiDungDich || '' : ''; o.dataset.loai = loai;
     veAnhSua();
     $('#nPhoto').addEventListener('change', async (e) => {
       for (const f of Array.from(e.target.files || [])) { if (ANH_GIU.length + ANH_MOI.length >= 6) break; try { ANH_MOI.push(await nenAnh(f)); } catch (x) { toast('Ảnh lỗi · 图片错误', true); } }
@@ -896,6 +923,10 @@ function nenAnh(file) {
 async function noteSave(id) {
   const o = $('#ov'), p = { id: id || '', tieuDe: $('#nTitle').value.trim(), noiDung: $('#nBody').value, the: theTu($('#nTags').value), maMay: $('#nMay').value.trim(), anh: ANH_GIU.slice(), anhMoi: ANH_MOI.slice() };
   if (!p.tieuDe && !p.noiDung.trim()) { toast(L('Nhập tiêu đề hoặc nội dung', '请输入标题或内容'), true); return; }
+  p.loai = o.dataset.loai || ''; p.chuyen = p.loai ? $('#nCv').value : '';
+  if (p.loai && !p.chuyen) { toast(L('Chọn chuyền đã sửa chương trình', '请选择修改程序的产线'), true); return; }
+  if (p.loai && DL().phienBan && soSanhBan(DL().phienBan, '1.14.0') < 0) { toast(L('Máy chủ cũ: dán Code.gs bản 1.14.0 rồi mới lưu được ghi chú sửa PLC/HMI', '服务器版本旧：请更新 Code.gs 1.14.0'), true); return; }
+  if (!id) p.lucNhap = gioMay();
   // Chỉ gửi bản dịch khi người dùng tự sửa ô dịch: máy chủ đánh dấu "sửa tay" và không dịch đè về sau
   const zh = $('#nTitleZh').value.trim(), zhb = $('#nBodyZh').value.trim();
   if (zh !== o.dataset.zh0) p.tieuDeDich = zh;
@@ -2008,7 +2039,9 @@ const CT_MUC = [
   { id: 'tiso', vi: 'Tỉ lệ truyền động', zh: '传动比', mo: 'Z1/Z2, số nhập MT Developer2, xác nhận & lưu', ic: 'tinh', sheet: /伺服配置/,
     html: () => '<div id="svBox"></div>', sau: () => {}, ve: () => veSV() },
   { id: 'driver', vi: 'Tham số driver', zh: '伺服参数', mo: 'Tra trục: MT伺服数据, địa chỉ PLC, so với tỉ lệ', ic: 'set', sheet: /伺服数据/,
-    html: () => '<div id="dvBox"></div>', sau: () => {}, ve: () => veDV() }
+    html: () => '<div id="dvBox"></div>', sau: () => {}, ve: () => veDV() },
+  { id: 'sua', vi: 'Lịch sử sửa', zh: '修改记录', mo: 'Mỗi lần sửa chương trình PLC / HMI: đã sửa gì, ngày sửa lấy theo lúc nhập', ic: 'gc',
+    html: () => '<div id="suaBox"></div>', sau: () => {}, ve: () => veSua() }
 ];
 function ctMucDang() {
   if (S.ctm === undefined) { try { S.ctm = localStorage.getItem('gctl_ctm') || 'sp'; } catch (e) { S.ctm = 'sp'; } }
@@ -2122,7 +2155,7 @@ VIEWS.ct = {
   html() {
     const cv = chuyenChon(), c = plcOf(cv);
     return `<div id="ctHeroBox">${ctHero(cv, c)}</div>
-      <div class="cttabs" id="ctMuc">${ctMucHtml()}</div>
+      <div class="cttabs" id="ctMuc" style="--n:${CT_MUC.length}">${ctMucHtml()}</div>
       <div id="ctDesc">${ctMucMoTa()}</div>
       ${ctMucDang().html(c)}
       ${c && cmmsUrl() ? `<div class="btns" style="margin:8px 0 0">${nutCmms(c.ma)}</div>` : ''}
@@ -2717,10 +2750,11 @@ function ctHero(cv, c) {
       <div class="cth-file">${b ? `<span class="dot ${p ? 'ok' : ''}"></span>${p ? L('Bảng chương trình · ' + (p.sheets || []).length + ' sheet', '程序表 · ' + (p.sheets || []).length + '个表') : L('Đang đọc bảng…', '读取中…')}` : `<span class="dot"></span>${L('Chưa có bảng chương trình', '无程序表')}`}</div></div>
     <div class="cth-k">${L('Sản phẩm đang chạy', '当前产品')}</div>
     ${sp ? `<div class="cth-ten">${esc(sp.ten)}</div>
-      <div class="cth-meta">${sp.nhom ? `<span class="pill">${esc(sp.nhom)}</span>` : ''}<span>${L('từ ' + spNgay(ch.lan), '自 ' + spNgay(ch.lan))}</span></div>
+      <div class="cth-meta">${sp.nhom ? `<span class="pill">${esc(sp.nhom)}</span>` : ''}<span>${L('từ ' + spNgay(ch.lan), '自 ' + spNgay(ch.lan))}</span>${/^Theo app Bảo dưỡng/.test(ch.lan.ghiChu || '') ? `<span>· ${L('đổi bên app Bảo dưỡng', '在保养APP更换')}</span>` : ''}</div>
       ${facts.length ? `<div class="cth-facts">${facts.join('')}</div>` : ''}`
     : `<div class="cth-ten mo">${sps.length ? L('Chưa chọn sản phẩm', '未选择产品') : L('Chưa có danh mục sản phẩm', '无产品目录')}</div>
       <div class="cth-meta"><span>${sps.length ? L(sps.length + ' sản phẩm của chuyền này', '本线' + sps.length + '个产品') : L('Nhập danh mục từ file Excel để chọn sản phẩm', '请从Excel导入产品目录')}</span></div>`}
+    ${cmmsDongBo(cv)}
     <div class="cth-btns">${sps.length ? `<button class="btn cth-btn" data-act="spChon">${sp ? L('Đổi sản phẩm', '换产品') : L('Chọn sản phẩm', '选择产品')}</button>` : `<button class="btn cth-btn" data-act="spDanhMuc">${L('Nhập danh mục', '导入目录')}</button>`}</div>
   </div>`;
 }
@@ -2752,6 +2786,17 @@ function spHtml(cv) {
         <div class="tags">${on ? ctTag(L('Đang chạy', '运行中'), 'ok') : ''}${tt['周封'] ? ctTag('周封 ' + esc(spNgan(tt['周封'], 22))) : ''}${tt['成型'] ? ctTag('成型 ' + esc(spNgan(tt['成型'], 22))) : ''}${tt['O切'] ? ctTag('O切 ' + esc(spNgan(tt['O切'], 18))) : ''}</div></div><span class="chev">›</span></button>`; }).join('')}`).join('')}
     ${ls.length ? `<div class="sec">${L('Lịch sử đổi sản phẩm', '换产记录')}</div><div class="card splog">${ls.map((x) => `<div><span class="mono">${esc(spNgay(x))}</span><b>${esc(x.ten)}</b>${x.ghiChu ? `<i>${esc(x.ghiChu)}</i>` : ''}</div>`).join('')}</div>` : ''}
     <div class="btns"><button class="btn ghost" data-act="spDanhMuc">${L('Danh mục sản phẩm · nhập Excel', '产品目录 · 导入Excel')}</button></div>`;
+}
+// ---- Lịch sử sửa chương trình PLC / HMI của chuyền (ghi chú loại PLC/HMI) ----
+function veSua() {
+  const b = $('#suaBox'); if (!b) return;
+  const cv = chuyenChon(), ds = (DL().ghiChu || []).filter((x) => x.loai && x.chuyen === cv).sort((a, c) => String(c.lucTao).localeCompare(String(a.lucTao)));
+  const n = (k) => ds.filter((x) => x.loai === k).length;
+  b.innerHTML = `<div class="btns" style="margin:0 0 12px"><button class="btn" data-act="noteSuaPLC" data-loai="PLC" data-cv="${esc(cv)}">${IC.plus}${L('Ghi lần sửa PLC', '记录PLC修改')}</button>
+    <button class="btn ghost" data-act="noteSuaPLC" data-loai="HMI" data-cv="${esc(cv)}">${IC.plus}${L('Ghi lần sửa HMI', '记录HMI修改')}</button></div>
+    ${ds.length ? `<div class="muted" style="margin:0 0 8px">${L(ds.length + ' lần sửa · PLC ' + n('PLC') + ' · HMI ' + n('HMI'), '共' + ds.length + '次 · PLC ' + n('PLC') + ' · HMI ' + n('HMI'))}</div>
+    <div class="sutl">${ds.map((x) => `<div class="sui ${x.loai.toLowerCase()}"><div class="sudate">${esc(String(x.lucTao).slice(0, 16))}</div>${rowGC(x, '', true)}</div>`).join('')}</div>`
+    : `<div class="card empty">${L('Chưa ghi lần sửa nào cho chuyền này. Mỗi lần sửa chương trình PLC hoặc màn HMI, bấm nút ở trên để ghi lại — ngày sửa tự lấy lúc nhập.', '本线暂无修改记录。每次修改PLC程序或HMI画面后，点上方按钮记录——修改日期自动取录入时间。')}</div>`}`;
 }
 function veSP() { const b = $('#spBox'); if (b) b.innerHTML = spHtml(chuyenChon()); }
 
@@ -2823,7 +2868,21 @@ async function spChayDat(id) {
   const r = await ghi('plcRun', p, 'Đổi sản phẩm ' + sp.ten, (op) => APDUNG.plcRun(op, p));
   if (!r.ok) { $('#spChayBtn').disabled = false; return; }
   if (!r.queued) tt('daLuu');
+  const cm = r.data && r.data.cmms;
+  if (cm && cm.lienKet) {
+    if (cm.ok) toast(L('Đã lưu · app Bảo dưỡng cũng đổi theo', '已保存 · 保养APP已同步'));
+    else toast(L('Đã lưu ở đây, nhưng chưa đổi được bên app Bảo dưỡng: ', '已保存，但保养APP未同步：') + (cm.loi || ''), true);
+  }
   closeSheet(); render();
+}
+// Dòng trạng thái đồng bộ với app Bảo dưỡng trên thẻ sản phẩm đang chạy
+function cmmsDongBo(cv) {
+  const cm = DL().cmms; if (!cm || !cm.lienKet) return '';
+  const lech = (cm.lech || []).find((x) => x.chuyen === cv);
+  if (!cm.ok) return `<div class="cth-sync bad">⚠ ${L('Chưa đồng bộ được với app Bảo dưỡng', '未能与保养APP同步')}<small>${esc(cm.loi || '')}</small></div>`;
+  if (lech) return `<div class="cth-sync bad">⚠ ${lech.huong === 'den' ? L('Bên app Bảo dưỡng đang chạy', '保养APP当前产品') + ` <b>${esc(lech.ten)}</b> — ` + L('chưa có trong danh mục ở đây', '本APP目录中没有')
+    : L('App Bảo dưỡng chưa có sản phẩm này', '保养APP没有此产品')}</div>`;
+  return `<div class="cth-sync">⇄ ${L('Đồng bộ với app Bảo dưỡng', '与保养APP同步')}</div>`;
 }
 function spChon() {
   const cv = chuyenChon(), sps = spCua(cv), ch = spChay(cv);
@@ -2937,7 +2996,7 @@ VIEWS.cai = {
       <button class="row" data-act="groups">${IC.tl}<div class="main"><div class="nm">${TT('nhomTL')}</div><div class="sub">${S.data.nhom.length}</div></div></button>
       <button class="row" data-act="audit">${IC.gc}<div class="main"><div class="nm">${TT('nhatKy')}</div></div></button>
       <div class="sec">${L('Nối app', '应用连接')}</div>
-      <button class="row" data-act="cmmsForm">${IC.link}<div class="main"><div class="nm">${L('Nối với app Bảo dưỡng', '连接保养APP')}</div><div class="sub mono">${cmmsUrl() ? esc(cmmsUrl().slice(0, 60)) : L('Chưa nối', '未连接')}</div></div></button>
+      <button class="row" data-act="cmmsForm">${IC.link}<div class="main"><div class="nm">${L('Nối với app Bảo dưỡng', '连接保养APP')}</div><div class="sub mono">${cmmsUrl() ? esc(cmmsUrl().slice(0, 60)) : L('Chưa nối', '未连接')}</div><div class="sub">${DL().cmms && DL().cmms.lienKet ? L('⇄ Đồng bộ sản phẩm đang chạy: bật', '⇄ 当前产品同步：开') : L('Đồng bộ sản phẩm đang chạy: tắt', '当前产品同步：关')}</div></div></button>
       <div class="sec">${L('Tài khoản', '账户')}</div>
       <button class="row" data-act="pinChange">${IC.cai}<div class="main"><div class="nm">${TT('doiPin')}</div></div></button>
       ${IS_DEMO ? `<button class="row" data-act="simOff">${IC.link}<div class="main"><div class="nm">${TT('giaLap')}</div><div class="sub" id="simSt">${S.simOff ? 'BẬT · 开' : 'TẮT · 关'}</div></div></button>` : ''}
@@ -3138,9 +3197,10 @@ async function luuFile(blob, name) {
 function xuatExcel() {
   const D = S.data, nh = (id) => tenNhom(id);
   const b = xlsx([
-    { name: 'Ghi chú · 笔记', w: [14, 32, 28, 48, 40, 22, 14, 10, 19, 19],
-      head: ['Mã · 编号', 'Tiêu đề · 标题', 'Tiêu đề (中文) · 中文标题', 'Nội dung · 内容', 'Nội dung (中文) · 中文内容', 'Thẻ · 标签', 'Mã máy · 设备编号', 'Số ảnh · 图片数', 'Tạo lúc · 创建时间', 'Cập nhật · 更新时间'],
-      rows: D.ghiChu.map((x) => [x.id, x.tieuDe, x.tieuDeDich, x.noiDung, x.noiDungDich, (x.the || []).join(', '), x.maMay, (x.anh || []).length, x.lucTao, x.capNhat]) },
+    { name: 'Ghi chú · 笔记', w: [14, 32, 28, 48, 40, 22, 14, 10, 19, 19, 16, 10],
+      head: ['Mã · 编号', 'Tiêu đề · 标题', 'Tiêu đề (中文) · 中文标题', 'Nội dung · 内容', 'Nội dung (中文) · 中文内容', 'Thẻ · 标签', 'Mã máy · 设备编号', 'Số ảnh · 图片数', 'Tạo lúc (ngày sửa) · 创建时间（修改日期）', 'Cập nhật · 更新时间', 'Loại · 类型', 'Chuyền · 产线'],
+      rows: D.ghiChu.map((x) => [x.id, x.tieuDe, x.tieuDeDich, x.noiDung, x.noiDungDich, (x.the || []).join(', '), x.maMay, (x.anh || []).length, x.lucTao, x.capNhat,
+        x.loai ? GC_LOAI[x.loai][0] + ' · ' + GC_LOAI[x.loai][1] : '', x.loai && plcOf(x.chuyen) ? plcOf(x.chuyen).ma : '']) },
     { name: 'Tài liệu · 资料', w: [14, 32, 28, 26, 10, 10, 12, 28, 12, 36, 20, 19],
       head: ['Mã · 编号', 'Tên · 名称', 'Tên (中文) · 中文名称', 'Nhóm · 分组', 'Loại · 类型', 'Phiên bản · 版本', 'Hiệu lực · 现行', 'Tên tệp · 文件名', 'Kích thước · 大小', 'Link · 链接', 'Thẻ · 标签', 'Cập nhật · 更新时间'],
       rows: D.taiLieu.slice().sort((a, b2) => String(a.maTL).localeCompare(String(b2.maTL)) || b2.phienBan - a.phienBan).map((x) => [x.id, x.ten, x.tenDich, nh(x.nhom), x.kieu === 'LINK' ? 'Link · 链接' : 'Tệp · 文件', x.phienBan, x.hienHanh ? 'Có · 是' : '', x.tenTep, x.kichThuoc ? kb(x.kichThuoc) : '', x.url, (x.the || []).join(', '), x.capNhat]) },
@@ -3194,7 +3254,16 @@ function fileMauDay() {
 const ACT = {
   close: closeSheet, goCai: () => go('them'), qOpen: () => go('them'), goV: (b) => go(b.dataset.v), capNhat,
   theChon: (b) => { S.the = b.dataset.t; render(); }, nhomChon: (b) => { S.nhom = b.dataset.n; render(); },
-  noteNew: () => noteEdit(''), noteView: (b) => noteView(b.dataset.id), noteEdit: (b) => noteEdit(b.dataset.id), noteSave: (b) => noteSave(b.dataset.id), noteDel: (b) => noteDel(b.dataset.id),
+  noteNew: () => noteEdit(''),
+  noteSuaPLC: (b) => { S.preNote = { loai: (b && b.dataset.loai) || 'PLC', chuyen: (b && b.dataset.cv) || '' }; noteEdit(''); },
+  nLoai: (b) => {
+    const o = $('#ov'), v = b.dataset.v; o.dataset.loai = v;
+    $$('#nLoai button').forEach((x) => x.classList.toggle('on', x === b));
+    $('#nSuaBox').hidden = !v;
+    $('#nTitleL').innerHTML = v ? L('Đã sửa gì', '修改了什么') : L(T.tieuDe[0], T.tieuDe[1]);
+    $('#nTitle').placeholder = v ? 'VD: thêm bước chờ trục 1-5 · 例：轴1-5增加等待步' : '';
+    $('#nBody').placeholder = v ? 'Sửa ở đâu (địa chỉ, màn hình)…\nLý do…\nTrước → sau…\nĐã thử chạy…' : '';
+  }, noteView: (b) => noteView(b.dataset.id), noteEdit: (b) => noteEdit(b.dataset.id), noteSave: (b) => noteSave(b.dataset.id), noteDel: (b) => noteDel(b.dataset.id),
   anhBoGiu: (b) => { ANH_GIU.splice(Number(b.dataset.i), 1); veAnhSua(); }, anhBoMoi: (b) => { ANH_MOI.splice(Number(b.dataset.i), 1); veAnhSua(); },
   docNew: () => docForm({}), docView: (b) => docView(b.dataset.matl), docEdit: (b) => docForm({ id: b.dataset.id }), docNewVer: (b) => docForm({ maTL: b.dataset.matl }),
   dKieu: (b) => { $$('#dKieu button').forEach((x) => x.classList.toggle('on', x === b)); $('#dFileBox').hidden = b.dataset.k !== 'FILE'; $('#dUrlBox').hidden = b.dataset.k !== 'LINK'; $('#dSave').dataset.kieu = b.dataset.k; },
@@ -3295,7 +3364,30 @@ function cmmsForm() {
     <label class="f"><span class="l">${L('Địa chỉ app Bảo dưỡng', '保养APP地址')}</span><input class="i mono" id="cmmsIn" value="${esc(cmmsUrl())}" placeholder="https://…/B-o-d-ng/" autocomplete="off"></label>
     <div id="cmmsErr" style="color:var(--bad)"></div></div>
     <div class="btns"><button class="btn" data-act="cmmsLuu">${L(T.luu ? T.luu[0] : 'Lưu', T.luu ? T.luu[1] : '保存')}</button>
-    ${cmmsUrl() ? `<button class="btn bad" data-act="cmmsBo">${L('Bỏ nối', '取消连接')}</button>` : ''}</div>`);
+    ${cmmsUrl() ? `<button class="btn bad" data-act="cmmsBo">${L('Bỏ nối', '取消连接')}</button>` : ''}</div>
+    ${cmmsSyncHtml()}`);
+}
+// Đồng bộ sản phẩm đang chạy: lưu trên máy chủ (mọi máy dùng chung), máy chủ mở thẳng file Google Sheet của app Bảo dưỡng
+function cmmsSyncHtml() {
+  const cm = DL().cmms || {};
+  return `<div class="sec" style="margin-top:16px">${L('Đồng bộ sản phẩm đang chạy', '同步当前产品')}</div>
+  <div class="card">
+    <p class="muted" style="margin:0 0 10px">${L('Đổi sản phẩm đang chạy của một chuyền ở app này thì app Bảo dưỡng đổi theo, và ngược lại. Dán link file Google Sheet dữ liệu của app Bảo dưỡng (hai app phải cùng một tài khoản Google). Sản phẩm khớp theo tên, chuyền khớp theo mã (03 = VKY03).',
+      '在本APP更换产线当前产品，保养APP同步更换，反之亦然。请粘贴保养APP的数据表格链接（两个APP须为同一Google账号）。产品按名称匹配，产线按编号匹配（03 = VKY03）。')}</p>
+    ${cm.lienKet ? `<div class="cth-sync" style="color:var(--ok,#1a7f4b);margin:0 0 10px">⇄ ${L('Đang bật', '已开启')}${cm.ok === false ? ` — <span style="color:var(--bad)">${esc(cm.loi || '')}</span>` : ''}</div>` : ''}
+    <label class="f"><span class="l">${L('Link Google Sheet của app Bảo dưỡng', '保养APP表格链接')}</span><input class="i mono" id="cmmsSheet" placeholder="https://docs.google.com/spreadsheets/d/…" autocomplete="off"></label>
+    <div id="cmmsSyncErr" style="color:var(--bad)"></div></div>
+  <div class="btns"><button class="btn" data-act="cmmsSyncLuu">${L('Bật đồng bộ', '开启同步')}</button>
+  ${cm.lienKet ? `<button class="btn bad" data-act="cmmsSyncBo">${L('Tắt đồng bộ', '关闭同步')}</button>` : ''}</div>`;
+}
+async function cmmsSync(p) {
+  if (DL().phienBan && soSanhBan(DL().phienBan, '1.13.0') < 0) { $('#cmmsSyncErr').textContent = 'Máy chủ cũ: dán Code.gs bản 1.13.0 trước · 服务器版本旧：请先更新 Code.gs 1.13.0'; return; }
+  try {
+    const d = await api('cmmsLink', p);
+    await refresh(true);
+    closeSheet(); render();
+    toast(p.bo ? L('Đã tắt đồng bộ', '已关闭同步') : L('Đã bật đồng bộ với file ', '已与文件同步：') + (d.tenFile || '') + ` (${d.soChuyen} ${L('chuyền', '产线')}, ${d.soSanPham} ${L('sản phẩm', '产品')})`);
+  } catch (e) { const el = $('#cmmsSyncErr'); if (el) el.textContent = errMsg(e); else toast(errMsg(e), true); }
 }
 Object.assign(ACT, {
   cmmsForm,
@@ -3304,7 +3396,9 @@ Object.assign(ACT, {
     if (!linkHopLe(v)) { $('#cmmsErr').textContent = 'Địa chỉ phải bắt đầu bằng https:// · 地址须以 https:// 开头'; return; }
     datCmms(v); closeSheet(); toast(L('Đã nối với app Bảo dưỡng', '已连接保养APP')); render();
   },
-  cmmsBo: () => { datCmms(''); closeSheet(); toast(L('Đã bỏ nối', '已取消连接')); render(); }
+  cmmsBo: () => { datCmms(''); closeSheet(); toast(L('Đã bỏ nối', '已取消连接')); render(); },
+  cmmsSyncLuu: () => { const v = $('#cmmsSheet').value.trim(); if (!v) { $('#cmmsSyncErr').textContent = L('Dán link file Google Sheet trước', '请先粘贴表格链接'); return; } cmmsSync({ link: v }); },
+  cmmsSyncBo: () => cmmsSync({ bo: 1 })
 });
 
 // ============ Khởi động ============
