@@ -351,6 +351,8 @@ header.bar button.barbtn.quay svg{animation:quay 1s linear infinite;color:var(--
 .khh{display:flex;gap:10px;align-items:flex-start}.khm{font-size:18px;min-width:52px}.khn{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px}
 .khx{border:1px solid var(--line);background:#fff;border-radius:10px;padding:6px 9px;text-align:left;font-weight:600}.khx small{display:block;font-weight:400;color:var(--sub)}
 .khx.on{border-color:var(--pri2);background:#EEF4FF}
+.khv{display:inline-block;font-size:11px;font-weight:700;background:#FFF3A3;color:#7A5A00;border-radius:6px;padding:1px 6px;margin:0 6px 3px 0}.khv.truoc{background:#EEF2F7;color:var(--sub)}
+.khv .zh{display:inline;margin-left:4px;color:inherit;font-weight:500}
 .chip.bad{background:var(--badbg);color:var(--bad)}.chip.warn{background:var(--warnbg);color:var(--warn)}
 /* Lối tắt gọn: ô nhỏ 3 cột thay cho ô màu lớn */
 .mtiles.gon{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
@@ -373,7 +375,7 @@ header.bar button.barbtn.quay svg{animation:quay 1s linear infinite;color:var(--
 <script>
 const API_URL = "";
 const MODE = "live";
-const APP_VER = "1.16.0";
+const APP_VER = "1.16.1";
 const DemoBackend = null;
 'use strict';
 // ============ Tiện ích chung ============
@@ -2980,7 +2982,24 @@ async function khDocFile(buf) {
   const v = wb.getElementsByTagName('workbookView')[0], act = Number((v && v.getAttribute('activeTab')) || 0);
   const sh = ds.find((s) => KH_SHEET.test(String(s.name).trim())) || ds[act] || ds[0];
   if (!sh || !sh.file) throw new Error('File không có trang tính · 文件没有工作表');
-  const f = await giaiNen(buf, (n) => n === sh.file || n === 'xl/sharedStrings.xml');
+  const f = await giaiNen(buf, (n) => n === sh.file || n === 'xl/sharedStrings.xml' || n === 'xl/styles.xml');
+  // Ô tô vàng ở cột mã sản phẩm = hôm nay đổi mã sang mã đó: đọc màu nền theo kiểu ô (s="…")
+  const vangXf = [], stDoc = f['xl/styles.xml'] && dp.parseFromString(f['xl/styles.xml'], 'application/xml');
+  if (stDoc) {
+    const fl = stDoc.getElementsByTagName('fills')[0], xfs = stDoc.getElementsByTagName('cellXfs')[0];
+    const laVang = (fill) => {
+      const pf = fill && fill.getElementsByTagName('patternFill')[0], fg = pf && pf.getElementsByTagName('fgColor')[0];
+      if (!fg || (pf.getAttribute('patternType') || 'none') === 'none') return false;
+      const rgb = fg.getAttribute('rgb'), ix = fg.getAttribute('indexed');
+      if (ix) return ix === '13' || ix === '5' || ix === '43' || ix === '51';
+      if (!rgb) return false;
+      const h = rgb.slice(-6), r = parseInt(h.slice(0, 2), 16), g = parseInt(h.slice(2, 4), 16), b = parseInt(h.slice(4, 6), 16);
+      return r >= 200 && g >= 180 && b <= 130;
+    };
+    const fills = fl ? Array.from(fl.getElementsByTagName('fill')).map(laVang) : [];
+    if (xfs) Array.from(xfs.getElementsByTagName('xf')).forEach((x, i) => { vangXf[i] = !!fills[Number(x.getAttribute('fillId') || 0)]; });
+  }
+  const vang = [];
   const ssDoc = f['xl/sharedStrings.xml'] && dp.parseFromString(f['xl/sharedStrings.xml'], 'application/xml');
   const ss = ssDoc ? Array.from(ssDoc.getElementsByTagName('si')).map((si) => Array.from(si.getElementsByTagName('t')).filter((t) => !t.parentNode || t.parentNode.nodeName !== 'rPh').map((t) => t.textContent).join('')) : [];
   const d = dp.parseFromString(f[sh.file] || '<x/>', 'application/xml'), rows = [];
@@ -2991,11 +3010,12 @@ async function khDocFile(buf) {
       const vv = c.getElementsByTagName('v')[0];
       const val = ty === 's' ? ss[Number(vv && vv.textContent)] : ty === 'inlineStr' ? Array.from(c.getElementsByTagName('t')).map((x) => x.textContent).join('') : (vv ? vv.textContent : '');
       o[col >= 0 ? col : o.length] = String(val == null ? '' : val).trim();
+      if (vangXf[Number(c.getAttribute('s') || 0)]) (vang[Number(r.getAttribute('r') || rows.length + 1) - 1] = vang[Number(r.getAttribute('r') || rows.length + 1) - 1] || [])[col] = true;
     });
     rows[Number(r.getAttribute('r') || rows.length + 1) - 1] = Array.from(o, (x) => x || '');
   });
   for (let i = 0; i < rows.length; i++) if (!rows[i]) rows[i] = [];
-  return Object.assign(khBoc(rows), { sheet: sh.name });
+  return Object.assign(khBoc(rows, vang), { sheet: sh.name });
 }
 // Ngày trong ô: số ngày Excel (46358) hoặc chữ 2026/12/02, 26/12/03, 2026-12-02…
 function khNgay(v) {
@@ -3005,7 +3025,7 @@ function khNgay(v) {
   return '';
 }
 // Bóc sheet kế hoạch: trả về { ca: [{ nhan, dem, ngay, theo: { 'VKY01': [{ ma, ten, sl }] } }], ghiChu: { 'VKY01': '…' } }
-function khBoc(rows) {
+function khBoc(rows, vang) {
   const ten = (r, c) => String((rows[r] || [])[c] || '');
   let hr = -1, cots = [];
   for (let r = 0; r < Math.min(rows.length, 40) && hr < 0; r++) {
@@ -3042,7 +3062,7 @@ function khBoc(rows) {
       const ma = ten(r, o.c).trim(), tn = ten(r, o.cTen).replace(/\s+/g, ' ').trim();
       if (!ma && !tn) return;
       const sl = o.cSl >= 0 ? Number(ten(r, o.cSl)) : NaN;
-      (o.theo[cv] = o.theo[cv] || []).push({ ma, ten: tn || ma, sl: isFinite(sl) ? Math.round(sl * 10) / 10 : '' });
+      (o.theo[cv] = o.theo[cv] || []).push({ ma, ten: tn || ma, sl: isFinite(sl) ? Math.round(sl * 10) / 10 : '', vang: !!(vang && vang[r] && vang[r][o.c]) });
     });
   }
   return { ca: ca.filter((o) => Object.keys(o.theo).length), ghiChu };
@@ -3091,7 +3111,8 @@ function khForm() {
 function khDong(c) {
   const kh = S.kh, o = kh.ca[kh.i], m = maCmms(c.ma), ds = o.theo[m] || [];
   if (!ds.length) return { c, ds };
-  const j = Math.min(kh.chon[c.id + '|' + kh.i] || 0, ds.length - 1), x = ds[j], cua = spCua(c.id), tatCa = cua.length ? cua : spDs();
+  const j0 = ds.some((y) => y.vang) && ds.some((y) => !y.vang) ? ds.findIndex((y) => !y.vang) : 0;
+  const j = Math.min(kh.chon[c.id + '|' + kh.i] !== undefined ? kh.chon[c.id + '|' + kh.i] : j0, ds.length - 1), x = ds[j], cua = spCua(c.id), tatCa = cua.length ? cua : spDs();
   const nho = khNho()[x.ma], spNho = nho && spDs().find((s) => s.id === nho);
   const k = kh.chon['sp|' + c.id + '|' + x.ma] ? { sp: spDs().find((s) => s.id === kh.chon['sp|' + c.id + '|' + x.ma]), cach: 'tay' } : spNho ? { sp: spNho, cach: 'nho' } : khKhop(x.ten, tatCa);
   const dang = spChay(c.id), dangId = dang && (dang.sp ? dang.sp.id : dang.lan.sanPham);
@@ -3105,13 +3126,14 @@ function khVe() {
   box.innerHTML = `<div class="muted" style="margin:10px 2px">${L('File', '文件')}: <b>${esc(kh.tep)}</b> · sheet <b>${esc(kh.sheet)}</b></div>
     <div class="seg" id="khCa">${kh.ca.map((o, i) => `<button class="${i === kh.i ? 'on' : ''}" data-act="khCa" data-i="${i}">${nhanCa(o)}</button>`).join('')}</div>
     ${ctKpi([{ so: co.length, nhan: ctNhan('Chuyền có kế hoạch', '有计划产线') }, { so: apDung.length, nhan: ctNhan('Sẽ đổi', '将更换'), mau: apDung.length ? 'warn' : '' },
+      { so: co.filter((d) => d.ds.some((y) => y.vang)).length, nhan: ctNhan('Đổi mã hôm nay', '今日换料') },
       { so: co.filter((d) => !d.k || !d.k.sp).length, nhan: ctNhan('Cần chọn tay', '需手选'), mau: co.some((d) => !d.k || !d.k.sp) ? 'bad' : '' }])}
     ${co.map((d) => {
       const tt = !d.k.sp ? `<span class="chip bad">${L('chưa khớp', '未匹配')}</span>` : !d.doi ? `<span class="chip ok">${L('đang chạy', '运行中')}</span>`
         : `<span class="chip warn">${L('sẽ đổi', '将更换')}</span>`;
       return `<div class="card khc${d.doi && !kh.bo[d.c.id] ? ' doi' : ''}"><div class="khh"><b class="khm">${esc(d.c.ma)}</b>
-        <div class="khn">${d.ds.length > 1 ? d.ds.map((x, j) => `<button class="khx${j === d.j ? ' on' : ''}" data-act="khSp" data-cv="${esc(d.c.id)}" data-j="${j}">${esc(x.ten)}<small>${esc(x.ma)}${x.sl !== '' ? ' · ' + x.sl + ' vạn' : ''}</small></button>`).join('')
-          : `<div><b>${esc(d.x.ten)}</b> <small class="muted">${esc(d.x.ma)}${d.x.sl !== '' ? ' · ' + d.x.sl + ' vạn' : ''}</small></div>`}</div>${tt}</div>
+        <div class="khn">${d.ds.length > 1 ? d.ds.map((x, j) => `<button class="khx${j === d.j ? ' on' : ''}" data-act="khSp" data-cv="${esc(d.c.id)}" data-j="${j}">${x.vang ? `<span class="khv">${L('Đổi mã hôm nay', '今日换料')}</span>` : `<span class="khv truoc">${L('Đang chạy trước khi đổi', '换料前')}</span>`}${esc(x.ten)}<small>${esc(x.ma)}${x.sl !== '' ? ' · ' + x.sl + ' vạn' : ''}</small></button>`).join('')
+          : `<div>${d.x.vang ? `<span class="khv">${L('Đổi mã hôm nay', '今日换料')}</span>` : ''}<b>${esc(d.x.ten)}</b> <small class="muted">${esc(d.x.ma)}${d.x.sl !== '' ? ' · ' + d.x.sl + ' vạn' : ''}</small></div>`}</div>${tt}</div>
         <label class="f" style="margin:8px 0 0"><span class="l">${L('Sản phẩm trong danh mục', '目录产品')}${d.k.cach === 'gan' ? ' · ' + L('khớp gần đúng', '近似匹配') : d.k.cach === 'nho' || d.k.cach === 'tay' ? ' · ' + L('đã chọn tay', '手选') : ''}</span>
         <select class="i" data-khsp="${esc(d.c.id)}" data-ma="${esc(d.x.ma)}"><option value="">— ${L('Chọn sản phẩm', '选择产品')} —</option>${d.cua.map((s) => `<option value="${esc(s.id)}"${d.k.sp && d.k.sp.id === s.id ? ' selected' : ''}>${esc(s.ten)}</option>`).join('')}</select></label>
         <div class="muted" style="margin-top:8px">Đang chạy · 当前: ${d.dang ? esc(d.dang.sp ? d.dang.sp.ten : d.dang.lan.ten) : '—'}${d.doi ? ` <label style="float:right"><input type="checkbox" data-khbo="${esc(d.c.id)}"${kh.bo[d.c.id] ? '' : ' checked'}> Đổi · 更换</label>` : ''}</div>
@@ -3411,8 +3433,7 @@ async function giaiNen(buf, chon) {
   for (let i = 0; i < n; i++) {
     const meth = dv.getUint16(p + 10, true), csz = dv.getUint32(p + 20, true), nl = dv.getUint16(p + 28, true), xl = dv.getUint16(p + 30, true), cl = dv.getUint16(p + 32, true), lo = dv.getUint32(p + 42, true);
     const name = dec.decode(u8.subarray(p + 46, p + 46 + nl)); p += 46 + nl + xl + cl;
-    if (!/^xl\/(sharedStrings\.xml|worksheets\/[^/]+\.xml|workbook\.xml|_rels\/workbook\.xml\.rels)$/.test(name)) continue;
-    if (chon && !chon(name)) continue;
+    if (chon ? !chon(name) : !/^xl\/(sharedStrings\.xml|worksheets\/[^/]+\.xml|workbook\.xml|_rels\/workbook\.xml\.rels)$/.test(name)) continue;
     const ds = lo + 30 + dv.getUint16(lo + 26, true) + dv.getUint16(lo + 28, true), data = u8.subarray(ds, ds + csz);
     if (meth === 0) out[name] = dec.decode(data);
     else if (meth === 8) out[name] = await new Response(new Blob([data]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).text();

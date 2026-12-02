@@ -1056,12 +1056,15 @@ try {
   assert.deepEqual(await page.locator('#khCa button').evaluateAll((a) => a.map((x) => x.textContent.replace(/\s+/g, ' ').trim())), ['CA ĐÊM 夜班 · 02/12', 'CA NGÀY 白班 · 03/12']);
   await page.click('#khCa [data-i="1"]'); await wait(300);
   assert.equal(await page.locator('#khXem .khc').count(), 3, 'chuyền VKYC4 không có trong danh sách thì bỏ qua');
-  assert.match(await text('#khXem .ckpis'), /3[\s\S]*2[\s\S]*1/);
-  assert.equal(await page.inputValue('#khXem select[data-khsp="PL06"]'), 'SQTEST02', 'test-size b khớp TEST SIZE B');
+  assert.match(await text('#khXem .ckpis'), /3[\s\S]*1[\s\S]*1[\s\S]*1/, 'có kế hoạch 3 · sẽ đổi 1 · đổi mã hôm nay 1 · chọn tay 1');
+  // Ô mã tô vàng = hôm nay đổi mã sang mã đó; mặc định vẫn là mã đang chạy trước khi đổi
+  assert.match(await text('#khXem .khc:has(select[data-khsp="PL06"])'), /Đang chạy trước khi đổi[\s\S]*TEST SIZE A[\s\S]*Đổi mã hôm nay[\s\S]*test-size b/);
+  assert.equal(await page.inputValue('#khXem select[data-khsp="PL06"]'), 'SQTEST01');
+  assert.match(await text('#khXem .khc:has(select[data-khsp="PL06"])'), /đang chạy/);
   assert.match(await text('#khXem .khc:has(select[data-khsp="PL06"])'), /TEST đổi sang SIZE B/);
   await page.click('#khXem [data-act="khSp"][data-cv="PL06"][data-j="1"]'); await wait(200);
-  assert.match(await text('#khXem .khc:has(select[data-khsp="PL06"])'), /đang chạy/, 'chọn sản phẩm thứ 2 của ca = đang chạy');
-  await page.click('#khXem [data-act="khSp"][data-cv="PL06"][data-j="0"]'); await wait(200);
+  assert.equal(await page.inputValue('#khXem select[data-khsp="PL06"]'), 'SQTEST02', 'test-size b khớp TEST SIZE B');
+  assert.match(await text('#khXem .khc:has(select[data-khsp="PL06"])'), /sẽ đổi/);
   assert.match(await text('#khXem .khc:has(select[data-khsp="PL23"])'), /chưa khớp/);
   await page.selectOption('#khXem select[data-khsp="PL23"]', 'SQTEST03'); await wait(200);
   await page.uncheck('#khXem input[data-khbo="PL09"]'); await wait(200);
