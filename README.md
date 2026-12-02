@@ -1,4 +1,4 @@
-# Ghi chú & Tra cứu tài liệu · 笔记与资料查询 (v1.16.1)
+# Ghi chú & Tra cứu tài liệu · 笔记与资料查询 (v1.17.0)
 
 App riêng cho một người dùng: ghi chú ngay tại máy, tra cứu tài liệu (sổ tay, bản vẽ, quy trình), tra số dây điện theo bản vẽ, lưu thông số máy in theo từng chuyền và sản phẩm, tính DPI, tần số phun, delay, tra bảng chương trình PLC của từng chuyền, và tính tỉ số truyền servo theo biểu của từng chuyền.
 
@@ -116,6 +116,15 @@ Ký hiệu trong ngoặc là ô tương ứng trong file Excel.
 App làm đúng như file để số trùng với Excel. Lưu ý hai điểm của file:
 - Số PB2 có thể lẻ vì độ lệch PB2 không được làm tròn. App hiện cả số lẻ ("Tính ra") và số đã làm tròn ("Nhập máy").
 - Số ở DPI mới được nhân tỉ lệ từ số đã làm tròn, nên có thể lệch 1 chấm so với tính thẳng từ khoảng cách.
+
+## Điểm mới của v1.17.0: tính tốc độ trục theo tốc độ máy
+
+- **Tỉ lệ truyền động → ô "Tốc độ máy" (sp/phút):** mỗi trục trong danh sách hiện thêm tốc độ motor (vòng/phút) và mm/s, nếu trục có đường kính. Motor vượt 2000 vòng/phút thì báo đỏ. App nhớ tốc độ máy theo từng chuyền.
+- **Mở một trục → thẻ "Tốc độ":**
+  - *Trục đồng bộ* (位置 / 凸轮1 / 凸轮2): trục ra = tốc độ máy ÷ số sp mỗi vòng; motor = trục ra ÷ Z1/Z2; mm/s = trục ra × π × D ÷ 60.
+  - *Trục 速度 / 张力 / 定位*: nhập thêm chiều dài liệu mỗi sp (mm). Khi đó mm/s = tốc độ máy × chiều dài ÷ 60; motor = mm/s × 60 ÷ (π × D) ÷ Z1/Z2.
+  - *Hoặc nhập tốc độ motor* (đọc ở 电机转速): trục ra = motor × Z1/Z2; mm/s = trục ra × π × D ÷ 60. Với trục đồng bộ, app tính thêm tốc độ máy tương ứng.
+- Trục có đường kính bằng 0 (dao, trục quay theo góc) chỉ tính vòng/phút.
 
 ## Điểm mới của v1.16.0: nhập kế hoạch sản xuất hằng ngày
 
