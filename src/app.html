@@ -368,6 +368,20 @@ header.bar button.barbtn.quay svg{animation:quay 1s linear infinite;color:var(--
 .khtbl th,.khtbl td{border-bottom:1px solid var(--line);padding:7px 8px;vertical-align:top;text-align:left;font-size:12.5px}
 .khtbl thead th{background:#F3F6FB;font-weight:600}.khtbl thead th.dem{background:#ECE9F7}.khtbl thead th b{display:block}.khtbl thead th small{display:block;color:var(--sub);font-weight:400}
 .khtbl tbody th{font-weight:800;white-space:nowrap}.khtbl .khma{padding:5px 7px}.khtbl .khma b{font-size:13px}
+/* Trang chủ: 3 ô sản xuất; chọn ca */
+.sxg{display:flex;flex-direction:column;gap:8px}
+.sxt{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 14px;color:var(--ink)}
+.sxt:active{background:#F0F4FA}.sxt .mic{width:40px;height:40px;border-radius:12px;background:#E7EFFE;color:#1E5EEA;display:grid;place-items:center;flex:none}.sxt .mic svg{width:22px;height:22px}
+.sxt.co .mic{background:#FFF3C4;color:#9A6B00}.sxtx{flex:1;min-width:0}.sxtx b{display:block;font-size:15.5px}.sxtx b .zh{display:inline;margin-left:6px;font-weight:600;color:var(--sub);font-size:12.5px}
+.sxtx small{display:block;color:var(--sub);font-size:12.5px;margin-top:2px}.sxtx small .zh{display:none}
+.sxbd{min-width:24px;height:24px;border-radius:12px;background:#F3C37E;color:#5A3A00;font-weight:800;font-size:13px;display:grid;place-items:center;padding:0 6px}.sxch{color:var(--sub);font-size:22px}
+.sxca{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.sxca button{border:1px solid var(--line);background:#fff;border-radius:14px;padding:10px 8px;text-align:left;display:flex;flex-direction:column;gap:2px;color:var(--ink)}
+.sxca button b{font-size:14px}.sxca button span{font-size:12.5px;font-weight:600}.sxca button small{font-size:11px;color:var(--sub)}.sxca button em{font-style:normal;font-size:11px;color:#1E8E3E;font-weight:700;margin-top:4px}
+.sxca button em .zh{display:none}.sxca button.trong em{color:var(--sub);font-weight:500}.sxca button.on{border-color:var(--pri2);box-shadow:0 0 0 2px var(--pri2) inset;background:#EEF4FF}
+.sxl{padding:4px 12px}.sxr{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line)}.sxr:last-child{border-bottom:0}
+.sxr>b{min-width:52px;font-size:14px}.sxn{flex:1;min-width:0;display:flex;flex-direction:column}.sxn span{font-weight:600;font-size:13.5px}.sxn small{color:var(--sub);font-size:11.5px}.sxn small .zh{display:none}.sxn select{margin-top:6px}
+.sxr .chip .zh{display:none}
 /* Lối tắt gọn: ô nhỏ 3 cột thay cho ô màu lớn */
 .mtiles.gon{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .mtiles.gon .mtile{min-height:0;border-radius:16px;padding:11px 10px 12px;gap:6px;box-shadow:none}
@@ -457,6 +471,7 @@ const IC = {
   up: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 16V4M7 9l5-5 5 5M5 20h14"/></svg>',
   home: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg>',
   them: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>',
+  lich: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="16" rx="2.5"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4M12 13v3l2 1.5"/></svg>',
   back: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>',
   cn: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 11a8 8 0 0 0-14.3-4.9L4 8"/><path d="M4 3v5h5"/><path d="M4 13a8 8 0 0 0 14.3 4.9L20 16"/><path d="M20 21v-5h-5"/></svg>',
   set: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>',
@@ -799,7 +814,7 @@ function hayGC(x) { const c = x.chuyen ? plcOf(x.chuyen) : null; return norm([x.
   x.loai ? 'sua ' + x.loai + ' ' + GC_LOAI[x.loai][0] : '', c ? 'chuyen ' + c.ma + ' ' + maCmms(c.ma) : ''].join(' ')); }
 // v1.14: ghi chú sửa chương trình — loại, nhãn, giờ máy lúc bấm Lưu (ngày sửa = ngày nhập)
 const GC_LOAI = { PLC: ['Sửa PLC', '改PLC'], HMI: ['Sửa HMI', '改HMI'] };
-const gioMay = () => new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 19).replace('T', ' ');
+const gioMay = () => window.__gioThu || new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 19).replace('T', ' ');
 const chipLoai = (x, khongNgay) => { if (!x.loai || !GC_LOAI[x.loai]) return ''; const c = plcOf(x.chuyen);
   return `<span class="chip ${x.loai.toLowerCase()}" title="${GC_LOAI[x.loai][1]}">${GC_LOAI[x.loai][0]}${c ? ' · Chuyền ' + esc(c.ma) : ''}</span>${khongNgay ? '' : `<span class="chip">${esc(String(x.lucTao || '').slice(0, 16))}</span>`}`; };
 function hayTL(x) { return norm([x.ten, x.tenDich, x.tenTep, (x.the || []).join(' '), tenNhom(x.nhom), 'v' + x.phienBan].join(' ')); }
@@ -3195,14 +3210,14 @@ function khNhanCa(o, ngan) {
 }
 // Sản phẩm trong danh mục cho một mã trong kế hoạch: chọn tay > đã nhớ theo mã > tự khớp tên
 function khSpCho(c, x) {
-  const kh = S.kh, cua = spCua(c.id), tatCa = cua.length ? cua : spDs();
+  const kh = khNap() || { chon: {} }, cua = spCua(c.id), tatCa = cua.length ? cua : spDs();
   const tay = kh.chon['sp|' + c.id + '|' + x.ma], nho = khNho()[x.ma], spNho = nho && spDs().find((s) => s.id === nho);
   const k = tay ? { sp: spDs().find((s) => s.id === tay), cach: 'tay' } : spNho ? { sp: spNho, cach: 'nho' } : khKhop(x.ten, tatCa);
   return { k, cua: tatCa };
 }
 // Các lần đổi mã trong file: nối các ca theo thời gian, mã khác mã trước là một lần đổi; mã tô vàng đứng đầu (không có mã trước) cũng tính
 function khDoiMa() {
-  const kh = S.kh, ds = [];
+  const kh = khNap(), ds = []; if (!kh) return ds;
   (kh.thuTu || []).forEach((m) => {
     const seq = []; kh.ca.forEach((o, i) => (o.theo[m] || []).forEach((x) => seq.push(Object.assign({ i }, x))));
     seq.forEach((x, k) => {
@@ -3213,77 +3228,127 @@ function khDoiMa() {
   return ds;
 }
 const khMa = (x, cls) => `<div class="khma${x.vang ? ' vang' : ''}${cls ? ' ' + cls : ''}"><b class="mono">${esc(x.ma || '—')}</b><span>${esc(x.ten)}</span>${x.sl !== '' && x.sl !== undefined ? `<small>${x.sl} vạn</small>` : ''}</div>`;
+// ---- v1.19: kế hoạch đã nhập lưu trên máy, gộp nhiều file theo ca; màn chính chọn ca → đổi sản phẩm cả xưởng ----
+const KH_KEY = 'gctl_kh', khKhoa = (o) => o.ngay + (o.dem ? '|dem' : '|ngay');
+const khBd = (o) => o.ngay ? o.ngay + (o.dem ? ' 19:30' : ' 07:30') : '';
+const khCong = (d, n) => new Date(Date.parse(d + 'T00:00:00Z') + n * 86400000).toISOString().slice(0, 10);
+function khDocLuu() { try { const o = JSON.parse(localStorage.getItem(KH_KEY) || 'null'); return o && Array.isArray(o.ca) ? o : null; } catch (e) { return null; } }
+function khNap() { if (!S.kh) { const p = khDocLuu(); if (p) S.kh = Object.assign(p, { chon: {} }); } return S.kh; }
+// Gộp file mới vào kế hoạch đã lưu: ca trùng ngày + loại thì lấy file mới; bỏ ca cũ hơn 3 ngày
+function khLuu(moi) {
+  const cu = khDocLuu() || { ca: [], thuTu: [] }, map = {}, han = khCong(gioMay().slice(0, 10), -3);
+  cu.ca.forEach((o) => { map[khKhoa(o)] = o; });
+  moi.ca.forEach((o) => { if (o.ngay) map[khKhoa(o)] = Object.assign({}, o, { ghiChu: moi.ghiChu, tep: moi.tep }); });
+  const ca = Object.keys(map).map((k) => map[k]).filter((o) => o.ngay >= han).sort((a, b) => khBd(a).localeCompare(khBd(b)));
+  const thuTu = cu.thuTu.slice(); (moi.thuTu || []).forEach((m) => { if (thuTu.indexOf(m) < 0) thuTu.push(m); });
+  const plan = { ca, thuTu: thuTu.filter((m) => ca.some((o) => o.theo[m])), tep: moi.tep, luc: gioMay() };
+  try { localStorage.setItem(KH_KEY, JSON.stringify(plan)); } catch (e) { /* đầy bộ nhớ: vẫn dùng trong phiên */ }
+  S.kh = Object.assign(plan, { chon: {} });
+  return plan;
+}
+// 3 ca trên màn chính: ca đang làm theo giờ mở app (ngày 07:30–19:30, đêm 19:30–07:30), ca kế tiếp, ca sau nữa
+function khBaCa() {
+  const g = gioMay(), hm = g.slice(11, 16), hom = g.slice(0, 10), kh = khNap();
+  const dau = hm >= '07:30' && hm < '19:30' ? { ngay: hom, dem: false } : { ngay: hm >= '19:30' ? hom : khCong(hom, -1), dem: true };
+  const sau = (o) => o.dem ? { ngay: khCong(o.ngay, 1), dem: false } : { ngay: o.ngay, dem: true };
+  const b = sau(dau), c = sau(b);
+  return [dau, b, c].map((o, k) => { const x = kh && kh.ca.find((y) => y.ngay === o.ngay && !!y.dem === o.dem); return Object.assign(o, { k, i: x ? kh.ca.indexOf(x) : -1, kh: x || null }); });
+}
+const khCaDang = () => { try { return localStorage.getItem('gctl_caDang') || ''; } catch (e) { return ''; } };
+// Sản phẩm của chuyền khi bắt đầu ca: mã đầu tiên không tô vàng (mã vàng là đổi trong ca, xem ở Thay đổi mã)
+function khDauCa(o, m) { const ds = (o && o.theo[m]) || []; return ds.find((y) => !y.vang) || ds[0] || null; }
 function khForm() {
   sheet(L('Nhập kế hoạch sản xuất', '导入生产计划'), `<div class="card xanh"><b>${L('File kế hoạch hằng ngày (.xlsx)', '每日生产计划（.xlsx）')}</b>
-    <div class="muted" style="margin:4px 0 8px">${L('App đọc sheet 当天 (hoặc sheet đang mở khi lưu file), lấy sản phẩm của từng chuyền theo ca, khớp với danh mục rồi cho bạn xem trước. Bấm Áp dụng thì đổi sản phẩm đang chạy (app Bảo dưỡng đổi theo).',
-      '读取“当天”表（或保存时的当前表），按班次取各线产品，匹配产品目录后预览。点“应用”更换当前产品（保养APP同步）。')}</div>
+    <div class="muted" style="margin:4px 0 8px">${L('App đọc sheet 当天, lưu kế hoạch các ca trên máy này (nhập file mới thì gộp thêm ca mới). Sau đó chọn ca ở màn chính để đổi sản phẩm.',
+      '读取“当天”表，按班次保存在本机（新文件会合并新班次）。然后在主页选择班次更换产品。')}</div>
     <label class="f"><span class="l">${L('File .xlsx', 'Excel文件')}</span><input class="i" type="file" id="khFile" accept=".xlsx"></label></div>
     <div id="khXem"></div>`, () => {
     $('#khFile').addEventListener('change', async (e) => {
       const f = e.target.files[0], box = $('#khXem'); if (!f) return;
       box.innerHTML = `<div class="card muted">${L('Đang đọc…', '读取中…')}</div>`;
-      try { S.kh = await khDocFile(await f.arrayBuffer()); S.kh.tep = f.name; S.kh.i = khCaMacDinh(S.kh.ca); S.kh.chon = {}; S.kh.bo = {}; khVe(); }
-      catch (err) { box.innerHTML = `<div class="svnote">${esc(err.message || String(err))}</div>`; }
+      try {
+        const kq = await khDocFile(await f.arrayBuffer()); kq.tep = f.name;
+        if (!kq.ca.length) throw new Error('Sheet ' + kq.sheet + ' không có sản phẩm nào theo chuyền · 该表没有各线产品');
+        khLuu(kq);
+        toast(L('Đã nhập kế hoạch: ', '已导入计划：') + kq.ca.map((o) => khNhanCa(o).goc).join(' · '));
+        closeSheet(); render(); sxCa();
+      } catch (err) { box.innerHTML = `<div class="svnote">${esc(err.message || String(err))}</div>`; }
     });
   });
 }
-// Kết quả của một chuyền trong ca đang chọn: sản phẩm theo kế hoạch, sản phẩm khớp ở danh mục, có cần đổi không
-function khDong(c) {
-  const kh = S.kh, o = kh.ca[kh.i], m = maCmms(c.ma), ds = o.theo[m] || [];
-  if (!ds.length) return { c, ds };
-  const j0 = ds.some((y) => y.vang) && ds.some((y) => !y.vang) ? ds.findIndex((y) => !y.vang) : 0;
-  const j = Math.min(kh.chon[c.id + '|' + kh.i] !== undefined ? kh.chon[c.id + '|' + kh.i] : j0, ds.length - 1), x = ds[j], h = khSpCho(c, x), k = h.k, tatCa = h.cua;
-  const dang = spChay(c.id), dangId = dang && (dang.sp ? dang.sp.id : dang.lan.sanPham);
-  return { c, ds, j, x, k, cua: tatCa, doi: !!(k.sp && k.sp.id !== dangId), dang };
+// Chọn ca sản xuất: 3 nút ca, xem sản phẩm từng chuyền của ca đó, Xác nhận → đổi sản phẩm đang chạy cả xưởng
+function sxCa(k) {
+  const ba = khBaCa(), dang = khCaDang();
+  if (k === undefined) { const j = ba.findIndex((o) => khKhoa(o) === dang); k = S.sxK !== undefined ? S.sxK : 0; if (j >= 0 && S.sxK === undefined) k = Math.min(j + 1, 2) === j + 1 && ba[j + 1] && ba[j + 1].kh ? j + 1 : j; }
+  S.sxK = k;
+  sheet(L('Chọn ca sản xuất', '选择生产班次'), `<div class="sxca" id="sxCaBtns">${ba.map((o) => { const n = khNhanCa(o);
+      return `<button class="${o.k === k ? 'on' : ''}${o.kh ? '' : ' trong'}" data-act="sxCaChon" data-k="${o.k}"><b>${n.tuong || ''}</b><span>${esc(n.goc)}</span><small>${esc(n.gio)}</small>
+        <em>${khKhoa(o) === dang ? L('Đang chạy', '运行中') : o.kh ? dsCPLC().filter((c) => o.kh.theo[maCmms(c.ma)]).length + ' ' + L('chuyền', '条线') : L('Chưa có kế hoạch', '无计划')}</em></button>`; }).join('')}</div>
+    <div id="sxCaBox"></div>`, () => sxCaVe());
 }
-function khVe() {
-  const kh = S.kh, box = $('#khXem'); if (!box || !kh) return;
-  if (!kh.ca.length) { box.innerHTML = `<div class="svnote">${L('Sheet ' + esc(kh.sheet) + ' không có sản phẩm nào theo chuyền.', '该表没有各线产品。')}</div>`; return; }
-  const dong = dsCPLC().map(khDong), co = dong.filter((d) => d.ds.length), apDung = co.filter((d) => d.doi && !kh.bo[d.c.id]);
-  const nhanCa = (o) => esc(khNhanCa(o, true)), doiMa = khDoiMa();
-  if (!kh.tab) kh.tab = doiMa.length ? 'doi' : 'ad';
+function sxCaVe() {
+  const box = $('#sxCaBox'); if (!box) return;
+  const o = khBaCa()[S.sxK], kh = S.kh;
+  if (!o.kh) { box.innerHTML = `<div class="card empty">${L('Chưa có kế hoạch cho ca này. Nhập file kế hoạch có ca này.', '本班次暂无计划，请导入包含该班次的计划文件。')}</div>
+    <div class="btns"><button class="btn wide" data-act="khForm">${IC.up}${L('Nhập kế hoạch', '导入计划')}</button></div>`; return; }
+  const dong = dsCPLC().slice().sort((a, b) => String(a.ma).localeCompare(String(b.ma), 'vi', { numeric: true })).map((c) => { const m = maCmms(c.ma), x = khDauCa(o.kh, m); if (!x) return null;
+    const h = khSpCho(c, x), dg = spChay(c.id), dgId = dg && (dg.sp ? dg.sp.id : dg.lan.sanPham);
+    return { c, m, x, h, doi: !!(h.k.sp && h.k.sp.id !== dgId), dang: dg }; }).filter(Boolean);
+  const doi = dong.filter((d) => d.doi), thieu = dong.filter((d) => !d.h.k.sp);
+  box.innerHTML = `<div class="muted" style="margin:12px 2px 8px">${L(dong.length + ' chuyền có kế hoạch · ' + doi.length + ' chuyền sẽ đổi sản phẩm', dong.length + '条线有计划 · ' + doi.length + '条线将更换')}${thieu.length ? ' · <b style="color:var(--bad)">' + L(thieu.length + ' chuyền cần chọn sản phẩm', thieu.length + '条线需选择') + '</b>' : ''}</div>
+    <div class="card sxl">${dong.map((d) => `<div class="sxr${d.doi ? ' doi' : ''}"><b class="mono">${esc(d.c.ma)}</b><div class="sxn"><span>${esc(d.x.ten)}</span><small class="mono">${esc(d.x.ma)}</small>
+      ${d.h.k.sp ? (d.doi ? `<small>${L('đang', '当前')}: ${d.dang ? esc(d.dang.sp ? d.dang.sp.ten : d.dang.lan.ten) : '—'} → <b>${esc(d.h.k.sp.ten)}</b></small>` : '')
+        : `<select class="i" data-sxsp="${esc(d.c.id)}" data-ma="${esc(d.x.ma)}"><option value="">— ${L('Chọn sản phẩm', '选择产品')} —</option>${d.h.cua.map((s) => `<option value="${esc(s.id)}">${esc(s.ten)}</option>`).join('')}</select>`}</div>
+      <span class="chip ${d.h.k.sp ? (d.doi ? 'warn' : 'ok') : 'bad'}">${d.h.k.sp ? (d.doi ? L('đổi', '更换') : L('giữ', '不变')) : L('chọn', '选择')}</span></div>`).join('')}</div>
+    <div class="btns"><button class="btn wide" id="sxXacNhan" data-act="sxXacNhan">${L('Xác nhận đổi sang ' + khNhanCa(o, true), '确认切换到 ' + khNhanCa(o, true))}</button></div>`;
+  $$('#sxCaBox select[data-sxsp]').forEach((s) => s.addEventListener('change', () => { if (!s.value) return; S.kh.chon['sp|' + s.dataset.sxsp + '|' + s.dataset.ma] = s.value; khNhoDat(s.dataset.ma, s.value); sxCaVe(); }));
+}
+async function sxXacNhan() {
+  const o = khBaCa()[S.sxK]; if (!o || !o.kh) return;
+  if (DL().phienBan && soSanhBan(DL().phienBan, '1.12.0') < 0) { toast(L('Máy chủ cũ: dán Code.gs mới trước', '服务器版本旧'), true); return; }
+  const ds = dsCPLC().map((c) => { const x = khDauCa(o.kh, maCmms(c.ma)); if (!x) return null; const h = khSpCho(c, x), dg = spChay(c.id), dgId = dg && (dg.sp ? dg.sp.id : dg.lan.sanPham);
+    return h.k.sp && h.k.sp.id !== dgId ? { c, x, sp: h.k.sp } : null; }).filter(Boolean);
+  const btn = $('#sxXacNhan'); btn.disabled = true;
+  let ok = 0, loiCm = 0;
+  for (const d of ds) {
+    btn.textContent = `${ok + 1}/${ds.length} · ${d.c.ma}…`;
+    const p = { chuyen: d.c.id, sanPham: d.sp.id, ten: d.sp.ten, ghiChu: catChuoi('Theo kế hoạch ' + khNhanCa(o).goc + (d.x.ma ? ' · ' + d.x.ma : ''), 300) };
+    const r = await ghi('plcRun', p, 'Đổi sản phẩm ' + d.sp.ten, (op) => APDUNG.plcRun(op, p));
+    if (!r.ok) break;
+    ok++; if (r.data && r.data.cmms && r.data.cmms.lienKet && !r.data.cmms.ok) loiCm++;
+    if (d.x.ma) khNhoDat(d.x.ma, d.sp.id);
+  }
+  try { localStorage.setItem('gctl_caDang', khKhoa(o)); } catch (e) { /* bỏ qua */ }
+  toast(L('Đã đổi sang ' + khNhanCa(o).goc + ' · ' + ok + ' chuyền đổi sản phẩm', '已切换到 ' + khNhanCa(o).goc + ' · ' + ok + '条线更换') + (loiCm ? ' · ' + L(loiCm + ' chuyền chưa đổi được bên app Bảo dưỡng', loiCm + '条线保养APP未同步') : ''), loiCm > 0);
+  S.sxK = undefined; closeSheet(); render();
+}
+// Thay đổi mã sản phẩm: các lần đổi mã từ ca đang làm trở đi — từ mã nào → mã nào
+function sxDoiDs() {
+  const kh = khNap(); if (!kh) return [];
+  const tu = khBd(khBaCa()[0]);
+  return khDoiMa().map((x, k) => Object.assign({ k }, x)).filter((x) => khBd(kh.ca[x.i]) >= tu);
+}
+function sxDoi() { sheet(L('Thay đổi mã sản phẩm', '更换产品料号'), '<div id="khDoiBox"></div>', () => sxDoiVe()); }
+function sxDoiVe() {
+  const box = $('#khDoiBox'); if (!box) return;
+  const kh = khNap(), ds = sxDoiDs();
+  if (!kh) { box.innerHTML = `<div class="card empty">${L('Chưa nhập kế hoạch sản xuất.', '尚未导入生产计划。')}</div><div class="btns"><button class="btn wide" data-act="khForm">${IC.up}${L('Nhập kế hoạch', '导入计划')}</button></div>`; return; }
   const cvMa = (m) => dsCPLC().find((c) => maCmms(c.ma) === m);
-  const the = (o) => { const n = khNhanCa(o); return `<span class="khca${o.dem ? ' dem' : ''}">${n.tuong ? `<b>${n.tuong}</b> · ` : ''}${esc(n.goc)}</span>`; };
-  const doiHtml = doiMa.length ? doiMa.map((x, k) => {
+  box.innerHTML = ds.length ? ds.map((x) => {
     const c = cvMa(x.m), h = c ? khSpCho(c, x.den) : null, dang = c && spChay(c.id), dangId = dang && (dang.sp ? dang.sp.id : dang.lan.sanPham);
-    const xong = h && h.k.sp && h.k.sp.id === dangId;
-    return `<div class="card khd"><div class="khdh"><b class="khm">${esc(x.m)}</b>${the(kh.ca[x.i])}${x.giuaCa ? `<span class="chip">${L('giữa 2 ca', '跨班')}</span>` : ''}</div>
-      <div class="khtu">${x.tu ? khMa(x.tu) : `<div class="khma"><b>${L('Đang chạy', '当前')}</b><span>${dang ? esc(dang.sp ? dang.sp.ten : dang.lan.ten) : L('— không có ở ca trước', '— 上一班无计划')}</span></div>`}
+    const xong = h && h.k.sp && h.k.sp.id === dangId, n = khNhanCa(kh.ca[x.i]), gc = (kh.ca[x.i].ghiChu || {})[x.m];
+    return `<div class="card khd"><div class="khdh"><b class="khm">${esc(x.m)}</b><span class="khca${kh.ca[x.i].dem ? ' dem' : ''}">${n.tuong ? `<b>${n.tuong}</b> · ` : ''}${esc(n.goc)}</span>${x.giuaCa ? `<span class="chip">${L('giữa 2 ca', '跨班')}</span>` : ''}</div>
+      <div class="khtu">${x.tu ? khMa(x.tu) : `<div class="khma"><b>${L('Đang chạy', '当前')}</b><span>${dang ? esc(dang.sp ? dang.sp.ten : dang.lan.ten) : '—'}</span></div>`}
         <div class="khmui">↓ ${L('đổi sang', '换成')}</div>${khMa(x.den)}</div>
-      ${kh.ghiChu[x.m] ? `<div class="svnote" style="margin-top:8px">${esc(kh.ghiChu[x.m])}</div>` : ''}
+      ${gc ? `<div class="svnote" style="margin-top:8px">${esc(gc)}</div>` : ''}
       ${c ? (xong ? `<div style="margin-top:8px"><span class="chip ok">${L('App đang chạy mã mới', '已运行新料号')}</span></div>`
-        : h.k.sp ? `<div class="btns" style="margin-top:8px"><button class="btn sm" data-act="khDoi" data-k="${k}">${L('Đã đổi xong → chạy ' + esc(h.k.sp.ten), '换料完成 → ' + esc(h.k.sp.ten))}</button></div>`
-        : `<div class="muted" style="margin-top:8px">${L('Chưa khớp sản phẩm trong danh mục — chọn ở thẻ Áp dụng', '目录未匹配——请在“应用”中选择')}</div>`) : ''}</div>`;
-  }).join('') : `<div class="card empty">${L('Không có chuyền nào đổi mã trong file này.', '本文件没有换料。')}</div>`;
-  const caHtml = `<div class="khtbl"><table><thead><tr><th>${L('Chuyền', '产线')}</th>${kh.ca.map((o) => { const n = khNhanCa(o); return `<th class="${o.dem ? 'dem' : ''}">${n.tuong ? `<b>${n.tuong}</b>` : ''}<span>${esc(n.goc)}</span><small>${esc(n.gio)}</small></th>`; }).join('')}</tr></thead>
-    <tbody>${(kh.thuTu || []).map((m) => `<tr><th>${esc(m)}</th>${kh.ca.map((o) => `<td>${(o.theo[m] || []).map((x, j) => (j ? '<div class="khmui">↓</div>' : '') + khMa(x)).join('') || '<span class="muted">—</span>'}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
-    <div class="muted" style="margin-top:6px;font-size:12px">${L('Ô vàng: mã đổi sang. Giờ ca tính theo 07:30 / 19:30.', '黄色：换成的料号。班次按 07:30 / 19:30。')}</div>`;
-  box.innerHTML = `<div class="muted" style="margin:10px 2px">File · 文件: <b>${esc(kh.tep)}</b> · sheet <b>${esc(kh.sheet)}</b></div>
-    <div class="seg khtab">${[['doi', L('Đổi mã', '换料') + ` <span class="bd">${doiMa.length}</span>`], ['ca', L('Theo ca', '按班次')], ['ad', L('Áp dụng', '应用')]].map((x) => `<button class="${kh.tab === x[0] ? 'on' : ''}" data-act="khTab" data-t="${x[0]}">${x[1]}</button>`).join('')}</div>
-    <div class="khp${kh.tab === 'doi' ? ' on' : ''}" id="khDoiBox">${doiHtml}</div>
-    <div class="khp${kh.tab === 'ca' ? ' on' : ''}" id="khCaBox">${caHtml}</div>
-    <div class="khp${kh.tab === 'ad' ? ' on' : ''}" id="khAdBox">
-    <div class="seg" id="khCa">${kh.ca.map((o, i) => `<button class="${i === kh.i ? 'on' : ''}" data-act="khCa" data-i="${i}">${nhanCa(o)}</button>`).join('')}</div>
-    ${ctKpi([{ so: co.length, nhan: ctNhan('Chuyền có kế hoạch', '有计划产线') }, { so: apDung.length, nhan: ctNhan('Sẽ đổi', '将更换'), mau: apDung.length ? 'warn' : '' },
-      { so: co.filter((d) => d.ds.some((y) => y.vang)).length, nhan: ctNhan('Đổi mã hôm nay', '今日换料') },
-      { so: co.filter((d) => !d.k || !d.k.sp).length, nhan: ctNhan('Cần chọn tay', '需手选'), mau: co.some((d) => !d.k || !d.k.sp) ? 'bad' : '' }])}
-    ${co.map((d) => {
-      const tt = !d.k.sp ? `<span class="chip bad">${L('chưa khớp', '未匹配')}</span>` : !d.doi ? `<span class="chip ok">${L('đang chạy', '运行中')}</span>`
-        : `<span class="chip warn">${L('sẽ đổi', '将更换')}</span>`;
-      return `<div class="card khc${d.doi && !kh.bo[d.c.id] ? ' doi' : ''}"><div class="khh"><b class="khm">${esc(d.c.ma)}</b>
-        <div class="khn">${d.ds.length > 1 ? d.ds.map((x, j) => `<button class="khx${j === d.j ? ' on' : ''}" data-act="khSp" data-cv="${esc(d.c.id)}" data-j="${j}">${x.vang ? `<span class="khv">${L('Đổi mã hôm nay', '今日换料')}</span>` : `<span class="khv truoc">${L('Đang chạy trước khi đổi', '换料前')}</span>`}${esc(x.ten)}<small>${esc(x.ma)}${x.sl !== '' ? ' · ' + x.sl + ' vạn' : ''}</small></button>`).join('')
-          : `<div>${d.x.vang ? `<span class="khv">${L('Đổi mã hôm nay', '今日换料')}</span>` : ''}<b>${esc(d.x.ten)}</b> <small class="muted">${esc(d.x.ma)}${d.x.sl !== '' ? ' · ' + d.x.sl + ' vạn' : ''}</small></div>`}</div>${tt}</div>
-        <label class="f" style="margin:8px 0 0"><span class="l">${L('Sản phẩm trong danh mục', '目录产品')}${d.k.cach === 'gan' ? ' · ' + L('khớp gần đúng', '近似匹配') : d.k.cach === 'nho' || d.k.cach === 'tay' ? ' · ' + L('đã chọn tay', '手选') : ''}</span>
-        <select class="i" data-khsp="${esc(d.c.id)}" data-ma="${esc(d.x.ma)}"><option value="">— ${L('Chọn sản phẩm', '选择产品')} —</option>${d.cua.map((s) => `<option value="${esc(s.id)}"${d.k.sp && d.k.sp.id === s.id ? ' selected' : ''}>${esc(s.ten)}</option>`).join('')}</select></label>
-        <div class="muted" style="margin-top:8px">Đang chạy · 当前: ${d.dang ? esc(d.dang.sp ? d.dang.sp.ten : d.dang.lan.ten) : '—'}${d.doi ? ` <label style="float:right"><input type="checkbox" data-khbo="${esc(d.c.id)}"${kh.bo[d.c.id] ? '' : ' checked'}> Đổi · 更换</label>` : ''}</div>
-        ${kh.ghiChu[maCmms(d.c.ma)] ? `<div class="svnote" style="margin-top:6px">${esc(kh.ghiChu[maCmms(d.c.ma)])}</div>` : ''}</div>`;
-    }).join('')}
-    <div class="btns"><button class="btn wide" id="khApDung" data-act="khApDung"${apDung.length ? '' : ' disabled'}>${apDung.length ? L('Áp dụng · đổi ' + apDung.length + ' chuyền', '应用 · 更换' + apDung.length + '条线') : L('Không có chuyền nào cần đổi', '无需更换')}</button></div></div>`;
-  $$('#khXem select[data-khsp]').forEach((s) => s.addEventListener('change', () => { S.kh.chon['sp|' + s.dataset.khsp + '|' + s.dataset.ma] = s.value; if (s.value) khNhoDat(s.dataset.ma, s.value); khVe(); }));
-  $$('#khXem input[data-khbo]').forEach((b) => b.addEventListener('change', () => { S.kh.bo[b.dataset.khbo] = !b.checked; khVe(); }));
+        : h.k.sp ? `<div class="btns" style="margin-top:8px"><button class="btn sm" data-act="khDoi" data-k="${x.k}">${L('Đã đổi xong → chạy ' + esc(h.k.sp.ten), '换料完成 → ' + esc(h.k.sp.ten))}</button></div>`
+        : `<label class="f" style="margin:8px 0 0"><span class="l">${L('Chọn sản phẩm trong danh mục', '选择目录产品')}</span><select class="i" data-sxsp="${esc(c.id)}" data-ma="${esc(x.den.ma)}"><option value="">—</option>${h.cua.map((s) => `<option value="${esc(s.id)}">${esc(s.ten)}</option>`).join('')}</select></label>`) : ''}</div>`;
+  }).join('') : `<div class="card empty">${L('Không có chuyền nào đổi mã từ ca này trở đi.', '本班次起没有换料。')}</div>`;
+  $$('#khDoiBox select[data-sxsp]').forEach((s) => s.addEventListener('change', () => { if (!s.value) return; S.kh.chon['sp|' + s.dataset.sxsp + '|' + s.dataset.ma] = s.value; khNhoDat(s.dataset.ma, s.value); sxDoiVe(); }));
 }
 async function khDoi(k) {
-  const kh = S.kh, x = khDoiMa()[k]; if (!x) return;
+  const kh = khNap(), x = khDoiMa()[k]; if (!x) return;
   const c = dsCPLC().find((y) => maCmms(y.ma) === x.m), h = c && khSpCho(c, x.den); if (!h || !h.k.sp) return;
   const o = kh.ca[x.i], p = { chuyen: c.id, sanPham: h.k.sp.id, ten: h.k.sp.ten, ghiChu: catChuoi('Đổi mã ' + (x.tu ? x.tu.ma + ' → ' : '→ ') + x.den.ma + ' · ' + khNhanCa(o).goc, 300) };
   const r = await ghi('plcRun', p, 'Đổi sản phẩm ' + h.k.sp.ten, (op) => APDUNG.plcRun(op, p));
@@ -3291,25 +3356,9 @@ async function khDoi(k) {
   khNhoDat(x.den.ma, h.k.sp.id);
   const cm = r.data && r.data.cmms;
   toast(L(x.m + ' đã chạy ' + h.k.sp.ten, x.m + ' 已运行 ' + h.k.sp.ten) + (cm && cm.lienKet && !cm.ok ? ' · ' + L('app Bảo dưỡng chưa đổi được', '保养APP未同步') : ''), !!(cm && cm.lienKet && !cm.ok));
-  khVe(); render();
+  sxDoiVe(); render();
 }
-async function khApDung() {
-  const kh = S.kh, o = kh.ca[kh.i], ds = dsCPLC().map(khDong).filter((d) => d.ds.length && d.doi && !kh.bo[d.c.id]);
-  if (!ds.length) return;
-  if (DL().phienBan && soSanhBan(DL().phienBan, '1.12.0') < 0) { toast(L('Máy chủ cũ: dán Code.gs mới trước', '服务器版本旧'), true); return; }
-  const btn = $('#khApDung'); btn.disabled = true;
-  let ok = 0, loiCm = 0;
-  for (const d of ds) {
-    btn.textContent = `${ok + 1}/${ds.length} · ${d.c.ma}…`;
-    const p = { chuyen: d.c.id, sanPham: d.k.sp.id, ten: d.k.sp.ten, ghiChu: catChuoi('Theo kế hoạch ' + o.nhan + (o.ngay ? ' ' + o.ngay.slice(8, 10) + '/' + o.ngay.slice(5, 7) : '') + (d.x.ma ? ' · ' + d.x.ma : ''), 300) };
-    const r = await ghi('plcRun', p, 'Đổi sản phẩm ' + d.k.sp.ten, (op) => APDUNG.plcRun(op, p));
-    if (!r.ok) break;
-    ok++; if (r.data && r.data.cmms && r.data.cmms.lienKet && !r.data.cmms.ok) loiCm++;
-    if (d.x.ma) khNhoDat(d.x.ma, d.k.sp.id);
-  }
-  toast(L('Đã đổi sản phẩm ' + ok + ' chuyền theo kế hoạch', '已按计划更换' + ok + '条线') + (loiCm ? ' · ' + L(loiCm + ' chuyền chưa đổi được bên app Bảo dưỡng', loiCm + '条线保养APP未同步') : ''), loiCm > 0);
-  closeSheet(); render();
-}
+function sxLines() { sheet(L('Chuyền sản xuất', '生产线'), `<div class="lnhd" style="margin-top:4px">${homeDongBo()}</div><div class="lng">${dsCPLC().map(homeLineCard).join('')}</div>`); }
 const catChuoi = (s, n) => { s = String(s || ''); return s.length > n ? s.slice(0, n) : s; };
 function spDanhMuc() {
   const ds = spDs(), ma = Array.from(new Set(ds.flatMap((x) => String(x.chuyen || '').split(',')).filter(Boolean)));
@@ -3436,9 +3485,9 @@ VIEWS.home = {
       <div class="hd"><b>${homNay.slice(8, 10)}/${homNay.slice(5, 7)}/${homNay.slice(0, 4)}</b><div class="muted">${thu[0]} · ${thu[1]}</div></div></div>
       ${S.Q.length ? `<button class="alert${S.Q.some((q) => q.err) ? ' bad' : ''}" data-act="qOpen">${IC.canh}<span class="main">${L(S.Q.length + ' việc đang chờ gửi lên máy chủ', S.Q.length + '项待发送到服务器')}</span></button>` : ''}
       ${lech ? `<div class="alert bad" id="lechBan">${IC.canh}<span class="main">${L('Máy chủ đang chạy bản ' + esc(D.phienBan) + ', app cần từ bản ' + MAY_CHU_CAN + ' — dán Code.gs mới nhất rồi bấm ↻ Cập nhật', '服务器版本 ' + esc(D.phienBan) + '，应用需要 ' + MAY_CHU_CAN + ' 以上 — 请粘贴最新 Code.gs 后点 ↻ 更新')}</span></div>` : ''}
-      <div class="sec">${L('Chuyền sản xuất', '生产线')}<span>${nChay}/${plc.length}</span><button class="btn cn" data-act="khForm" id="khBtn">${IC.up}${L('Nhập kế hoạch', '导入计划')}</button></div>
+      <div class="sec">${L('Sản xuất', '生产')}<button class="btn cn" data-act="khForm" id="khBtn">${IC.up}${L('Nhập kế hoạch', '导入计划')}</button></div>
       <div class="lnhd">${homeDongBo()}${S.lanCuoi ? `<span class="lc" id="lanCuoi">${T.lanCuoi[0]} · ${T.lanCuoi[1]} ${gioPhut(S.lanCuoi)}</span>` : ''}</div>
-      <div class="lng">${plc.map(homeLineCard).join('') || `<div class="card empty">—</div>`}</div>
+      ${homeSX(plc, nChay)}
       <div class="sec">${L('Sửa PLC/HMI gần đây', '最近修改')}<button class="btn cn" data-act="noteSuaPLC" data-loai="PLC">${IC.plus}${L('Ghi lần sửa', '记录修改')}</button></div>
       ${sua.slice(0, 4).map((x) => rowGC(x)).join('') || `<div class="card empty">${L('Chưa ghi lần sửa nào. Mỗi lần sửa chương trình PLC hoặc HMI, bấm "Ghi lần sửa" — ngày sửa tự lấy lúc nhập.', '暂无修改记录。每次修改PLC或HMI后点“记录修改”，日期自动记录。')}</div>`}
       <div class="sec">${L('Lối tắt', '快捷入口')}</div>
@@ -3464,6 +3513,17 @@ function homeLineCard(c) {
     <div class="sp${ten ? '' : ' mo'}">${ten ? esc(ten) : L('Chưa chọn SP', '未选产品')}</div>
     ${su ? `<div class="su ${su.loai.toLowerCase()}">${GC_LOAI[su.loai][0]} ${esc(String(su.lucTao).slice(8, 10) + '/' + String(su.lucTao).slice(5, 7))}</div>` : ''}
     <div class="mt">${ch ? 'từ ' + esc(spNgay(ch.lan)) : '&nbsp;'}</div></button>`;
+}
+// Trang chủ: 3 ô — Chuyền sản xuất · Chọn ca sản xuất · Thay đổi mã sản phẩm
+function homeSX(plc, nChay) {
+  const kh = khNap(), dang = khCaDang(), ba = khBaCa(), caD = ba.find((o) => khKhoa(o) === dang), nDoi = sxDoiDs().length;
+  const caDang = caD ? khNhanCa(caD, true) : '', o = (act, ic, vi, zh, sub, bd, cls) => `<button class="sxt${cls ? ' ' + cls : ''}" data-act="${act}" id="${act}Btn"><span class="mic">${ic}</span>
+    <span class="sxtx"><b>${L(vi, zh)}</b><small>${sub}</small></span>${bd ? `<span class="sxbd">${bd}</span>` : ''}<span class="sxch">›</span></button>`;
+  return `<div class="sxg">
+    ${o('sxLines', IC.ct, 'Chuyền sản xuất', '生产线', L(nChay + '/' + plc.length + ' chuyền đang chạy sản phẩm', nChay + '/' + plc.length + '条线有当前产品'))}
+    ${o('sxCa', IC.lich, 'Chọn ca sản xuất', '选择班次', kh ? (caDang ? L('Đang: ' + caDang, '当前：' + caDang) : L('Chưa chọn ca · ' + ba.filter((x) => x.kh).length + '/3 ca có kế hoạch', '未选班次')) : L('Chưa nhập kế hoạch', '尚未导入计划'))}
+    ${o('sxDoi', IC.cn, 'Thay đổi mã sản phẩm', '更换料号', kh ? (nDoi ? L(nDoi + ' chuyền đổi mã', nDoi + '条线换料') : L('Không có đổi mã', '无换料')) : L('Chưa nhập kế hoạch', '尚未导入计划'), nDoi || '', nDoi ? 'co' : '')}
+  </div>`;
 }
 function homeDongBo() {
   const cm = DL().cmms;
@@ -3675,14 +3735,13 @@ function fileMauDay() {
 
 // ============ Bấm nút: một trình xử lý cho cả app ============
 const ACT = {
-  close: closeSheet, goBack: () => go(CHA_VIEW[S.view] || 'home'), homeLine: (b) => { try { localStorage.setItem('gctl_pcv', b.dataset.cv); } catch (e) { /* bỏ qua */ } S.pcv = b.dataset.cv; go('ct'); },
+  close: closeSheet, goBack: () => go(CHA_VIEW[S.view] || 'home'), homeLine: (b) => { closeSheet(); try { localStorage.setItem('gctl_pcv', b.dataset.cv); } catch (e) { /* bỏ qua */ } S.pcv = b.dataset.cv; go('ct'); },
   goCai: () => go('them'), qOpen: () => go('them'), goV: (b) => go(b.dataset.v), capNhat,
   theChon: (b) => { S.the = b.dataset.t; render(); }, nhomChon: (b) => { S.nhom = b.dataset.n; render(); },
   noteNew: () => noteEdit(''),
-  khForm: () => khForm(), khApDung: () => khApDung(),
-  khCa: (b) => { S.kh.i = Number(b.dataset.i); khVe(); },
-  khTab: (b) => { S.kh.tab = b.dataset.t; khVe(); }, khDoi: (b) => khDoi(Number(b.dataset.k)),
-  khSp: (b) => { S.kh.chon[b.dataset.cv + '|' + S.kh.i] = Number(b.dataset.j); khVe(); },
+  khForm: () => khForm(), khDoi: (b) => khDoi(Number(b.dataset.k)),
+  sxLines: () => sxLines(), sxCa: () => { S.sxK = undefined; sxCa(); }, sxDoi: () => sxDoi(), sxXacNhan: () => sxXacNhan(),
+  sxCaChon: (b) => { S.sxK = Number(b.dataset.k); $$('#sxCaBtns button').forEach((x) => x.classList.toggle('on', x === b)); sxCaVe(); },
   noteSuaPLC: (b) => { S.preNote = { loai: (b && b.dataset.loai) || 'PLC', chuyen: (b && b.dataset.cv) || '' }; noteEdit(''); },
   nLoai: (b) => {
     const o = $('#ov'), v = b.dataset.v; o.dataset.loai = v;
