@@ -1,4 +1,4 @@
-# Ghi chú & Tra cứu tài liệu · 笔记与资料查询 (v1.17.0)
+# Ghi chú & Tra cứu tài liệu · 笔记与资料查询 (v1.17.1)
 
 App riêng cho một người dùng: ghi chú ngay tại máy, tra cứu tài liệu (sổ tay, bản vẽ, quy trình), tra số dây điện theo bản vẽ, lưu thông số máy in theo từng chuyền và sản phẩm, tính DPI, tần số phun, delay, tra bảng chương trình PLC của từng chuyền, và tính tỉ số truyền servo theo biểu của từng chuyền.
 
@@ -122,7 +122,10 @@ App làm đúng như file để số trùng với Excel. Lưu ý hai điểm c�
 - **Tỉ lệ truyền động → ô "Tốc độ máy" (sp/phút):** mỗi trục trong danh sách hiện thêm tốc độ motor (vòng/phút) và mm/s, nếu trục có đường kính. Motor vượt 2000 vòng/phút thì báo đỏ. App nhớ tốc độ máy theo từng chuyền.
 - **Mở một trục → thẻ "Tốc độ":**
   - *Trục đồng bộ* (位置 / 凸轮1 / 凸轮2): trục ra = tốc độ máy ÷ số sp mỗi vòng; motor = trục ra ÷ Z1/Z2; mm/s = trục ra × π × D ÷ 60.
-  - *Trục 速度 / 张力 / 定位*: nhập thêm chiều dài liệu mỗi sp (mm). Khi đó mm/s = tốc độ máy × chiều dài ÷ 60; motor = mm/s × 60 ÷ (π × D) ÷ Z1/Z2.
+  - *Trục 速度 / 张力 / 定位*: mm/s = tốc độ máy × chiều dài liệu mỗi sp ÷ 60; motor = mm/s × 60 ÷ (π × D) ÷ Z1/Z2.
+    - Chưa nhập chiều dài liệu thì app (từ v1.17.1) **ước tính** bằng π × D ÷ (sp mỗi vòng), và có dấu ≈.
+    - Ước tính này giả sử trục quay theo trục chính với 电子变速机 = 1. Trục có hệ số kéo riêng thì nhập chiều dài liệu thực tế.
+  - Motor trên 2000 vòng/phút (mức bảng dùng để tính 最高片数) thì app báo màu cam.
   - *Hoặc nhập tốc độ motor* (đọc ở 电机转速): trục ra = motor × Z1/Z2; mm/s = trục ra × π × D ÷ 60. Với trục đồng bộ, app tính thêm tốc độ máy tương ứng.
 - Trục có đường kính bằng 0 (dao, trục quay theo góc) chỉ tính vòng/phút.
 

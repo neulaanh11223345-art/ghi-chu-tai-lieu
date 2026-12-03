@@ -349,7 +349,7 @@ header.bar button.barbtn.quay svg{animation:quay 1s linear infinite;color:var(--
 /* Tốc độ trục */
 .tdg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:8px}
 .tdo{background:#F3F6FB;border-radius:12px;padding:10px 12px}.tdo b{display:block;font-size:22px;font-variant-numeric:tabular-nums}.tdo b small{font-size:12px;color:var(--sub);font-weight:600}
-.tdo span{font-size:12px;color:var(--sub)}.tdo span .zh{display:inline;margin-left:4px}.tdo.bad{background:var(--badbg)}.tdo.bad b{color:var(--bad)}
+.tdo span{font-size:12px;color:var(--sub)}.tdo span .zh{display:inline;margin-left:4px}.tdo.bad{background:var(--badbg)}.tdo.bad b{color:var(--bad)}.tdo.warn{background:var(--warnbg)}.tdo.warn b{color:var(--warn)}
 /* Nhập kế hoạch */
 .khc{padding:12px 14px}.khc.doi{border-color:#F3C37E;box-shadow:0 0 0 1px #F3C37E inset}
 .khh{display:flex;gap:10px;align-items:flex-start}.khm{font-size:18px;min-width:52px}.khn{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px}
@@ -2407,7 +2407,8 @@ function ctDong(o) {
 }
 // ---- v1.17: Tốc độ trục theo tốc độ máy (sp/phút) hoặc tốc độ motor ----
 // Trục đồng bộ (位置 / 凸轮): trục ra quay S ÷ (sp/vòng) vòng/phút; motor = trục ra ÷ (Z1/Z2); có đường kính thì v = vòng/phút × π·D ÷ 60.
-// Trục 速度 / 张力 / 定位: không tính từ sp/vòng được — cần chiều dài liệu mỗi sản phẩm (mm/sp): v = S × L ÷ 60.
+// Trục 速度 / 张力 / 定位: v = S × L ÷ 60 với L = chiều dài liệu mỗi sản phẩm (mm/sp). Chưa nhập L thì lấy mặc định
+// L = π·D ÷ (sp mỗi vòng) — trục ra quay theo trục chính như trục đồng bộ (电子变速机 = 1) — và ghi rõ là ước tính.
 const SV_DONG = ['位置', '凸轮1', '凸轮2'], SV_VMAX = 2000;
 const tdDoc = (k) => { try { return JSON.parse(localStorage.getItem(k) || '{}'); } catch (e) { return {}; } };
 const tdGhi = (k, o) => { try { localStorage.setItem(k, JSON.stringify(o)); } catch (e) { /* bỏ qua */ } };
@@ -2419,7 +2420,10 @@ function svTocDo(x) {
   if (!(r > 0)) return o;
   if (x.S > 0) {
     if (dong) { o.truc = x.S / pcs; o.n = o.truc / r; if (dia) { o.v = o.truc * Math.PI * dia / 60; o.mmSp = Math.PI * dia / pcs; } }
-    else if (x.L > 0) { o.v = x.S * x.L / 60; if (dia) { o.truc = o.v * 60 / (Math.PI * dia); o.n = o.truc / r; } }
+    else {
+      const L = x.L > 0 ? x.L : dia ? Math.PI * dia / pcs : 0;
+      if (L) { o.L = L; o.gia = !(x.L > 0); o.v = x.S * L / 60; if (dia) { o.truc = o.v * 60 / (Math.PI * dia); o.n = o.truc / r; } }
+    }
   }
   if (x.nIn > 0) { o.tuMotor = { truc: x.nIn * r }; if (dia) o.tuMotor.v = o.tuMotor.truc * Math.PI * dia / 60; if (dong) o.tuMotor.S = o.tuMotor.truc * pcs; }
   return o;
@@ -2459,7 +2463,8 @@ function svList(cv, d, kq, sp) {
   const S0 = tdS(cv);
   return `<div class="sec">${L('Trục', '轴')}<span>${ds.length}</span></div><div class="svleg">${L('Bên phải: Z1/Z2 · 1转脉冲数 · 1转移动量', '右侧：速比 · 一转脉冲数 · 一转移动量')}${S0 ? ' · ' + L('tốc độ ở ' + so(S0, 0) + ' sp/phút', '机速 ' + so(S0, 0) + ' 片/分') : ''}</div>` + ds.map(({ a, i, o }) => {
     const td = S0 ? svTocDo({ mode: a.mode, r: Number(o.Z1) / Number(o.Z2), pcs: a.pcs[sp] || 1, dia: a.dia, S: S0, L: tdL(cv, a.code) }) : null;
-    const tdTag = td && td.n ? ctTag(so(td.n, 0) + ' v/ph' + (td.v ? ' · ' + so(td.v, 0) + ' mm/s' : ''), td.n > SV_VMAX ? 'bad' : 'pri') : td && td.v ? ctTag(so(td.v, 0) + ' mm/s', 'pri') : '';
+    const xx = td && td.gia ? '≈ ' : '';
+    const tdTag = td && td.n ? ctTag(xx + so(td.v || 0, 0) + ' mm/s · ' + so(td.n, 0) + ' v/ph', td.n > SV_VMAX ? 'warn' : 'pri').replace(td.v ? '' : '0 mm/s · ', '') : td && td.v ? ctTag(xx + so(td.v, 0) + ' mm/s', 'pri') : '';
     const lech = svSoBang(a, sp === 0 ? o : svTinh(a, 0)).length, x = svDaLuu(cv, a.code).pop(), k = x && x.ketQua || {};
     const doi = x && (String(x.banhRang) !== a.gears.join(',') || k.z1 !== String(o.Z1) || k.z2 !== String(o.Z2));
     const trang = [o.overLimit ? ctTag(L('Vượt giới hạn MT', '超出MT上限'), 'bad') : '', lech ? ctTag('≠ ' + L('sheet', '表'), 'bad') : '',
@@ -2518,7 +2523,7 @@ function svMo(i, tab) {
     <div class="dpane${S.tab_sv === 'td' ? ' on' : ''}" data-nhom="sv" data-p="td">
       <div class="card"><div class="grid2">
         <label class="f"><span class="l">${L('Tốc độ máy (sp/phút)', '机速（片/分）')}</span><input class="i" id="tdS" inputmode="numeric" autocomplete="off" value="${tdS(cv) || ''}" placeholder="VD 1700"></label>
-        <label class="f" id="tdLWrap"><span class="l">${L('Chiều dài liệu mỗi sp (mm)', '每片送料长度（mm）')}</span><input class="i" id="tdL" inputmode="decimal" autocomplete="off" value="${tdL(cv, a.code) || ''}" placeholder="mm/sp"></label>
+        <label class="f" id="tdLWrap"><span class="l">${L('Chiều dài liệu mỗi sp (mm)', '每片送料长度（mm）')}</span><input class="i" id="tdL" inputmode="decimal" autocomplete="off" value="${tdL(cv, a.code) || ''}" placeholder="${n.dia > 0 ? 'π×' + svSo(n.dia) + (n.pcs > 1 ? '÷' + n.pcs : '') + ' = ' + so(Math.PI * n.dia / (n.pcs > 0 ? n.pcs : 1), 1) : 'mm/sp'}"></label>
         <label class="f"><span class="l">${L('Hoặc tốc độ motor (vòng/phút)', '或电机转速（rpm）')}</span><input class="i" id="tdN" inputmode="numeric" autocomplete="off" placeholder="电机转速"></label>
       </div></div><div id="svTd"></div></div>
     <div class="dpane${S.tab_sv === 'mt' ? ' on' : ''}" data-nhom="sv" data-p="mt"><div id="svKq"></div></div>
@@ -2601,13 +2606,14 @@ function svTdVe(x) {
   if (num('tdS')) {
     if (o.n || o.v) h += `<div class="card"><div class="svhd"><b>${L('Ở ' + so(num('tdS'), 0) + ' sp/phút', '机速 ' + so(num('tdS'), 0) + ' 片/分')}</b></div><div class="tdg">
       ${o.v ? o1(tdV(o.v), L('Tốc độ dài', '线速度')) + o1(so(o.v * 60 / 1000, 1) + ' <small>m/ph</small>', L('Mét mỗi phút', '米/分')) : ''}
-      ${o.n ? o1(so(o.n, 0) + ' <small>v/ph</small>', L('Motor', '电机转速'), o.n > SV_VMAX ? 'bad' : '') : ''}
+      ${o.n ? o1(so(o.n, 0) + ' <small>v/ph</small>', L('Motor', '电机转速'), o.n > SV_VMAX ? 'warn' : '') : ''}
       ${o.truc ? o1(so(o.truc, 1) + ' <small>v/ph</small>', L('Trục ra', '输出轴')) : ''}
-      ${o.mmSp ? o1(so(o.mmSp, 1) + ' <small>mm</small>', L('Mỗi sản phẩm', '每片')) : ''}</div>
-      ${o.n > SV_VMAX ? `<div class="svnote" style="margin-top:8px">${L('Motor vượt ' + SV_VMAX + ' vòng/phút (tốc độ tối đa dùng trong bảng 伺服配置) — kiểm tra lại tỉ lệ hoặc tốc độ máy.', '电机转速超过 ' + SV_VMAX + ' rpm，请检查速比或机速。')}</div>` : ''}
+      ${o.mmSp || o.L ? o1(so(o.mmSp || o.L, 1) + ' <small>mm</small>', L('Mỗi sản phẩm', '每片') + (o.gia ? ' (≈)' : '')) : ''}</div>
+      ${o.gia ? `<div class="svnote" style="margin-top:8px">${L('Ước tính: chưa nhập chiều dài liệu nên lấy mỗi sản phẩm trục ra quay ' + (x.pcs > 1 ? '1/' + svSo(x.pcs) : '1') + ' vòng = ' + so(o.L, 1) + ' mm (như trục chạy theo trục chính, 电子变速机 = 1). Nếu trục có hệ số kéo / tốc độ riêng, nhập chiều dài liệu thực tế.', '估算：未输入送料长度，按每片输出轴转 ' + (x.pcs > 1 ? '1/' + svSo(x.pcs) : '1') + ' 圈 = ' + so(o.L, 1) + ' mm（电子变速机=1）。如有牵引比请输入实际长度。')}</div>` : ''}
+      ${o.n > SV_VMAX ? `<div class="svnote" style="margin-top:8px">${L('Motor trên ' + SV_VMAX + ' vòng/phút — mức bảng 伺服配置 dùng để tính tốc độ tối đa (最高片数/线速度). Kiểm tra tốc độ định mức của motor.', '电机转速超过 ' + SV_VMAX + ' rpm（伺服配置表计算最高速度所用值），请核对电机额定转速。')}</div>` : ''}
       <div class="muted" style="margin-top:8px;font-size:12.5px">${o.dong ? L('Trục đồng bộ: trục ra = tốc độ máy ÷ sp mỗi vòng (' + svSo(x.pcs) + '); motor = trục ra ÷ Z1/Z2' + (o.dia ? '; mm/s = trục ra × π × ' + svSo(x.dia) + ' ÷ 60' : ''), '同步轴：输出轴 = 机速 ÷ 每转片数；电机 = 输出轴 ÷ 速比')
         : L('Trục ' + esc(x.mode) + ': mm/s = tốc độ máy × chiều dài liệu mỗi sp ÷ 60' + (o.dia ? '; trục ra = mm/s × 60 ÷ (π × ' + svSo(x.dia) + ')' : ''), esc(x.mode) + '轴：线速度 = 机速 × 每片送料长度 ÷ 60')}</div></div>`;
-    else if (!o.dong) h += `<div class="card muted">${L('Trục ' + esc(x.mode) + ' không chạy theo số sp mỗi vòng: nhập chiều dài liệu mỗi sản phẩm (mm) để tính mm/s.', esc(x.mode) + '轴请输入每片送料长度。')}</div>`;
+    else if (!o.dong) h += `<div class="card muted">${L('Trục này không có đường kính: nhập chiều dài liệu mỗi sản phẩm (mm) để tính mm/s.', '该轴无直径：请输入每片送料长度。')}</div>`;
   }
   if (o.tuMotor) {
     const m = o.tuMotor;
