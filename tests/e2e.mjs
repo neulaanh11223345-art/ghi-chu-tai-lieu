@@ -1099,16 +1099,29 @@ try {
   await page.click('#sxXacNhan');
   await page.waitForSelector('.toast:has-text("Đã đổi sang Ca ngày 03/12")', { timeout: 10000 }); await wait(500);
   assert.match(await text('#sxCaBtn'), /Đang: Ngày mai · Ca ngày 03\/12/);
-  assert.match(await text('#sxDoiBtn'), /2 chuyền đổi mã/);
+  assert.match(await text('#sxDoiBtn'), /3 chuyền đổi mã/);
   await shot('19a2-trang-chu-san-xuat');
   await page.click('#sxDoiBtn'); await wait();
-  assert.equal(await page.locator('#khDoiBox .khd').count(), 2);
-  assert.match(await text('#khDoiBox .khd >> nth=0'), /VKY06[\s\S]*Ca ngày 03\/12[\s\S]*T001[\s\S]*TEST SIZE A[\s\S]*đổi sang[\s\S]*T002[\s\S]*test-size b[\s\S]*TEST đổi sang SIZE B/);
-  assert.match(await text('#khDoiBox .khd >> nth=1'), /VKY23[\s\S]*giữa 2 ca[\s\S]*T003[\s\S]*T009[\s\S]*App đang chạy mã mới/, 'T009 đã chọn tay → nhớ theo mã');
+  assert.equal(await page.locator('#khDoiBox .khd').count(), 3);
+  // v1.20.1: chia theo ca — Đêm nay / Ngày mai / Đêm mai
+  assert.match(await text('#khDoiBox .sdtt'), /0[\s\S]*Đêm nay[\s\S]*3[\s\S]*Ngày mai[\s\S]*0[\s\S]*Đêm mai/);
+  assert.match(await text('#sdt1'), /3[\s\S]*Ngày mai[\s\S]*Ca ngày 03\/12/);
+  assert.match(await text('#sdInfo'), /Ca ngày 03\/12 · 07:30 → 19:30[\s\S]*3 chuyền đổi mã[\s\S]*1 chỉ đóng gói/, 'mặc định mở ca đầu tiên có đổi mã');
+  assert.match(await text('#sxDoiBtn'), /Đêm nay 0[\s\S]*Ngày mai 3/);
+  assert.match(await text('#khDoiBox .khd >> nth=0'), /VKY06[\s\S]*T001[\s\S]*TEST SIZE A[\s\S]*Sang[\s\S]*T002[\s\S]*test-size b[\s\S]*TEST đổi sang SIZE B/);
+  // Đổi mã nhưng cùng sản phẩm → chỉ đổi quy cách đóng gói (màu xanh, xếp cuối, không có nút đổi sản phẩm)
+  assert.match(await text('#khDoiBox .khd >> nth=2'), /VKY09/);
+  assert.match(await text('#khDoiBox .khd.dg'), /VKY09[\s\S]*Chỉ đổi đóng gói[\s\S]*T005[\s\S]*T006[\s\S]*sản phẩm giữ nguyên/);
+  assert.equal(await page.locator('#khDoiBox .khd.dg [data-act="khDoi"]').count(), 0);
+  assert.match(await text('#khDoiBox .khd >> nth=1'), /VKY23[\s\S]*lúc chuyển ca[\s\S]*Đã chạy mã mới[\s\S]*T003[\s\S]*T009/, 'T009 đã chọn tay → nhớ theo mã');
   await shot('19a1-thay-doi-ma');
   await page.click('#khDoiBox [data-act="khDoi"]');
   await page.waitForSelector('.toast:has-text("VKY06 đã chạy TEST SIZE B")', { timeout: 10000 }); await wait(400);
-  assert.match(await text('#khDoiBox .khd >> nth=0'), /App đang chạy mã mới/);
+  assert.match(await text('#khDoiBox .khd >> nth=0'), /Đã chạy mã mới/);
+  await page.click('#sdt0'); await wait(200);
+  assert.match(await text('#khDoiBox'), /Ca này không có chuyền nào đổi mã/);
+  await page.click('#sdt2'); await wait(200);
+  assert.match(await text('#khDoiBox'), /Chưa có kế hoạch cho ca này/);
   await page.click('#ov [data-act="close"]'); await wait(300);
   await page.click('#sxLinesBtn'); await wait();
   assert.match(await text('#ov .lnc[data-cv="PL06"]'), /TEST SIZE B/);

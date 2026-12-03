@@ -1,4 +1,4 @@
-# Ghi chú & Tra cứu tài liệu · 笔记与资料查询 (v1.20.0)
+# Ghi chú & Tra cứu tài liệu · 笔记与资料查询 (v1.20.1)
 
 App riêng cho một người dùng: ghi chú ngay tại máy, tra cứu tài liệu (sổ tay, bản vẽ, quy trình), tra số dây điện theo bản vẽ, lưu thông số máy in theo từng chuyền và sản phẩm, tính DPI, tần số phun, delay, tra bảng chương trình PLC của từng chuyền, và tính tỉ số truyền servo theo biểu của từng chuyền.
 
@@ -116,6 +116,17 @@ Ký hiệu trong ngoặc là ô tương ứng trong file Excel.
 App làm đúng như file để số trùng với Excel. Lưu ý hai điểm của file:
 - Số PB2 có thể lẻ vì độ lệch PB2 không được làm tròn. App hiện cả số lẻ ("Tính ra") và số đã làm tròn ("Nhập máy").
 - Số ở DPI mới được nhân tỉ lệ từ số đã làm tròn, nên có thể lệch 1 chấm so với tính thẳng từ khoảng cách.
+
+## Điểm mới của v1.20.1: Thay đổi mã sản phẩm chia theo ca, gọn hơn
+
+- **3 ô ca ở đầu màn:** Hôm nay / Đêm nay / Ngày mai, mỗi ô ghi số chuyền đổi mã. Bấm ô nào thì xem ca đó. Mặc định mở ca đầu tiên có đổi mã.
+- **Mỗi chuyền một thẻ gọn:**
+  - Hàng trên: mã chuyền và trạng thái (nút *Đã đổi xong* / ✓ *Đã chạy mã mới*).
+  - Bên dưới: **Từ** mã → **Sang** mã (ô vàng), đặt cạnh nhau.
+  - Kèm ghi chú 说明 và nhãn *lúc chuyển ca* khi đổi mã đúng lúc giao ca.
+- **Chỉ đổi đóng gói:** đổi mã nhưng tên sản phẩm giữ nguyên thì thẻ **màu xanh**, ghi *Chỉ đổi quy cách đóng gói*, xếp cuối và không cần đổi sản phẩm.
+- Ô *Thay đổi mã sản phẩm* ở màn chính ghi số chuyền đổi mã của từng ca.
+- Không cần dán lại Code.gs (vẫn dùng máy chủ 1.20.0).
 
 ## Điểm mới của v1.20.0: kế hoạch theo ca dùng chung mọi máy, máy in đổi theo PLC
 
