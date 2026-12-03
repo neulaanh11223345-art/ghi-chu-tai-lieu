@@ -1,4 +1,4 @@
-# Ghi chú & Tra cứu tài liệu · 笔记与资料查询 (v1.20.1)
+# Ghi chú & Tra cứu tài liệu · 笔记与资料查询 (v1.20.2)
 
 App riêng cho một người dùng: ghi chú ngay tại máy, tra cứu tài liệu (sổ tay, bản vẽ, quy trình), tra số dây điện theo bản vẽ, lưu thông số máy in theo từng chuyền và sản phẩm, tính DPI, tần số phun, delay, tra bảng chương trình PLC của từng chuyền, và tính tỉ số truyền servo theo biểu của từng chuyền.
 
@@ -116,6 +116,17 @@ Ký hiệu trong ngoặc là ô tương ứng trong file Excel.
 App làm đúng như file để số trùng với Excel. Lưu ý hai điểm của file:
 - Số PB2 có thể lẻ vì độ lệch PB2 không được làm tròn. App hiện cả số lẻ ("Tính ra") và số đã làm tròn ("Nhập máy").
 - Số ở DPI mới được nhân tỉ lệ từ số đã làm tròn, nên có thể lệch 1 chấm so với tính thẳng từ khoảng cách.
+
+## Điểm mới của v1.20.2: số chuyền hoạt động / dừng theo ca
+
+- Chuyền nào **không có sản phẩm trên biểu kế hoạch** của ca thì được tính là **dừng**.
+- **Chọn ca sản xuất:**
+  - Mỗi nút ca ghi số chuyền chạy và dừng, ví dụ "3 chạy · 14 dừng". Ca đang chạy có nhãn xanh.
+  - Khi chọn một ca, đầu danh sách có 3 ô: **Chuyền hoạt động / Chuyền dừng / Đổi sản phẩm**, kèm danh sách mã các chuyền dừng.
+- **Thay đổi mã sản phẩm:** dòng thông tin ca ghi thêm số chuyền chạy và dừng.
+- **Màn chính:** ô *Chọn ca sản xuất* ghi ca đang chạy kèm số chuyền chạy và dừng.
+- **Chuyền sản xuất:** chuyền dừng trong ca đang chạy có ô xám, viền đứt và nhãn "⏸ Dừng ca này".
+- Không cần dán lại Code.gs.
 
 ## Điểm mới của v1.20.1: Thay đổi mã sản phẩm chia theo ca, gọn hơn
 
