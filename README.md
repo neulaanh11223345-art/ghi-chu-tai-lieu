@@ -1,4 +1,4 @@
-# Ghi chú & Tra cứu tài liệu · 笔记与资料查询 (v1.18.1)
+# Ghi chú & Tra cứu tài liệu · 笔记与资料查询 (v1.19.0)
 
 App riêng cho một người dùng: ghi chú ngay tại máy, tra cứu tài liệu (sổ tay, bản vẽ, quy trình), tra số dây điện theo bản vẽ, lưu thông số máy in theo từng chuyền và sản phẩm, tính DPI, tần số phun, delay, tra bảng chương trình PLC của từng chuyền, và tính tỉ số truyền servo theo biểu của từng chuyền.
 
@@ -116,6 +116,16 @@ Ký hiệu trong ngoặc là ô tương ứng trong file Excel.
 App làm đúng như file để số trùng với Excel. Lưu ý hai điểm của file:
 - Số PB2 có thể lẻ vì độ lệch PB2 không được làm tròn. App hiện cả số lẻ ("Tính ra") và số đã làm tròn ("Nhập máy").
 - Số ở DPI mới được nhân tỉ lệ từ số đã làm tròn, nên có thể lệch 1 chấm so với tính thẳng từ khoảng cách.
+
+## Điểm mới của v1.19.0: màn chính — Chuyền sản xuất / Chọn ca sản xuất / Thay đổi mã sản phẩm
+
+Mục **Sản xuất** trên màn chính chỉ còn 3 ô, kèm nút **Nhập kế hoạch**:
+- **Chuyền sản xuất:** mở danh sách các chuyền với sản phẩm đang chạy. Bấm vào một chuyền để mở màn Chương trình của chuyền đó.
+- **Chọn ca sản xuất:** có 3 nút ca, xếp từ ca đang làm theo giờ mở app (ngày 07:30–19:30, đêm 19:30–07:30), rồi ca kế tiếp, rồi ca sau nữa.
+  - Chọn một ca thì xem được sản phẩm đầu ca của từng chuyền (mã không tô vàng), chuyền nào giữ và chuyền nào đổi.
+  - Bấm **Xác nhận đổi sang …** thì mọi chuyền đổi sang sản phẩm của ca đó; app Bảo dưỡng đổi theo.
+- **Thay đổi mã sản phẩm:** các chuyền đổi mã từ ca đang làm trở đi, ghi **từ mã → sang mã** và ca đổi. Đổi xong thì bấm **Đã đổi xong**.
+- **Kế hoạch lưu trên máy:** mỗi lần nhập file thì gộp thêm ca mới, ca trùng thì lấy file mới, ca cũ hơn 3 ngày tự bỏ.
 
 ## Điểm mới của v1.18.0: kế hoạch sản xuất chia theo ca và mục Đổi mã
 
