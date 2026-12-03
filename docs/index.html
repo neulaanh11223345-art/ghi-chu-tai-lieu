@@ -462,6 +462,15 @@ header.bar button.barbtn.quay svg{animation:quay 1s linear infinite;color:var(--
 .sxdung b{background:#EEF0F4;color:#64748B;border-radius:7px;padding:2px 7px;font-size:12px}
 .sxca button{position:relative}.sxca button em{color:var(--ink);font-weight:600}.sxca .sxdg{font-style:normal;position:absolute;top:6px;right:6px;font-size:10px;font-weight:700;background:#1E8E3E;color:#fff;border-radius:6px;padding:1px 5px}.sxca .sxdg .zh{display:none}
 .lnc.dung{background:#F4F5F7;border-style:dashed;opacity:.85}.lnd{font-size:11px;font-weight:700;color:#64748B}.lnd .zh{display:none}
+/* Danh sách chuyền trong ca: 2 cột */
+.sxg2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:4px 0 10px}
+@media (min-width:720px){.sxg2{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.sxg2 .sxr{display:flex;flex-direction:column;align-items:stretch;text-align:left;gap:2px;border:1px solid var(--line);border-radius:12px;padding:8px 10px;background:#fff;min-width:0}
+.sxg2 .sxr.doi{border-color:#F3C37E;background:#FFFBF0}.sxg2 .sxr.chon{border-color:#F2B8B5;background:#FFF6F5}
+.sxrh{display:flex;align-items:center;justify-content:space-between;gap:6px;width:100%}.sxrh b{font-size:15px}.sxrh .chip{font-size:11px;padding:1px 7px}.sxrh .chip .zh{display:none}
+.sxp{font-weight:600;font-size:13px;line-height:1.25;overflow-wrap:anywhere}.sxp.vg{background:#FFF7B8;border-radius:4px;padding:0 4px}
+.sxg2 .sxr small{color:var(--sub);font-size:11.5px;overflow-wrap:anywhere}.sxg2 .sxr small .zh{display:none}.sxg2 .sxr select{margin-top:4px;font-size:12.5px;padding:5px 6px}
+.sxg2 .sxtu{color:#B45309!important}
 </style>
 </head>
 <body>
@@ -469,7 +478,7 @@ header.bar button.barbtn.quay svg{animation:quay 1s linear infinite;color:var(--
 <script>
 const API_URL = "";
 const MODE = "live";
-const APP_VER = "1.20.2";
+const APP_VER = "1.20.3";
 const DemoBackend = null;
 'use strict';
 // ============ Tiện ích chung ============
@@ -3464,10 +3473,10 @@ function sxCaVe() {
   box.innerHTML = `<div class="sxtt"><div class="on"><b>${tt.chay.length}</b><span>${L('Chuyền hoạt động', '运行产线')}</span></div><div class="off"><b>${tt.dung.length}</b><span>${L('Chuyền dừng', '停机产线')}</span></div><div class="${doi.length ? 'doi' : ''}"><b>${doi.length}</b><span>${L('Đổi sản phẩm', '更换产品')}</span></div></div>
     ${tt.dung.length ? `<div class="sxdung"><span>${L('Dừng (không có trên biểu)', '停机（计划表中无）')}:</span>${tt.dung.map((c) => `<b>${esc(c.ma)}</b>`).join('')}</div>` : ''}
     ${thieu.length ? `<div class="muted" style="margin:6px 2px"><b style="color:var(--bad)">${L(thieu.length + ' chuyền cần chọn sản phẩm', thieu.length + '条线需选择')}</b></div>` : ''}
-    <div class="card sxl">${dong.map((d) => `<div class="sxr${d.doi ? ' doi' : ''}"><b class="mono">${esc(d.c.ma)}</b><div class="sxn"><span>${esc(d.x.ten)}</span><small class="mono">${esc(d.x.ma)}</small>
-      ${d.h.k.sp ? (d.doi ? `<small>${L('đang', '当前')}: ${d.dang ? esc(d.dang.sp ? d.dang.sp.ten : d.dang.lan.ten) : '—'} → <b>${esc(d.h.k.sp.ten)}</b></small>` : '')
-        : `<select class="i" data-sxsp="${esc(d.c.id)}" data-ma="${esc(d.x.ma)}"><option value="">— ${L('Chọn sản phẩm', '选择产品')} —</option>${d.h.cua.map((s) => `<option value="${esc(s.id)}">${esc(s.ten)}</option>`).join('')}</select>`}</div>
-      <span class="chip ${d.h.k.sp ? (d.doi ? 'warn' : 'ok') : 'bad'}">${d.h.k.sp ? (d.doi ? L('đổi', '更换') : L('giữ', '不变')) : L('chọn', '选择')}</span></div>`).join('')}</div>
+    <div class="sxg2">${dong.map((d) => `<div class="sxr ${d.h.k.sp ? (d.doi ? 'doi' : 'giu') : 'chon'}"><div class="sxrh"><b class="mono">${esc(d.c.ma)}</b><span class="chip ${d.h.k.sp ? (d.doi ? 'warn' : 'ok') : 'bad'}">${d.h.k.sp ? (d.doi ? L('đổi', '更换') : L('giữ', '不变')) : L('chọn', '选择')}</span></div>
+      <span class="sxp">${esc(d.x.ten)}</span><small class="mono">${esc(d.x.ma)}</small>
+      ${d.h.k.sp ? (d.doi ? `<small class="sxtu">${L('từ', '原')}: ${d.dang ? esc(d.dang.sp ? d.dang.sp.ten : d.dang.lan.ten) : L('chưa có', '无')}</small>` : '')
+        : `<select class="i" data-sxsp="${esc(d.c.id)}" data-ma="${esc(d.x.ma)}"><option value="">— ${L('Chọn sản phẩm', '选择产品')} —</option>${d.h.cua.map((s) => `<option value="${esc(s.id)}">${esc(s.ten)}</option>`).join('')}</select>`}</div>`).join('')}</div>
     <div class="btns"><button class="btn wide" id="sxXacNhan" data-act="sxXacNhan">${L('Xác nhận đổi sang ' + khNhanCa(o, true), '确认切换到 ' + khNhanCa(o, true))}</button></div>`;
   $$('#sxCaBox select[data-sxsp]').forEach((s) => s.addEventListener('change', () => { if (!s.value) return; S.kh.chon['sp|' + s.dataset.sxsp + '|' + s.dataset.ma] = s.value; khNhoDat(s.dataset.ma, s.value); sxCaVe(); }));
 }
@@ -3475,8 +3484,8 @@ function sxCaTruocVe(box) {
   const tr = khCaTruoc(); if (!tr) { box.innerHTML = ''; return; }
   const xn = tr.xacNhan, ds = (khNap().thuTu || []).filter((m) => tr.theo[m]);
   box.innerHTML = `<div class="muted" style="margin:12px 2px 8px">${xn ? L('Đã xác nhận lúc ' + esc(String(xn.luc).slice(0, 16)) + ' — sản phẩm các chuyền lúc đó', '确认时间 ' + esc(String(xn.luc).slice(0, 16))) : L('Ca này chưa được xác nhận trong app — dưới đây là kế hoạch theo file', '本班未在APP确认——以下为文件计划')} · ${L('file', '文件')} ${esc(tr.tep || '')}</div>
-    <div class="card sxl">${ds.map((m) => { const kx = (tr.theo[m] || []), xa = xn && xn.ds.find((y) => y.m === m);
-      return `<div class="sxr"><b class="mono">${esc(m.replace(/^VKY/, ''))}</b><div class="sxn">${kx.map((x) => `<span${x.vang ? ' class="vg"' : ''}>${esc(x.ma)} · ${esc(x.ten)}</span>`).join('')}${xa ? `<small>${L('đã chạy', '运行')}: ${esc(xa.ten)}</small>` : ''}</div></div>`; }).join('')}</div>`;
+    <div class="sxg2">${ds.map((m) => { const kx = (tr.theo[m] || []), xa = xn && xn.ds.find((y) => y.m === m);
+      return `<div class="sxr giu"><div class="sxrh"><b class="mono">${esc(m.replace(/^VKY/, ''))}</b></div>${kx.map((x) => `<span class="sxp${x.vang ? ' vg' : ''}">${esc(x.ma)} · ${esc(x.ten)}</span>`).join('')}${xa ? `<small>${L('đã chạy', '运行')}: ${esc(xa.ten)}</small>` : ''}</div>`; }).join('')}</div>`;
 }
 async function sxXacNhan() {
   const o = khBaCa()[S.sxK]; if (!o || !o.kh) return;

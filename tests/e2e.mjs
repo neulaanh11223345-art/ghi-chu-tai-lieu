@@ -1092,7 +1092,7 @@ try {
   assert.equal(await page.locator('#sxCaBox .sxr').count(), 2, 'ca đêm 02/12: VKY06, VKY23 (VKYC4 không phải chuyền trong app)');
   await page.click('#sxCaBtns [data-k="1"]'); await wait(300);
   assert.equal(await page.locator('#sxCaBox .sxr').count(), 3);
-  assert.match(await text('#sxCaBox .sxr:has(> b:text-is("06"))'), /T001[\s\S]*giữ/, 'đầu ca chạy mã không tô vàng');
+  assert.match(await text('#sxCaBox .sxr:has(b:text-is("06"))'), /giữ[\s\S]*T001/, 'đầu ca chạy mã không tô vàng');
   assert.match(await text('#sxCaBox'), /1 chuyền cần chọn sản phẩm/);
   // v1.20.2: số chuyền hoạt động / dừng (chuyền không có sản phẩm trên biểu = dừng)
   assert.match(await text('#sxCaBox .sxtt'), new RegExp('3[\\s\\S]*Chuyền hoạt động[\\s\\S]*' + d3 + '[\\s\\S]*Chuyền dừng'));
