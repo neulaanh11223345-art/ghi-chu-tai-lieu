@@ -68,7 +68,7 @@ try {
   assert.match(await text('#main .hello'), /Chủ app/);
   // v1.15 Trang chủ: lưới chuyền với sản phẩm đang chạy; đầu trang có nút ↻ cập nhật ở mọi trang
   // v1.19: trang chủ chỉ có 3 ô: Chuyền sản xuất · Chọn ca sản xuất · Thay đổi mã sản phẩm
-  assert.equal(await page.locator('#main .sxt').count(), 3);
+  assert.equal(await page.locator('#main .sxo').count(), 3);
   assert.equal(await page.locator('#main .lnc').count(), 0, 'không hiện lưới các chuyền trên màn chính');
   assert.match(await text('#sxCaBtn'), /Chưa nhập kế hoạch/);
   await page.click('#sxLinesBtn'); await wait();
@@ -1095,6 +1095,7 @@ try {
   await page.waitForSelector('.toast:has-text("Đã đổi sang Ca ngày 03/12")', { timeout: 10000 }); await wait(500);
   assert.match(await text('#sxCaBtn'), /Đang: Ngày mai · Ca ngày 03\/12/);
   assert.match(await text('#sxDoiBtn'), /2 chuyền đổi mã/);
+  await shot('19a2-trang-chu-san-xuat');
   await page.click('#sxDoiBtn'); await wait();
   assert.equal(await page.locator('#khDoiBox .khd').count(), 2);
   assert.match(await text('#khDoiBox .khd >> nth=0'), /VKY06[\s\S]*Ca ngày 03\/12[\s\S]*T001[\s\S]*TEST SIZE A[\s\S]*đổi sang[\s\S]*T002[\s\S]*test-size b[\s\S]*TEST đổi sang SIZE B/);
