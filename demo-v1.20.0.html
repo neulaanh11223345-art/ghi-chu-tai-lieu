@@ -430,6 +430,30 @@ header.bar button.barbtn.quay svg{animation:quay 1s linear infinite;color:var(--
 .mtiles.gon .mt-blue{background:linear-gradient(140deg,#1E5EEA,#4C8DFF)}.mtiles.gon .mt-orange{background:linear-gradient(140deg,#D9650B,#F59E0B)}
 .mtiles.gon .mt-cyan{background:linear-gradient(140deg,#0B7FA6,#1FB2D6)}.mtiles.gon .mt-teal{background:linear-gradient(140deg,#0B7D73,#16A99A)}
 .mtiles.gon .mt-sky{background:linear-gradient(140deg,#2563EB,#60A5FA)}.mtiles.gon .mt-purple{background:linear-gradient(140deg,#5B3CC4,#8B6CF0)}
+/* Thay đổi mã chia theo ca */
+.sdtt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:6px}
+.sdtt button{border:1px solid var(--line);background:#fff;border-radius:14px;padding:8px;display:flex;flex-direction:column;align-items:center;gap:2px;color:var(--sub)}
+.sdtt button b{font-size:24px;color:var(--ink)}.sdtt button.co{background:#FFF4DE;border-color:#F3C37E}.sdtt button.co b{color:#B45309}.sdtt button span{font-size:12px;font-weight:600}
+.sdh{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:16px 0 8px;padding:10px 12px;border-radius:14px;background:linear-gradient(135deg,#1F3B73,#2F6FEB);color:#fff;scroll-margin-top:70px}
+.sdh.dem{background:linear-gradient(135deg,#2A1F5C,#5B3CC4)}.sdh b{display:block;font-size:15px}.sdh span{font-size:13px;font-weight:600}.sdh small{display:block;font-size:11.5px;opacity:.8}
+.sdn{font-size:12px;background:rgba(255,255,255,.16);border-radius:999px;padding:4px 10px;white-space:nowrap}.sdn.co{background:#FFD58A;color:#5A3A00;font-weight:800}.sdn .zh{display:none}
+.sxdc{display:flex;gap:4px;flex-wrap:wrap;margin-top:6px;position:relative;z-index:1}.sxdc span{font-size:10.5px;background:rgba(255,255,255,.18);border-radius:999px;padding:2px 7px}.sxdc span.co{background:#fff;color:#9A4A00}
+.card.khd.dg{border-color:#7BC89A;background:#F1FBF4}.card.khd.dg .khma.vang{background:#DDF5E5;border-color:#7BC89A}
+.chip.dgc{background:#DDF5E5;color:#17753A;font-weight:700}.chip.dgc .zh{display:none}
+.dgn{margin-top:8px;font-size:12.5px;color:#17753A;background:#E6F7EC;border-radius:10px;padding:8px 10px}.dgn .zh{display:block;margin-top:2px}
+/* v1.20.1: thẻ đổi mã gọn */
+.sdtt button{position:relative}.sdtt button.on{border-color:var(--pri2);box-shadow:0 0 0 2px var(--pri2) inset}.sdtt button small{font-size:10.5px;color:var(--sub);font-weight:500}
+.sdi{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:12.5px;color:var(--sub);margin:6px 2px 10px}.sdi span:last-child{font-weight:700;color:var(--ink)}.sdi .zh{display:none}
+.card.khd{padding:10px 12px;margin-bottom:8px}.cdh{display:flex;align-items:center;gap:8px;margin-bottom:8px}.cdl{font-size:16px;font-weight:800}
+.cdc{font-size:11px;background:#ECE9F7;color:#5B3CC4;border-radius:6px;padding:1px 6px}.cdc .zh{display:none}.cdsp{flex:1}
+.cds{font-size:12px;font-weight:700;border-radius:999px;padding:3px 9px;white-space:nowrap}.cds.ok{background:var(--okbg);color:var(--ok)}.cds.dg{background:#DDF5E5;color:#17753A}.cds .zh{display:none}
+.cdh .btn.sm{padding:5px 10px;font-size:12.5px}.cdh .btn.sm .zh{display:none}.cdh select.i{width:auto;max-width:48%;padding:5px 8px;font-size:12.5px}
+.cdft{display:grid;grid-template-columns:1fr auto 1fr;gap:6px;align-items:stretch}
+.cdx{border-radius:10px;padding:6px 8px;background:#F3F6FB;min-width:0}.cdx small{display:block;font-size:10.5px;color:var(--sub)}
+.cdx b{display:block;font-size:13.5px}.cdx span{display:block;font-size:12.5px;overflow-wrap:anywhere}.cdx em{font-style:normal;font-size:11px;color:var(--sub)}
+.cdx.den{background:#FFF7B8}.cdx.den.dg{background:#DDF5E5}.cda{align-self:center;font-size:18px;color:var(--sub)}
+.card.khd.xong{opacity:.75}.cdg{margin-top:6px;font-size:12px;color:#17753A}.cdg .zh{display:none}
+.cdn{margin-top:6px;font-size:12px;color:var(--sub);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 </style>
 </head>
 <body>
@@ -5692,23 +5716,35 @@ function sxDoiDs() {
   const tu = khBd(khBaCa()[0]);
   return khDoiMa().map((x, k) => Object.assign({ k }, x)).filter((x) => khBd(kh.ca[x.i]) >= tu);
 }
-function sxDoi() { sheet(L('Thay đổi mã sản phẩm', '更换产品料号'), '<div id="khDoiBox"></div>', () => sxDoiVe()); }
+// Đổi mã nhưng tên sản phẩm giữ nguyên → chỉ đổi quy cách đóng gói (sản phẩm trên máy không đổi)
+function khDongGoi(x) { return !!(x.tu && x.den && spChuan(x.tu.ten) && spChuan(x.tu.ten) === spChuan(x.den.ten)); }
+function sxDoi() { S.sdK = undefined; sheet(L('Thay đổi mã sản phẩm', '更换产品料号'), '<div id="khDoiBox"></div>', () => sxDoiVe()); }
 function sxDoiVe() {
   const box = $('#khDoiBox'); if (!box) return;
   const kh = khNap(), ds = sxDoiDs();
   if (!kh) { box.innerHTML = `<div class="card empty">${L('Chưa nhập kế hoạch sản xuất.', '尚未导入生产计划。')}</div><div class="btns"><button class="btn wide" data-act="khForm">${IC.up}${L('Nhập kế hoạch', '导入计划')}</button></div>`; return; }
   const cvMa = (m) => dsCPLC().find((c) => maCmms(c.ma) === m);
-  box.innerHTML = ds.length ? ds.map((x) => {
+  const the = (x) => {
     const c = cvMa(x.m), h = c ? khSpCho(c, x.den) : null, dang = c && spChay(c.id), dangId = dang && (dang.sp ? dang.sp.id : dang.lan.sanPham);
-    const xong = h && h.k.sp && h.k.sp.id === dangId, n = khNhanCa(kh.ca[x.i]), gc = (kh.ca[x.i].ghiChu || {})[x.m];
-    return `<div class="card khd"><div class="khdh"><b class="khm">${esc(x.m)}</b><span class="khca${kh.ca[x.i].dem ? ' dem' : ''}">${n.tuong ? `<b>${n.tuong}</b> · ` : ''}${esc(n.goc)}</span>${x.giuaCa ? `<span class="chip">${L('giữa 2 ca', '跨班')}</span>` : ''}</div>
-      <div class="khtu">${x.tu ? khMa(x.tu) : `<div class="khma"><b>${L('Đang chạy', '当前')}</b><span>${dang ? esc(dang.sp ? dang.sp.ten : dang.lan.ten) : '—'}</span></div>`}
-        <div class="khmui">↓ ${L('đổi sang', '换成')}</div>${khMa(x.den)}</div>
-      ${gc ? `<div class="svnote" style="margin-top:8px">${esc(gc)}</div>` : ''}
-      ${c ? (xong ? `<div style="margin-top:8px"><span class="chip ok">${L('App đang chạy mã mới', '已运行新料号')}</span></div>`
-        : h.k.sp ? `<div class="btns" style="margin-top:8px"><button class="btn sm" data-act="khDoi" data-k="${x.k}">${L('Đã đổi xong → chạy ' + esc(h.k.sp.ten), '换料完成 → ' + esc(h.k.sp.ten))}</button></div>`
-        : `<label class="f" style="margin:8px 0 0"><span class="l">${L('Chọn sản phẩm trong danh mục', '选择目录产品')}</span><select class="i" data-sxsp="${esc(c.id)}" data-ma="${esc(x.den.ma)}"><option value="">—</option>${h.cua.map((s) => `<option value="${esc(s.id)}">${esc(s.ten)}</option>`).join('')}</select></label>`) : ''}</div>`;
-  }).join('') : `<div class="card empty">${L('Không có chuyền nào đổi mã từ ca này trở đi.', '本班次起没有换料。')}</div>`;
+    const xong = h && h.k.sp && h.k.sp.id === dangId, gc = (kh.ca[x.i].ghiChu || {})[x.m], dg = khDongGoi(x);
+    const o1 = (y, nhan, cls) => `<div class="cdx ${cls}"><small>${nhan}</small><b class="mono">${esc(y.ma || '—')}</b><span>${esc(y.ten)}</span>${y.sl !== '' && y.sl !== undefined ? `<em>${y.sl} vạn</em>` : ''}</div>`;
+    const tu = x.tu ? o1(x.tu, 'Từ · 从', 'tu') : `<div class="cdx tu"><small>Đang chạy · 当前</small><span>${dang ? esc(dang.sp ? dang.sp.ten : dang.lan.ten) : '—'}</span></div>`;
+    const tt = dg ? `<span class="cds dg">${L('Chỉ đổi đóng gói', '仅换包装')}</span>`
+      : !c ? '' : xong ? `<span class="cds ok">✓ ${L('Đã chạy mã mới', '已换料')}</span>`
+      : h.k.sp ? `<button class="btn sm" data-act="khDoi" data-k="${x.k}">${L('Đã đổi xong', '换料完成')}</button>`
+      : `<select class="i" data-sxsp="${esc(c.id)}" data-ma="${esc(x.den.ma)}"><option value="">${L('Chọn sản phẩm…', '选择产品…').replace(/<[^>]+>/g, ' ')}</option>${h.cua.map((s2) => `<option value="${esc(s2.id)}">${esc(s2.ten)}</option>`).join('')}</select>`;
+    return `<div class="card khd${dg ? ' dg' : ''}${xong && !dg ? ' xong' : ''}"><div class="cdh"><b class="cdl">${esc(x.m)}</b>${x.giuaCa ? `<span class="cdc">${L('lúc chuyển ca', '换班时')}</span>` : ''}<span class="cdsp"></span>${tt}</div>
+      <div class="cdft">${tu}<span class="cda">→</span>${o1(x.den, 'Sang · 换成', dg ? 'den dg' : 'den')}</div>
+      ${dg ? `<div class="cdg">${L('Chỉ đổi quy cách đóng gói — sản phẩm giữ nguyên, không đổi tham số máy.', '仅更换包装规格——产品不变。')}</div>` : ''}
+      ${gc ? `<div class="cdn">📝 ${esc(gc)}</div>` : ''}</div>`;
+  };
+  // Chia theo 3 ca trên màn chính (Hôm nay / Đêm nay / Ngày mai…); đổi mã lúc chuyển ca tính vào ca sau. Mỗi lần xem một ca.
+  const ba = khBaCa(), nhom = ba.map((o) => ({ o, ds: ds.filter((x) => khKhoa(kh.ca[x.i]) === khKhoa(o)).sort((a, b) => khDongGoi(a) - khDongGoi(b)) }));
+  if (S.sdK === undefined || !nhom[S.sdK]) { const j = nhom.findIndex((g) => g.ds.length); S.sdK = j >= 0 ? j : 0; }
+  const g = nhom[S.sdK], nn = khNhanCa(g.o), nDg = g.ds.filter(khDongGoi).length;
+  box.innerHTML = `<div class="sdtt">${nhom.map((x, k) => { const n2 = khNhanCa(x.o); return `<button id="sdt${k}" data-act="sxDoiTab" data-k="${k}" class="${k === S.sdK ? 'on' : ''}${x.ds.length ? ' co' : ''}${x.o.dem ? ' dem' : ''}"><b>${x.ds.length}</b><span>${n2.tuong || esc(n2.goc)}</span><small>${esc(n2.goc)}</small></button>`; }).join('')}</div>
+    <div class="sdi" id="sdInfo"><span>${esc(nn.goc)} · ${esc(nn.gio)}</span><span>${g.ds.length ? L(g.ds.length + ' chuyền đổi mã', g.ds.length + '条线换料') + (nDg ? ' · ' + L(nDg + ' chỉ đóng gói', nDg + '条仅包装') : '') : g.o.kh ? L('Không đổi mã', '无换料') : L('Chưa có kế hoạch', '无计划')}</span></div>
+    ${g.ds.map(the).join('') || `<div class="card empty">${g.o.kh ? L('Ca này không có chuyền nào đổi mã.', '本班没有换料。') : L('Chưa có kế hoạch cho ca này — nhập file kế hoạch có ca này.', '本班暂无计划。')}</div>`}`;
   $$('#khDoiBox select[data-sxsp]').forEach((s) => s.addEventListener('change', () => { if (!s.value) return; S.kh.chon['sp|' + s.dataset.sxsp + '|' + s.dataset.ma] = s.value; khNhoDat(s.dataset.ma, s.value); sxDoiVe(); }));
 }
 async function khDoi(k) {
@@ -5892,7 +5928,8 @@ function homeSX(plc, nChay) {
     <button class="sxo ln" data-act="sxLines" id="sxLinesBtn"><span class="sxic">${IC.ct}</span>
       <span class="sxso">${nChay}<small>/${plc.length}</small></span><b>${L('Chuyền sản xuất', '生产线')}</b><em>${L(nChay + '/' + plc.length + ' chuyền đang chạy sản phẩm', '条线有当前产品')}</em></button>
     <button class="sxo dm${nDoi ? ' co' : ''}" data-act="sxDoi" id="sxDoiBtn"><span class="sxic">${IC.cn}</span>
-      <span class="sxso">${kh ? nDoi : '–'}</span><b>${L('Thay đổi mã sản phẩm', '更换料号')}</b><em>${kh ? (nDoi ? L(nDoi + ' chuyền đổi mã', nDoi + '条线换料') : L('Không có đổi mã', '无换料')) : L('Chưa nhập kế hoạch', '尚未导入计划')}</em></button>
+      <span class="sxso">${kh ? nDoi : '–'}</span><b>${L('Thay đổi mã sản phẩm', '更换料号')}</b><em>${kh ? (nDoi ? L(nDoi + ' chuyền đổi mã', nDoi + '条线换料') : L('Không có đổi mã', '无换料')) : L('Chưa nhập kế hoạch', '尚未导入计划')}</em>
+      ${kh ? `<span class="sxdc">${ba.map((o) => { const n = sxDoiDs().filter((x) => khKhoa(khNap().ca[x.i]) === khKhoa(o)).length, nn = khNhanCa(o); return `<span${n ? ' class="co"' : ''}>${esc(nn.tuong || nn.goc)} <b>${n}</b></span>`; }).join('')}</span>` : ''}</button>
   </div>`;
 }
 function homeDongBo() {
@@ -6110,6 +6147,7 @@ const ACT = {
   theChon: (b) => { S.the = b.dataset.t; render(); }, nhomChon: (b) => { S.nhom = b.dataset.n; render(); },
   noteNew: () => noteEdit(''),
   khForm: () => khForm(), khDoi: (b) => khDoi(Number(b.dataset.k)), mitLuu: (b) => mitLuu(b),
+  sxDoiTab: (b) => { S.sdK = Number(b.dataset.k); sxDoiVe(); },
   sxLines: () => sxLines(), sxCa: () => { S.sxK = undefined; sxCa(); }, sxDoi: () => sxDoi(), sxXacNhan: () => sxXacNhan(),
   sxCaChon: (b) => { S.sxK = Number(b.dataset.k); $$('#sxCaBtns button, #ov .sxtruoc').forEach((x) => x.classList.toggle('on', x === b)); sxCaVe(); },
   noteSuaPLC: (b) => { S.preNote = { loai: (b && b.dataset.loai) || 'PLC', chuyen: (b && b.dataset.cv) || '' }; noteEdit(''); },
