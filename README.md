@@ -1,4 +1,4 @@
-# Ghi chú & Tra cứu tài liệu · 笔记与资料查询 (v1.17.1)
+# Ghi chú & Tra cứu tài liệu · 笔记与资料查询 (v1.18.0)
 
 App riêng cho một người dùng: ghi chú ngay tại máy, tra cứu tài liệu (sổ tay, bản vẽ, quy trình), tra số dây điện theo bản vẽ, lưu thông số máy in theo từng chuyền và sản phẩm, tính DPI, tần số phun, delay, tra bảng chương trình PLC của từng chuyền, và tính tỉ số truyền servo theo biểu của từng chuyền.
 
@@ -116,6 +116,17 @@ Ký hiệu trong ngoặc là ô tương ứng trong file Excel.
 App làm đúng như file để số trùng với Excel. Lưu ý hai điểm của file:
 - Số PB2 có thể lẻ vì độ lệch PB2 không được làm tròn. App hiện cả số lẻ ("Tính ra") và số đã làm tròn ("Nhập máy").
 - Số ở DPI mới được nhân tỉ lệ từ số đã làm tròn, nên có thể lệch 1 chấm so với tính thẳng từ khoảng cách.
+
+## Điểm mới của v1.18.0: kế hoạch sản xuất chia theo ca và mục Đổi mã
+
+Sau khi nhập file kế hoạch, màn xem trước có 3 thẻ:
+- **Đổi mã:** liệt kê những chuyền đổi mã, mỗi chuyền ghi **từ mã nào → sang mã nào** (mã + tên + sản lượng), đổi trong ca nào, kèm ghi chú 说明.
+  - Mã đổi trong cùng ca: mã thường → mã tô vàng.
+  - Mã đổi khi chuyển ca: ghi "giữa 2 ca".
+  - Mã vàng không có mã trước trong file: phần "từ" lấy sản phẩm app đang chạy.
+  - Nút **Đã đổi xong → chạy …**: đổi sản phẩm đang chạy của chuyền đó (app Bảo dưỡng đổi theo).
+- **Theo ca:** bảng chuyền × ca, xếp theo thời gian, ô vàng là mã đổi sang. Tên ca ghi theo hôm nay: *Đêm qua / Hôm nay / Đêm nay / Ngày mai* + ngày + giờ ca (07:30 / 19:30).
+- **Áp dụng:** như trước, chọn ca và đổi nhiều chuyền một lần.
 
 ## Điểm mới của v1.17.0: tính tốc độ trục theo tốc độ máy
 

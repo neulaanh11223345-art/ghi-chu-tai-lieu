@@ -1070,24 +1070,39 @@ try {
   await page.click('.tabs .tab[data-v="home"]'); await wait();
   await page.click('#khBtn'); await wait();
   await page.setInputFiles('#khFile', join(ROOT, 'tests/fixtures/TEST-ke-hoach.xlsx'));
-  await page.waitForSelector('#khCa', { timeout: 10000 });
+  await page.waitForSelector('#khCa', { state: 'attached', timeout: 10000 });
   assert.match(await text('#khXem'), /sheet 当天/, 'đọc sheet 当天 dù file đang mở sheet khác');
-  assert.deepEqual(await page.locator('#khCa button').evaluateAll((a) => a.map((x) => x.textContent.replace(/\s+/g, ' ').trim())), ['CA ĐÊM 夜班 · 02/12', 'CA NGÀY 白班 · 03/12']);
+  // v1.18: thẻ Đổi mã (mặc định khi có đổi mã): từ mã nào → mã nào, trong ca nào
+  assert.equal(await page.locator('#khDoiBox .khd').count(), 2, 'VKY06 đổi trong ca ngày (ô vàng), VKY23 đổi giữa 2 ca');
+  const d06 = await text('#khDoiBox .khd >> nth=0');
+  assert.match(d06, /VKY06[\s\S]*Ca ngày 03\/12[\s\S]*T001[\s\S]*TEST SIZE A[\s\S]*đổi sang[\s\S]*T002[\s\S]*test-size b[\s\S]*TEST đổi sang SIZE B/);
+  assert.match(await text('#khDoiBox .khd >> nth=1'), /VKY23[\s\S]*giữa 2 ca[\s\S]*T003[\s\S]*T009[\s\S]*Chưa khớp/);
+  await page.click('#khDoiBox [data-act="khDoi"][data-k="0"]');
+  await page.waitForSelector('.toast:has-text("VKY06 đã chạy TEST SIZE B")', { timeout: 10000 }); await wait(400);
+  assert.match(await text('#khDoiBox .khd >> nth=0'), /App đang chạy mã mới/);
+  // Thẻ Theo ca: bảng chuyền × ca theo thời gian (ca đêm 02/12 trước ca ngày 03/12)
+  await page.click('#khXem [data-act="khTab"][data-t="ca"]'); await wait(200);
+  assert.match(await text('#khCaBox thead'), /Ca đêm 02\/12[\s\S]*19:30 02\/12 → 07:30 03\/12[\s\S]*Ca ngày 03\/12/);
+  assert.equal(await page.locator('#khCaBox tbody tr').count(), 4, 'VKY06, VKY23, VKY09, VKYC4');
+  assert.equal(await page.locator('#khCaBox .khma.vang').count(), 1);
+  await shot('19a0-ke-hoach-theo-ca');
+  await page.click('#khXem [data-act="khTab"][data-t="ad"]'); await wait(200);
+  const caTxt = await page.locator('#khCa button').evaluateAll((a) => a.map((x) => x.textContent.replace(/\s+/g, ' ').trim()));
+  assert.match(caTxt[0], /Ca đêm 02\/12$/); assert.match(caTxt[1], /Ca ngày 03\/12$/);
   await page.click('#khCa [data-i="1"]'); await wait(300);
   assert.equal(await page.locator('#khXem .khc').count(), 3, 'chuyền VKYC4 không có trong danh sách thì bỏ qua');
-  assert.match(await text('#khXem .ckpis'), /3[\s\S]*1[\s\S]*1[\s\S]*1/, 'có kế hoạch 3 · sẽ đổi 1 · đổi mã hôm nay 1 · chọn tay 1');
+  assert.match(await text('#khXem .ckpis'), /3[\s\S]*2[\s\S]*1[\s\S]*1/, 'có kế hoạch 3 · sẽ đổi 2 · đổi mã hôm nay 1 · chọn tay 1');
   // Ô mã tô vàng = hôm nay đổi mã sang mã đó; mặc định vẫn là mã đang chạy trước khi đổi
   assert.match(await text('#khXem .khc:has(select[data-khsp="PL06"])'), /Đang chạy trước khi đổi[\s\S]*TEST SIZE A[\s\S]*Đổi mã hôm nay[\s\S]*test-size b/);
   assert.equal(await page.inputValue('#khXem select[data-khsp="PL06"]'), 'SQTEST01');
-  assert.match(await text('#khXem .khc:has(select[data-khsp="PL06"])'), /đang chạy/);
-  assert.match(await text('#khXem .khc:has(select[data-khsp="PL06"])'), /TEST đổi sang SIZE B/);
+  assert.match(await text('#khXem .khc:has(select[data-khsp="PL06"])'), /sẽ đổi/, 'đã đổi sang SIZE B nên mã trước khi đổi thành "sẽ đổi"');
   await page.click('#khXem [data-act="khSp"][data-cv="PL06"][data-j="1"]'); await wait(200);
   assert.equal(await page.inputValue('#khXem select[data-khsp="PL06"]'), 'SQTEST02', 'test-size b khớp TEST SIZE B');
-  assert.match(await text('#khXem .khc:has(select[data-khsp="PL06"])'), /sẽ đổi/);
+  assert.match(await text('#khXem .khc:has(select[data-khsp="PL06"])'), /đang chạy/);
   assert.match(await text('#khXem .khc:has(select[data-khsp="PL23"])'), /chưa khớp/);
   await page.selectOption('#khXem select[data-khsp="PL23"]', 'SQTEST03'); await wait(200);
   await page.uncheck('#khXem input[data-khbo="PL09"]'); await wait(200);
-  assert.match(await text('#khApDung'), /đổi 2 chuyền/);
+  assert.match(await text('#khApDung'), /đổi 1 chuyền/);
   await shot('19a-nhap-ke-hoach');
   await page.click('#khApDung');
   await page.waitForSelector('.toast:has-text("theo kế hoạch")', { timeout: 10000 }); await wait(500);
@@ -1097,7 +1112,9 @@ try {
   // Lần sau: mã T009 đã nhớ là TEST SP chung (chọn tay lần trước)
   await page.click('#khBtn'); await wait();
   await page.setInputFiles('#khFile', join(ROOT, 'tests/fixtures/TEST-ke-hoach.xlsx'));
-  await page.waitForSelector('#khCa', { timeout: 10000 });
+  await page.waitForSelector('#khCa', { state: 'attached', timeout: 10000 });
+  assert.match(await text('#khDoiBox .khd >> nth=1'), /App đang chạy mã mới/, 'VKY23: T009 đã nhớ là TEST SP chung, đang chạy');
+  await page.click('#khXem [data-act="khTab"][data-t="ad"]'); await wait(200);
   await page.click('#khCa [data-i="1"]'); await wait(300);
   assert.equal(await page.inputValue('#khXem select[data-khsp="PL23"]'), 'SQTEST03');
   assert.match(await text('#khXem .khc:has(select[data-khsp="PL23"])'), /đang chạy[\s\S]*đã chọn tay/);

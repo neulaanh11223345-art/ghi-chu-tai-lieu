@@ -358,6 +358,16 @@ header.bar button.barbtn.quay svg{animation:quay 1s linear infinite;color:var(--
 .khv{display:inline-block;font-size:11px;font-weight:700;background:#FFF3A3;color:#7A5A00;border-radius:6px;padding:1px 6px;margin:0 6px 3px 0}.khv.truoc{background:#EEF2F7;color:var(--sub)}
 .khv .zh{display:inline;margin-left:4px;color:inherit;font-weight:500}
 .chip.bad{background:var(--badbg);color:var(--bad)}.chip.warn{background:var(--warnbg);color:var(--warn)}
+/* Kế hoạch: đổi mã, theo ca */
+.khp{display:none}.khp.on{display:block}.khtab{margin:4px 0 12px}.khtab .bd{display:inline-block;min-width:18px;padding:0 5px;border-radius:9px;background:#F3C37E;color:#5A3A00;font-size:11px;margin-left:4px}
+.khdh{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.khca{font-size:12.5px;color:var(--sub);background:#EEF4FF;border-radius:8px;padding:3px 8px}.khca.dem{background:#ECE9F7}.khca b{color:var(--ink)}
+.khtu{margin-top:10px;display:flex;flex-direction:column;gap:4px}.khmui{font-size:12px;color:var(--sub);padding-left:10px}
+.khma{border:1px solid var(--line);border-radius:10px;padding:7px 10px;background:#fff}.khma.vang{background:#FFF7B8;border-color:#F0D650}
+.khma b{display:block;font-size:14px}.khma span{display:block;font-size:13px}.khma small{color:var(--sub);font-size:11.5px}
+.khtbl{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:#fff}.khtbl table{border-collapse:collapse;width:100%;min-width:420px}
+.khtbl th,.khtbl td{border-bottom:1px solid var(--line);padding:7px 8px;vertical-align:top;text-align:left;font-size:12.5px}
+.khtbl thead th{background:#F3F6FB;font-weight:600}.khtbl thead th.dem{background:#ECE9F7}.khtbl thead th b{display:block}.khtbl thead th small{display:block;color:var(--sub);font-weight:400}
+.khtbl tbody th{font-weight:800;white-space:nowrap}.khtbl .khma{padding:5px 7px}.khtbl .khma b{font-size:13px}
 /* Lối tắt gọn: ô nhỏ 3 cột thay cho ô màu lớn */
 .mtiles.gon{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .mtiles.gon .mtile{min-height:0;border-radius:16px;padding:11px 10px 12px;gap:6px;box-shadow:none}
@@ -3127,11 +3137,12 @@ function khBoc(rows, vang) {
     const cSl = (() => { for (let i = c + 1; i < den; i++) if (/kế hoạch|计划/.test(ten(hr, i))) return i; return -1; })();
     return { c, cTen: c + 1, cSl, nhan: nhan || ('Ca ' + (k + 1)), dem: /ĐÊM|DEM|夜/i.test(nhan), ngay, theo: {} };
   });
-  const ghiChu = {}; let cv = '';
+  const ghiChu = {}, thuTu = []; let cv = '';
   for (let r = hr + 1; r < rows.length; r++) {
     const g = ten(r, cl).trim();
     if (g) cv = /^V[A-Z]{0,3}\d{1,3}$/i.test(g) ? g.toUpperCase() : '';
     if (!cv) continue;
+    if (thuTu.indexOf(cv) < 0) thuTu.push(cv);
     if (cGhi >= 0 && ten(r, cGhi).trim()) ghiChu[cv] = (ghiChu[cv] ? ghiChu[cv] + '\n' : '') + ten(r, cGhi).trim();
     ca.forEach((o) => {
       const ma = ten(r, o.c).trim(), tn = ten(r, o.cTen).replace(/\s+/g, ' ').trim();
@@ -3140,7 +3151,10 @@ function khBoc(rows, vang) {
       (o.theo[cv] = o.theo[cv] || []).push({ ma, ten: tn || ma, sl: isFinite(sl) ? Math.round(sl * 10) / 10 : '', vang: !!(vang && vang[r] && vang[r][o.c]) });
     });
   }
-  return { ca: ca.filter((o) => Object.keys(o.theo).length), ghiChu };
+  // Xếp ca theo thời gian: ca đêm ngày D (19:30 D → 07:30 D+1) đứng trước ca ngày D+1
+  const bd = (o) => o.ngay ? o.ngay + (o.dem ? ' 19:30' : ' 07:30') : '';
+  const cs = ca.filter((o) => Object.keys(o.theo).length).map((o, k) => ({ o, k })).sort((a, b) => (bd(a.o) && bd(b.o) ? bd(a.o).localeCompare(bd(b.o)) : 0) || a.k - b.k).map((x) => x.o);
+  return { ca: cs, ghiChu, thuTu: thuTu.filter((m) => cs.some((o) => o.theo[m])) };
 }
 // Khớp tên trong kế hoạch với danh mục: trùng tên → đuôi trùng → nhiều chữ / số chung nhất (số phải có đủ)
 const khTok = (t) => String(t || '').toUpperCase().replace(/NON?[\s\-_]*WING/g, 'NOWING').match(/[A-Z]+|\d+/g) || [];
@@ -3168,6 +3182,40 @@ function khCaMacDinh(ca) {
   const sau = ca.map((o, k) => ({ k, t: bd(o) })).filter((o) => o.t && o.t > nay).sort((a, b) => a.t.localeCompare(b.t));
   return sau.length ? sau[0].k : ca.length - 1;
 }
+// Nhãn ca theo hôm nay: Hôm nay / Đêm nay / Ngày mai / Đêm qua… + "Ca ngày 03/12"
+function khNhanCa(o, ngan) {
+  const hom = gioMay().slice(0, 10), cong = (d, n) => new Date(Date.parse(d + 'T00:00:00Z') + n * 86400000).toISOString().slice(0, 10);
+  const dd = o.ngay ? o.ngay.slice(8, 10) + '/' + o.ngay.slice(5, 7) : '';
+  const goc = (o.dem ? 'Ca đêm' : o.nhan && !/NGÀY|白/i.test(o.nhan) && !/ĐÊM|夜/i.test(o.nhan) ? o.nhan : 'Ca ngày') + (dd ? ' ' + dd : '');
+  let tuong = '';
+  if (o.ngay) {
+    const lech = Math.round((Date.parse(o.ngay + 'T00:00:00Z') - Date.parse(hom + 'T00:00:00Z')) / 86400000);
+    tuong = o.dem ? ({ '-1': 'Đêm qua', 0: 'Đêm nay', 1: 'Đêm mai' })[lech] : ({ '-1': 'Hôm qua', 0: 'Hôm nay', 1: 'Ngày mai' })[lech];
+    if (cong(hom, 0) && !tuong) tuong = '';
+  }
+  const gio = o.ngay ? (o.dem ? '19:30 ' + dd + ' → 07:30 ' + cong(o.ngay, 1).slice(8, 10) + '/' + cong(o.ngay, 1).slice(5, 7) : '07:30 → 19:30') : '';
+  return ngan ? (tuong ? tuong + ' · ' : '') + goc : { tuong, goc, gio };
+}
+// Sản phẩm trong danh mục cho một mã trong kế hoạch: chọn tay > đã nhớ theo mã > tự khớp tên
+function khSpCho(c, x) {
+  const kh = S.kh, cua = spCua(c.id), tatCa = cua.length ? cua : spDs();
+  const tay = kh.chon['sp|' + c.id + '|' + x.ma], nho = khNho()[x.ma], spNho = nho && spDs().find((s) => s.id === nho);
+  const k = tay ? { sp: spDs().find((s) => s.id === tay), cach: 'tay' } : spNho ? { sp: spNho, cach: 'nho' } : khKhop(x.ten, tatCa);
+  return { k, cua: tatCa };
+}
+// Các lần đổi mã trong file: nối các ca theo thời gian, mã khác mã trước là một lần đổi; mã tô vàng đứng đầu (không có mã trước) cũng tính
+function khDoiMa() {
+  const kh = S.kh, ds = [];
+  (kh.thuTu || []).forEach((m) => {
+    const seq = []; kh.ca.forEach((o, i) => (o.theo[m] || []).forEach((x) => seq.push(Object.assign({ i }, x))));
+    seq.forEach((x, k) => {
+      const tr = seq[k - 1];
+      if (tr ? tr.ma !== x.ma : x.vang) ds.push({ m, tu: tr || null, den: x, i: x.i, giuaCa: !!(tr && tr.i !== x.i) });
+    });
+  });
+  return ds;
+}
+const khMa = (x, cls) => `<div class="khma${x.vang ? ' vang' : ''}${cls ? ' ' + cls : ''}"><b class="mono">${esc(x.ma || '—')}</b><span>${esc(x.ten)}</span>${x.sl !== '' && x.sl !== undefined ? `<small>${x.sl} vạn</small>` : ''}</div>`;
 function khForm() {
   sheet(L('Nhập kế hoạch sản xuất', '导入生产计划'), `<div class="card xanh"><b>${L('File kế hoạch hằng ngày (.xlsx)', '每日生产计划（.xlsx）')}</b>
     <div class="muted" style="margin:4px 0 8px">${L('App đọc sheet 当天 (hoặc sheet đang mở khi lưu file), lấy sản phẩm của từng chuyền theo ca, khớp với danh mục rồi cho bạn xem trước. Bấm Áp dụng thì đổi sản phẩm đang chạy (app Bảo dưỡng đổi theo).',
@@ -3187,9 +3235,7 @@ function khDong(c) {
   const kh = S.kh, o = kh.ca[kh.i], m = maCmms(c.ma), ds = o.theo[m] || [];
   if (!ds.length) return { c, ds };
   const j0 = ds.some((y) => y.vang) && ds.some((y) => !y.vang) ? ds.findIndex((y) => !y.vang) : 0;
-  const j = Math.min(kh.chon[c.id + '|' + kh.i] !== undefined ? kh.chon[c.id + '|' + kh.i] : j0, ds.length - 1), x = ds[j], cua = spCua(c.id), tatCa = cua.length ? cua : spDs();
-  const nho = khNho()[x.ma], spNho = nho && spDs().find((s) => s.id === nho);
-  const k = kh.chon['sp|' + c.id + '|' + x.ma] ? { sp: spDs().find((s) => s.id === kh.chon['sp|' + c.id + '|' + x.ma]), cach: 'tay' } : spNho ? { sp: spNho, cach: 'nho' } : khKhop(x.ten, tatCa);
+  const j = Math.min(kh.chon[c.id + '|' + kh.i] !== undefined ? kh.chon[c.id + '|' + kh.i] : j0, ds.length - 1), x = ds[j], h = khSpCho(c, x), k = h.k, tatCa = h.cua;
   const dang = spChay(c.id), dangId = dang && (dang.sp ? dang.sp.id : dang.lan.sanPham);
   return { c, ds, j, x, k, cua: tatCa, doi: !!(k.sp && k.sp.id !== dangId), dang };
 }
@@ -3197,8 +3243,29 @@ function khVe() {
   const kh = S.kh, box = $('#khXem'); if (!box || !kh) return;
   if (!kh.ca.length) { box.innerHTML = `<div class="svnote">${L('Sheet ' + esc(kh.sheet) + ' không có sản phẩm nào theo chuyền.', '该表没有各线产品。')}</div>`; return; }
   const dong = dsCPLC().map(khDong), co = dong.filter((d) => d.ds.length), apDung = co.filter((d) => d.doi && !kh.bo[d.c.id]);
-  const nhanCa = (o) => `${esc(o.nhan.replace(/(CA\s*)(ĐÊM|NGÀY)\s*/i, '$1$2 '))}${o.ngay ? ' · ' + o.ngay.slice(8, 10) + '/' + o.ngay.slice(5, 7) : ''}`;
+  const nhanCa = (o) => esc(khNhanCa(o, true)), doiMa = khDoiMa();
+  if (!kh.tab) kh.tab = doiMa.length ? 'doi' : 'ad';
+  const cvMa = (m) => dsCPLC().find((c) => maCmms(c.ma) === m);
+  const the = (o) => { const n = khNhanCa(o); return `<span class="khca${o.dem ? ' dem' : ''}">${n.tuong ? `<b>${n.tuong}</b> · ` : ''}${esc(n.goc)}</span>`; };
+  const doiHtml = doiMa.length ? doiMa.map((x, k) => {
+    const c = cvMa(x.m), h = c ? khSpCho(c, x.den) : null, dang = c && spChay(c.id), dangId = dang && (dang.sp ? dang.sp.id : dang.lan.sanPham);
+    const xong = h && h.k.sp && h.k.sp.id === dangId;
+    return `<div class="card khd"><div class="khdh"><b class="khm">${esc(x.m)}</b>${the(kh.ca[x.i])}${x.giuaCa ? `<span class="chip">${L('giữa 2 ca', '跨班')}</span>` : ''}</div>
+      <div class="khtu">${x.tu ? khMa(x.tu) : `<div class="khma"><b>${L('Đang chạy', '当前')}</b><span>${dang ? esc(dang.sp ? dang.sp.ten : dang.lan.ten) : L('— không có ở ca trước', '— 上一班无计划')}</span></div>`}
+        <div class="khmui">↓ ${L('đổi sang', '换成')}</div>${khMa(x.den)}</div>
+      ${kh.ghiChu[x.m] ? `<div class="svnote" style="margin-top:8px">${esc(kh.ghiChu[x.m])}</div>` : ''}
+      ${c ? (xong ? `<div style="margin-top:8px"><span class="chip ok">${L('App đang chạy mã mới', '已运行新料号')}</span></div>`
+        : h.k.sp ? `<div class="btns" style="margin-top:8px"><button class="btn sm" data-act="khDoi" data-k="${k}">${L('Đã đổi xong → chạy ' + esc(h.k.sp.ten), '换料完成 → ' + esc(h.k.sp.ten))}</button></div>`
+        : `<div class="muted" style="margin-top:8px">${L('Chưa khớp sản phẩm trong danh mục — chọn ở thẻ Áp dụng', '目录未匹配——请在“应用”中选择')}</div>`) : ''}</div>`;
+  }).join('') : `<div class="card empty">${L('Không có chuyền nào đổi mã trong file này.', '本文件没有换料。')}</div>`;
+  const caHtml = `<div class="khtbl"><table><thead><tr><th>${L('Chuyền', '产线')}</th>${kh.ca.map((o) => { const n = khNhanCa(o); return `<th class="${o.dem ? 'dem' : ''}">${n.tuong ? `<b>${n.tuong}</b>` : ''}<span>${esc(n.goc)}</span><small>${esc(n.gio)}</small></th>`; }).join('')}</tr></thead>
+    <tbody>${(kh.thuTu || []).map((m) => `<tr><th>${esc(m)}</th>${kh.ca.map((o) => `<td>${(o.theo[m] || []).map((x, j) => (j ? '<div class="khmui">↓</div>' : '') + khMa(x)).join('') || '<span class="muted">—</span>'}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
+    <div class="muted" style="margin-top:6px;font-size:12px">${L('Ô vàng: mã đổi sang. Giờ ca tính theo 07:30 / 19:30.', '黄色：换成的料号。班次按 07:30 / 19:30。')}</div>`;
   box.innerHTML = `<div class="muted" style="margin:10px 2px">${L('File', '文件')}: <b>${esc(kh.tep)}</b> · sheet <b>${esc(kh.sheet)}</b></div>
+    <div class="seg khtab">${[['doi', L('Đổi mã', '换料') + ` <span class="bd">${doiMa.length}</span>`], ['ca', L('Theo ca', '按班次')], ['ad', L('Áp dụng', '应用')]].map((x) => `<button class="${kh.tab === x[0] ? 'on' : ''}" data-act="khTab" data-t="${x[0]}">${x[1]}</button>`).join('')}</div>
+    <div class="khp${kh.tab === 'doi' ? ' on' : ''}" id="khDoiBox">${doiHtml}</div>
+    <div class="khp${kh.tab === 'ca' ? ' on' : ''}" id="khCaBox">${caHtml}</div>
+    <div class="khp${kh.tab === 'ad' ? ' on' : ''}" id="khAdBox">
     <div class="seg" id="khCa">${kh.ca.map((o, i) => `<button class="${i === kh.i ? 'on' : ''}" data-act="khCa" data-i="${i}">${nhanCa(o)}</button>`).join('')}</div>
     ${ctKpi([{ so: co.length, nhan: ctNhan('Chuyền có kế hoạch', '有计划产线') }, { so: apDung.length, nhan: ctNhan('Sẽ đổi', '将更换'), mau: apDung.length ? 'warn' : '' },
       { so: co.filter((d) => d.ds.some((y) => y.vang)).length, nhan: ctNhan('Đổi mã hôm nay', '今日换料') },
@@ -3214,9 +3281,20 @@ function khVe() {
         <div class="muted" style="margin-top:8px">Đang chạy · 当前: ${d.dang ? esc(d.dang.sp ? d.dang.sp.ten : d.dang.lan.ten) : '—'}${d.doi ? ` <label style="float:right"><input type="checkbox" data-khbo="${esc(d.c.id)}"${kh.bo[d.c.id] ? '' : ' checked'}> Đổi · 更换</label>` : ''}</div>
         ${kh.ghiChu[maCmms(d.c.ma)] ? `<div class="svnote" style="margin-top:6px">${esc(kh.ghiChu[maCmms(d.c.ma)])}</div>` : ''}</div>`;
     }).join('')}
-    <div class="btns"><button class="btn wide" id="khApDung" data-act="khApDung"${apDung.length ? '' : ' disabled'}>${apDung.length ? L('Áp dụng · đổi ' + apDung.length + ' chuyền', '应用 · 更换' + apDung.length + '条线') : L('Không có chuyền nào cần đổi', '无需更换')}</button></div>`;
+    <div class="btns"><button class="btn wide" id="khApDung" data-act="khApDung"${apDung.length ? '' : ' disabled'}>${apDung.length ? L('Áp dụng · đổi ' + apDung.length + ' chuyền', '应用 · 更换' + apDung.length + '条线') : L('Không có chuyền nào cần đổi', '无需更换')}</button></div></div>`;
   $$('#khXem select[data-khsp]').forEach((s) => s.addEventListener('change', () => { S.kh.chon['sp|' + s.dataset.khsp + '|' + s.dataset.ma] = s.value; if (s.value) khNhoDat(s.dataset.ma, s.value); khVe(); }));
   $$('#khXem input[data-khbo]').forEach((b) => b.addEventListener('change', () => { S.kh.bo[b.dataset.khbo] = !b.checked; khVe(); }));
+}
+async function khDoi(k) {
+  const kh = S.kh, x = khDoiMa()[k]; if (!x) return;
+  const c = dsCPLC().find((y) => maCmms(y.ma) === x.m), h = c && khSpCho(c, x.den); if (!h || !h.k.sp) return;
+  const o = kh.ca[x.i], p = { chuyen: c.id, sanPham: h.k.sp.id, ten: h.k.sp.ten, ghiChu: catChuoi('Đổi mã ' + (x.tu ? x.tu.ma + ' → ' : '→ ') + x.den.ma + ' · ' + khNhanCa(o).goc, 300) };
+  const r = await ghi('plcRun', p, 'Đổi sản phẩm ' + h.k.sp.ten, (op) => APDUNG.plcRun(op, p));
+  if (!r.ok) return;
+  khNhoDat(x.den.ma, h.k.sp.id);
+  const cm = r.data && r.data.cmms;
+  toast(L(x.m + ' đã chạy ' + h.k.sp.ten, x.m + ' 已运行 ' + h.k.sp.ten) + (cm && cm.lienKet && !cm.ok ? ' · ' + L('app Bảo dưỡng chưa đổi được', '保养APP未同步') : ''), !!(cm && cm.lienKet && !cm.ok));
+  khVe(); render();
 }
 async function khApDung() {
   const kh = S.kh, o = kh.ca[kh.i], ds = dsCPLC().map(khDong).filter((d) => d.ds.length && d.doi && !kh.bo[d.c.id]);
@@ -3606,6 +3684,7 @@ const ACT = {
   noteNew: () => noteEdit(''),
   khForm: () => khForm(), khApDung: () => khApDung(),
   khCa: (b) => { S.kh.i = Number(b.dataset.i); khVe(); },
+  khTab: (b) => { S.kh.tab = b.dataset.t; khVe(); }, khDoi: (b) => khDoi(Number(b.dataset.k)),
   khSp: (b) => { S.kh.chon[b.dataset.cv + '|' + S.kh.i] = Number(b.dataset.j); khVe(); },
   noteSuaPLC: (b) => { S.preNote = { loai: (b && b.dataset.loai) || 'PLC', chuyen: (b && b.dataset.cv) || '' }; noteEdit(''); },
   nLoai: (b) => {
