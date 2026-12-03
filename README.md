@@ -1,4 +1,4 @@
-# Ghi chú & Tra cứu tài liệu · 笔记与资料查询 (v1.19.1)
+# Ghi chú & Tra cứu tài liệu · 笔记与资料查询 (v1.20.0)
 
 App riêng cho một người dùng: ghi chú ngay tại máy, tra cứu tài liệu (sổ tay, bản vẽ, quy trình), tra số dây điện theo bản vẽ, lưu thông số máy in theo từng chuyền và sản phẩm, tính DPI, tần số phun, delay, tra bảng chương trình PLC của từng chuyền, và tính tỉ số truyền servo theo biểu của từng chuyền.
 
@@ -116,6 +116,20 @@ Ký hiệu trong ngoặc là ô tương ứng trong file Excel.
 App làm đúng như file để số trùng với Excel. Lưu ý hai điểm của file:
 - Số PB2 có thể lẻ vì độ lệch PB2 không được làm tròn. App hiện cả số lẻ ("Tính ra") và số đã làm tròn ("Nhập máy").
 - Số ở DPI mới được nhân tỉ lệ từ số đã làm tròn, nên có thể lệch 1 chấm so với tính thẳng từ khoảng cách.
+
+## Điểm mới của v1.20.0: kế hoạch theo ca dùng chung mọi máy, máy in đổi theo PLC
+
+- **Kế hoạch sản xuất lưu trên máy chủ:** dùng các trang mới `KeHoachCa` và `KhMa` trong Google Sheet. Máy tính và điện thoại thấy cùng các ca, cùng ca đang chạy, cùng trạng thái đã xác nhận và cùng mã đã chọn tay.
+- **Ngày ca lấy từ ô ngày trên file:** đọc được các dạng `2026/12/02`, `26/12/03`, `03/12/26`, `02/12/2026` và số ngày của Excel.
+  - Dạng 2 số năm thì chọn cách đọc gần hôm nay nhất.
+  - Ca thiếu ngày thì suy từ ca còn lại.
+  - Nhập file mới chỉ thay kế hoạch các ca có trong file đó. Ca trước vẫn giữ, kể cả đã xác nhận lúc nào và chuyền nào chạy gì. Kế hoạch giữ 7 ngày.
+  - Sau khi nhập, app báo từng ca là mới, cập nhật hay giữ từ file trước.
+- **Chọn ca sản xuất → Ca trước:** xem lại ca vừa qua, gồm kế hoạch và trạng thái lúc xác nhận.
+- **Máy in đổi theo chương trình PLC:** đổi sản phẩm đang chạy của chuyền (bằng tay, theo ca, hoặc từ app Bảo dưỡng) thì máy in phun của chuyền cùng mã cũng chuyển sang sản phẩm máy in tương ứng.
+  - Thứ tự khớp: sản phẩm đã chọn tay (trang `MayInMa`), rồi trùng tên hoặc mã, rồi trùng đuôi tên.
+  - Tên hai bên khác nhau thì vào **Máy in → chuyền**, chọn sản phẩm máy in tương ứng một lần. Từ đó app tự đổi theo.
+- **Cần dán Code.gs 1.20.0.** Kế hoạch đang lưu trên máy (bản 1.19) sẽ tự chuyển lên máy chủ khi mở app trên máy đó.
 
 ## Điểm mới của v1.19.0: màn chính — Chuyền sản xuất / Chọn ca sản xuất / Thay đổi mã sản phẩm
 

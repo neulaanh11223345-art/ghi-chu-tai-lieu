@@ -104,10 +104,10 @@ try {
   assert.equal(await page.locator('#capNhatBtn[disabled]').count(), 0, 'xong thì nút bấm lại được');
   // Nhắc dán lại Code.gs chỉ khi máy chủ cũ hơn bản app cần (bản chỉ đổi giao diện thì không nhắc)
   assert.equal(await page.locator('#lechBan').count(), 0);
-  await page.evaluate(() => { S.data.phienBan = '1.12.0'; render(); });
-  assert.match(await text('#lechBan'), /Máy chủ đang chạy bản 1\.12\.0, app cần từ bản 1\.14\.0/);
-  await page.evaluate(() => { S.data.phienBan = '1.14.0'; render(); });
-  assert.equal(await page.locator('#lechBan').count(), 0, 'Code.gs 1.14.0 (đồng bộ app Bảo dưỡng, ghi chú sửa PLC) thì không nhắc');
+  await page.evaluate(() => { S.data.phienBan = '1.19.1'; render(); });
+  assert.match(await text('#lechBan'), /Máy chủ đang chạy bản 1\.19\.1, app cần từ bản 1\.20\.0/);
+  await page.evaluate(() => { S.data.phienBan = '1.20.0'; render(); });
+  assert.equal(await page.locator('#lechBan').count(), 0, 'Code.gs 1.20.0 (kế hoạch theo ca dùng chung) thì không nhắc');
   ok('Trang chủ kiểu app bảo dưỡng: ô tổng quan, thanh dưới 5 nút, nút Cập nhật tải lại dữ liệu');
 
   // 2. Trang Tìm: gõ không dấu ra cả ghi chú, tài liệu, dây
@@ -1077,7 +1077,12 @@ try {
   await page.evaluate(() => { window.__gioThu = '2026-12-02 20:00:00'; });
   await page.click('.tabs .tab[data-v="home"]'); await wait();
   await page.click('#khBtn'); await wait();
+  assert.deepEqual(await page.evaluate(() => [khNgay('26/12/03'), khNgay('03/12/26'), khNgay('02/12/2026'), khNgay('2026/12/02'), khNgay('2026-12-2')]),
+    ['2026-12-03', '2026-12-03', '2026-12-02', '2026-12-02', '2026-12-02'], 'đọc ngày trên file: yy/mm/dd, dd/mm/yy (chọn cách gần hôm nay), dd/mm/yyyy, yyyy/mm/dd');
   await page.setInputFiles('#khFile', join(ROOT, 'tests/fixtures/TEST-ke-hoach.xlsx'));
+  await page.waitForSelector('#khXem .sxr', { timeout: 10000 });
+  assert.match(await text('#khXem'), /Đêm nay · Ca đêm 02\/12[\s\S]*mới[\s\S]*Ngày mai · Ca ngày 03\/12[\s\S]*mới/, 'ngày ca lấy theo ô ngày trên file');
+  await page.click('#khXem [data-act="sxCa"]');
   await page.waitForSelector('#sxCaBtns', { timeout: 10000 }); await wait(300);
   const caTxt = await page.locator('#sxCaBtns button').evaluateAll((a) => a.map((x) => x.innerText.replace(/\s+/g, ' ').trim()));
   assert.match(caTxt[0], /^Đêm nay Ca đêm 02\/12 19:30 02\/12 → 07:30 03\/12 2 chuyền/);
@@ -1110,8 +1115,32 @@ try {
   assert.match(await text('#ov .lnc[data-cv="PL23"]'), /TEST SP chung/);
   assert.match(await text('#ov .lnc[data-cv="PL09"]'), /TEST SIZE A/);
   await page.click('#ov [data-act="close"]'); await wait(300);
-  await page.evaluate(() => { window.__gioThu = ''; });
-  ok('Kế hoạch sản xuất: nhập file, chọn ca (đang làm + 2 ca sau), xác nhận đổi cả xưởng, thay đổi mã từ mã → mã');
+  // Sang ca ngày 03/12: ca trước (đêm 02/12) vẫn xem lại được; nhập lại file giữ trạng thái đã xác nhận của ca ngày 03/12
+  await page.evaluate(() => { window.__gioThu = '2026-12-03 10:00:00'; render(); });
+  await page.click('#khBtn'); await wait();
+  await page.setInputFiles('#khFile', join(ROOT, 'tests/fixtures/TEST-ke-hoach.xlsx'));
+  await page.waitForSelector('#khXem .sxr', { timeout: 10000 });
+  assert.match(await text('#khXem'), /Đêm qua · Ca đêm 02\/12[\s\S]*cập nhật[\s\S]*Hôm nay · Ca ngày 03\/12[\s\S]*Đã xác nhận[\s\S]*cập nhật/);
+  await page.click('#khXem [data-act="sxCa"]'); await page.waitForSelector('#sxCaBtns', { timeout: 10000 }); await wait(300);
+  assert.match(await page.locator('#sxCaBtns button >> nth=0').innerText(), /Hôm nay[\s\S]*Ca ngày 03\/12[\s\S]*Đang chạy/);
+  assert.match(await text('#ov .sxtruoc'), /Ca trước[\s\S]*: Đêm qua · Ca đêm 02\/12/);
+  await page.click('#ov .sxtruoc'); await wait(300);
+  assert.match(await text('#sxCaBox'), /chưa được xác nhận[\s\S]*T001 · TEST SIZE A[\s\S]*T003/);
+  await shot('19a3-ca-truoc');
+  await page.click('#ov [data-act="close"]'); await wait(300);
+  await page.evaluate(() => { window.__gioThu = ''; render(); });
+  ok('Kế hoạch sản xuất: nhập file (ngày theo file), chọn ca, xác nhận đổi cả xưởng, thay đổi mã, xem lại ca trước');
+  // v1.20 Máy in đổi theo sản phẩm PLC: chuyền 06 đang chạy TEST SIZE B (PLC) → chọn sản phẩm máy in một lần
+  await tab('may');
+  await page.click('#main [data-act="lineView"][data-id="CV06"]'); await wait();
+  assert.match(await text('#ov .card.mitp'), /Chương trình PLC đang chạy[\s\S]*TEST SIZE B/);
+  await page.selectOption('#mitSp', 'SPTEST05');
+  await page.click('#ov [data-act="mitLuu"]');
+  await page.waitForSelector('.toast:has-text("máy in chuyển sang TEST-SP05")', { timeout: 10000 }); await wait(400);
+  assert.match(await text('#ov .mitp.ok'), /Theo chương trình PLC[\s\S]*TEST SIZE B/);
+  assert.match(await text('#ov .card.spl.on'), /TEST-SP05/);
+  await page.click('#ov [data-act="close"]'); await wait(300);
+  ok('Máy in đổi theo sản phẩm PLC (chọn sản phẩm máy in tương ứng một lần)');
 
   // 19b. v1.13 Đồng bộ sản phẩm đang chạy (máy chủ mở file Google Sheet của app Bảo dưỡng): tắt / bật lại bằng link
   await page.click('#caiBtn'); await wait();

@@ -547,6 +547,62 @@ test('sản phẩm PLC: nhập danh mục (thêm / sửa theo tên + chuyền, �
   for (const a of ['plcSpImport', 'plcSpSave', 'plcRun']) err(b.call(a, {}, 'gia.mao'), 'HET_PHIEN');
 });
 
+// ===== v1.20.0: kế hoạch sản xuất theo ca dùng chung mọi máy =====
+test('kế hoạch theo ca: nhập gộp theo ngày trên file, giữ xác nhận / ca đang chạy, mã chọn tay dùng chung', () => {
+  const b = setup('demo');
+  assert.deepEqual(ok(b.call('data', {}, b.tk)).keHoach, []);
+  const ca1 = [{ ngay: '2026-10-19', dem: true, nhan: 'CA ĐÊM', theo: { VKY06: [{ ma: 'T001', ten: 'TEST SIZE A', sl: 40 }] } },
+    { ngay: '2026-10-20', dem: false, nhan: 'CA NGÀY', theo: { VKY06: [{ ma: 'T001', ten: 'TEST SIZE A' }, { ma: 'T002', ten: 'TEST SIZE B', vang: true }] } }];
+  let k = ok(b.call('khImport', { ca: ca1, tep: 'TEST-1.xlsx', ghiChu: { VKY06: 'TEST ghi chú' } }, b.tk, 'op-kh1')).keHoach;
+  assert.deepEqual(k.map((x) => x.id), ['2026-10-19|dem', '2026-10-20|ngay']);
+  assert.equal(k[1].theo.VKY06[1].vang, true); assert.equal(k[0].ghiChu.VKY06, 'TEST ghi chú'); assert.equal(k[0].dem, true);
+  // Xác nhận chạy ca ngày 20/10
+  err(b.call('khConfirm', { id: '2026-10-21|ngay' }, b.tk), 'KHONG_THAY');
+  k = ok(b.call('khConfirm', { id: '2026-10-20|ngay', ds: [{ m: 'VKY06', ten: 'TEST SIZE A' }] }, b.tk)).keHoach;
+  assert.equal(k[1].dangChay, true); assert.equal(k[1].xacNhan.ds[0].ten, 'TEST SIZE A'); assert.equal(k[1].xacNhan.luc, '2026-10-20 10:00:00');
+  // File ngày hôm sau: ca ngày 20/10 (trùng) cập nhật kế hoạch nhưng giữ xác nhận; thêm ca đêm 20/10 + ca ngày 21/10
+  const ca2 = [{ ngay: '2026-10-20', dem: false, nhan: 'CA NGÀY', theo: { VKY06: [{ ma: 'T003', ten: 'TEST SP chung 06/23' }] } },
+    { ngay: '2026-10-20', dem: true, nhan: 'CA ĐÊM', theo: { VKY23: [{ ma: 'T009', ten: 'TEST' }] } }, { ngay: 'xx', dem: false, theo: {} }];
+  k = ok(b.call('khImport', { ca: ca2, tep: 'TEST-2.xlsx' }, b.tk)).keHoach;
+  assert.deepEqual(k.map((x) => x.id), ['2026-10-19|dem', '2026-10-20|dem', '2026-10-20|ngay'], 'ca 19/10 vẫn còn, ngày lỗi bỏ qua');
+  assert.equal(k[2].theo.VKY06[0].ma, 'T003'); assert.equal(k[2].dangChay, true); assert.equal(k[2].xacNhan.ds.length, 1); assert.equal(k[2].tep, 'TEST-2.xlsx');
+  k = ok(b.call('khConfirm', { id: '2026-10-20|dem', ds: [] }, b.tk)).keHoach;
+  assert.deepEqual(k.filter((x) => x.dangChay).map((x) => x.id), ['2026-10-20|dem'], 'chỉ một ca đang chạy');
+  // Quá 7 ngày thì không gửi về nữa
+  b.setNow('2026-10-28T03:00:00Z');
+  assert.deepEqual(ok(b.call('data', {}, b.tk)).keHoach, []);
+  // Mã chọn tay
+  assert.deepEqual(ok(b.call('khMap', { ma: 'T009', sanPham: 'SQTEST03' }, b.tk)).khMa, { T009: 'SQTEST03' });
+  ok(b.call('khMap', { ma: 'T009', sanPham: 'SQTEST02' }, b.tk));
+  assert.deepEqual(ok(b.call('data', {}, b.tk)).khMa, { T009: 'SQTEST02' });
+  err(b.call('khImport', { ca: [] }, b.tk), 'THIEU');
+});
+
+test('máy in đổi theo sản phẩm PLC: khớp tên, chọn tay (MayInMa) rồi tự đổi', () => {
+  const b = setup('demo');
+  b.ctx.PropertiesService.getScriptProperties().deleteProperty('CMMS_SHEET');
+  let r = ok(b.call('plcRun', { chuyen: 'PL06', sanPham: 'SQTEST02' }, b.tk));
+  assert.equal(r.mayIn.ok, false); assert.equal(r.mayIn.chuyen, 'CV06'); assert.match(r.mayIn.loi, /chưa có sản phẩm tương ứng với TEST SIZE B/);
+  r = ok(b.call('mayInMap', { plcSp: 'SQTEST02', sanPham: 'SPTEST05', chuyen: 'CV06' }, b.tk));
+  assert.deepEqual(r.mayInMa, { SQTEST02: 'SPTEST05' }); assert.equal(r.chaySP.sanPham, 'SPTEST05'); assert.equal(r.chaySP.chuyen, 'CV06');
+  r = ok(b.call('plcRun', { chuyen: 'PL06', sanPham: 'SQTEST01' }, b.tk));
+  assert.equal(r.mayIn.ok, false, 'TEST SIZE A chưa có bên máy in');
+  ok(b.call('mayInMap', { plcSp: 'SQTEST01', sanPham: 'SPTEST06' }, b.tk));
+  r = ok(b.call('plcRun', { chuyen: 'PL06', sanPham: 'SQTEST01' }, b.tk));
+  assert.equal(r.mayIn.ok, true); assert.equal(r.chaySP.sanPham, 'SPTEST06', 'đã nhớ thì tự chuyển máy in');
+  r = ok(b.call('plcRun', { chuyen: 'PL06', sanPham: 'SQTEST02' }, b.tk));
+  assert.equal(r.chaySP.sanPham, 'SPTEST05');
+  r = ok(b.call('plcRun', { chuyen: 'PL06', sanPham: 'SQTEST02' }, b.tk));
+  assert.equal(r.mayIn.ok, true); assert.equal(r.chaySP, undefined, 'máy in đang chạy đúng thì không ghi thêm');
+  // Khớp theo tên / mã sản phẩm máy in (bỏ dấu cách, gạch ngang, hoa thường)
+  ok(b.call('plcSpSave', { chuyen: 'VKY01', ten: 'test sp02', thuocTinh: {} }, b.tk));
+  const sp = ok(b.call('data', {}, b.tk)).sanPhamPLC.find((x) => x.ten === 'test sp02');
+  r = ok(b.call('plcRun', { chuyen: 'PL01', sanPham: sp.id }, b.tk));
+  assert.equal(r.mayIn.ok, true); assert.equal(r.chaySP.chuyen, 'CV01'); assert.equal(r.chaySP.sanPham, 'SPTEST02', 'TEST-SP02 = test sp02');
+  assert.deepEqual(ok(b.call('data', {}, b.tk)).mayInMa, { SQTEST02: 'SPTEST05', SQTEST01: 'SPTEST06' });
+  err(b.call('mayInMap', { plcSp: 'X', sanPham: 'SPTEST05' }, b.tk), 'KHONG_THAY');
+});
+
 // ===== v1.14.0: ghi chú sửa chương trình PLC / HMI — gắn chuyền, ngày sửa = lúc nhập =====
 test('ghi chú sửa PLC/HMI: bắt buộc chuyền, ngày sửa lấy lúc nhập (giờ máy khi gửi sau), sửa lại không đổi ngày; ghi chú thường giữ nguyên', () => {
   const b = setup('demo');
