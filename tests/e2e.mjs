@@ -1086,8 +1086,8 @@ try {
   await page.waitForSelector('#sxCaBtns', { timeout: 10000 }); await wait(300);
   const nCv = await page.evaluate(() => dsCPLC().length), d2 = nCv - 2, d3 = nCv - 3;
   const caTxt = await page.locator('#sxCaBtns button').evaluateAll((a) => a.map((x) => x.innerText.replace(/\s+/g, ' ').trim()));
-  assert.match(caTxt[0], new RegExp('^Đêm nay Ca đêm 02/12 19:30 02/12 → 07:30 03/12 2 chạy · ' + d2 + ' dừng'));
-  assert.match(caTxt[1], new RegExp('^Ngày mai Ca ngày 03/12 07:30 → 19:30 3 chạy · ' + d3 + ' dừng'));
+  assert.match(caTxt[0], new RegExp('^Đêm nay 今晚 Ca đêm 02/12 02/12 夜班 19:30 02/12 → 07:30 03/12 2 chạy · ' + d2 + ' dừng'));
+  assert.match(caTxt[1], new RegExp('^Ngày mai 明天 Ca ngày 03/12 03/12 白班 07:30 → 19:30 3 chạy · ' + d3 + ' dừng'));
   assert.match(caTxt[2], /Ca đêm 03\/12[\s\S]*Chưa có kế hoạch/);
   assert.equal(await page.locator('#sxCaBox .sxr').count(), 2, 'ca đêm 02/12: VKY06, VKY23 (VKYC4 không phải chuyền trong app)');
   await page.click('#sxCaBtns [data-k="1"]'); await wait(300);
@@ -1103,7 +1103,7 @@ try {
   await shot('19a-chon-ca');
   await page.click('#sxXacNhan');
   await page.waitForSelector('.toast:has-text("Đã đổi sang Ca ngày 03/12")', { timeout: 10000 }); await wait(500);
-  assert.match(await text('#sxCaBtn'), new RegExp('Đang: Ngày mai · Ca ngày 03/12 · 3 chạy · ' + d3 + ' dừng'));
+  assert.match(await text('#sxCaBtn'), new RegExp('Đang: Ngày mai · Ca ngày 03/12[\\s\\S]*当前：明天 · 03/12 白班[\\s\\S]*3 chạy · ' + d3 + ' dừng'));
   assert.match(await text('#sxDoiBtn'), /3 chuyền đổi mã/);
   await shot('19a2-trang-chu-san-xuat');
   await page.click('#sxDoiBtn'); await wait();
@@ -1111,8 +1111,8 @@ try {
   // v1.20.1: chia theo ca — Đêm nay / Ngày mai / Đêm mai
   assert.match(await text('#khDoiBox .sdtt'), /0[\s\S]*Đêm nay[\s\S]*3[\s\S]*Ngày mai[\s\S]*0[\s\S]*Đêm mai/);
   assert.match(await text('#sdt1'), /3[\s\S]*Ngày mai[\s\S]*Ca ngày 03\/12/);
-  assert.match(await text('#sdInfo'), /Ca ngày 03\/12 · 07:30 → 19:30[\s\S]*3 chuyền đổi mã[\s\S]*1 chỉ đóng gói/, 'mặc định mở ca đầu tiên có đổi mã');
-  assert.match(await text('#sxDoiBtn'), /Đêm nay 0[\s\S]*Ngày mai 3/);
+  assert.match(await text('#sdInfo'), /Ca ngày 03\/12 · 03\/12 白班 · 07:30 → 19:30[\s\S]*3 chuyền đổi mã[\s\S]*3条线换料[\s\S]*1 chỉ đóng gói[\s\S]*1条仅包装/, 'mặc định mở ca đầu tiên có đổi mã');
+  assert.match(await text('#sxDoiBtn'), /Đêm nay 今晚 0[\s\S]*Ngày mai 明天 3/);
   assert.match(await text('#khDoiBox .khd >> nth=0'), /VKY06[\s\S]*T001[\s\S]*TEST SIZE A[\s\S]*Sang[\s\S]*T002[\s\S]*test-size b[\s\S]*TEST đổi sang SIZE B/);
   // Đổi mã nhưng cùng sản phẩm → chỉ đổi quy cách đóng gói (màu xanh, xếp cuối, không có nút đổi sản phẩm)
   assert.match(await text('#khDoiBox .khd >> nth=2'), /VKY09/);

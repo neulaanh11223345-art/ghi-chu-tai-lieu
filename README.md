@@ -1,4 +1,4 @@
-# Ghi chú & Tra cứu tài liệu · 笔记与资料查询 (v1.20.3)
+# Ghi chú & Tra cứu tài liệu · 笔记与资料查询 (v1.20.4)
 
 App riêng cho một người dùng: ghi chú ngay tại máy, tra cứu tài liệu (sổ tay, bản vẽ, quy trình), tra số dây điện theo bản vẽ, lưu thông số máy in theo từng chuyền và sản phẩm, tính DPI, tần số phun, delay, tra bảng chương trình PLC của từng chuyền, và tính tỉ số truyền servo theo biểu của từng chuyền.
 
@@ -116,6 +116,10 @@ Ký hiệu trong ngoặc là ô tương ứng trong file Excel.
 App làm đúng như file để số trùng với Excel. Lưu ý hai điểm của file:
 - Số PB2 có thể lẻ vì độ lệch PB2 không được làm tròn. App hiện cả số lẻ ("Tính ra") và số đã làm tròn ("Nhập máy").
 - Số ở DPI mới được nhân tỉ lệ từ số đã làm tròn, nên có thể lệch 1 chấm so với tính thẳng từ khoảng cách.
+
+## v1.20.4
+
+Chọn ca sản xuất, Thay đổi mã sản phẩm, Chuyền sản xuất và các ô Sản xuất ở màn chính hiện **song ngữ Việt – Trung** ở mọi tiêu đề và nội dung. Ví dụ: tên ca *Hôm nay · Ca ngày 03/12 / 今天 · 03/12 白班*, nhãn giữ/đổi (不变/更换), chạy/dừng (开/停), Từ/Sang (从/换成), vạn (万), chỉ đổi đóng gói (仅换包装).
 
 ## v1.20.3
 
