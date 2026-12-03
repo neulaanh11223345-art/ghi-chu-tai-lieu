@@ -1084,21 +1084,26 @@ try {
   assert.match(await text('#khXem'), /Đêm nay · Ca đêm 02\/12[\s\S]*mới[\s\S]*Ngày mai · Ca ngày 03\/12[\s\S]*mới/, 'ngày ca lấy theo ô ngày trên file');
   await page.click('#khXem [data-act="sxCa"]');
   await page.waitForSelector('#sxCaBtns', { timeout: 10000 }); await wait(300);
+  const nCv = await page.evaluate(() => dsCPLC().length), d2 = nCv - 2, d3 = nCv - 3;
   const caTxt = await page.locator('#sxCaBtns button').evaluateAll((a) => a.map((x) => x.innerText.replace(/\s+/g, ' ').trim()));
-  assert.match(caTxt[0], /^Đêm nay Ca đêm 02\/12 19:30 02\/12 → 07:30 03\/12 2 chuyền/);
-  assert.match(caTxt[1], /^Ngày mai Ca ngày 03\/12 07:30 → 19:30 3 chuyền/);
+  assert.match(caTxt[0], new RegExp('^Đêm nay Ca đêm 02/12 19:30 02/12 → 07:30 03/12 2 chạy · ' + d2 + ' dừng'));
+  assert.match(caTxt[1], new RegExp('^Ngày mai Ca ngày 03/12 07:30 → 19:30 3 chạy · ' + d3 + ' dừng'));
   assert.match(caTxt[2], /Ca đêm 03\/12[\s\S]*Chưa có kế hoạch/);
   assert.equal(await page.locator('#sxCaBox .sxr').count(), 2, 'ca đêm 02/12: VKY06, VKY23 (VKYC4 không phải chuyền trong app)');
   await page.click('#sxCaBtns [data-k="1"]'); await wait(300);
   assert.equal(await page.locator('#sxCaBox .sxr').count(), 3);
   assert.match(await text('#sxCaBox .sxr:has(> b:text-is("06"))'), /T001[\s\S]*giữ/, 'đầu ca chạy mã không tô vàng');
   assert.match(await text('#sxCaBox'), /1 chuyền cần chọn sản phẩm/);
+  // v1.20.2: số chuyền hoạt động / dừng (chuyền không có sản phẩm trên biểu = dừng)
+  assert.match(await text('#sxCaBox .sxtt'), new RegExp('3[\\s\\S]*Chuyền hoạt động[\\s\\S]*' + d3 + '[\\s\\S]*Chuyền dừng'));
+  assert.match(await text('#sxCaBox .sxdung'), /Dừng[\s\S]*01[\s\S]*16/);
+  assert.doesNotMatch(await text('#sxCaBox .sxdung'), /\b06\b|\b23\b|\b09\b/);
   await page.selectOption('#sxCaBox select[data-sxsp="PL23"]', 'SQTEST03'); await wait(300);
   assert.match(await text('#sxXacNhan'), /Xác nhận đổi sang Ngày mai · Ca ngày 03\/12/);
   await shot('19a-chon-ca');
   await page.click('#sxXacNhan');
   await page.waitForSelector('.toast:has-text("Đã đổi sang Ca ngày 03/12")', { timeout: 10000 }); await wait(500);
-  assert.match(await text('#sxCaBtn'), /Đang: Ngày mai · Ca ngày 03\/12/);
+  assert.match(await text('#sxCaBtn'), new RegExp('Đang: Ngày mai · Ca ngày 03/12 · 3 chạy · ' + d3 + ' dừng'));
   assert.match(await text('#sxDoiBtn'), /3 chuyền đổi mã/);
   await shot('19a2-trang-chu-san-xuat');
   await page.click('#sxDoiBtn'); await wait();
@@ -1127,6 +1132,8 @@ try {
   assert.match(await text('#ov .lnc[data-cv="PL06"]'), /TEST SIZE B/);
   assert.match(await text('#ov .lnc[data-cv="PL23"]'), /TEST SP chung/);
   assert.match(await text('#ov .lnc[data-cv="PL09"]'), /TEST SIZE A/);
+  assert.equal(await page.locator('#ov .lnc.dung').count(), d3, 'chuyền không có trên biểu ca đang chạy = dừng');
+  assert.match(await text('#ov .sxtt'), new RegExp('3[\\s\\S]*Hoạt động[\\s\\S]*' + d3 + '[\\s\\S]*Dừng'));
   await page.click('#ov [data-act="close"]'); await wait(300);
   // Sang ca ngày 03/12: ca trước (đêm 02/12) vẫn xem lại được; nhập lại file giữ trạng thái đã xác nhận của ca ngày 03/12
   await page.evaluate(() => { window.__gioThu = '2026-12-03 10:00:00'; render(); });
