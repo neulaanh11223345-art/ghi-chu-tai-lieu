@@ -1,4 +1,4 @@
-# Ghi chú & Tra cứu tài liệu · 笔记与资料查询 (v1.20.4)
+# Ghi chú & Tra cứu tài liệu · 笔记与资料查询 (v1.21.0)
 
 App riêng cho một người dùng: ghi chú ngay tại máy, tra cứu tài liệu (sổ tay, bản vẽ, quy trình), tra số dây điện theo bản vẽ, lưu thông số máy in theo từng chuyền và sản phẩm, tính DPI, tần số phun, delay, tra bảng chương trình PLC của từng chuyền, và tính tỉ số truyền servo theo biểu của từng chuyền.
 
@@ -116,6 +116,24 @@ Ký hiệu trong ngoặc là ô tương ứng trong file Excel.
 App làm đúng như file để số trùng với Excel. Lưu ý hai điểm của file:
 - Số PB2 có thể lẻ vì độ lệch PB2 không được làm tròn. App hiện cả số lẻ ("Tính ra") và số đã làm tròn ("Nhập máy").
 - Số ở DPI mới được nhân tỉ lệ từ số đã làm tròn, nên có thể lệch 1 chấm so với tính thẳng từ khoảng cách.
+
+## Điểm mới của v1.21.0: kế hoạch ca dùng chung một bảng với app Bảo dưỡng
+
+Trước đây app này và app Bảo dưỡng mỗi app lưu kế hoạch ca trong Google Sheet riêng. Nhập file hay xác nhận ca ở app này thì app Bảo dưỡng không thấy, và ngược lại. Từ bản này, khi đã **nối với app Bảo dưỡng** (Thêm → Đồng bộ sản phẩm đang chạy → dán link file Google Sheet của app Bảo dưỡng), hai bảng **KeHoachCa** và **KhMa** nằm trong **file của app Bảo dưỡng**, hai app đọc và ghi cùng một bảng:
+- Nhập file kế hoạch ở app nào thì app kia cũng thấy các ca đó. Ca trùng ngày được cập nhật, vẫn giữ trạng thái đã xác nhận.
+- Xác nhận ca ở app nào thì app kia cũng thấy đó là **ca đang chạy**. Chỉ một ca đang chạy cho cả hai app.
+- Sản phẩm đang chạy của từng chuyền vẫn đồng bộ như từ bản 1.13: đổi ở app này thì app Bảo dưỡng đổi theo, và ngược lại.
+- **Mã chọn tay** (mã trên biểu → sản phẩm) lưu theo **tên sản phẩm**, vì ID sản phẩm hai app khác nhau. Nhớ ở app nào thì app kia dùng được.
+
+Lần đầu tải dữ liệu sau khi nâng cấp, app tự chép kế hoạch 7 ngày gần nhất và các mã đã chọn tay đang có trong file của app này sang bảng chung. Ca hoặc mã bên app Bảo dưỡng đã có thì giữ bản bên đó. Việc chép chỉ làm một lần.
+
+Không mở được file của app Bảo dưỡng (sai link, chưa cấp quyền, file bị xoá) thì app vẫn mở bình thường, chỉ phần kế hoạch báo *Chưa đọc được kế hoạch ca dùng chung bên app Bảo dưỡng* kèm lý do. Tắt đồng bộ thì app quay về bảng riêng trong file của app này.
+
+Nâng cấp:
+1. Dán `Code.gs-v1.21.0.txt` vào Apps Script rồi triển khai lại (Deploy → Manage deployments → New version).
+2. Đăng lại `app-v1.21.0.html`.
+3. App Bảo dưỡng cần từ bản 2.84.0.
+4. Chưa nối thì vào Thêm → Đồng bộ sản phẩm đang chạy, dán link file Google Sheet của app Bảo dưỡng. Hai app phải cùng một tài khoản Google.
 
 ## v1.20.4
 

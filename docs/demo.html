@@ -480,7 +480,7 @@ header.bar button.barbtn.quay svg{animation:quay 1s linear infinite;color:var(--
 <script>
 const API_URL = "";
 const MODE = "demo";
-const APP_VER = "1.20.4";
+const APP_VER = "1.21.0";
 const DemoBackend = (function () {
 // ===== Giả lập dịch vụ Google Apps Script (dùng cho bản xem thử và kiểm tra) =====
 // SpreadsheetApp, CacheService, LockService, PropertiesService, Utilities,
@@ -877,7 +877,7 @@ var DriveApp = (function () {
  * App chỉ có MỘT người dùng (chủ app), nên không chia vai trò. Mọi thao tác trừ ping/đăng nhập vẫn phải có
  * token hợp lệ: link /exec là công khai, không kiểm token thì ai biết link cũng đọc được tài liệu.
  */
-var PHIEN_BAN = '1.20.4';
+var PHIEN_BAN = '1.21.0';
 var TZ = 'Asia/Ho_Chi_Minh';
 var HAN_PHIEN_NGAY = 30;            // đăng nhập giữ 30 ngày
 var TEP_TOI_DA = 25 * 1024 * 1024;  // 25 MB/tệp: Apps Script nhận tối đa ~50 MB mỗi lần gửi, base64 làm to thêm 1/3
@@ -996,10 +996,11 @@ function traVe(o) {
 }
 
 var DU_COT = {};      // trang đã kiểm đủ cột trong lần chạy này
+var SS_CHUNG = {};    // file Google Sheet của app Bảo dưỡng đã mở trong lần chạy này (bảng dùng chung)
 var DICH_LOI = false; // Google Dịch đã lỗi trong lần chạy này → không gọi tiếp cho đỡ chậm
 
 function xuLy(req) {
-  DU_COT = {}; DICH_LOI = false;
+  DU_COT = {}; SS_CHUNG = {}; DICH_LOI = false;
   var kq, lock = null;
   try {
     req = req || {};
@@ -1112,7 +1113,7 @@ function dsThe(v) {
 
 // ===================== Trang tính =====================
 function trang(ten) {
-  var ss = SpreadsheetApp.getActive(), sh = ss.getSheetByName(ten), cot = BANG[ten];
+  var ss = ssBang(ten), sh = ss.getSheetByName(ten), cot = BANG[ten];
   if (!sh) {
     sh = ss.insertSheet(ten);
     if (sh.getMaxColumns() < cot.length) sh.insertColumnsAfter(sh.getMaxColumns(), cot.length - sh.getMaxColumns());
@@ -1282,7 +1283,8 @@ function apDich(x, cu, p, truong, truongDich, dichTay) {
 // ===================== Dữ liệu tổng =====================
 function layDuLieu(u) {
   var cmms = keoCmms(u);
-  ['GhiChu', 'NhomTL', 'TaiLieu', 'DayDien', 'CauHinhMay', 'NhatKy', 'Chuyen', 'SanPham', 'ChuyenSP', 'ChaySP', 'ThongSo', 'BangMay', 'ChuyenPLC', 'GhiChuPLC', 'TinhDauIn', 'MachDien', 'DongTo', 'TiSoServo', 'SanPhamPLC', 'ChaySPPLC', 'KeHoachCa', 'KhMa', 'MayInMa'].forEach(trang);
+  ['GhiChu', 'NhomTL', 'TaiLieu', 'DayDien', 'CauHinhMay', 'NhatKy', 'Chuyen', 'SanPham', 'ChuyenSP', 'ChaySP', 'ThongSo', 'BangMay', 'ChuyenPLC', 'GhiChuPLC', 'TinhDauIn', 'MachDien', 'DongTo', 'TiSoServo', 'SanPhamPLC', 'ChaySPPLC', 'MayInMa'].forEach(trang);
+  var kh = khChung();
   var chuyenPLC = docBang('ChuyenPLC');
   if (!chuyenPLC.length) chuyenPLC = taoChuyenPLC();
   chuyenPLC = doiBangMayCu(chuyenPLC);
@@ -1309,8 +1311,10 @@ function layDuLieu(u) {
     tiSoServo: docBang('TiSoServo').filter(function (x) { return !x.xoa; }).map(sachTSV),
     sanPhamPLC: docBang('SanPhamPLC').filter(function (x) { return x.hoatDong; }).map(sachSPP),
     chaySPPLC: docBang('ChaySPPLC').filter(function (x) { return !x.xoa; }).map(congKhai),
-    keHoach: dsKeHoach(),
-    khMa: mapKhMa(),
+    keHoach: kh.keHoach,
+    khMa: kh.khMa,
+    khChung: kh.chung,
+    khLoi: kh.loi || '',
     mayInMa: mapMayInMa(),
     ghiChuPLC: docBang('GhiChuPLC').filter(function (x) { return !x.xoa; }).map(sachGCP),
     chuyenPLC: chuyenPLC.filter(function (x) { return x.hoatDong; }).map(sachCPLC).sort(function (a, b) { return a.thuTu - b.thuTu; }),
@@ -2172,8 +2176,11 @@ function xacNhanCa(p, u) {
   ghiNhatKy('xacnhan', 'KeHoachCa', id, null, { ds: ds.length });
   return { keHoach: dsKeHoach() };
 }
+// Lưu TÊN sản phẩm, không lưu ID: bảng KhMa dùng chung với app Bảo dưỡng mà ID sản phẩm hai app khác nhau.
+// App bản cũ gửi ID sản phẩm thì đổi ra tên.
 function luuKhMa(p) {
-  var ma = catChu(p.ma, 40), sp = catChu(p.sanPham, 40); if (!ma) throw loi('THIEU', 'Thiếu mã · 缺少料号');
+  var ma = catChu(p.ma, 40); if (!ma) throw loi('THIEU', 'Thiếu mã · 缺少料号');
+  var sp = tenSPP(p.sanPham); if (!sp) throw loi('THIEU', 'Thiếu sản phẩm · 缺少产品');
   var bang = docBang('KhMa'), cu = bang.filter(function (x) { return x.id === ma; })[0], x = { id: ma, sanPham: sp, capNhat: thoiGianStr() };
   if (cu) suaDong('KhMa', cu._r, thanhDong('KhMa', x)); else themNhieu('KhMa', [thanhDong('KhMa', x)]);
   var o = {}; o[ma] = sp; return { khMa: o };
@@ -2312,7 +2319,7 @@ function noiCmms(p, u) {
   var id = idTuLink(p.link);
   if (!id) throw loi('CMMS', 'Dán link file Google Sheet dữ liệu của app Bảo dưỡng (dạng https://docs.google.com/spreadsheets/d/…) · 请粘贴保养APP数据表格链接');
   var c = docCmms(id);
-  ps.setProperty('CMMS_SHEET', id); cache.remove('CMMS_KEO');
+  ps.setProperty('CMMS_SHEET', id); cache.remove('CMMS_KEO'); SS_CHUNG = {};
   ghiNhatKy('sua', 'CauHinh', 'CMMS_SHEET', null, { ten: c.ss.getName() });
   return { tenFile: c.ss.getName(), soChuyen: Object.keys(c.chuyen).length, soSanPham: c.sanPham.length };
 }
@@ -2320,6 +2327,64 @@ function noiCmms(p, u) {
 function capQuyenCmms() {
   var id = cmmsId();
   if (id) Logger.log(SpreadsheetApp.openById(id).getName()); else Logger.log(SpreadsheetApp.getActive().getName() + ' · chưa nối app Bảo dưỡng');
+}
+
+// ===================== Kế hoạch ca dùng chung với app Bảo dưỡng (v1.21) =====================
+// Đã nối app Bảo dưỡng (link file Google Sheet ở Thêm → Đồng bộ) thì hai bảng KeHoachCa và KhMa nằm trong file
+// của app Bảo dưỡng: hai app đọc / ghi cùng một bảng (cùng cột). Nhập kế hoạch, xác nhận ca, nhớ mã ở app nào thì
+// app kia thấy ngay ở lần tải sau. Chưa nối thì vẫn dùng bảng trong file của app này như trước.
+var BANG_CHUNG = { KeHoachCa: 1, KhMa: 1 };
+function ssBang(ten) {
+  var id = BANG_CHUNG[ten] ? cmmsId() : '';
+  if (!id) return SpreadsheetApp.getActive();
+  return SS_CHUNG[id] || (SS_CHUNG[id] = moCmms(id));
+}
+// Tên sản phẩm cho bảng KhMa: nhận ID sản phẩm PLC (app cũ) hoặc tên
+function tenSPP(v) {
+  v = s(v);
+  var x = v ? docBang('SanPhamPLC').filter(function (y) { return y.id === v; })[0] : null;
+  return catChu(x ? x.ten : v, 150);
+}
+// Kế hoạch + mã đã nhớ gửi về app. Không mở được file bên kia thì báo lỗi ở phần kế hoạch, phần khác của app vẫn chạy.
+function khChung() {
+  var o = { chung: !!cmmsId(), keHoach: [], khMa: {} };
+  try {
+    if (o.chung) gopKhCu();
+    o.keHoach = dsKeHoach(); o.khMa = mapKhMa();
+  } catch (e) { o.loi = String((e && e.message) || e); }
+  return o;
+}
+// Bảng trong file của app này (bỏ qua bảng dùng chung)
+function docBangRieng(ten) {
+  var sh = SpreadsheetApp.getActive().getSheetByName(ten), n = sh ? sh.getLastRow() : 0;
+  if (n < 2) return [];
+  return sh.getRange(2, 1, n - 1, BANG[ten].length).getValues().map(function (r, i) { return tuDong(ten, r, i); })
+    .filter(function (x) { return x.id; });
+}
+// Lần đầu dùng bảng chung với một file: chép kế hoạch (7 ngày gần nhất) và mã đã chọn tay đang có ở file này sang.
+// Ca / mã bên kia đã có thì giữ của bên kia; bên kia đã có ca đang chạy thì ca chép sang không đánh dấu đang chạy.
+function gopKhCu() {
+  var id = cmmsId(), ps = PropertiesService.getScriptProperties();
+  if (!id || ps.getProperty('KH_GOP') === id) return;
+  var lock = LockService.getScriptLock();
+  if (!lock.tryLock(5000)) return; // lần tải sau làm tiếp
+  try {
+    if (ps.getProperty('KH_GOP') === id) return;
+    var ben = docBang('KeHoachCa'), co = dsIdCo(ben), han = hanKeHoach();
+    var coChay = ben.some(function (x) { return Number(x.dangChay); });
+    var ca = docBangRieng('KeHoachCa').filter(function (x) { return !co[x.id] && s(x.ngay) >= han; });
+    if (ca.length) themNhieu('KeHoachCa', ca.map(function (x) { if (coChay) x.dangChay = 0; return thanhDong('KeHoachCa', x); }));
+    var daCo = mapKhMa(), ten = {}, bay = thoiGianStr();
+    docBang('SanPhamPLC').forEach(function (x) { ten[x.id] = x.ten; });
+    var ma = docBangRieng('KhMa').filter(function (x) { return s(x.sanPham) && !daCo[x.id]; });
+    if (ma.length) themNhieu('KhMa', ma.map(function (x) {
+      return thanhDong('KhMa', { id: x.id, sanPham: catChu(ten[s(x.sanPham)] || x.sanPham, 150), capNhat: x.capNhat || bay });
+    }));
+    ps.setProperty('KH_GOP', id);
+    if (ca.length || ma.length) ghiNhatKy('dongbo', 'KeHoachCa', id, null, { ca: ca.length, ma: ma.length });
+  } finally {
+    try { lock.releaseLock(); } catch (x) { /* bỏ qua */ }
+  }
 }
 
 // ===================== Tỉ số truyền servo đã xác nhận (v1.10) =====================
@@ -5527,9 +5592,11 @@ function khKhop(ten, ds) {
 const khMayChu = () => Array.isArray(DL().keHoach);
 const khNhoMay = () => { try { return JSON.parse(localStorage.getItem('gctl_khMap') || '{}'); } catch (e) { return {}; } };
 const khNho = () => Object.assign({}, khNhoMay(), DL().khMa || {});
+// v1.21: máy chủ lưu TÊN sản phẩm (bảng KhMa dùng chung với app Bảo dưỡng, ID hai app khác nhau); bản cũ lưu ID
 function khNhoDat(ma, id) {
-  if (!ma || !id || khNho()[ma] === id) return;
-  if (khMayChu()) { const p = { ma, sanPham: id }; ghi('khMap', p, 'Nhớ mã ' + ma, (op) => APDUNG.khMap(op, p)); return; }
+  const sp = spDs().find((x) => x.id === id), cu = khNho()[ma];
+  if (!ma || !id || cu === id || (sp && cu && spChuan(cu) === spChuan(sp.ten))) return;
+  if (khMayChu()) { const p = { ma, sanPham: sp ? sp.ten : id }; ghi('khMap', p, 'Nhớ mã ' + ma, (op) => APDUNG.khMap(op, p)); return; }
   const o = khNhoMay(); o[ma] = id; try { localStorage.setItem('gctl_khMap', JSON.stringify(o)); } catch (e) { /* bỏ qua */ }
 }
 // Ca đang làm: ngày 07:30–19:30 = ca ngày của hôm nay; còn lại là ca đêm (trước 07:30 thì là ca đêm của hôm qua).
@@ -5563,9 +5630,15 @@ function khNhanCa(o, ngan) {
 const khNhanL = (o) => { const n = khNhanCa(o); return L((n.tuong ? n.tuong + ' · ' : '') + esc(n.goc), (n.tuongZh ? n.tuongZh + ' · ' : '') + esc(n.gocZh)); };
 const khNhanZh = (o) => { const n = khNhanCa(o); return (n.tuongZh ? n.tuongZh + ' · ' : '') + n.gocZh; };
 // Sản phẩm trong danh mục cho một mã trong kế hoạch: chọn tay > đã nhớ theo mã > tự khớp tên
+// Mã đã nhớ → sản phẩm: theo ID (bản cũ) hoặc theo tên (v1.21), ưu tiên sản phẩm của đúng chuyền
+function khSpNho(nho, cua) {
+  if (!nho) return null;
+  const k = spChuan(nho), cung = (s) => k && spChuan(s.ten) === k;
+  return spDs().find((s) => s.id === nho) || cua.find(cung) || spDs().find(cung) || null;
+}
 function khSpCho(c, x) {
   const kh = khNap() || { chon: {} }, cua = spCua(c.id), tatCa = cua.length ? cua : spDs();
-  const tay = kh.chon['sp|' + c.id + '|' + x.ma], nho = khNho()[x.ma], spNho = nho && spDs().find((s) => s.id === nho);
+  const tay = kh.chon['sp|' + c.id + '|' + x.ma], spNho = khSpNho(khNho()[x.ma], cua);
   const k = tay ? { sp: spDs().find((s) => s.id === tay), cach: 'tay' } : spNho ? { sp: spNho, cach: 'nho' } : khKhop(x.ten, tatCa);
   return { k, cua: tatCa };
 }
@@ -5605,7 +5678,7 @@ function khNap() {
 // Nhập file mới chỉ thay kế hoạch của các ca có trong file đó; ca trước (đã chạy) vẫn giữ nguyên để xem lại.
 // Máy chủ mới mà máy này còn kế hoạch cũ lưu trên máy (bản 1.19): đẩy lên một lần
 function khDoiLenMayChu() {
-  if (!khMayChu() || DL().keHoach.length || S.khDaDoi) return;
+  if (!khMayChu() || DL().keHoach.length || DL().khLoi || S.khDaDoi) return;
   const p = khDocLuu(); S.khDaDoi = true; if (!p || !p.ca.length) return;
   const q = { ca: p.ca.map((o) => ({ ngay: o.ngay, dem: !!o.dem, nhan: o.nhan, theo: o.theo })), ghiChu: p.ca[p.ca.length - 1].ghiChu || {}, tep: p.ca[p.ca.length - 1].tep || '' };
   ghi('khImport', q, 'Chuyển kế hoạch lên máy chủ', (op) => APDUNG.khImport(op, q));
@@ -5645,12 +5718,19 @@ function khTrangThai(o) {
   return { chay, dung: ds.filter((c) => chay.indexOf(c) < 0) };
 }
 const khTT = (tt) => tt ? L(tt.chay.length + ' chạy · ' + tt.dung.length + ' dừng', tt.chay.length + '开 · ' + tt.dung.length + '停') : '';
+// v1.21: kế hoạch ca nằm trong file của app Bảo dưỡng (dùng chung) mà máy chủ không mở được file đó
+const khLoiHtml = () => DL().khLoi ? `<div class="svnote" id="khLoi">⚠ ${L('Chưa đọc được kế hoạch ca dùng chung bên app Bảo dưỡng', '无法读取与保养APP共用的班次计划')}<small style="display:block;margin-top:2px">${esc(DL().khLoi)}</small></div>` : '';
 // Sản phẩm của chuyền khi bắt đầu ca: mã đầu tiên không tô vàng (mã vàng là đổi trong ca, xem ở Thay đổi mã)
 function khDauCa(o, m) { const ds = (o && o.theo[m]) || []; return ds.find((y) => !y.vang) || ds[0] || null; }
 function khForm() {
   sheet(L('Nhập kế hoạch sản xuất', '导入生产计划'), `<div class="card xanh"><b>${L('File kế hoạch hằng ngày (.xlsx)', '每日生产计划（.xlsx）')}</b>
-    <div class="muted" style="margin:4px 0 8px">${L('App đọc sheet 当天, lưu kế hoạch các ca trên máy này (nhập file mới thì gộp thêm ca mới). Sau đó chọn ca ở màn chính để đổi sản phẩm.',
-      '读取“当天”表，按班次保存在本机（新文件会合并新班次）。然后在主页选择班次更换产品。')}</div>
+    <div class="muted" style="margin:4px 0 8px">${!khMayChu() ? L('App đọc sheet 当天, lưu kế hoạch các ca trên máy này (nhập file mới thì gộp thêm ca mới). Sau đó chọn ca ở màn chính để đổi sản phẩm.',
+      '读取“当天”表，按班次保存在本机（新文件会合并新班次）。然后在主页选择班次更换产品。')
+      : DL().khChung ? L('App đọc sheet 当天, lưu kế hoạch theo ca vào bảng dùng chung với app Bảo dưỡng: nhập ở app nào thì app kia cũng thấy (nhập file mới thì gộp thêm ca mới). Sau đó chọn ca ở màn chính để đổi sản phẩm.',
+        '读取“当天”表，按班次保存到与保养APP共用的表：在任一APP导入，另一APP也能看到（新文件会合并新班次）。然后在主页选择班次更换产品。')
+      : L('App đọc sheet 当天, lưu kế hoạch theo ca trên máy chủ (nhập file mới thì gộp thêm ca mới). Sau đó chọn ca ở màn chính để đổi sản phẩm. Nối với app Bảo dưỡng thì hai app dùng chung kế hoạch.',
+        '读取“当天”表，按班次保存在服务器（新文件会合并新班次）。然后在主页选择班次更换产品。连接保养APP后两个APP共用计划。')}</div>
+    ${khLoiHtml()}
     <label class="f"><span class="l">${L('File .xlsx', 'Excel文件')}</span><input class="i" type="file" id="khFile" accept=".xlsx"></label></div>
     <div id="khXem"></div>`, () => {
     $('#khFile').addEventListener('change', async (e) => {
@@ -5676,7 +5756,7 @@ function sxCa(k) {
   const ba = khBaCa(), dang = khCaDang();
   if (k === undefined) { const j = ba.findIndex((o) => khKhoa(o) === dang); k = S.sxK !== undefined ? S.sxK : 0; if (j >= 0 && S.sxK === undefined) k = Math.min(j + 1, 2) === j + 1 && ba[j + 1] && ba[j + 1].kh ? j + 1 : j; }
   S.sxK = k;
-  sheet(L('Chọn ca sản xuất', '选择生产班次'), `<div class="sxca" id="sxCaBtns">${ba.map((o) => { const n = khNhanCa(o);
+  sheet(L('Chọn ca sản xuất', '选择生产班次'), `${khLoiHtml()}<div class="sxca" id="sxCaBtns">${ba.map((o) => { const n = khNhanCa(o);
       return `<button class="${o.k === k ? 'on' : ''}${o.kh ? '' : ' trong'}" data-act="sxCaChon" data-k="${o.k}"><b>${n.tuong || ''}${n.tuongZh ? ` <i class="z">${n.tuongZh}</i>` : ''}</b><span>${esc(n.goc)}</span><span class="z">${esc(n.gocZh)}</span><small>${esc(n.gio)}</small>
         <em>${o.kh ? khTT(khTrangThai(o)) : L('Chưa có kế hoạch', '无计划')}</em>${khKhoa(o) === dang ? `<i class="sxdg">${L('Đang chạy', '运行中')}</i>` : ''}</button>`; }).join('')}</div>
     ${(() => { const tr = khCaTruoc(); if (!tr) return ''; const n = khNhanCa(tr);
@@ -5924,7 +6004,7 @@ VIEWS.home = {
       ${lech ? `<div class="alert bad" id="lechBan">${IC.canh}<span class="main">${L('Máy chủ đang chạy bản ' + esc(D.phienBan) + ', app cần từ bản ' + MAY_CHU_CAN + ' — dán Code.gs mới nhất rồi bấm ↻ Cập nhật', '服务器版本 ' + esc(D.phienBan) + '，应用需要 ' + MAY_CHU_CAN + ' 以上 — 请粘贴最新 Code.gs 后点 ↻ 更新')}</span></div>` : ''}
       <div class="sec">${L('Sản xuất', '生产')}<button class="btn cn" data-act="khForm" id="khBtn">${IC.up}${L('Nhập kế hoạch', '导入计划')}</button></div>
       <div class="lnhd">${homeDongBo()}${S.lanCuoi ? `<span class="lc" id="lanCuoi">${T.lanCuoi[0]} · ${T.lanCuoi[1]} ${gioPhut(S.lanCuoi)}</span>` : ''}</div>
-      ${homeSX(plc, nChay)}
+      ${khLoiHtml()}${homeSX(plc, nChay)}
       <div class="sec">${L('Sửa PLC/HMI gần đây', '最近修改')}<button class="btn cn" data-act="noteSuaPLC" data-loai="PLC">${IC.plus}${L('Ghi lần sửa', '记录修改')}</button></div>
       ${sua.slice(0, 4).map((x) => rowGC(x)).join('') || `<div class="card empty">${L('Chưa ghi lần sửa nào. Mỗi lần sửa chương trình PLC hoặc HMI, bấm "Ghi lần sửa" — ngày sửa tự lấy lúc nhập.', '暂无修改记录。每次修改PLC或HMI后点“记录修改”，日期自动记录。')}</div>`}
       <div class="sec">${L('Lối tắt', '快捷入口')}</div>
@@ -6307,6 +6387,8 @@ function cmmsSyncHtml() {
   <div class="card">
     <p class="muted" style="margin:0 0 10px">${L('Đổi sản phẩm đang chạy của một chuyền ở app này thì app Bảo dưỡng đổi theo, và ngược lại. Dán link file Google Sheet dữ liệu của app Bảo dưỡng (hai app phải cùng một tài khoản Google). Sản phẩm khớp theo tên, chuyền khớp theo mã (03 = VKY03).',
       '在本APP更换产线当前产品，保养APP同步更换，反之亦然。请粘贴保养APP的数据表格链接（两个APP须为同一Google账号）。产品按名称匹配，产线按编号匹配（03 = VKY03）。')}</p>
+    <p class="muted" id="khChungTxt" style="margin:0 0 10px">${L('Kế hoạch sản xuất theo ca (file kế hoạch đã nhập, ca đang chạy, mã đã chọn tay) cũng dùng chung một bảng trong file của app Bảo dưỡng.',
+      '按班次的生产计划（已导入的计划、当前班次、手动选择的料号）也与保养APP共用同一张表。')}</p>
     ${cm.lienKet ? `<div class="cth-sync" style="color:var(--ok,#1a7f4b);margin:0 0 10px">⇄ ${L('Đang bật', '已开启')}${cm.ok === false ? ` — <span style="color:var(--bad)">${esc(cm.loi || '')}</span>` : ''}</div>` : ''}
     <label class="f"><span class="l">${L('Link Google Sheet của app Bảo dưỡng', '保养APP表格链接')}</span><input class="i mono" id="cmmsSheet" placeholder="https://docs.google.com/spreadsheets/d/…" autocomplete="off"></label>
     <div id="cmmsSyncErr" style="color:var(--bad)"></div></div>
