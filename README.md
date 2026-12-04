@@ -1,4 +1,4 @@
-# Ghi chú & Tra cứu tài liệu · 笔记与资料查询 (v1.21.0)
+# Ghi chú & Tra cứu tài liệu · 笔记与资料查询 (v1.22.0)
 
 App riêng cho một người dùng: ghi chú ngay tại máy, tra cứu tài liệu (sổ tay, bản vẽ, quy trình), tra số dây điện theo bản vẽ, lưu thông số máy in theo từng chuyền và sản phẩm, tính DPI, tần số phun, delay, tra bảng chương trình PLC của từng chuyền, và tính tỉ số truyền servo theo biểu của từng chuyền.
 
@@ -116,6 +116,20 @@ Ký hiệu trong ngoặc là ô tương ứng trong file Excel.
 App làm đúng như file để số trùng với Excel. Lưu ý hai điểm của file:
 - Số PB2 có thể lẻ vì độ lệch PB2 không được làm tròn. App hiện cả số lẻ ("Tính ra") và số đã làm tròn ("Nhập máy").
 - Số ở DPI mới được nhân tỉ lệ từ số đã làm tròn, nên có thể lệch 1 chấm so với tính thẳng từ khoảng cách.
+
+## Điểm mới của v1.22.0: một danh mục sản phẩm chung với app Bảo dưỡng
+
+Trước đây hai app mỗi app một danh mục sản phẩm: sản phẩm thêm ở app này mà app Bảo dưỡng chưa có thì đổi sản phẩm đang chạy báo *App Bảo dưỡng chưa có sản phẩm…* và phải sang app kia gõ lại. Từ bản này, khi đã **nối với app Bảo dưỡng**, hai app dùng chung một danh mục (khớp theo tên đã chuẩn hoá và chuyền, vd `TEST-SIZE-A` = `test size a`, `03` = `VKY03`):
+- **Đổi sản phẩm đang chạy ở app này** mà app Bảo dưỡng chưa có sản phẩm đó → app tự thêm sản phẩm vào danh mục bên app Bảo dưỡng rồi đổi.
+- **Kéo sản phẩm đang chạy từ app Bảo dưỡng** mà app này chưa có → tự thêm vào danh mục sản phẩm PLC của chuyền đó, không còn báo lệch.
+- Thêm → Đồng bộ sản phẩm đang chạy có thẻ mới **Danh mục sản phẩm chung** với nút **Đồng bộ danh mục sản phẩm**: thêm một lượt mọi sản phẩm còn thiếu ở cả hai bên và báo đã thêm bao nhiêu sản phẩm mỗi bên.
+
+Chỉ **thêm** tên + chuyền (chỉ các chuyền có ở cả hai app), không sửa, không xoá sản phẩm nào. Thông số, ảnh, hướng dẫn vẫn nhập ở app của nó. Sản phẩm thêm sang có ghi chú *Thêm từ app Ghi chú & Tài liệu* / *Thêm từ app Bảo dưỡng* để biết nguồn.
+
+Nâng cấp:
+1. Dán `Code.gs-v1.22.0.txt` vào Apps Script rồi triển khai lại (Deploy → Manage deployments → New version).
+2. Đăng lại `app-v1.22.0.html`.
+3. Bản này gồm cả v1.21.0 (kế hoạch ca dùng chung một bảng). App Bảo dưỡng nên dùng bản 2.86.0.
 
 ## Điểm mới của v1.21.0: kế hoạch ca dùng chung một bảng với app Bảo dưỡng
 

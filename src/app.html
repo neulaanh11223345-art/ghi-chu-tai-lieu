@@ -4108,7 +4108,12 @@ function cmmsSyncHtml() {
     <label class="f"><span class="l">${L('Link Google Sheet của app Bảo dưỡng', '保养APP表格链接')}</span><input class="i mono" id="cmmsSheet" placeholder="https://docs.google.com/spreadsheets/d/…" autocomplete="off"></label>
     <div id="cmmsSyncErr" style="color:var(--bad)"></div></div>
   <div class="btns"><button class="btn" data-act="cmmsSyncLuu">${L('Bật đồng bộ', '开启同步')}</button>
-  ${cm.lienKet ? `<button class="btn bad" data-act="cmmsSyncBo">${L('Tắt đồng bộ', '关闭同步')}</button>` : ''}</div>`;
+  ${cm.lienKet ? `<button class="btn bad" data-act="cmmsSyncBo">${L('Tắt đồng bộ', '关闭同步')}</button>` : ''}</div>
+  ${cm.lienKet ? `<div class="sec" style="margin-top:16px">${L('Danh mục sản phẩm chung', '共用产品目录')}</div>
+  <div class="card" id="spChungCard"><p class="muted" style="margin:0 0 10px">${L('Hai app dùng chung một danh mục sản phẩm: đổi sản phẩm đang chạy mà app kia chưa có sản phẩm đó thì app kia tự thêm. Bấm nút dưới để thêm một lượt mọi sản phẩm còn thiếu ở cả hai bên (chỉ chuyền có ở cả hai app; chỉ thêm tên + chuyền, không sửa, không xoá).',
+      '两个APP共用一个产品目录：更换当前产品时，另一个APP没有该产品会自动添加。点击下方按钮可一次性补齐双方缺少的产品（仅限两个APP都有的产线；只添加名称和产线，不修改、不删除）。')}</p>
+    <div id="spChungKq" class="muted"></div></div>
+  <div class="btns"><button class="btn" data-act="spChung" id="spChungBtn">${L('Đồng bộ danh mục sản phẩm', '同步产品目录')}</button></div>` : ''}`;
 }
 async function cmmsSync(p) {
   if (DL().phienBan && soSanhBan(DL().phienBan, '1.13.0') < 0) { $('#cmmsSyncErr').textContent = 'Máy chủ cũ: dán Code.gs bản 1.13.0 trước · 服务器版本旧：请先更新 Code.gs 1.13.0'; return; }
@@ -4128,7 +4133,21 @@ Object.assign(ACT, {
   },
   cmmsBo: () => { datCmms(''); closeSheet(); toast(L('Đã bỏ nối', '已取消连接')); render(); },
   cmmsSyncLuu: () => { const v = $('#cmmsSheet').value.trim(); if (!v) { $('#cmmsSyncErr').textContent = L('Dán link file Google Sheet trước', '请先粘贴表格链接'); return; } cmmsSync({ link: v }); },
-  cmmsSyncBo: () => cmmsSync({ bo: 1 })
+  cmmsSyncBo: () => cmmsSync({ bo: 1 }),
+  // v1.22: thêm hai chiều sản phẩm còn thiếu giữa hai app
+  spChung: async (el) => {
+    const kq = $('#spChungKq');
+    if (DL().phienBan && soSanhBan(DL().phienBan, '1.22.0') < 0) { if (kq) kq.textContent = 'Máy chủ cũ: dán Code.gs bản 1.22.0 trước · 服务器版本旧：请先更新 Code.gs 1.22.0'; return; }
+    el.disabled = true;
+    try {
+      const d = await api('spChung', {});
+      await refresh(true);
+      const txt = L(`Đã thêm ${d.sangBen.length} sản phẩm sang app Bảo dưỡng, ${d.veDay.length} sản phẩm về app này`, `已向保养APP添加 ${d.sangBen.length} 个产品，向本APP添加 ${d.veDay.length} 个`);
+      const k2 = $('#spChungKq'); if (k2) k2.innerHTML = txt;
+      toast(txt);
+    } catch (e) { if (kq) kq.textContent = errMsg(e); else toast(errMsg(e), true); }
+    el.disabled = false;
+  }
 });
 
 // ============ Khởi động ============
