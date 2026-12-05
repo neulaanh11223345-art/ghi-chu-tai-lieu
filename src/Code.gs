@@ -15,7 +15,7 @@
  * App chỉ có MỘT người dùng (chủ app), nên không chia vai trò. Mọi thao tác trừ ping/đăng nhập vẫn phải có
  * token hợp lệ: link /exec là công khai, không kiểm token thì ai biết link cũng đọc được tài liệu.
  */
-var PHIEN_BAN = '1.22.0';
+var PHIEN_BAN = '1.22.1';
 var TZ = 'Asia/Ho_Chi_Minh';
 var HAN_PHIEN_NGAY = 30;            // đăng nhập giữ 30 ngày
 var TEP_TOI_DA = 25 * 1024 * 1024;  // 25 MB/tệp: Apps Script nhận tối đa ~50 MB mỗi lần gửi, base64 làm to thêm 1/3
@@ -1360,7 +1360,7 @@ function docCmms(id) {
   var ss = moCmms(id);
   var ch = bangCmms(ss, 'Chuyen', ['Ma', 'SpDang', 'SpTu']), sp = bangCmms(ss, 'SanPham', ['ID', 'Ma', 'Chuyen']);
   var dsSp = sp.rows.filter(function (r) { return s(r[sp.h.ID]) && !(sp.h.Xoa !== undefined && hd(r[sp.h.Xoa]) && s(r[sp.h.Xoa])); })
-    .map(function (r) { return { id: s(r[sp.h.ID]), ten: boNhay(r[sp.h.Ma]), chuyen: dsChuyenSP(r[sp.h.Chuyen]) }; });
+    .map(function (r) { return { id: s(r[sp.h.ID]), ten: boNhay(r[sp.h.Ma]), chuyen: dsChuyenSP(r[sp.h.Chuyen]).map(maChuyenCmms) }; });
   var chuyen = {};
   ch.rows.forEach(function (r, i) {
     var ma = s(r[ch.h.Ma]).toUpperCase(); if (!ma) return;
@@ -1415,7 +1415,8 @@ function keoCmms(u) {
     if (!lock.tryLock(8000)) { lock = null; return { lienKet: true, ok: true, luc: kq.luc, theo: [], day: [], lech: [], ban: true }; }
     var c = docCmms(id), chay = docBang('ChaySPPLC').filter(function (x) { return !x.xoa; });
     var dsSPP = docBang('SanPhamPLC'), themSPP = [];
-    var spp = dsSPP.filter(function (x) { return x.hoatDong; }).map(function (x) { return { id: x.id, ten: x.ten, chuyen: dsChuyenSP(x.chuyen) }; });
+    // Mã chuyền của sản phẩm chuẩn về dạng app Bảo dưỡng (06 = VKY06) trước khi so, để sản phẩm cùng tên ở chuyền khác không bị chọn nhầm
+    var spp = dsSPP.filter(function (x) { return x.hoatDong; }).map(function (x) { return { id: x.id, ten: x.ten, chuyen: dsChuyenSP(x.chuyen).map(maChuyenCmms) }; });
     var them = [];
     kq.spThem = []; kq.spDay = [];
     docBang('ChuyenPLC').filter(function (x) { return x.hoatDong; }).forEach(function (cv) {
@@ -1481,7 +1482,7 @@ function themSpCmms(c, ten, maCv, u) {
 function themSppTuCmms(ten, maCv, ds, them) {
   var x = dongSPP({ ten: ten, chuyen: maCv, nhom: '', ghiChu: 'Thêm từ app Bảo dưỡng · 来自保养APP' }, null, ds.concat(them), '');
   them.push(x);
-  return { id: x.id, ten: x.ten, chuyen: dsChuyenSP(x.chuyen) };
+  return { id: x.id, ten: x.ten, chuyen: dsChuyenSP(x.chuyen).map(maChuyenCmms) };
 }
 function luuSppTuCmms(them) {
   if (!them.length) return;

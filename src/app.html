@@ -100,7 +100,7 @@ table.kvt th{width:45%}
 .row{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;margin:0 0 8px}
 .row .main{flex:1;min-width:0}
 .row .nm{font-weight:600;word-break:break-word}
-.row .sub{font-size:13px;color:var(--sub);margin-top:2px;word-break:break-word}
+.row .sub{font-size:13px;color:var(--sub);margin-top:2px;word-break:break-word}.row .sub .zh{display:inline;margin-left:5px;font-size:12px}
 .row svg{flex:none;width:22px;height:22px;color:var(--pri2)}
 .chip{display:inline-block;font-size:12px;padding:2px 8px;border-radius:999px;background:#EAF0FA;color:#29446B;margin:3px 4px 0 0;white-space:nowrap}
 .chip.plc{background:#E6F0FF;color:#1E4FB8;font-weight:600}.chip.hmi{background:#F1E8FF;color:#6A35B8;font-weight:600}
@@ -113,6 +113,8 @@ table.kvt th{width:45%}
 .chips button{flex:none;border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;font-size:14px}
 .chips button.on{background:var(--pri);border-color:var(--pri);color:#fff}
 .chips button.on .zh{color:#C9D6EA}
+.chips button{display:inline-flex;align-items:baseline;gap:4px;white-space:nowrap}.chips button .zh{display:inline;font-size:12px}.chips button .muted{font-variant-numeric:tabular-nums}.chips button.on .muted{color:#DCE7FF}
+.qtrong{padding:11px 14px;font-size:13.5px}.qtrong .zh{display:inline;margin-left:6px}
 .search{display:flex;gap:8px;align-items:center;background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:12px}
 .search:focus-within{border-color:var(--pri2)}
 .search input{flex:1;border:0;outline:0;background:none;font-size:17px;min-width:0}
@@ -231,6 +233,7 @@ header.bar button.av{width:42px;height:42px;border-radius:50%;background:var(--p
 .mtile em .zh{display:inline;margin-left:4px;font-size:12px}
 .mtile .warnx{background:#fff;color:#B42318;border-radius:7px;padding:2px 7px;font-weight:700;font-size:12px;display:inline-block}
 .mtile .warnx .zh{color:#B42318;display:inline;margin-left:4px}
+.mtiles.gon .warnx{font-size:11.5px;line-height:1.3}.mtiles.gon .warnx .zh{display:block;margin-left:0;font-weight:600;font-size:11px}
 .mt-blue{background:linear-gradient(135deg,#2F6FED,#1E5EEA)}.mt-teal{background:linear-gradient(135deg,#14A39A,#0B8A8A)}
 .mt-sky{background:linear-gradient(135deg,#3B9BF5,#1C7FE0)}.mt-cyan{background:linear-gradient(135deg,#22B3D6,#0F93B8)}
 .mt-purple{background:linear-gradient(135deg,#8467F0,#6E4BE0)}.mt-orange{background:linear-gradient(135deg,#F59A3A,#E8710A)}
@@ -528,7 +531,7 @@ const T = {
   home: ['Trang chủ', '首页'], them: ['Thêm', '更多'], tongQuan: ['Tổng quan', '概览'], capNhat: ['Cập nhật', '更新'], dangCapNhat: ['Đang cập nhật…', '正在更新…'],
   daDongBo: ['Đã đồng bộ', '已同步'], lanCuoi: ['Cập nhật lúc', '更新于'], mucKhac: ['Các mục', '功能'], mach: ['Mạch điện', '电路'], bangNguon: ['Bảng nguồn', '电源一览'],
   themMach: ['Mạch', '回路'], dongTo: ['Số dòng → tờ', '行号 → 图页'], ungDung: ['Ứng dụng', '应用'],
-  soSanh: ['So sánh các chuyền', '产线对比'], mayin: ['Máy in', '喷码机'], ct: ['Chương trình', 'PLC程序'], dangChay: ['Đang chạy', '运行中'], dsChuyen: ['Chuyền sản xuất', '生产线'], dangGui: ['Đang gửi…', '发送中…'], daGui: ['Đã gửi hết', '已全部发送'], loiGui: ['gửi lỗi', '发送失败']
+  soSanh: ['So sánh các chuyền', '产线对比'], mayin: ['Máy in', '喷码机'], ct: ['Chương trình', 'PLC程序'], dangChay: ['Đang chạy', '运行中'], dsChuyen: ['Chuyền máy in', '喷码机产线'], dangGui: ['Đang gửi…', '发送中…'], daGui: ['Đã gửi hết', '已全部发送'], loiGui: ['gửi lỗi', '发送失败']
 };
 const IC = {
   tim: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>',
@@ -552,6 +555,8 @@ const IC = {
   back: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>',
   cn: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 11a8 8 0 0 0-14.3-4.9L4 8"/><path d="M4 3v5h5"/><path d="M4 13a8 8 0 0 0 14.3 4.9L20 16"/><path d="M20 21v-5h-5"/></svg>',
   set: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>',
+  khoa: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>',
+  ra: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3"/><path d="M10 17l-5-5 5-5M5 12h11"/></svg>',
   canh: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17v.5"/></svg>',
   logo: '<svg viewBox="0 0 40 40"><defs><linearGradient id="lg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2F6FDB"/><stop offset="1" stop-color="#1E3A5F"/></linearGradient></defs><rect x="2" y="2" width="36" height="36" rx="11" fill="url(#lg1)"/><path d="M12 11h11l5 5v13H12z" fill="#fff"/><path d="M23 11v5h5" fill="#C9D6EA"/><path d="M15.5 20h9M15.5 24h6" stroke="#2F6FDB" stroke-width="2" stroke-linecap="round"/><circle cx="27" cy="28" r="5" fill="#F59A3A" stroke="#fff" stroke-width="2"/></svg>'
 };
@@ -3047,7 +3052,7 @@ function spHtml(cv) {
       return `<button class="row spc${on ? ' on' : ''}" data-act="spMo" data-id="${esc(x.id)}"><div class="main"><div class="nm">${esc(x.ten)}</div>
         <div class="tags">${on ? ctTag(L('Đang chạy', '运行中'), 'ok') : ''}${tt['周封'] ? ctTag('周封 ' + esc(spNgan(tt['周封'], 22))) : ''}${tt['成型'] ? ctTag('成型 ' + esc(spNgan(tt['成型'], 22))) : ''}${tt['O切'] ? ctTag('O切 ' + esc(spNgan(tt['O切'], 18))) : ''}</div></div><span class="chev">›</span></button>`; }).join('')}`).join('')}
     ${ls.length ? `<div class="sec">${L('Lịch sử đổi sản phẩm', '换产记录')}</div><div class="card splog">${ls.map((x) => `<div><span class="mono">${esc(spNgay(x))}</span><b>${esc(x.ten)}</b>${x.ghiChu ? `<i>${esc(x.ghiChu)}</i>` : ''}</div>`).join('')}</div>` : ''}
-    <div class="btns"><button class="btn ghost" data-act="spDanhMuc">${L('Danh mục sản phẩm · nhập Excel', '产品目录 · 导入Excel')}</button></div>`;
+    <button class="row" data-act="spDanhMuc" style="margin-top:14px">${IC.xls}<div class="main"><div class="nm">${L('Danh mục sản phẩm', '产品目录')}</div><div class="sub">${L('Mọi chuyền · nhập / xuất Excel', '全部产线 · 导入/导出Excel')}</div></div></button>`;
 }
 // ---- Lịch sử sửa chương trình PLC / HMI của chuyền (ghi chú loại PLC/HMI) ----
 function veSua() {
@@ -3671,20 +3676,19 @@ VIEWS.cai = {
     return `<div class="sec">${L(T.hangCho[0], T.hangCho[1])}<span>${n}</span></div>
       ${n ? S.Q.map((q, i) => `<div class="card qitem"><b>${esc(q.label || q.action)}</b><div class="muted">${esc(q.action)} · ${esc(q.at.slice(0, 16).replace('T', ' '))}</div>
         ${q.err ? `<div style="color:var(--bad)">${esc(q.err)}</div>` : ''}<div class="btns"><button class="btn sm" data-act="qSend">${L(T.guiLai[0], T.guiLai[1])}</button>
-        <button class="btn sm bad" data-act="qDrop" data-i="${i}">${L(T.boViec[0], T.boViec[1])}</button></div></div>`).join('') : `<div class="card empty">${TT('khongCho')}</div>`}
+        <button class="btn sm bad" data-act="qDrop" data-i="${i}">${L(T.boViec[0], T.boViec[1])}</button></div></div>`).join('') : `<div class="card muted qtrong">✓ ${TT('khongCho')}</div>`}
       <div class="sec">${L('Dữ liệu', '数据')}</div>
       <button class="row" data-act="export">${IC.xls}<div class="main"><div class="nm">${TT('xuat')}</div><div class="sub">${S.data.ghiChu.length} ${T.gc[0]} · ${S.data.taiLieu.length} ${T.tl[0]} · ${S.data.dayDien.length} ${T.day[0]} · ${dsChuyen().length} chuyền</div></div></button>
-      <button class="row" data-act="lines">${IC.may}<div class="main"><div class="nm">${TT('dsChuyen')}</div><div class="sub">${dsChuyen().length}</div></div></button>
-      <button class="row" data-act="groups">${IC.tl}<div class="main"><div class="nm">${TT('nhomTL')}</div><div class="sub">${S.data.nhom.length}</div></div></button>
+      <button class="row" data-act="lines">${IC.may}<div class="main"><div class="nm">${TT('dsChuyen')}</div><div class="sub">${dsChuyen().length} chuyền · ${dsChuyen().length}条</div></div></button>
+      <button class="row" data-act="groups">${IC.tl}<div class="main"><div class="nm">${TT('nhomTL')}</div><div class="sub">${S.data.nhom.length} nhóm · ${S.data.nhom.length}组</div></div></button>
       <button class="row" data-act="audit">${IC.gc}<div class="main"><div class="nm">${TT('nhatKy')}</div></div></button>
       <div class="sec">${L('Nối app', '应用连接')}</div>
-      <button class="row" data-act="cmmsForm">${IC.link}<div class="main"><div class="nm">${L('Nối với app Bảo dưỡng', '连接保养APP')}</div><div class="sub mono">${cmmsUrl() ? esc(cmmsUrl().slice(0, 60)) : L('Chưa nối', '未连接')}</div><div class="sub">${DL().cmms && DL().cmms.lienKet ? L('⇄ Đồng bộ sản phẩm đang chạy: bật', '⇄ 当前产品同步：开') : L('Đồng bộ sản phẩm đang chạy: tắt', '当前产品同步：关')}</div></div></button>
+      <button class="row" data-act="cmmsForm">${IC.link}<div class="main"><div class="nm">${L('Nối với app Bảo dưỡng', '连接保养APP')}</div><div class="sub">${DL().cmms && DL().cmms.lienKet ? (DL().cmms.ok === false ? '⚠ ' + L('Đồng bộ dữ liệu: lỗi', '数据同步：出错') : '⇄ ' + L('Đồng bộ dữ liệu: bật', '数据同步：开')) : L('Đồng bộ dữ liệu: tắt', '数据同步：关')}</div><div class="sub">${cmmsUrl() ? `${L('Mở nhanh trên máy này:', '本机快速打开：')} <span class="mono">${esc(cmmsUrl().replace(/^https?:\/\//, '').slice(0, 40))}</span>` : L('Mở nhanh trên máy này: chưa đặt địa chỉ', '本机快速打开：未设置地址')}</div></div></button>
       <div class="sec">${L('Tài khoản', '账户')}</div>
-      <button class="row" data-act="pinChange">${IC.cai}<div class="main"><div class="nm">${TT('doiPin')}</div></div></button>
+      <button class="row" data-act="pinChange">${IC.khoa}<div class="main"><div class="nm">${TT('doiPin')}</div></div></button>
       ${IS_DEMO ? `<button class="row" data-act="simOff">${IC.link}<div class="main"><div class="nm">${TT('giaLap')}</div><div class="sub" id="simSt">${S.simOff ? 'BẬT · 开' : 'TẮT · 关'}</div></div></button>` : ''}
       ${!IS_DEMO && !(typeof API_URL === 'string' && API_URL) ? `<button class="row" data-act="apiReset">${IC.link}<div class="main"><div class="nm">${TT('mayChu')}</div><div class="sub mono">${esc(apiUrl().slice(0, 60))}…</div></div></button>` : ''}
-      <button class="row" data-act="logout">${IC.cai}<div class="main"><div class="nm">${TT('dangXuat')}</div></div></button>
-      <div class="muted" style="text-align:center;margin-top:16px">${T.phienBanApp[0]} ${APP_VER}${S.data.phienBan && S.data.phienBan !== APP_VER ? ' · máy chủ ' + esc(S.data.phienBan) : ''}</div>`;
+      <button class="row" data-act="logout">${IC.ra}<div class="main"><div class="nm">${TT('dangXuat')}</div></div></button>`;
   }
 };
 // ============ Trang chủ (v1.6): lời chào, ô tổng quan bấm vào mở thẳng từng phần, nút Cập nhật ============
@@ -3720,16 +3724,16 @@ VIEWS.home = {
       <div class="sec">${L('Sản xuất', '生产')}<button class="btn cn" data-act="khForm" id="khBtn">${IC.up}${L('Nhập kế hoạch', '导入计划')}</button></div>
       <div class="lnhd">${homeDongBo()}${S.lanCuoi ? `<span class="lc" id="lanCuoi">${T.lanCuoi[0]} · ${T.lanCuoi[1]} ${gioPhut(S.lanCuoi)}</span>` : ''}</div>
       ${khLoiHtml()}${homeSX(plc, nChay)}
-      <div class="sec">${L('Sửa PLC/HMI gần đây', '最近修改')}<button class="btn cn" data-act="noteSuaPLC" data-loai="PLC">${IC.plus}${L('Ghi lần sửa', '记录修改')}</button></div>
-      ${sua.slice(0, 4).map((x) => rowGC(x)).join('') || `<div class="card empty">${L('Chưa ghi lần sửa nào. Mỗi lần sửa chương trình PLC hoặc HMI, bấm "Ghi lần sửa" — ngày sửa tự lấy lúc nhập.', '暂无修改记录。每次修改PLC或HMI后点“记录修改”，日期自动记录。')}</div>`}
+      <div class="sec">${L('Sửa PLC/HMI', 'PLC/HMI修改')}<button class="btn cn" data-act="noteSuaPLC" data-loai="PLC">${IC.plus}${L('Ghi lần sửa', '记录')}</button></div>
+      ${sua.slice(0, 4).map((x) => rowGC(x)).join('') || `<div class="card muted qtrong">${L('Chưa có lần sửa nào — mỗi lần sửa chương trình PLC/HMI bấm "Ghi lần sửa".', '暂无记录 — 每次修改PLC/HMI程序后点“记录”。')}</div>`}
       <div class="sec">${L('Lối tắt', '快捷入口')}</div>
       <div class="mtiles gon">
         ${oTong('mt-blue', 'gc', IC.gc, T.gc, soLon(D.ghiChu.length), em(tuan + ' sửa trong 7 ngày', '近7天' + tuan + '条'))}
         ${oTong('mt-orange', 'tl', IC.tl, T.tl, soLon(tlNhom().length), em('đang hiệu lực' + (nOff ? ' · ' + nOff + ' xem offline' : ''), '现行' + (nOff ? ' · 离线' + nOff : '')))}
         ${oTong('mt-cyan', 'ct', IC.ct, T.ct, soLon(coBang, '/' + plc.length), em('chuyền có bảng PLC · ' + (D.ghiChuPLC || []).length + ' ghi chú', '条产线有PLC表 · 备注' + (D.ghiChuPLC || []).length))}
-        ${oTong('mt-teal', 'may', IC.may, ['Thông số máy in', '喷码参数'], soLon(daGhi, '/' + cvs.length), (cvs.some((c) => !coPhanCung(c)) ? `<span class="warnx">${L(cvs.filter((c) => !coPhanCung(c)).length + ' chuyền chưa có encoder', cvs.filter((c) => !coPhanCung(c)).length + '条线缺编码器')}</span>` : ''))}
+        ${oTong('mt-teal', 'may', IC.may, ['Thông số', '喷码参数'], soLon(daGhi, '/' + cvs.length), (cvs.some((c) => !coPhanCung(c)) ? `<span class="warnx">${L(cvs.filter((c) => !coPhanCung(c)).length + ' thiếu encoder', cvs.filter((c) => !coPhanCung(c)).length + '条缺编码器')}</span>` : ''))}
         ${oTong('mt-sky', 'tinh', IC.tinh, T.tinh, soLon(daTinh, '/' + cvs.length), lechDau ? `<span class="warnx">${L(lechDau + ' đầu in JA lệch', lechDau + '个喷头JA偏差')}</span>` : em('đầu in đã lưu bảng tính', '个喷头已保存'))}
-        ${oTong('mt-purple', 'day', IC.day, T.day, soLon(mach.length, ' mạch'), (canKT ? `<span class="warnx">${L(canKT + ' chỗ cần kiểm tra', canKT + '处待核实')}</span>` : '') + em(D.dayDien.length + ' đoạn dây', D.dayDien.length + '段线'))}
+        ${oTong('mt-purple', 'day', IC.day, T.day, soLon(mach.length, ' mạch'), (canKT ? `<span class="warnx">${L(canKT + ' cần kiểm tra', canKT + '处待核实')}</span>` : '') + em(D.dayDien.length + ' đoạn dây', D.dayDien.length + '段线'))}
       </div>
       <div class="sec">${L(T.ganDay[0], T.ganDay[1])}<button class="btn cn" data-act="goV" data-v="gc">${L('Tất cả', '全部')}</button></div>
       ${D.ghiChu.filter((x) => !x.loai).sort((a, b) => String(b.capNhat).localeCompare(String(a.capNhat))).slice(0, 3).map((x) => rowGC(x)).join('') || `<div class="card empty">—</div>`}`;
@@ -3759,7 +3763,7 @@ function homeSX(plc, nChay) {
         <em>${nD ? L('Đang: ' + esc(khNhanCa(caD, true)), '当前：' + esc(khNhanZh(caD))) + ' · ' + khTT(khTrangThai(caD)) : kh ? L('Bấm để chọn ca và đổi sản phẩm', '点击选择班次') : L('Bấm Nhập kế hoạch để bắt đầu', '请先导入计划')}</em></span>
       <span class="sxchips">${ba.map((o) => { const n = khNhanCa(o); return `<span class="${o.kh ? 'co' : ''}${khKhoa(o) === dang ? ' dang' : ''}">${o.kh ? '●' : '○'} ${esc(n.tuong || n.goc)} ${esc(n.tuongZh || n.gocZh)}</span>`; }).join('')}</span></button>
     <button class="sxo ln" data-act="sxLines" id="sxLinesBtn"><span class="sxic">${IC.ct}</span>
-      <span class="sxso">${nChay}<small>/${plc.length}</small></span><b>${L('Chuyền sản xuất', '生产线')}</b><em>${L(nChay + '/' + plc.length + ' chuyền đang chạy sản phẩm', '条线有当前产品')}</em></button>
+      <span class="sxso">${nChay}<small>/${plc.length}</small></span><b>${L('Chuyền sản xuất', '生产线')}</b><em>${L('chuyền đang chạy sản phẩm', '条线有当前产品')}</em></button>
     <button class="sxo dm${nDoi ? ' co' : ''}" data-act="sxDoi" id="sxDoiBtn"><span class="sxic">${IC.cn}</span>
       <span class="sxso">${kh ? nDoi : '–'}</span><b>${L('Thay đổi mã sản phẩm', '更换料号')}</b><em>${kh ? (nDoi ? L(nDoi + ' chuyền đổi mã', nDoi + '条线换料') : L('Không có đổi mã', '无换料')) : L('Chưa nhập kế hoạch', '尚未导入计划')}</em>
       ${kh ? `<span class="sxdc">${ba.map((o) => { const n = sxDoiDs().filter((x) => khKhoa(khNap().ca[x.i]) === khKhoa(o)).length, nn = khNhanCa(o); return `<span${n ? ' class="co"' : ''}>${esc(nn.tuong || nn.goc)} ${esc(nn.tuongZh || nn.gocZh)} <b>${n}</b></span>`; }).join('')}</span>` : ''}</button>
@@ -4086,19 +4090,19 @@ function linkCmms(ma) {
 const nutCmms = (ma) => { const h = linkCmms(ma); return h ? `<a class="btn sm ghost cmms" href="${esc(h)}" target="_blank" rel="noopener">${IC.link}${L('Mở bên app Bảo dưỡng', '在保养APP中打开')}</a>` : ''; };
 const chipMay = (ma) => { const h = linkCmms(ma); return h ? `<a class="chip cmms" href="${esc(h)}" target="_blank" rel="noopener">${T.maMay[0]}: ${esc(ma)} ↗</a>` : `<span class="chip">${T.maMay[0]}: ${esc(ma)}</span>`; };
 function cmmsForm() {
-  sheet(L('Nối với app Bảo dưỡng', '连接保养APP'), `<div class="card">
+  sheet(L('Nối với app Bảo dưỡng', '连接保养APP'), `${cmmsSyncHtml()}
+    <div class="sec" style="margin-top:16px">${L('Mở nhanh từ ghi chú', '从笔记快速打开')}</div><div class="card">
     <p class="muted" style="margin:0 0 10px">${L('Dán địa chỉ app Bảo dưỡng (CMMS) đang mở trên điện thoại này. Từ đó mã chuyền, mã máy trong ghi chú bấm vào là mở thẳng màn đó bên app Bảo dưỡng. Chỉ lưu trên máy này.',
       '粘贴本手机上保养APP（CMMS）的地址。之后备注中的产线、设备编号可直接点开保养APP对应页面。仅保存在本机。')}</p>
     <label class="f"><span class="l">${L('Địa chỉ app Bảo dưỡng', '保养APP地址')}</span><input class="i mono" id="cmmsIn" value="${esc(cmmsUrl())}" placeholder="https://…/B-o-d-ng/" autocomplete="off"></label>
     <div id="cmmsErr" style="color:var(--bad)"></div></div>
     <div class="btns"><button class="btn" data-act="cmmsLuu">${L(T.luu ? T.luu[0] : 'Lưu', T.luu ? T.luu[1] : '保存')}</button>
-    ${cmmsUrl() ? `<button class="btn bad" data-act="cmmsBo">${L('Bỏ nối', '取消连接')}</button>` : ''}</div>
-    ${cmmsSyncHtml()}`);
+    ${cmmsUrl() ? `<button class="btn bad" data-act="cmmsBo">${L('Bỏ nối', '取消连接')}</button>` : ''}</div>`);
 }
 // Đồng bộ sản phẩm đang chạy: lưu trên máy chủ (mọi máy dùng chung), máy chủ mở thẳng file Google Sheet của app Bảo dưỡng
 function cmmsSyncHtml() {
   const cm = DL().cmms || {};
-  return `<div class="sec" style="margin-top:16px">${L('Đồng bộ sản phẩm đang chạy', '同步当前产品')}</div>
+  return `<div class="sec">${L('Đồng bộ dữ liệu', '数据同步')}</div>
   <div class="card">
     <p class="muted" style="margin:0 0 10px">${L('Đổi sản phẩm đang chạy của một chuyền ở app này thì app Bảo dưỡng đổi theo, và ngược lại. Dán link file Google Sheet dữ liệu của app Bảo dưỡng (hai app phải cùng một tài khoản Google). Sản phẩm khớp theo tên, chuyền khớp theo mã (03 = VKY03).',
       '在本APP更换产线当前产品，保养APP同步更换，反之亦然。请粘贴保养APP的数据表格链接（两个APP须为同一Google账号）。产品按名称匹配，产线按编号匹配（03 = VKY03）。')}</p>
