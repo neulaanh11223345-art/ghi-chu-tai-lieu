@@ -1166,9 +1166,14 @@ try {
   await page.click('#caiBtn'); await wait();
   await page.click('[data-act="cmmsForm"]'); await wait();
   assert.match(await text('#ov'), /Đang bật/);
+  // v1.21: kế hoạch ca nằm trong bảng dùng chung ở file app Bảo dưỡng (kế hoạch nhập ở bước 19a nằm bên đó)
+  assert.match(await text('#khChungTxt'), /Kế hoạch sản xuất theo ca[\s\S]*dùng chung một bảng trong file của app Bảo dưỡng/);
+  const nKh = await page.evaluate(() => [DL().keHoach.length, DL().khChung, DL().khLoi]);
+  assert.ok(nKh[0] >= 2 && nKh[1] === true && nKh[2] === '', 'kế hoạch ở bảng chung: ' + nKh);
   await shot('11b-dong-bo-san-pham');
   await page.click('#ov [data-act="cmmsSyncBo"]');
   await page.waitForSelector('.toast:has-text("Đã tắt đồng bộ")', { timeout: 5000 }); await wait(300);
+  assert.deepEqual(await page.evaluate(() => [DL().keHoach.length, DL().khChung]), [0, false], 'tắt đồng bộ → bảng riêng của app này (trống)');
   await page.click('[data-act="cmmsForm"]'); await wait();
   assert.doesNotMatch(await text('#ov'), /Đang bật/);
   await page.fill('#cmmsSheet', 'abc');
@@ -1178,8 +1183,9 @@ try {
   await page.click('#ov [data-act="cmmsSyncLuu"]');
   await page.waitForSelector('.toast:has-text("Đã bật đồng bộ")', { timeout: 5000 });
   assert.match(await text('.toast'), /TEST app Bảo dưỡng \(2 chuyền/);
+  assert.deepEqual(await page.evaluate(() => [DL().keHoach.length, DL().khChung]), [nKh[0], true], 'bật lại → thấy lại kế hoạch dùng chung');
   await page.click('#ov [data-act="close"]').catch(() => {}); await wait(300);
-  ok('Đồng bộ sản phẩm đang chạy với app Bảo dưỡng: tắt, báo link sai, bật lại');
+  ok('Đồng bộ với app Bảo dưỡng: tắt, báo link sai, bật lại; kế hoạch ca dùng chung một bảng trong file app Bảo dưỡng');
 
   // 16. Xuất Excel song ngữ
   await page.click('#caiBtn');
