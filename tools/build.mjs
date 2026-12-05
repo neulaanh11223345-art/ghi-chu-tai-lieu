@@ -4,7 +4,7 @@
 //   Code.gs-v{ver}.txt — dán vào Apps Script
 //   docs/             — bộ PWA để đăng lên GitHub Pages (index.html, demo.html, sw.js, manifest, icon)
 // Chạy: node tools/build.mjs
-import { readFileSync, writeFileSync, mkdirSync, copyFileSync, existsSync, readdirSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, copyFileSync, existsSync, readdirSync, renameSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
@@ -33,6 +33,12 @@ const demo = app.replace('/*@@CONFIG@@*/', () => head('demo', '') + demoBackend)
 wr(`app-v${ver}.html`, live);
 wr(`demo-v${ver}.html`, demo);
 wr(`Code.gs-v${ver}.txt`, code);
+// Thư mục gốc chỉ giữ bản mới nhất; các bản trước chuyển vào ban-cu/ (để đối chiếu hoặc quay lại khi cần)
+const banMoi = [`app-v${ver}.html`, `demo-v${ver}.html`, `Code.gs-v${ver}.txt`];
+readdirSync(ROOT).filter((f) => /^(app|demo)-v[\d.]+\.html$|^Code\.gs-v[\d.]+\.txt$/.test(f) && banMoi.indexOf(f) < 0).forEach((f) => {
+  mkdirSync(join(ROOT, 'ban-cu'), { recursive: true });
+  renameSync(join(ROOT, f), join(ROOT, 'ban-cu', f));
+});
 
 // ----- Bộ PWA -----
 wr('docs/index.html', live);

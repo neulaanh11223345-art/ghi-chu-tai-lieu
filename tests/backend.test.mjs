@@ -746,6 +746,23 @@ test('danh mục sản phẩm chung: nút đồng bộ thêm hai chiều sản p
   assert.ok(!r.sanPhamPLC.some((x) => x.ten === 'TEST SIZE B' && x.ghiChu && /app Bảo dưỡng/.test(x.ghiChu)));
 });
 
+// ===== v1.22.1: mã chuyền gõ ngắn (06) vẫn khớp đúng chuyền khi bên kia đổi sản phẩm =====
+test('đồng bộ sản phẩm đang chạy: hai sản phẩm cùng tên ở hai chuyền, chuyền gõ ngắn "06" — lấy đúng sản phẩm của chuyền 06', () => {
+  const b = setup('demo'), c = taoCmms(b);
+  ok(b.call('cmmsLink', { link: 'https://docs.google.com/spreadsheets/d/' + c.id + '/edit' }, b.tk));
+  const r23 = ok(b.call('plcSpSave', { chuyen: 'VKY23', ten: 'TEST trùng tên', thuocTinh: {} }, b.tk)).sanPhamPLC;
+  const r06 = ok(b.call('plcSpSave', { chuyen: '06', ten: 'TEST trùng tên', thuocTinh: {} }, b.tk)).sanPhamPLC;
+  assert.notEqual(r06.id, r23.id); assert.equal(r06.chuyen, '06');
+  c.sp.appendRow(['SPC8', 'TEST trùng tên', 'B', 'VKY06', '[]', '', '', '', '', '', '']);
+  b.setNow('2026-10-21T05:00:00Z');
+  c.ch.data[1][4] = 'SPC8'; c.ch.data[1][5] = '2026-10-21 11:00:00 · TEST';
+  b.ctx.CacheService.getScriptCache().__clear();
+  const d = ok(b.call('data', {}, b.tk));
+  assert.deepEqual(d.cmms.spThem, [], 'đã có ở đây thì không thêm');
+  const moi = d.chaySPPLC.filter((x) => x.chuyen === 'PL06').sort((a, b2) => a.lucTao < b2.lucTao ? -1 : 1).pop();
+  assert.equal(moi.sanPham, r06.id, 'phải là sản phẩm của chuyền 06, không phải của chuyền 23');
+});
+
 // ===== v1.10.0: tỉ số truyền servo đã xác nhận, mỗi lần là một dòng (giữ số trước đây) =====
 test('tỉ số servo: lưu lần xác nhận theo chuyền PLC + mã trục, giữ lịch sử, opId không trùng, kiểm tra số, xoá chỉ đánh dấu', () => {
   const b = setup('demo');

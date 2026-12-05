@@ -62,9 +62,9 @@ try {
   assert.equal(await page.locator('#main .mtile').count(), 6);
   for (const v of ['gc', 'tl', 'may', 'tinh', 'day', 'ct']) assert.equal(await page.locator(`#main .mtile[data-v="${v}"]`).count(), 1, 'thiếu ô ' + v);
   assert.match(await text('.mtile[data-v="day"]'), /3\s*mạch/);
-  assert.match(await text('.mtile[data-v="day"]'), /1 chỗ cần kiểm tra/);
+  assert.match(await text('.mtile[data-v="day"]'), /1 cần kiểm tra/);
   assert.match(await text('.mtile[data-v="ct"]'), /\/16/);
-  assert.match(await text('.mtile[data-v="may"]'), /2 chuyền chưa có encoder/);
+  assert.match(await text('.mtile[data-v="may"]'), /2 thiếu encoder/);
   assert.match(await text('#main .hello'), /Chủ app/);
   // v1.15 Trang chủ: lưới chuyền với sản phẩm đang chạy; đầu trang có nút ↻ cập nhật ở mọi trang
   // v1.19: trang chủ chỉ có 3 ô: Chuyền sản xuất · Chọn ca sản xuất · Thay đổi mã sản phẩm
@@ -556,7 +556,7 @@ try {
   assert.match(await text('#main .row.line[data-id="CV16"] .enc'), /119,8 mm/);
   await page.click('.tabs .tab[data-v="home"]');
   await wait();
-  assert.match(await text('.mtile[data-v="may"]'), /1 chuyền chưa có encoder/);
+  assert.match(await text('.mtile[data-v="may"]'), /1 thiếu encoder/);
   ok('Encoder và trục lưu theo từng chuyền; Tính toán dùng số của chuyền và cập nhật ngược khi đổi');
 
   // 16a. Thông số máy: danh sách chuyền có sản phẩm đang chạy
