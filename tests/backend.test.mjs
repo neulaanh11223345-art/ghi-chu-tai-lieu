@@ -993,3 +993,28 @@ test('kế hoạch ca dùng chung với app Bảo dưỡng: đọc / ghi bảng 
   d = ok(b.call('data', {}, b.tk));
   assert.equal(d.khChung, false); assert.deepEqual(d.keHoach.map((x) => x.id), ['2026-10-19|dem', '2026-10-20|ngay']);
 });
+
+test('hướng dẫn máy in theo module: nhập file (thêm / thay theo ID), kiểm khung, xoá', () => {
+  const b = setup();
+  const mod = (id, ten, n) => ({ id, ten: [ten, ten + ' 中'], tom: ['TEST tóm tắt', 'TEST 摘要'], nguon: 'TEST nguồn',
+    muc: Array.from({ length: n || 1 }, (_, i) => ({ loai: 'ds', ten: ['Mục ' + i, '节 ' + i], ds: [['TEST câu', 'TEST 句']] })) });
+  let r = ok(b.call('hdImport', { module: [mod('test-bo', 'TEST bo mạch'), mod('test-dau', 'TEST đầu in', 2)] }, b.tk));
+  assert.equal(r.moi, 2); assert.deepEqual(r.huongDan.map((m) => m.id), ['test-bo', 'test-dau']);
+  // Nhập lại cùng ID: thay nội dung, giữ thứ tự; module mới xếp cuối
+  r = ok(b.call('hdImport', { module: [mod('test-bo', 'TEST bo mạch v2', 3), mod('test-muc', 'TEST mực')] }, b.tk));
+  assert.equal(r.moi, 1); assert.equal(r.sua, 1);
+  assert.deepEqual(r.huongDan.map((m) => m.id), ['test-bo', 'test-dau', 'test-muc']);
+  assert.equal(r.huongDan[0].ten[0], 'TEST bo mạch v2'); assert.equal(r.huongDan[0].muc.length, 3);
+  assert.equal(rawRows(b, 'HuongDan').length, 3);
+  // Có trong dữ liệu tải về
+  assert.equal(ok(b.call('data', {}, b.tk)).huongDan.length, 3);
+  // Kiểm khung
+  err(b.call('hdImport', { module: [] }, b.tk), 'THIEU');
+  err(b.call('hdImport', { module: [Object.assign(mod('a b', 'x'))] }, b.tk), 'SAI');
+  err(b.call('hdImport', { module: [Object.assign(mod('ok', 'x'), { muc: [{ loai: 'script' }] })] }, b.tk), 'SAI');
+  err(b.call('hdImport', { module: [Object.assign(mod('ok', 'x'), { ten: [] })] }, b.tk), 'SAI');
+  // Xoá
+  r = ok(b.call('hdDelete', { id: 'test-dau' }, b.tk));
+  assert.deepEqual(r.huongDan.map((m) => m.id), ['test-bo', 'test-muc']);
+  err(b.call('hdDelete', { id: 'khong-co' }, b.tk), 'KHONG_THAY');
+});

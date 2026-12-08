@@ -15,7 +15,7 @@
  * App chỉ có MỘT người dùng (chủ app), nên không chia vai trò. Mọi thao tác trừ ping/đăng nhập vẫn phải có
  * token hợp lệ: link /exec là công khai, không kiểm token thì ai biết link cũng đọc được tài liệu.
  */
-var PHIEN_BAN = '1.22.1';
+var PHIEN_BAN = '1.23.0';
 var TZ = 'Asia/Ho_Chi_Minh';
 var HAN_PHIEN_NGAY = 30;            // đăng nhập giữ 30 ngày
 var TEP_TOI_DA = 25 * 1024 * 1024;  // 25 MB/tệp: Apps Script nhận tối đa ~50 MB mỗi lần gửi, base64 làm to thêm 1/3
@@ -92,19 +92,22 @@ var BANG = {
   KeHoachCa: ['ID', 'Ngay', 'Dem', 'Nhan', 'Theo', 'GhiChu', 'Tep', 'XacNhan', 'DangChay', 'CapNhat', 'OpId'],
   KhMa: ['ID', 'SanPham', 'CapNhat'],
   // v1.20: sản phẩm PLC (ID) → sản phẩm máy in (ID) khi tên hai bên khác nhau; đổi sản phẩm PLC thì máy in đổi theo
-  MayInMa: ['ID', 'SanPham', 'CapNhat']
+  MayInMa: ['ID', 'SanPham', 'CapNhat'],
+  // v1.23: hướng dẫn máy in theo module. NoiDung = JSON một module ({id, ten, tom, nguon, muc: [...]}), nhập từ file .json qua app.
+  // Tài liệu nhà cung cấp là tài liệu nội bộ/mật: nội dung chỉ nằm trong Google Sheet này, không ở repo.
+  HuongDan: ['ID', 'Ten', 'ThuTu', 'NoiDung', 'CapNhat', 'Xoa']
 };
 // Cột lưu dạng số (còn lại để dạng chữ "@" — tránh Sheets tự đổi "1-2" thành ngày, "007" thành 7)
 var COT_SO = {
   NguoiDung: ['HoatDong'], GhiChu: ['Xoa'], NhomTL: ['ThuTu', 'HoatDong'], TaiLieu: ['KichThuoc', 'PhienBan', 'HienHanh', 'Xoa'],
   DayDien: ['Trang', 'Xoa'], CauHinhMay: ['EncoderPPR', 'DuongKinh', 'SoCanh', 'Divider', 'DaiSP', 'TocDo', 'KhoangJA', 'KhoangPB', 'BuPB', 'GioiHan', 'Xoa'],
-  NhatKy: [], Chuyen: ['SoMau', 'ThuTu', 'HoatDong'], SanPham: ['HoatDong'], ChuyenSP: ['HoatDong'], ChaySP: ['Xoa'], ThongSo: ['SoMau', 'Xoa'], BangMay: ['Xoa'], ChuyenPLC: ['ThuTu', 'HoatDong'], GhiChuPLC: ['Xoa'], TinhDauIn: ['Xoa'], SanPhamPLC: ['ThuTu', 'HoatDong'], ChaySPPLC: ['Xoa'], KeHoachCa: ['Dem', 'DangChay'], KhMa: [], MayInMa: [],
+  NhatKy: [], Chuyen: ['SoMau', 'ThuTu', 'HoatDong'], SanPham: ['HoatDong'], ChuyenSP: ['HoatDong'], ChaySP: ['Xoa'], ThongSo: ['SoMau', 'Xoa'], BangMay: ['Xoa'], ChuyenPLC: ['ThuTu', 'HoatDong'], GhiChuPLC: ['Xoa'], TinhDauIn: ['Xoa'], SanPhamPLC: ['ThuTu', 'HoatDong'], ChaySPPLC: ['Xoa'], KeHoachCa: ['Dem', 'DangChay'], KhMa: [], MayInMa: [], HuongDan: ['ThuTu', 'Xoa'],
   MachDien: ['Trang', 'Xoa'], DongTo: ['TuDong', 'DenDong', 'Trang', 'Xoa'], TiSoServo: ['Xoa']
 };
 var COT_DD = { CauHinhMay: { DuongKinh: '0.###', KhoangJA: '0.####', KhoangPB: '0.####', BuPB: '0.###', GioiHan: '0.##', DaiSP: '0.##' } };
 var HANH_DONG_GHI = ['spChung', 'changePin', 'noteSave', 'noteDelete', 'groupSave', 'docUpload', 'docLink', 'docSave', 'docCurrent', 'docDelete',
   'wireSave', 'wireImport', 'wireDelete', 'cfgSave', 'cfgDelete', 'lineSave', 'productSave', 'lineProduct', 'runSet', 'paramSave', 'paramDelete', 'plcUpload', 'plcDelete', 'plcLineSave', 'plcNoteSave', 'plcNoteDelete', 'calcSave', 'calcDelete', 'circuitSave', 'circuitDelete',
-  'servoSave', 'servoDelete', 'plcSpImport', 'plcSpSave', 'plcRun', 'cmmsLink', 'khImport', 'khConfirm', 'khMap', 'mayInMap'];
+  'servoSave', 'servoDelete', 'plcSpImport', 'plcSpSave', 'plcRun', 'cmmsLink', 'khImport', 'khConfirm', 'khMap', 'mayInMap', 'hdImport', 'hdDelete'];
 var KIEU_TL = ['FILE', 'LINK'];
 var NHOM_MAU = [['Sổ tay thiết bị', '设备手册'], ['Bản vẽ điện', '电气图纸'], ['Quy trình', '操作规程'], ['Khác', '其他']];
 // Thông số máy in hiện tại (đầu in Galaxy 80 HM, bộ điều khiển Merlin D CE). Khoảng cách JA/PB lấy theo bảng tính của nhà cung cấp.
@@ -204,6 +207,8 @@ function dieuHuong(a, p, req) {
     case 'khConfirm': return xacNhanCa(p, u);
     case 'khMap': return luuKhMa(p);
     case 'mayInMap': return luuMayInMa(p);
+    case 'hdImport': return nhapHuongDan(p);
+    case 'hdDelete': return xoaHuongDan(p);
     case 'cmmsLink': return noiCmms(p, u);
     case 'spChung': return dongBoDanhMuc(u);
     case 'translate': return dichMotDong(p);
@@ -422,7 +427,7 @@ function apDich(x, cu, p, truong, truongDich, dichTay) {
 // ===================== Dữ liệu tổng =====================
 function layDuLieu(u) {
   var cmms = keoCmms(u);
-  ['GhiChu', 'NhomTL', 'TaiLieu', 'DayDien', 'CauHinhMay', 'NhatKy', 'Chuyen', 'SanPham', 'ChuyenSP', 'ChaySP', 'ThongSo', 'BangMay', 'ChuyenPLC', 'GhiChuPLC', 'TinhDauIn', 'MachDien', 'DongTo', 'TiSoServo', 'SanPhamPLC', 'ChaySPPLC', 'MayInMa'].forEach(trang);
+  ['GhiChu', 'NhomTL', 'TaiLieu', 'DayDien', 'CauHinhMay', 'NhatKy', 'Chuyen', 'SanPham', 'ChuyenSP', 'ChaySP', 'ThongSo', 'BangMay', 'ChuyenPLC', 'GhiChuPLC', 'TinhDauIn', 'MachDien', 'DongTo', 'TiSoServo', 'SanPhamPLC', 'ChaySPPLC', 'MayInMa', 'HuongDan'].forEach(trang);
   var kh = khChung();
   var chuyenPLC = docBang('ChuyenPLC');
   if (!chuyenPLC.length) chuyenPLC = taoChuyenPLC();
@@ -455,6 +460,7 @@ function layDuLieu(u) {
     khChung: kh.chung,
     khLoi: kh.loi || '',
     mayInMa: mapMayInMa(),
+    huongDan: dsHuongDan(),
     ghiChuPLC: docBang('GhiChuPLC').filter(function (x) { return !x.xoa; }).map(sachGCP),
     chuyenPLC: chuyenPLC.filter(function (x) { return x.hoatDong; }).map(sachCPLC).sort(function (a, b) { return a.thuTu - b.thuTu; }),
     machDien: dsMach(),
@@ -1323,6 +1329,50 @@ function luuKhMa(p) {
   var bang = docBang('KhMa'), cu = bang.filter(function (x) { return x.id === ma; })[0], x = { id: ma, sanPham: sp, capNhat: thoiGianStr() };
   if (cu) suaDong('KhMa', cu._r, thanhDong('KhMa', x)); else themNhieu('KhMa', [thanhDong('KhMa', x)]);
   var o = {}; o[ma] = sp; return { khMa: o };
+}
+
+// ===================== Hướng dẫn máy in theo module (v1.23) =====================
+// Nhập nhiều module một lần; module trùng ID thì thay nội dung (giữ thứ tự cũ), module mới xếp cuối.
+// Chỉ kiểm khung (id, tên song ngữ, danh sách mục); chữ bên trong app tự escape khi hiện.
+var HD_LOAI = ['ds', 'bang', 'den', 'buoc'];
+function chuanModuleHD(m) {
+  if (!m || typeof m !== 'object') throw loi('SAI', 'Module không hợp lệ · 模块无效');
+  var id = catChu(m.id, 40);
+  if (!/^[A-Za-z0-9_-]+$/.test(id)) throw loi('SAI', 'Mã module chỉ gồm chữ, số, - _ · 模块编号无效: ' + id);
+  if (!Array.isArray(m.ten) || !s(m.ten[0])) throw loi('SAI', 'Module ' + id + ' thiếu tên · 缺少名称');
+  if (!Array.isArray(m.muc) || !m.muc.length || m.muc.length > 40) throw loi('SAI', 'Module ' + id + ' cần 1–40 mục · 需要1–40节');
+  m.muc.forEach(function (x, i) {
+    if (!x || HD_LOAI.indexOf(x.loai) < 0) throw loi('SAI', 'Module ' + id + ', mục ' + (i + 1) + ': loại không hợp lệ · 类型无效');
+  });
+  m.id = id;
+  var t = JSON.stringify(m);
+  if (t.length > 45000) throw loi('LON', 'Module ' + id + ' quá dài (tối đa 45000 ký tự) · 内容过长');
+  return { id: id, ten: catChu(m.ten[0], 120), noiDung: t };
+}
+function dsHuongDan() {
+  return docBang('HuongDan').filter(function (x) { return !x.xoa; }).sort(function (a, b) { return a.thuTu - b.thuTu; })
+    .map(function (x) { try { var m = JSON.parse(x.noiDung); m.id = x.id; m.capNhat = x.capNhat; return m; } catch (e) { return null; } })
+    .filter(function (m) { return m; });
+}
+function nhapHuongDan(p) {
+  var ds = Array.isArray(p.module) ? p.module : [];
+  if (!ds.length || ds.length > 30) throw loi('THIEU', 'File cần 1–30 module · 需要1–30个模块');
+  var moi = ds.map(chuanModuleHD), bang = docBang('HuongDan'), bay = thoiGianStr();
+  var max = bang.reduce(function (n, x) { return Math.max(n, x.thuTu || 0); }, 0), them = [], sua = 0;
+  moi.forEach(function (m) {
+    var cu = bang.filter(function (x) { return x.id === m.id; })[0];
+    var x = { id: m.id, ten: m.ten, noiDung: m.noiDung, capNhat: bay, xoa: 0, thuTu: cu ? cu.thuTu : ++max };
+    if (cu) { suaDong('HuongDan', cu._r, thanhDong('HuongDan', x)); sua++; } else them.push(thanhDong('HuongDan', x));
+  });
+  themNhieu('HuongDan', them);
+  ghiNhatKy('nhap', 'HuongDan', moi.map(function (m) { return m.id; }).join(','), null, { moi: them.length, sua: sua });
+  return { huongDan: dsHuongDan(), moi: them.length, sua: sua };
+}
+function xoaHuongDan(p) {
+  var x = docBang('HuongDan').filter(function (t) { return t.id === s(p.id); })[0];
+  if (!x) throw loi('KHONG_THAY', 'Không thấy module · 找不到模块');
+  if (!x.xoa) { x.xoa = 1; suaDong('HuongDan', x._r, thanhDong('HuongDan', x)); ghiNhatKy('xoa', 'HuongDan', x.id, { ten: x.ten }, null); }
+  return { huongDan: dsHuongDan() };
 }
 
 // ===================== Đồng bộ sản phẩm đang chạy với app Bảo dưỡng (v1.13) =====================

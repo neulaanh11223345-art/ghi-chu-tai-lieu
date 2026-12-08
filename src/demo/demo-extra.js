@@ -44,6 +44,8 @@ function pdfMau(dong) {
 
 (function napMau() {
   caiDatBanDau();
+  // Hướng dẫn máy in: chỉ module TEST (nội dung thật là tài liệu nội bộ, chỉ nhập qua app vào Google Sheet riêng)
+  nhapHuongDan({ module: [{"id": "test-bo", "bieuTuong": "bo", "ten": ["TEST bo mạch", "TEST 板"], "tom": ["TEST tóm tắt bo mạch", "TEST 板摘要"], "nguon": "TEST nguồn tài liệu", "muc": [{"ten": ["TEST giới thiệu", "TEST 介绍"], "loai": "ds", "ds": [["TEST câu **đậm** thứ nhất", "TEST 第一句"], ["TEST câu thứ hai", "TEST 第二句"]]}, {"ten": ["TEST sơ đồ đèn", "TEST 指示灯图"], "loai": "den", "den": [["TEST L3", "x", "n", "n"], ["TEST L2", "x", "t", "t"], ["TEST PRINT", "v", "t", "s"], ["TEST TRIG", "x", "t", "n"], ["TEST DONE", "x", "s", "s"]], "pwr": "TEST PWR", "ghi": ["TEST ghi chú đèn", "TEST 指示灯说明"]}, {"ten": ["TEST bảng đèn", "TEST 指示灯表"], "loai": "bang", "cot": [["Đèn", "灯"], ["Bình thường", "正常"], ["Ý nghĩa", "含义"]], "nhom": [[["TEST nhóm A", "TEST A 组"], [["TEST L3", ["Nháy", "闪"], ["TEST nghĩa 16384", "TEST 含义"]]]]]}, {"ten": ["TEST kiểm tra", "TEST 检查"], "loai": "buoc", "ghi": ["TEST gợi ý", "TEST 建议"], "ds": [["TEST dấu hiệu", "TEST 现象", "TEST xử lý", "TEST 处理"]]}]}, {"id": "test-dau", "bieuTuong": "dau", "ten": ["TEST đầu in", "TEST 喷头"], "tom": ["TEST khoảng cách", "TEST 间距"], "nguon": "TEST bản vẽ", "nut": ["tinh", "Mở Tính toán JA", "打开 JA 计算"], "muc": [{"ten": ["TEST chiều chạy", "TEST 走纸方向"], "loai": "bang", "cot": [["Khoảng cách", "间距"], "mm", "inch"], "hang": [[["TEST hai đầu", "TEST 两喷头"], "11,111", "0,44"]]}]}] });
   var bay = thoiGianStr();
   // Ghi chú mẫu
   themNhieu('GhiChu', [
