@@ -105,9 +105,9 @@ try {
   // Nhắc dán lại Code.gs chỉ khi máy chủ cũ hơn bản app cần (bản chỉ đổi giao diện thì không nhắc)
   assert.equal(await page.locator('#lechBan').count(), 0);
   await page.evaluate(() => { S.data.phienBan = '1.22.1'; render(); });
-  assert.match(await text('#lechBan'), /Máy chủ đang chạy bản 1\.22\.1, app cần từ bản 1\.23\.0/);
-  await page.evaluate(() => { S.data.phienBan = '1.23.0'; render(); });
-  assert.equal(await page.locator('#lechBan').count(), 0, 'Code.gs 1.23.0 (bảng hướng dẫn máy in) thì không nhắc');
+  assert.match(await text('#lechBan'), /Máy chủ đang chạy bản 1\.22\.1, app cần từ bản 1\.25\.0/);
+  await page.evaluate(() => { S.data.phienBan = '1.25.0'; render(); });
+  assert.equal(await page.locator('#lechBan').count(), 0, 'Code.gs 1.25.0 (loại mục hướng dẫn mới) thì không nhắc');
   ok('Trang chủ kiểu app bảo dưỡng: ô tổng quan, thanh dưới 5 nút, nút Cập nhật tải lại dữ liệu');
 
   // 2. Trang Tìm: gõ không dấu ra cả ghi chú, tài liệu, dây
@@ -674,8 +674,16 @@ try {
   assert.match(await text('#main'), /TEST bo mạch[\s\S]*TEST đầu in/);
   await page.click('#main .hdmo[data-m="test-bo"]');
   await wait();
-  assert.equal(await page.locator('#main .hdnav button').count(), 4);
+  assert.equal(await page.locator('#main .hdnav button').count(), 5);
   assert.equal(await page.locator('#main .hdds b', { hasText: 'đậm' }).count(), 1, '**đậm** phải thành chữ đậm');
+  // v1.25 Sơ đồ giắc: bấm nhóm làm nổi giắc cùng nhóm, bấm giắc xem nó nối gì
+  assert.equal(await page.locator('#main .hdbd .hdj').count(), 3);
+  await page.click('#main [data-act="hdGN"][data-g="nhiet"]'); await wait(200);
+  assert.equal(await page.locator('#main .hdbd.loc .hdj.noi').count(), 2, 'nhóm gia nhiệt có 2 giắc');
+  await page.click('#main .hdj:has-text("TJ1")'); await wait(200);
+  assert.match(await text('#main .hdjc'), /TJ1[\s\S]*TEST ra gia nhiệt[\s\S]*TEST mang 3 vùng nhiệt/);
+  assert.equal(await page.locator('#main .hdj.chon').count(), 1);
+  await shot('20a-so-do-giac');
   assert.match(await text('#main .hdt'), /TEST L3[\s\S]*16384/);
   const denPrint = () => page.locator('#hdBo .hdl', { hasText: 'TEST PRINT' }).getAttribute('class');
   assert.match(await denPrint(), /s-t/);

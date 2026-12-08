@@ -521,6 +521,15 @@ table.hdt td.k{font-weight:700;color:var(--ink)}table.hdt td.n{font-variant-nume
 .sch-kq{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.sch-kq div{flex:1;min-width:70px;background:#F3F6FB;border-radius:10px;padding:6px 8px}.sch-kq b{font-size:18px;font-variant-numeric:tabular-nums}.sch-kq small{display:block;font-size:11px;color:var(--sub)}.sch-kq small .zh{display:inline;margin-left:3px}
 .svq{animation:svq 1s linear infinite;transform-box:fill-box;transform-origin:center}@keyframes svq{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){.svq,.sch-lieu.chay span{animation:none}}
+/* v1.25 Sơ đồ giắc trên bo */
+.hdgl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-bottom:8px}.hdgl button{display:flex;align-items:center;gap:6px;white-space:normal;text-align:left;font-size:12.5px;padding:6px 8px;border-radius:10px;line-height:1.25}.hdgl button i{width:10px;height:10px;border-radius:3px;flex:none}.hdgl button .zh{display:inline;margin-left:3px;font-size:11px}
+.hdbd{position:relative;width:100%;background:linear-gradient(150deg,#14532D,#166534);border-radius:12px;border:2px solid #0F3D2A;overflow:hidden}
+.hdbd-t{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);color:#ffffff30;font-weight:800;font-size:22px;letter-spacing:2px;pointer-events:none;white-space:nowrap}
+.hdj{position:absolute;display:grid;place-items:center;padding:0;border:1.5px solid #ffffffc0;background:var(--m);color:#fff;border-radius:5px;min-width:24px;min-height:18px;box-shadow:0 1px 4px #0008;transition:transform .15s,opacity .15s}
+.hdj b{font-size:10.5px;font-family:ui-monospace,Menlo,monospace;line-height:1;white-space:nowrap}
+.hdj.phu{border:1.5px dashed var(--m);background:#0F172Acc;color:#fff}.hdj.phu b{font-size:9px;font-weight:600}
+.hdbd.loc .hdj:not(.noi){opacity:.2}.hdj.noi{box-shadow:0 0 0 2px #fff,0 0 12px var(--m)}.hdj.chon{background:var(--m);transform:scale(1.15);z-index:2;box-shadow:0 0 0 3px #fff,0 0 0 5px var(--m)}
+.hdjc{margin-top:10px;background:#F6F8FC;border:1px solid var(--line);border-radius:12px;padding:10px 12px;min-height:44px}.hdjc-h{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}.hdjc-h b.mono{font-size:17px}.hdjc-h .zh{display:inline;margin-left:4px}.hdjc-b{margin-top:4px;font-size:13.5px}
 </style>
 </head>
 <body>
@@ -528,7 +537,7 @@ table.hdt td.k{font-weight:700;color:var(--ink)}table.hdt td.n{font-variant-nume
 <script>
 const API_URL = "";
 const MODE = "demo";
-const APP_VER = "1.24.0";
+const APP_VER = "1.25.0";
 const DemoBackend = (function () {
 // ===== Giả lập dịch vụ Google Apps Script (dùng cho bản xem thử và kiểm tra) =====
 // SpreadsheetApp, CacheService, LockService, PropertiesService, Utilities,
@@ -925,7 +934,7 @@ var DriveApp = (function () {
  * App chỉ có MỘT người dùng (chủ app), nên không chia vai trò. Mọi thao tác trừ ping/đăng nhập vẫn phải có
  * token hợp lệ: link /exec là công khai, không kiểm token thì ai biết link cũng đọc được tài liệu.
  */
-var PHIEN_BAN = '1.24.0';
+var PHIEN_BAN = '1.25.0';
 var TZ = 'Asia/Ho_Chi_Minh';
 var HAN_PHIEN_NGAY = 30;            // đăng nhập giữ 30 ngày
 var TEP_TOI_DA = 25 * 1024 * 1024;  // 25 MB/tệp: Apps Script nhận tối đa ~50 MB mỗi lần gửi, base64 làm to thêm 1/3
@@ -2244,7 +2253,8 @@ function luuKhMa(p) {
 // ===================== Hướng dẫn máy in theo module (v1.23) =====================
 // Nhập nhiều module một lần; module trùng ID thì thay nội dung (giữ thứ tự cũ), module mới xếp cuối.
 // Chỉ kiểm khung (id, tên song ngữ, danh sách mục); chữ bên trong app tự escape khi hiện.
-var HD_LOAI = ['ds', 'bang', 'den', 'buoc'];
+// Loại mục: chữ thường 2–10 ký tự (ds, bang, den, buoc, giac…). Loại mới chỉ cần app hiểu, máy chủ không phải sửa lại.
+var HD_LOAI = /^[a-z]{2,10}$/;
 function chuanModuleHD(m) {
   if (!m || typeof m !== 'object') throw loi('SAI', 'Module không hợp lệ · 模块无效');
   var id = catChu(m.id, 40);
@@ -2252,7 +2262,7 @@ function chuanModuleHD(m) {
   if (!Array.isArray(m.ten) || !s(m.ten[0])) throw loi('SAI', 'Module ' + id + ' thiếu tên · 缺少名称');
   if (!Array.isArray(m.muc) || !m.muc.length || m.muc.length > 40) throw loi('SAI', 'Module ' + id + ' cần 1–40 mục · 需要1–40节');
   m.muc.forEach(function (x, i) {
-    if (!x || HD_LOAI.indexOf(x.loai) < 0) throw loi('SAI', 'Module ' + id + ', mục ' + (i + 1) + ': loại không hợp lệ · 类型无效');
+    if (!x || !HD_LOAI.test(String(x.loai || ''))) throw loi('SAI', 'Module ' + id + ', mục ' + (i + 1) + ': loại không hợp lệ · 类型无效');
   });
   m.id = id;
   var t = JSON.stringify(m);
@@ -2798,7 +2808,7 @@ function pdfMau(dong) {
 (function napMau() {
   caiDatBanDau();
   // Hướng dẫn máy in: chỉ module TEST (nội dung thật là tài liệu nội bộ, chỉ nhập qua app vào Google Sheet riêng)
-  nhapHuongDan({ module: [{"id": "test-bo", "bieuTuong": "bo", "ten": ["TEST bo mạch", "TEST 板"], "tom": ["TEST tóm tắt bo mạch", "TEST 板摘要"], "nguon": "TEST nguồn tài liệu", "muc": [{"ten": ["TEST giới thiệu", "TEST 介绍"], "loai": "ds", "ds": [["TEST câu **đậm** thứ nhất", "TEST 第一句"], ["TEST câu thứ hai", "TEST 第二句"]]}, {"ten": ["TEST sơ đồ đèn", "TEST 指示灯图"], "loai": "den", "den": [["TEST L3", "x", "n", "n"], ["TEST L2", "x", "t", "t"], ["TEST PRINT", "v", "t", "s"], ["TEST TRIG", "x", "t", "n"], ["TEST DONE", "x", "s", "s"]], "pwr": "TEST PWR", "ghi": ["TEST ghi chú đèn", "TEST 指示灯说明"]}, {"ten": ["TEST bảng đèn", "TEST 指示灯表"], "loai": "bang", "cot": [["Đèn", "灯"], ["Bình thường", "正常"], ["Ý nghĩa", "含义"]], "nhom": [[["TEST nhóm A", "TEST A 组"], [["TEST L3", ["Nháy", "闪"], ["TEST nghĩa 16384", "TEST 含义"]]]]]}, {"ten": ["TEST kiểm tra", "TEST 检查"], "loai": "buoc", "ghi": ["TEST gợi ý", "TEST 建议"], "ds": [["TEST dấu hiệu", "TEST 现象", "TEST xử lý", "TEST 处理"]]}]}, {"id": "test-dau", "bieuTuong": "dau", "ten": ["TEST đầu in", "TEST 喷头"], "tom": ["TEST khoảng cách", "TEST 间距"], "nguon": "TEST bản vẽ", "nut": ["tinh", "Mở Tính toán JA", "打开 JA 计算"], "muc": [{"ten": ["TEST chiều chạy", "TEST 走纸方向"], "loai": "bang", "cot": [["Khoảng cách", "间距"], "mm", "inch"], "hang": [[["TEST hai đầu", "TEST 两喷头"], "11,111", "0,44"]]}]}] });
+  nhapHuongDan({ module: [{"id": "test-bo", "bieuTuong": "bo", "ten": ["TEST bo mạch", "TEST 板"], "tom": ["TEST tóm tắt bo mạch", "TEST 板摘要"], "nguon": "TEST nguồn tài liệu", "muc": [{"ten": ["TEST giới thiệu", "TEST 介绍"], "loai": "ds", "ds": [["TEST câu **đậm** thứ nhất", "TEST 第一句"], ["TEST câu thứ hai", "TEST 第二句"]]}, {"ten": ["TEST sơ đồ đèn", "TEST 指示灯图"], "loai": "den", "den": [["TEST L3", "x", "n", "n"], ["TEST L2", "x", "t", "t"], ["TEST PRINT", "v", "t", "s"], ["TEST TRIG", "x", "t", "n"], ["TEST DONE", "x", "s", "s"]], "pwr": "TEST PWR", "ghi": ["TEST ghi chú đèn", "TEST 指示灯说明"]}, {"ten": ["TEST bảng đèn", "TEST 指示灯表"], "loai": "bang", "cot": [["Đèn", "灯"], ["Bình thường", "正常"], ["Ý nghĩa", "含义"]], "nhom": [[["TEST nhóm A", "TEST A 组"], [["TEST L3", ["Nháy", "闪"], ["TEST nghĩa 16384", "TEST 含义"]]]]]}, {"ten": ["TEST sơ đồ giắc", "TEST 插座图"], "loai": "giac", "ti": 1.6, "nhan": "TEST BO", "nhom": {"nhiet": {"ten": ["Gia nhiệt", "加热"], "mau": "#DC2626"}, "cb": {"ten": ["Cảm biến", "传感器"], "mau": "#2563EB"}}, "giac": [{"ma": "TJ1", "x": 4, "y": 70, "w": 8, "h": 12, "nhom": "nhiet", "ten": ["TEST ra gia nhiệt", "TEST 加热输出"], "ct": ["TEST mang 3 vùng nhiệt", "TEST 3个加热区"]}, {"ma": "TJ2", "x": 4, "y": 50, "w": 8, "h": 12, "nhom": "nhiet", "ten": ["TEST vào gia nhiệt", "TEST 加热输入"]}, {"ma": "TJ5", "x": 45, "y": 70, "w": 6, "h": 18, "nhom": "cb", "ten": ["TEST nhiệt độ / mức mực", "TEST 温度/墨位"]}], "ghi": ["TEST ghi chú giắc", "TEST 插座说明"]}, {"ten": ["TEST kiểm tra", "TEST 检查"], "loai": "buoc", "ghi": ["TEST gợi ý", "TEST 建议"], "ds": [["TEST dấu hiệu", "TEST 现象", "TEST xử lý", "TEST 处理"]]}]}, {"id": "test-dau", "bieuTuong": "dau", "ten": ["TEST đầu in", "TEST 喷头"], "tom": ["TEST khoảng cách", "TEST 间距"], "nguon": "TEST bản vẽ", "nut": ["tinh", "Mở Tính toán JA", "打开 JA 计算"], "muc": [{"ten": ["TEST chiều chạy", "TEST 走纸方向"], "loai": "bang", "cot": [["Khoảng cách", "间距"], "mm", "inch"], "hang": [[["TEST hai đầu", "TEST 两喷头"], "11,111", "0,44"]]}]}] });
   var bay = thoiGianStr();
   // Ghi chú mẫu
   themNhieu('GhiChu', [
@@ -6199,7 +6209,7 @@ VIEWS.cai = {
 // ============ Trang chủ (v1.6): lời chào, ô tổng quan bấm vào mở thẳng từng phần, nút Cập nhật ============
 // Bản Code.gs cũ nhất mà app này chạy được. Bản app chỉ đổi giao diện (như v1.7.0) không cần dán lại Code.gs,
 // nên chỉ nhắc khi máy chủ cũ hơn số này. Lần nào Code.gs có thay đổi thật thì nâng số này lên đúng bản đó.
-const MAY_CHU_CAN = '1.23.0';
+const MAY_CHU_CAN = '1.25.0';
 const soSanhBan = (a, b) => { const x = String(a).split('.').map(Number), y = String(b).split('.').map(Number); for (let i = 0; i < 3; i++) { if ((x[i] || 0) !== (y[i] || 0)) return (x[i] || 0) - (y[i] || 0); } return 0; };
 const THU = [['Chủ nhật', '星期日'], ['Thứ Hai', '星期一'], ['Thứ Ba', '星期二'], ['Thứ Tư', '星期三'], ['Thứ Năm', '星期四'], ['Thứ Sáu', '星期五'], ['Thứ Bảy', '星期六']];
 const gioPhut = (t) => { const d = new Date(t + 7 * 3600000); return d.toISOString().slice(11, 16) + ' ' + d.toISOString().slice(8, 10) + '/' + d.toISOString().slice(5, 7); };
@@ -6247,10 +6257,26 @@ function hdDen(x) {
     <div class="hdbo" id="hdBo"><div class="cot">${(x.den || []).map((d) => den(d[0], d[1], d[k])).join('')}</div>${x.pwr ? `<div class="pwr">${den(x.pwr, 'x', 's')}</div>` : ''}</div>
     ${x.ghi ? `<div class="muted" style="margin-top:8px">${hdL(x.ghi)}</div>` : ''}`;
 }
-function hdMuc(x) {
+// v1.25 Sơ đồ giắc trên bo: mỗi giắc đặt theo % vị trí trên ảnh bo (x, y, w, h), tô màu theo nhóm (gia nhiệt, cảm biến, nguồn…).
+// Bấm nhóm ở chú thích để làm nổi các giắc cùng nhóm; bấm một giắc để xem nó mang tín hiệu gì.
+function hdGiac(x, mi) {
+  const k = S.hdMod + ':' + mi, nhom = x.nhom || {}, ds = x.giac || [], loc = (S.hdGN || {})[k] || '', chon = (S.hdGC || {})[k];
+  const c = ds[chon], mau = (g) => (nhom[g] && /^#[0-9A-Fa-f]{6}$/.test(nhom[g].mau)) ? nhom[g].mau : '#64748B';
+  const so = (v, mx) => Math.max(0, Math.min(mx, Number(v) || 0));
+  return `<div class="chips hdgl">${Object.keys(nhom).map((g) => `<button class="${loc === g ? 'on' : ''}" data-act="hdGN" data-mi="${esc(k)}" data-g="${esc(g)}"><i style="background:${mau(g)}"></i>${hdL(nhom[g].ten || [g, g])}</button>`).join('')}</div>
+    <div class="hdbd${loc ? ' loc' : ''}" style="aspect-ratio:${so(x.ti, 4) || 1.6}">${x.nhan ? `<span class="hdbd-t">${esc(x.nhan)}</span>` : ''}
+      ${ds.map((g, i) => `<button class="hdj${g.loai === 'phu' ? ' phu' : ''}${loc && loc === g.nhom ? ' noi' : ''}${chon === i ? ' chon' : ''}" data-act="hdGC" data-mi="${esc(k)}" data-i="${i}"
+        style="left:${so(g.x, 100)}%;top:${so(g.y, 100)}%;width:${so(g.w, 60) || 6}%;height:${so(g.h, 60) || 6}%;--m:${mau(g.nhom)}"><b>${esc(g.ma)}</b></button>`).join('')}</div>
+    <div class="hdjc">${c ? `<div class="hdjc-h"><b class="mono" style="color:${mau(c.nhom)}">${esc(c.ma)}</b>${c.ten ? hdL(c.ten) : ''}</div>${c.ct ? `<div class="hdjc-b">${hdL(c.ct)}</div>` : ''}`
+      : `<span class="muted">${L('Bấm một giắc trên bo để xem nó nối gì.', '点击板上的插座查看其连接。')}</span>`}</div>
+    ${x.ghi ? `<div class="muted" style="margin-top:8px">${hdL(x.ghi)}</div>` : ''}`;
+}
+function hdMuc(x, mi) {
+  if (x.loai === 'giac') return hdGiac(x, mi);
   if (x.loai === 'den') return hdDen(x);
   if (x.loai === 'bang') return hdBang(x);
   if (x.loai === 'ds') return `<ul class="hdds">${(x.ds || []).map((d) => `<li>${hdL(d)}</li>`).join('')}</ul>`;
+  if (x.loai !== 'buoc') return `<div class="card muted">${L('Mục này cần bản app mới hơn để hiện.', '此节需要更新APP版本才能显示。')}</div>`;
   return (x.ghi ? `<div class="hdghi">${hdL(x.ghi)}</div>` : '') + (x.ds || []).map((d) => `<div class="hdb"><div class="dh">${hdL([d[0], d[1]])}</div><div class="xl">${hdL([d[2], d[3]])}</div></div>`).join('');
 }
 VIEWS.hd = {
@@ -6266,7 +6292,7 @@ VIEWS.hd = {
     return `<button class="hdback" data-act="hdMo" data-m="">${IC.back}${L('Các module', '所有模块')}</button>
       <div class="card hdtop"><span class="mic">${hdIc(m)}</span><div><b>${hdL(m.ten)}</b>${m.tom ? `<div class="muted">${hdL(m.tom)}</div>` : ''}</div></div>
       <div class="chips hdnav">${m.muc.map((x, i) => `<button data-act="hdToi" data-i="${i}">${i + 1}. ${hdL(x.ten || ['Mục ' + (i + 1), '第' + (i + 1) + '节'])}</button>`).join('')}</div>
-      ${m.muc.map((x, i) => `<div class="sec" id="hdm${i}"><span>${i + 1}. ${hdL(x.ten || ['Mục ' + (i + 1), '第' + (i + 1) + '节'])}</span></div><div class="card hdc">${hdMuc(x)}</div>`).join('')}
+      ${m.muc.map((x, i) => `<div class="sec" id="hdm${i}"><span>${i + 1}. ${hdL(x.ten || ['Mục ' + (i + 1), '第' + (i + 1) + '节'])}</span></div><div class="card hdc">${hdMuc(x, i)}</div>`).join('')}
       ${nut ? `<button class="btn wide" data-act="sub" data-v="${nut[0]}">${L(esc(nut[1]), esc(nut[2] || ''))}</button>` : ''}
       <div class="muted hdsrc">${m.nguon ? `${L('Nguồn', '来源')}: ${esc(m.nguon)} · ` : ''}${L('Nhập lúc', '导入于')} ${esc(String(m.capNhat || '').slice(0, 16))}
         <button class="lk bad" data-act="hdXoa" data-m="${esc(m.id)}">${L('Xoá module', '删除模块')}</button></div>`;
@@ -6573,6 +6599,8 @@ const ACT = {
   noteNew: () => noteEdit(''),
   khForm: () => khForm(), khDoi: (b) => khDoi(Number(b.dataset.k)), mitLuu: (b) => mitLuu(b),
   hdNhap: () => { const f = $('#hdFile'); if (f) { f.value = ''; f.click(); } }, hdXoa: (b) => hdXoa(b.dataset.m),
+  hdGN: (b) => { const m = S.hdGN = S.hdGN || {}; m[b.dataset.mi] = m[b.dataset.mi] === b.dataset.g ? '' : b.dataset.g; render(); },
+  hdGC: (b) => { const m = S.hdGC = S.hdGC || {}, i = Number(b.dataset.i); m[b.dataset.mi] = m[b.dataset.mi] === i ? undefined : i; render(); },
   hdMo: (b) => { S.hdMod = b.dataset.m; render(); window.scrollTo(0, 0); }, hdDen: (b) => { S.hdDen = b.dataset.v; render(); },
   hdToi: (b) => { const e = $('#hdm' + b.dataset.i); if (e) e.scrollIntoView({ behavior: 'smooth', block: 'start' }); },
   sxDoiTab: (b) => { S.sdK = Number(b.dataset.k); sxDoiVe(); },

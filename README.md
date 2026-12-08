@@ -1,4 +1,4 @@
-# Ghi chú & Tra cứu tài liệu · 笔记与资料查询 (v1.24.0)
+# Ghi chú & Tra cứu tài liệu · 笔记与资料查询 (v1.25.0)
 
 App riêng cho một người dùng: ghi chú ngay tại máy, tra cứu tài liệu (sổ tay, bản vẽ, quy trình), tra số dây điện theo bản vẽ, lưu thông số máy in theo từng chuyền và sản phẩm, tính DPI, tần số phun, delay, tra bảng chương trình PLC của từng chuyền, và tính tỉ số truyền servo theo biểu của từng chuyền.
 
@@ -13,21 +13,21 @@ App riêng cho một người dùng: ghi chú ngay tại máy, tra cứu tài li
 
 | File | Dùng để |
 |---|---|
-| `Code.gs-v1.24.0.txt` | Mã máy chủ, dán vào Apps Script của Google Sheet |
-| `app-v1.24.0.html` | App thật, gói trong một file (giống `docs/index.html`) |
-| `demo-v1.24.0.html` | Bản xem thử chạy hẳn trong trình duyệt, có máy chủ giả và dữ liệu mẫu `TEST-*` |
+| `Code.gs-v1.25.0.txt` | Mã máy chủ, dán vào Apps Script của Google Sheet |
+| `app-v1.25.0.html` | App thật, gói trong một file (giống `docs/index.html`) |
+| `demo-v1.25.0.html` | Bản xem thử chạy hẳn trong trình duyệt, có máy chủ giả và dữ liệu mẫu `TEST-*` |
 | `docs/` | Bộ PWA để đăng lên GitHub Pages: `index.html` (app thật), `demo.html` (bản xem thử), `sw.js`, `manifest.webmanifest`, `icons/` |
 | `src/` | Mã nguồn: `app.html`, `Code.gs`, `sw.js`, `config.json` (link máy chủ, phiên bản), `demo/`, `icons/` |
 | `tools/build.mjs` | Ghép `src/` thành các file trên: `node tools/build.mjs` (bản cũ ở thư mục gốc tự chuyển vào `ban-cu/`) |
 | `tests/` | `npm test`: kiểm thử máy chủ. `npm run e2e`: bấm thử toàn bộ luồng trên bản xem thử |
-| `ban-cu/` | Các bản trước (v1.0.0 → v1.23.0), giữ lại để đối chiếu hoặc quay lại khi cần |
-| `LICH-SU.md` | Điểm mới của từng bản trước (v1.0.0 → v1.22.1) |
+| `ban-cu/` | Các bản trước (v1.0.0 → v1.24.0), giữ lại để đối chiếu hoặc quay lại khi cần |
+| `LICH-SU.md` | Điểm mới của từng bản trước (v1.0.0 → v1.23.0) |
 
 > Chỉ sửa trong `src/`, rồi chạy `node tools/build.mjs`. Không sửa thẳng các file do lệnh này tạo ra.
 
 ## Xem thử ngay
 
-Mở `docs/demo.html` (hoặc `demo-v1.24.0.html`) bằng trình duyệt và đăng nhập bằng PIN **111111**.
+Mở `docs/demo.html` (hoặc `demo-v1.25.0.html`) bằng trình duyệt và đăng nhập bằng PIN **111111**.
 
 - Muốn thử khi mất mạng: **Thêm → Giả lập mất mạng**.
 - Bản xem thử chỉ dịch được vài câu mẫu, ví dụ "Thay lọc mực", "Kiểm tra áp suất meniscus", "Mass chung", "Nối đất".
@@ -35,7 +35,7 @@ Mở `docs/demo.html` (hoặc `demo-v1.24.0.html`) bằng trình duyệt và đ�
 ## Cài đặt (lần đầu)
 
 1. Tạo **Google Sheet mới** (để trống), rồi vào **Tiện ích mở rộng → Apps Script**.
-2. Xoá mã có sẵn, dán toàn bộ `Code.gs-v1.24.0.txt`, rồi bấm **Lưu**.
+2. Xoá mã có sẵn, dán toàn bộ `Code.gs-v1.25.0.txt`, rồi bấm **Lưu**.
 3. Chọn hàm `caiDatBanDau` → **Chạy** → cấp quyền khi Google hỏi. Hàm này sẽ:
    - tạo các trang;
    - tạo 4 nhóm tài liệu;
@@ -118,6 +118,20 @@ App làm đúng như file để số trùng với Excel. Lưu ý hai điểm c�
 - Số PB2 có thể lẻ vì độ lệch PB2 không được làm tròn. App hiện cả số lẻ ("Tính ra") và số đã làm tròn ("Nhập máy").
 - Số ở DPI mới được nhân tỉ lệ từ số đã làm tròn, nên có thể lệch 1 chấm so với tính thẳng từ khoảng cách.
 
+## Điểm mới của v1.25.0: sơ đồ giắc trên bo mạch
+
+Trong **Máy in → Hướng dẫn**, module có thêm loại mục **sơ đồ giắc**: vẽ bo mạch với từng giắc đúng vị trí, tô màu theo nhóm (vd ra gia nhiệt, nguồn gia nhiệt vào, cảm biến nhiệt độ / mức mực, bơm, nguồn, truyền thông).
+- Bấm một nhóm ở chú thích: các giắc cùng nhóm sáng lên, giắc khác mờ đi.
+- Bấm một giắc: dòng bên dưới hiện giắc đó nối gì và cách kiểm tra.
+- Mục loại `giac` trong file `.json`: `ti` (tỉ lệ rộng/cao của bo), `nhom` ({ mã: { ten, mau } }), `giac` ([{ ma, x, y, w, h (theo % ảnh bo), nhom, ten, ct, loai: 'phu' cho linh kiện phụ như rơ-le, cầu chì }]).
+
+Máy chủ giờ nhận mọi loại mục là chữ thường 2–10 ký tự, nên sau này thêm loại mục mới chỉ cần cập nhật app. Mục loại app chưa biết thì hiện dòng nhắc cập nhật app.
+
+Nâng cấp:
+1. Dán `Code.gs-v1.25.0.txt` vào Apps Script rồi triển khai lại (Deploy → Manage deployments → New version). Chưa dán thì trang chủ nhắc *app cần từ bản 1.25.0* và nhập file có sơ đồ giắc sẽ bị từ chối.
+2. Đăng lại `app-v1.25.0.html` (hoặc thư mục `docs/`).
+3. Nhập lại file hướng dẫn `.json` mới (module trùng mã được thay nội dung).
+
 ## Điểm mới của v1.24.0: chuỗi truyền động trục trực quan
 
 Trong **Chương trình → Tỉ lệ truyền động**, bấm một trục rồi mở tab **Tốc độ**: đầu tab có thẻ **Chuỗi truyền động · 传动链**, vẽ từ trên xuống:
@@ -130,26 +144,9 @@ Mọi thứ chạy chậm lại cho dễ nhìn (motor khoảng 1 vòng mỗi 1,2
 
 Nâng cấp: chỉ cần đăng lại `app-v1.24.0.html` (hoặc thư mục `docs/`). Máy chủ không đổi, không phải dán lại Code.gs.
 
-## Điểm mới của v1.23.0: Hướng dẫn máy in theo từng module
-
-Tab **Máy in** có thêm màn thứ tư **Hướng dẫn · 说明**, và trang chủ có ô **Hướng dẫn máy in** ở Lối tắt. Tài liệu nhà cung cấp được tổng hợp theo từng module của máy in phun (tủ DCE, bộ nguồn và cầu chì, MFPG, gSDP, MHEC, tủ khí nén, đầu in, giá đầu in, melter, bảo dưỡng định kỳ, số tài liệu và dụng cụ). Mỗi module có:
-- danh sách mục ở đầu trang, bấm để nhảy tới mục đó;
-- bảng tra (đèn báo, cầu chì, điểm đo, kích thước), danh sách, và các bước *dấu hiệu → xử lý*. Bước nào là gợi ý suy ra, không có trong tài liệu gốc, thì có dòng ghi rõ;
-- sơ đồ dãy đèn của bo (vd gSDP), bấm **Bật máy xong, chờ in** / **Đang in** để xem đèn nào phải sáng, nháy hay tắt;
-- song ngữ Việt – Trung ở mọi tiêu đề và nội dung.
-
-**Nội dung không nằm trong repo.** Tài liệu gốc ghi *Internal Use Only* và *FUJIFILM Dimatix Confidential Information*, còn repo này công khai. Vì vậy code chỉ có phần hiển thị; nội dung là một file `.json` gửi riêng, nhập vào app bằng nút **Nhập file hướng dẫn (.json)** ở màn Hướng dẫn, và chỉ lưu ở bảng mới **HuongDan** trong Google Sheet của bạn. Nhập lại module trùng mã thì nội dung được thay mới. Mỗi module có nút **Xoá module**. Bản xem thử chỉ có module `TEST`.
-
-Định dạng file: `{ "loai": "huong-dan-may-in", "module": [{ "id", "ten": [vi, zh], "tom", "nguon", "muc": [...] }] }`. Mục có `loai` là `ds` (danh sách), `bang` (bảng), `den` (sơ đồ đèn) hoặc `buoc` (dấu hiệu → xử lý). Trong chữ, `**đậm**` và `*nghiêng*` được hiện đúng kiểu.
-
-Nâng cấp:
-1. Dán `Code.gs-v1.23.0.txt` vào Apps Script rồi triển khai lại (Deploy → Manage deployments → New version). Chưa dán thì trang chủ nhắc *Máy chủ đang chạy bản 1.22.1, app cần từ bản 1.23.0* và nút nhập file báo lỗi.
-2. Đăng lại `app-v1.23.0.html` (hoặc thư mục `docs/`).
-3. Vào **Máy in → Hướng dẫn → Nhập file hướng dẫn (.json)** và chọn file `huong-dan-may-in.json` đã nhận riêng.
-
 ## Các bản trước
 
-Điểm mới của các bản v1.0.0 → v1.22.1 (cách dùng chi tiết của từng màn: thông số máy in, tra dây theo mạch, tính toán, Chương trình, tỉ số servo, kế hoạch ca…) nằm ở [`LICH-SU.md`](LICH-SU.md).
+Điểm mới của các bản v1.0.0 → v1.23.0 (cách dùng chi tiết của từng màn: thông số máy in, tra dây theo mạch, tính toán, Chương trình, tỉ số servo, kế hoạch ca…) nằm ở [`LICH-SU.md`](LICH-SU.md).
 
 ## Quy ước dữ liệu
 
