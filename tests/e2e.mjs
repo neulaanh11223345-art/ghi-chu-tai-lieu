@@ -59,8 +59,8 @@ try {
   assert.match(await text('header.bar h1'), /Trang chủ/);
   assert.match(await text('header.bar h1'), /首页/);
   assert.match(await text('#netInfo'), /Đã đồng bộ/);
-  assert.equal(await page.locator('#main .mtile').count(), 6);
-  for (const v of ['gc', 'tl', 'may', 'tinh', 'day', 'ct']) assert.equal(await page.locator(`#main .mtile[data-v="${v}"]`).count(), 1, 'thiếu ô ' + v);
+  assert.equal(await page.locator('#main .mtile').count(), 7);
+  for (const v of ['gc', 'tl', 'may', 'tinh', 'day', 'ct', 'hd']) assert.equal(await page.locator(`#main .mtile[data-v="${v}"]`).count(), 1, 'thiếu ô ' + v);
   assert.match(await text('.mtile[data-v="day"]'), /3\s*mạch/);
   assert.match(await text('.mtile[data-v="day"]'), /1 cần kiểm tra/);
   assert.match(await text('.mtile[data-v="ct"]'), /\/16/);
@@ -104,10 +104,10 @@ try {
   assert.equal(await page.locator('#capNhatBtn[disabled]').count(), 0, 'xong thì nút bấm lại được');
   // Nhắc dán lại Code.gs chỉ khi máy chủ cũ hơn bản app cần (bản chỉ đổi giao diện thì không nhắc)
   assert.equal(await page.locator('#lechBan').count(), 0);
-  await page.evaluate(() => { S.data.phienBan = '1.19.1'; render(); });
-  assert.match(await text('#lechBan'), /Máy chủ đang chạy bản 1\.19\.1, app cần từ bản 1\.20\.0/);
-  await page.evaluate(() => { S.data.phienBan = '1.20.0'; render(); });
-  assert.equal(await page.locator('#lechBan').count(), 0, 'Code.gs 1.20.0 (kế hoạch theo ca dùng chung) thì không nhắc');
+  await page.evaluate(() => { S.data.phienBan = '1.22.1'; render(); });
+  assert.match(await text('#lechBan'), /Máy chủ đang chạy bản 1\.22\.1, app cần từ bản 1\.23\.0/);
+  await page.evaluate(() => { S.data.phienBan = '1.23.0'; render(); });
+  assert.equal(await page.locator('#lechBan').count(), 0, 'Code.gs 1.23.0 (bảng hướng dẫn máy in) thì không nhắc');
   ok('Trang chủ kiểu app bảo dưỡng: ô tổng quan, thanh dưới 5 nút, nút Cập nhật tải lại dữ liệu');
 
   // 2. Trang Tìm: gõ không dấu ra cả ghi chú, tài liệu, dây
@@ -663,9 +663,39 @@ try {
   // 20a. Tab Máy in gom Thông số / Tính toán / Tra dây
   await page.click('.tabs .tab[data-v="mayin"]');
   await wait();
-  assert.equal(await page.locator('.seg button').count(), 3);
+  assert.equal(await page.locator('.seg button').count(), 4);
   assert.match(await text('header.bar h1'), /Máy in/);
-  ok('Tab Máy in gom Thông số, Tính toán, Tra dây');
+  ok('Tab Máy in gom Thông số, Tính toán, Tra dây, Hướng dẫn');
+
+  // 20a2. Hướng dẫn máy in: tách theo module (dữ liệu TEST); sơ đồ đèn đổi theo chờ in / đang in; nhập file .json thêm / thay module; xoá module
+  await page.click('.seg button[data-v="hd"]');
+  await wait();
+  assert.equal(await page.locator('#main .hdmo').count(), 2);
+  assert.match(await text('#main'), /TEST bo mạch[\s\S]*TEST đầu in/);
+  await page.click('#main .hdmo[data-m="test-bo"]');
+  await wait();
+  assert.equal(await page.locator('#main .hdnav button').count(), 4);
+  assert.equal(await page.locator('#main .hdds b', { hasText: 'đậm' }).count(), 1, '**đậm** phải thành chữ đậm');
+  assert.match(await text('#main .hdt'), /TEST L3[\s\S]*16384/);
+  const denPrint = () => page.locator('#hdBo .hdl', { hasText: 'TEST PRINT' }).getAttribute('class');
+  assert.match(await denPrint(), /s-t/);
+  await page.click('[data-act="hdDen"][data-v="in"]');
+  await wait();
+  assert.match(await denPrint(), /s-s/);
+  assert.match(await text('#main .hdb'), /TEST dấu hiệu[\s\S]*TEST xử lý/);
+  await page.click('#main .hdback');
+  await wait();
+  await page.setInputFiles('#hdFile', fileURLToPath(new URL('./fixtures/TEST-huong-dan.json', import.meta.url)));
+  await wait(800);
+  assert.equal(await page.locator('#main .hdmo').count(), 3);
+  assert.match(await text('.toast'), /1 mới, 1 cập nhật/);
+  await page.click('#main .hdmo[data-m="test-dau"]');
+  await wait();
+  assert.match(await text('#main'), /TEST đầu in v2[\s\S]*22,222/);
+  await page.click('[data-act="hdXoa"]');
+  await wait();
+  assert.equal(await page.locator('#main .hdmo').count(), 2);
+  ok('Hướng dẫn máy in theo module: xem, sơ đồ đèn, nhập file .json, xoá module');
 
   // 20b. Chương trình: 16 chuyền PLC riêng (khác 9 chuyền máy in); chọn chuyền rồi gõ địa chỉ → ra ngay chú thích
   await tab('ct');
