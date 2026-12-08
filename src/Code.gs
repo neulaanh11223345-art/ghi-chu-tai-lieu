@@ -15,7 +15,7 @@
  * App chỉ có MỘT người dùng (chủ app), nên không chia vai trò. Mọi thao tác trừ ping/đăng nhập vẫn phải có
  * token hợp lệ: link /exec là công khai, không kiểm token thì ai biết link cũng đọc được tài liệu.
  */
-var PHIEN_BAN = '1.24.0';
+var PHIEN_BAN = '1.25.0';
 var TZ = 'Asia/Ho_Chi_Minh';
 var HAN_PHIEN_NGAY = 30;            // đăng nhập giữ 30 ngày
 var TEP_TOI_DA = 25 * 1024 * 1024;  // 25 MB/tệp: Apps Script nhận tối đa ~50 MB mỗi lần gửi, base64 làm to thêm 1/3
@@ -1334,7 +1334,8 @@ function luuKhMa(p) {
 // ===================== Hướng dẫn máy in theo module (v1.23) =====================
 // Nhập nhiều module một lần; module trùng ID thì thay nội dung (giữ thứ tự cũ), module mới xếp cuối.
 // Chỉ kiểm khung (id, tên song ngữ, danh sách mục); chữ bên trong app tự escape khi hiện.
-var HD_LOAI = ['ds', 'bang', 'den', 'buoc'];
+// Loại mục: chữ thường 2–10 ký tự (ds, bang, den, buoc, giac…). Loại mới chỉ cần app hiểu, máy chủ không phải sửa lại.
+var HD_LOAI = /^[a-z]{2,10}$/;
 function chuanModuleHD(m) {
   if (!m || typeof m !== 'object') throw loi('SAI', 'Module không hợp lệ · 模块无效');
   var id = catChu(m.id, 40);
@@ -1342,7 +1343,7 @@ function chuanModuleHD(m) {
   if (!Array.isArray(m.ten) || !s(m.ten[0])) throw loi('SAI', 'Module ' + id + ' thiếu tên · 缺少名称');
   if (!Array.isArray(m.muc) || !m.muc.length || m.muc.length > 40) throw loi('SAI', 'Module ' + id + ' cần 1–40 mục · 需要1–40节');
   m.muc.forEach(function (x, i) {
-    if (!x || HD_LOAI.indexOf(x.loai) < 0) throw loi('SAI', 'Module ' + id + ', mục ' + (i + 1) + ': loại không hợp lệ · 类型无效');
+    if (!x || !HD_LOAI.test(String(x.loai || ''))) throw loi('SAI', 'Module ' + id + ', mục ' + (i + 1) + ': loại không hợp lệ · 类型无效');
   });
   m.id = id;
   var t = JSON.stringify(m);

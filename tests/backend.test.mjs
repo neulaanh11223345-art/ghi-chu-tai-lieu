@@ -1011,7 +1011,11 @@ test('hướng dẫn máy in theo module: nhập file (thêm / thay theo ID), ki
   // Kiểm khung
   err(b.call('hdImport', { module: [] }, b.tk), 'THIEU');
   err(b.call('hdImport', { module: [Object.assign(mod('a b', 'x'))] }, b.tk), 'SAI');
-  err(b.call('hdImport', { module: [Object.assign(mod('ok', 'x'), { muc: [{ loai: 'script' }] })] }, b.tk), 'SAI');
+  err(b.call('hdImport', { module: [Object.assign(mod('ok', 'x'), { muc: [{ loai: '<script>' }] })] }, b.tk), 'SAI');
+  err(b.call('hdImport', { module: [Object.assign(mod('ok', 'x'), { muc: [{}] })] }, b.tk), 'SAI');
+  // Loại mục mới (vd 'giac' — sơ đồ giắc) không cần sửa máy chủ
+  ok(b.call('hdImport', { module: [Object.assign(mod('test-giac', 'TEST giắc'), { muc: [{ loai: 'giac', giac: [] }] })] }, b.tk));
+  ok(b.call('hdDelete', { id: 'test-giac' }, b.tk));
   err(b.call('hdImport', { module: [Object.assign(mod('ok', 'x'), { ten: [] })] }, b.tk), 'SAI');
   // Xoá
   r = ok(b.call('hdDelete', { id: 'test-dau' }, b.tk));
