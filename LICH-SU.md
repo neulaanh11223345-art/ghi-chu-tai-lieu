@@ -1,8 +1,37 @@
 # Lịch sử phiên bản · Ghi chú & Tra cứu tài liệu
 
-Điểm mới của các bản v1.0.0 → v1.22.0, bản mới đứng trước. Cách cài, cách dùng và bản mới nhất xem [`README.md`](README.md). File của các bản này nằm trong thư mục `ban-cu/`.
+Điểm mới của các bản v1.0.0 → v1.22.1, bản mới đứng trước. Cách cài, cách dùng và bản mới nhất xem [`README.md`](README.md). File của các bản này nằm trong thư mục `ban-cu/`.
 
 > Tên file, số bước kiểm thử, tên nút ghi trong từng mục là của đúng bản đó; app hiện tại có thể đã đổi.
+
+## Điểm mới của v1.22.1: rà soát toàn app — sửa lỗi, gọn giao diện, sắp xếp repo
+
+**Sửa lỗi**
+- Kéo sản phẩm đang chạy từ app Bảo dưỡng: nếu hai chuyền có sản phẩm **cùng tên** và chuyền của sản phẩm được gõ dạng ngắn (`06` thay vì `VKY06`), máy chủ có thể chọn nhầm sản phẩm của chuyền khác. Nay mã chuyền được chuẩn hoá (`06` = `VKY06`) trước khi so, ở cả danh mục của app này lẫn danh mục bên app Bảo dưỡng.
+
+**Giao diện**
+- Trang chủ:
+  - tiêu đề mục **Sửa PLC/HMI** ngắn lại, không còn xuống dòng lộn xộn cạnh nút **Ghi lần sửa**; khi chưa có lần sửa nào chỉ còn một dòng nhỏ;
+  - Lối tắt: chữ ngắn lại để không vỡ dòng trong ô 3 cột (*Thông số*, *2 thiếu encoder*, *1 cần kiểm tra*);
+  - ô **Chuyền sản xuất** bỏ số "1/16" lặp lại ở dòng mô tả.
+- Ghi chú: nút lọc theo thẻ nằm gọn một dòng, chữ Trung cùng dòng, số đếm không rơi xuống dòng riêng.
+- Thêm:
+  - mục **Chuyền sản xuất** đổi đúng tên là **Chuyền máy in** (9 chuyền máy in; 16 chuyền PLC nằm ở màn Chương trình), có ghi số chuyền;
+  - dòng **Nối với app Bảo dưỡng** tách rõ hai việc: *Đồng bộ dữ liệu* (lưu trên máy chủ, mọi máy dùng chung) và *Mở nhanh trên máy này* (địa chỉ app Bảo dưỡng để bấm mã chuyền, mã máy là mở thẳng bên kia). Trước đây dòng này hiện "Chưa nối" ngay cạnh "Đồng bộ: bật" nên dễ hiểu nhầm;
+  - trong hộp **Nối với app Bảo dưỡng**, phần **Đồng bộ dữ liệu** lên đầu, phần địa chỉ mở nhanh xuống dưới;
+  - phiên bản app chỉ hiện một lần (bỏ dòng lặp ở cuối trang);
+  - **Đổi PIN** (ổ khoá) và **Đăng xuất** (cửa ra) có biểu tượng riêng, không còn dùng chung bánh răng;
+  - hàng chờ gửi khi trống chỉ còn một dòng nhỏ.
+- Chương trình: nút **Danh mục sản phẩm** thành một dòng có biểu tượng Excel, không còn trông như nút bị mờ.
+
+**Sắp xếp repo**
+- Thư mục gốc chỉ giữ bản mới nhất (`app-`, `demo-`, `Code.gs-v1.22.1`). 34 bản trước chuyển vào `ban-cu/`. Từ nay `node tools/build.mjs` tự chuyển bản cũ vào đó.
+- Điểm mới của các bản v1.0.0 → v1.21.0 chuyển sang [`LICH-SU.md`](LICH-SU.md). README chỉ giữ cách cài, cách dùng và hai bản mới nhất. Sửa các chỗ README còn ghi bản 1.5.0 và nút "Cài đặt (bánh răng)" đã bỏ.
+
+Nâng cấp:
+1. Dán `Code.gs-v1.22.1.txt` vào Apps Script rồi triển khai lại (Deploy → Manage deployments → New version). Chưa dán thì app vẫn chạy, chỉ thiếu phần sửa lỗi khớp chuyền ở trên.
+2. Đăng lại `app-v1.22.1.html` (hoặc thư mục `docs/`).
+3. App Bảo dưỡng nên dùng bản 2.86.1.
 
 ## Điểm mới của v1.22.0: một danh mục sản phẩm chung với app Bảo dưỡng
 
