@@ -854,6 +854,23 @@ try {
   await page.fill('#tdN', '1500'); await wait(300);
   assert.match(await text('#svTd'), /Motor 1\.500 vòng\/phút[\s\S]*Trục ra/);
   assert.match(await text('#svTd'), /Ở 1\.000 sp\/phút[\s\S]*1\.860 v\/ph[\s\S]*125 v\/ph/, 'trục đồng bộ T-1: 1000 ÷ 8 sp/vòng = 125 v/ph trục ra');
+  // v1.24 Chuỗi truyền động: motor → cặp bánh răng → trục ra, mỗi khâu có vòng/phút; kéo thanh tốc độ máy thì cả chuỗi đổi theo
+  assert.equal(await page.locator('#svTd .sch').count(), 1);
+  assert.match(await text('#svTd .sch-motor .sch-v'), /1\.860/);
+  assert.match(await text('#svTd .sch-ra .sch-v'), /125/);
+  assert.ok(await page.locator('#svTd .sch-cap').count() >= 1, 'có ít nhất một cặp bánh răng');
+  assert.ok(await page.locator('#svTd .svq').count() >= 3, 'motor, bánh răng, trục ra đang quay');
+  assert.equal(await page.locator('#svTd .sch-lieu.chay').count(), 1, 'liệu chạy');
+  assert.equal(await page.locator('#svTd .sch-motor.vuot').count(), 0);
+  await page.evaluate(() => { const r = document.querySelector('#tdSR'); r.value = '1200'; r.dispatchEvent(new Event('input', { bubbles: true })); });
+  await wait(300);
+  assert.equal(await page.inputValue('#tdS'), '1200', 'thanh kéo đổi ô tốc độ máy');
+  assert.match(await text('#svTd .sch-motor .sch-v'), /2\.232/);
+  assert.equal(await page.locator('#svTd .sch-motor.vuot').count(), 1, 'motor trên 2000 v/ph: báo đỏ');
+  assert.match(await text('#svTd .sch-warn'), /Motor trên 2000/);
+  await page.fill('#tdS', '1000'); await wait(300);
+  assert.equal(await page.inputValue('#tdSR'), '1000', 'ô tốc độ máy đổi thanh kéo');
+  if (SHOTS) await page.locator('#svTd .sch').screenshot({ path: join(SHOTS, '14h-chuoi-truyen-dong.png') });
   await shot('14g-toc-do-truc');
   await page.click('#ov [data-act="close"]'); await wait(300);
   await page.fill('#svTdS', ''); await wait(600);
