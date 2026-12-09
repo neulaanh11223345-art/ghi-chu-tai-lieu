@@ -62,8 +62,38 @@
        "TEST 真空"
       ]
      ]
+    },
+    {
+     "ten": [
+      "TEST ảnh tủ khí",
+      "TEST 气柜图"
+     ],
+     "loai": "anh",
+     "anh": "test-khi-anh",
+     "ti": 1.5,
+     "diem": [
+      {
+       "x": 5,
+       "y": 10,
+       "w": 40,
+       "h": 80,
+       "nhan": "TJ9",
+       "ten": [
+        "TEST giắc ảnh",
+        "TEST 图插座"
+       ],
+       "ct": [
+        "TEST giắc này cấp nguồn",
+        "TEST 该插座供电"
+       ],
+       "toi": "test-bo"
+      }
+     ]
     }
    ]
   }
- ]
+ ],
+ "anh": {
+  "test-khi-anh": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAHgAAABQCAIAAABd+SbeAAAA/0lEQVR4Xu3dMQrCMBiAUSvexKH3P04HzxJxEcUORehnhff2kvDxN2MyjTFO7O+8/xI8CB0ROnJ5Xec2z9GyX7kuy+d3/7JnEx0ROvJ2dDyt/qS/svFwOPieTXRE6IjQEaEjQkeEjggdEToidEToiNARoSNCR4SOCB0ROiJ0ROiI0BGhI0JHhI4IHRE6InRE6IjQEaEjQkeEjggdEToidEToiNARoSNCR4SOCB0ROiJ0ROiI0BGhI0JHhI4IHRE6InRE6IjQEaEjQkeEjggdEToidEToiNARoSNCR4SOCB0ROiJ0ROjI+tXzG297P5SD79lER4SOTB4la5joiNCROz7yFPUMYq4vAAAAAElFTkSuQmCC"
+ }
 }
