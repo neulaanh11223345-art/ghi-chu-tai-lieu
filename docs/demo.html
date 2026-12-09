@@ -530,6 +530,11 @@ table.hdt td.k{font-weight:700;color:var(--ink)}table.hdt td.n{font-variant-nume
 .hdj.phu{border:1.5px dashed var(--m);background:#0F172Acc;color:#fff}.hdj.phu b{font-size:9px;font-weight:600}
 .hdbd.loc .hdj:not(.noi){opacity:.2}.hdj.noi{box-shadow:0 0 0 2px #fff,0 0 12px var(--m)}.hdj.chon{background:var(--m);transform:scale(1.15);z-index:2;box-shadow:0 0 0 3px #fff,0 0 0 5px var(--m)}
 .hdjc{margin-top:10px;background:#F6F8FC;border:1px solid var(--line);border-radius:12px;padding:10px 12px;min-height:44px}.hdjc-h{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}.hdjc-h b.mono{font-size:17px}.hdjc-h .zh{display:inline;margin-left:4px}.hdjc-b{margin-top:4px;font-size:13.5px}
+/* v1.26 Sơ đồ chân, đường dây */
+.hdcg{flex-wrap:wrap;margin-bottom:8px}.hdcg button .zh{display:inline;margin-left:4px;font-size:11px}.hdct{font-size:13px;margin:0 0 8px}.hdct .zh{display:inline;margin-left:4px}
+.hdcs{background:#F8FAFC;border:1px solid var(--line);border-radius:12px;padding:4px;margin:8px 0}.hdcs svg{display:block}.hdp{cursor:pointer}
+.hdjc .hdjc-b .zh,.hdjc .hdjc-h .zh{display:inline;margin-left:4px}
+.hdcm{display:inline-block;width:12px;height:12px;border-radius:50%;border:1px solid #64748B;vertical-align:-2px;margin:0 3px 0 6px}
 </style>
 </head>
 <body>
@@ -537,7 +542,7 @@ table.hdt td.k{font-weight:700;color:var(--ink)}table.hdt td.n{font-variant-nume
 <script>
 const API_URL = "";
 const MODE = "demo";
-const APP_VER = "1.25.0";
+const APP_VER = "1.26.0";
 const DemoBackend = (function () {
 // ===== Giả lập dịch vụ Google Apps Script (dùng cho bản xem thử và kiểm tra) =====
 // SpreadsheetApp, CacheService, LockService, PropertiesService, Utilities,
@@ -934,7 +939,7 @@ var DriveApp = (function () {
  * App chỉ có MỘT người dùng (chủ app), nên không chia vai trò. Mọi thao tác trừ ping/đăng nhập vẫn phải có
  * token hợp lệ: link /exec là công khai, không kiểm token thì ai biết link cũng đọc được tài liệu.
  */
-var PHIEN_BAN = '1.25.0';
+var PHIEN_BAN = '1.26.0';
 var TZ = 'Asia/Ho_Chi_Minh';
 var HAN_PHIEN_NGAY = 30;            // đăng nhập giữ 30 ngày
 var TEP_TOI_DA = 25 * 1024 * 1024;  // 25 MB/tệp: Apps Script nhận tối đa ~50 MB mỗi lần gửi, base64 làm to thêm 1/3
@@ -2808,7 +2813,7 @@ function pdfMau(dong) {
 (function napMau() {
   caiDatBanDau();
   // Hướng dẫn máy in: chỉ module TEST (nội dung thật là tài liệu nội bộ, chỉ nhập qua app vào Google Sheet riêng)
-  nhapHuongDan({ module: [{"id": "test-bo", "bieuTuong": "bo", "ten": ["TEST bo mạch", "TEST 板"], "tom": ["TEST tóm tắt bo mạch", "TEST 板摘要"], "nguon": "TEST nguồn tài liệu", "muc": [{"ten": ["TEST giới thiệu", "TEST 介绍"], "loai": "ds", "ds": [["TEST câu **đậm** thứ nhất", "TEST 第一句"], ["TEST câu thứ hai", "TEST 第二句"]]}, {"ten": ["TEST sơ đồ đèn", "TEST 指示灯图"], "loai": "den", "den": [["TEST L3", "x", "n", "n"], ["TEST L2", "x", "t", "t"], ["TEST PRINT", "v", "t", "s"], ["TEST TRIG", "x", "t", "n"], ["TEST DONE", "x", "s", "s"]], "pwr": "TEST PWR", "ghi": ["TEST ghi chú đèn", "TEST 指示灯说明"]}, {"ten": ["TEST bảng đèn", "TEST 指示灯表"], "loai": "bang", "cot": [["Đèn", "灯"], ["Bình thường", "正常"], ["Ý nghĩa", "含义"]], "nhom": [[["TEST nhóm A", "TEST A 组"], [["TEST L3", ["Nháy", "闪"], ["TEST nghĩa 16384", "TEST 含义"]]]]]}, {"ten": ["TEST sơ đồ giắc", "TEST 插座图"], "loai": "giac", "ti": 1.6, "nhan": "TEST BO", "nhom": {"nhiet": {"ten": ["Gia nhiệt", "加热"], "mau": "#DC2626"}, "cb": {"ten": ["Cảm biến", "传感器"], "mau": "#2563EB"}}, "giac": [{"ma": "TJ1", "x": 4, "y": 70, "w": 8, "h": 12, "nhom": "nhiet", "ten": ["TEST ra gia nhiệt", "TEST 加热输出"], "ct": ["TEST mang 3 vùng nhiệt", "TEST 3个加热区"]}, {"ma": "TJ2", "x": 4, "y": 50, "w": 8, "h": 12, "nhom": "nhiet", "ten": ["TEST vào gia nhiệt", "TEST 加热输入"]}, {"ma": "TJ5", "x": 45, "y": 70, "w": 6, "h": 18, "nhom": "cb", "ten": ["TEST nhiệt độ / mức mực", "TEST 温度/墨位"]}], "ghi": ["TEST ghi chú giắc", "TEST 插座说明"]}, {"ten": ["TEST kiểm tra", "TEST 检查"], "loai": "buoc", "ghi": ["TEST gợi ý", "TEST 建议"], "ds": [["TEST dấu hiệu", "TEST 现象", "TEST xử lý", "TEST 处理"]]}]}, {"id": "test-dau", "bieuTuong": "dau", "ten": ["TEST đầu in", "TEST 喷头"], "tom": ["TEST khoảng cách", "TEST 间距"], "nguon": "TEST bản vẽ", "nut": ["tinh", "Mở Tính toán JA", "打开 JA 计算"], "muc": [{"ten": ["TEST chiều chạy", "TEST 走纸方向"], "loai": "bang", "cot": [["Khoảng cách", "间距"], "mm", "inch"], "hang": [[["TEST hai đầu", "TEST 两喷头"], "11,111", "0,44"]]}]}] });
+  nhapHuongDan({ module: [{"id": "test-bo", "bieuTuong": "bo", "ten": ["TEST bo mạch", "TEST 板"], "tom": ["TEST tóm tắt bo mạch", "TEST 板摘要"], "nguon": "TEST nguồn tài liệu", "muc": [{"ten": ["TEST giới thiệu", "TEST 介绍"], "loai": "ds", "ds": [["TEST câu **đậm** thứ nhất", "TEST 第一句"], ["TEST câu thứ hai", "TEST 第二句"]]}, {"ten": ["TEST sơ đồ đèn", "TEST 指示灯图"], "loai": "den", "den": [["TEST L3", "x", "n", "n"], ["TEST L2", "x", "t", "t"], ["TEST PRINT", "v", "t", "s"], ["TEST TRIG", "x", "t", "n"], ["TEST DONE", "x", "s", "s"]], "pwr": "TEST PWR", "ghi": ["TEST ghi chú đèn", "TEST 指示灯说明"]}, {"ten": ["TEST bảng đèn", "TEST 指示灯表"], "loai": "bang", "cot": [["Đèn", "灯"], ["Bình thường", "正常"], ["Ý nghĩa", "含义"]], "nhom": [[["TEST nhóm A", "TEST A 组"], [["TEST L3", ["Nháy", "闪"], ["TEST nghĩa 16384", "TEST 含义"]]]]]}, {"ten": ["TEST sơ đồ giắc", "TEST 插座图"], "loai": "giac", "ti": 1.6, "nhan": "TEST BO", "nhom": {"nhiet": {"ten": ["Gia nhiệt", "加热"], "mau": "#DC2626"}, "cb": {"ten": ["Cảm biến", "传感器"], "mau": "#2563EB"}}, "giac": [{"ma": "TJ1", "x": 4, "y": 70, "w": 8, "h": 12, "nhom": "nhiet", "ten": ["TEST ra gia nhiệt", "TEST 加热输出"], "ct": ["TEST mang 3 vùng nhiệt", "TEST 3个加热区"]}, {"ma": "TJ2", "x": 4, "y": 50, "w": 8, "h": 12, "nhom": "nhiet", "ten": ["TEST vào gia nhiệt", "TEST 加热输入"]}, {"ma": "TJ5", "x": 45, "y": 70, "w": 6, "h": 18, "nhom": "cb", "ten": ["TEST nhiệt độ / mức mực", "TEST 温度/墨位"]}], "ghi": ["TEST ghi chú giắc", "TEST 插座说明"]}, {"ten": ["TEST sơ đồ chân", "TEST 针脚图"], "loai": "chan", "nhom": {"nhiet": {"ten": ["Gia nhiệt", "加热"], "mau": "#E2662B"}, "cb": {"ten": ["Cảm biến", "传感器"], "mau": "#378ADD"}}, "giac": [{"ma": "TJ1", "ten": ["TEST giắc 1", "TEST 插座 1"], "so": 6, "cot": 3, "chan": {"1": {"d": "RED", "tu": "TP-A", "tin": ["TEST gia nhiệt +", "TEST 加热 +"], "n": "nhiet", "cap": 1}, "4": {"d": "BLK", "tu": "TP-B", "tin": ["TEST gia nhiệt −", "TEST 加热 −"], "n": "nhiet", "cap": 1}, "2": {"d": "WHT", "tu": "TP-C", "tin": ["TEST cảm biến A", "TEST 传感器 A"], "n": "cb"}}}, {"ma": "TJ2", "so": 4, "cot": 2, "chan": {"1": {"d": "GRN", "tin": ["TEST tín hiệu", "TEST 信号"], "n": "cb"}}}], "ghi": ["TEST ghi chú chân", "TEST 针脚说明"]}, {"ten": ["TEST đường dây", "TEST 走线"], "loai": "duong", "cot": [["Tủ", "柜"], ["Giữa", "中间"], ["Cuối", "末端"]], "bo": [{"ten": ["TEST nhóm 1", "TEST 组 1"], "day": [{"diem": ["TA-1", "TB-1", "TC-7"], "mau": ["RED", "BLK"]}, {"diem": ["TA-2", "TB-2", "TC-5"], "mau": ["BLK", "BLK"]}]}, {"ten": ["TEST nhóm 2", "TEST 组 2"], "day": [{"diem": ["TA-9", "TB-9", "TC-3"], "mau": ["BLU", "WHT"]}]}]}, {"ten": ["TEST kiểm tra", "TEST 检查"], "loai": "buoc", "ghi": ["TEST gợi ý", "TEST 建议"], "ds": [["TEST dấu hiệu", "TEST 现象", "TEST xử lý", "TEST 处理"]]}]}, {"id": "test-dau", "bieuTuong": "dau", "ten": ["TEST đầu in", "TEST 喷头"], "tom": ["TEST khoảng cách", "TEST 间距"], "nguon": "TEST bản vẽ", "nut": ["tinh", "Mở Tính toán JA", "打开 JA 计算"], "muc": [{"ten": ["TEST chiều chạy", "TEST 走纸方向"], "loai": "bang", "cot": [["Khoảng cách", "间距"], "mm", "inch"], "hang": [[["TEST hai đầu", "TEST 两喷头"], "11,111", "0,44"]]}]}] });
   var bay = thoiGianStr();
   // Ghi chú mẫu
   themNhieu('GhiChu', [
@@ -6259,6 +6264,67 @@ function hdDen(x) {
 }
 // v1.25 Sơ đồ giắc trên bo: mỗi giắc đặt theo % vị trí trên ảnh bo (x, y, w, h), tô màu theo nhóm (gia nhiệt, cảm biến, nguồn…).
 // Bấm nhóm ở chú thích để làm nổi các giắc cùng nhóm; bấm một giắc để xem nó mang tín hiệu gì.
+// v1.26 Sơ đồ chân (loai 'chan'): mặt giắc, mỗi chân tô theo màu dây hoặc theo chức năng; bấm chân xem dây, đầu kia, tín hiệu, chân đi cặp.
+//   { loai:'chan', nhom:{ mã:{ ten, mau } }, giac:[{ ma, ten, so (số chân), cot (chân mỗi hàng), chan:{ 'số':{ d:'RED', tu:'P14-A', tin:[vi,zh], n:'mã nhóm', cap } } }], ghi }
+// Đường dây (loai 'duong'): lần từng dây qua nhiều giắc.
+//   { loai:'duong', cot:[[vi,zh]…], bo:[{ ten:[vi,zh], day:[{ diem:['MOD1-1','J1/P1-1','J1-7'], mau:['RED','RED'] }] }], ghi }
+const HD_MAU = { RED: ['#D63B3B', 'Đỏ', '红'], BLK: ['#1F1F1F', 'Đen', '黑'], BLACK: ['#1F1F1F', 'Đen', '黑'], WHT: ['#F4F4F0', 'Trắng', '白'], WHI: ['#F4F4F0', 'Trắng', '白'],
+  GRN: ['#2E9B4E', 'Xanh lá', '绿'], BLU: ['#2F6FD6', 'Xanh dương', '蓝'], YEL: ['#E8C21E', 'Vàng', '黄'], BRN: ['#8A5A2B', 'Nâu', '棕'], ORG: ['#EE8A24', 'Cam', '橙'],
+  VIO: ['#7C3AED', 'Tím', '紫'], GRY: ['#9CA3AF', 'Xám', '灰'] };
+const hdMauD = (d) => HD_MAU[String(d || '').toUpperCase()] || ['#9CA3AF', String(d || '?'), String(d || '?')];
+const hdTT = (k) => { const m = S.hdCT = S.hdCT || {}; return m[k] = m[k] || { g: 0, m: 'cn', sel: '', loc: '', n: 0 }; };
+function hdChan(x, mi) {
+  const k = S.hdMod + ':' + mi, t = hdTT(k), ds = x.giac || [], g = ds[t.g] || ds[0];
+  if (!g) return '';
+  const nhom = x.nhom || {}, mauN = (n) => (nhom[n] && /^#[0-9A-Fa-f]{6}$/.test(nhom[n].mau)) ? nhom[n].mau : '#64748B';
+  const so = Math.max(1, Math.min(80, Number(g.so) || 1)), cot = Math.max(1, Math.min(20, Number(g.cot) || so)), hang = Math.ceil(so / cot);
+  const W = 360, buoc = Math.min(30, (W - 40) / cot), r = Math.min(10, buoc * 0.36), rong = buoc * cot + 20, x0 = (W - rong) / 2, cao = hang * 46 + 18;
+  let svg = `<rect x="${x0}" y="8" width="${rong}" height="${cao}" rx="8" fill="none" stroke="#94A3B8" stroke-width="1.2"/>`;
+  for (let p = 1; p <= so; p++) {
+    const h = Math.floor((p - 1) / cot), c = (p - 1) % cot, cx = x0 + 10 + buoc * c + buoc / 2, cy = 8 + 30 + h * 46, d = (g.chan || {})[p];
+    const on = String(t.sel) === String(p), mo = d && t.loc && t.loc !== (t.m === 'mau' ? String(d.d).toUpperCase() : d.n);
+    const fill = d ? (t.m === 'mau' ? hdMauD(d.d)[0] : mauN(d.n)) : 'none';
+    svg += `<g${d ? ` class="hdp" data-act="hdCP" data-k="${esc(k)}" data-p="${p}"` : ''} opacity="${mo ? 0.2 : 1}"><circle cx="${cx}" cy="${cy}" r="${on ? r + 2 : r}" fill="${fill}" stroke="${on ? '#0F172A' : '#64748B'}" stroke-width="${on ? 2.5 : 1}"${d ? '' : ' stroke-dasharray="3 2"'}/>
+      <text x="${cx}" y="${cy - r - 5}" text-anchor="middle" font-size="10.5" fill="#64748B">${p}</text></g>`;
+  }
+  const dsMau = [...new Set(Object.values(g.chan || {}).map((d) => String(d.d).toUpperCase().replace('WHI', 'WHT').replace('BLACK', 'BLK')))];
+  const chu = t.m === 'mau' ? dsMau.map((m) => [m, hdMauD(m)[0], [hdMauD(m)[1], hdMauD(m)[2]]]) : Object.keys(nhom).filter((n) => Object.values(g.chan || {}).some((d) => d.n === n)).map((n) => [n, mauN(n), nhom[n].ten || [n, n]]);
+  const d = (g.chan || {})[t.sel];
+  let ct = `<span class="muted">${L('Bấm một chân để xem dây và tín hiệu.', '点击针脚查看线色与信号。')}</span>`;
+  if (d) {
+    const m = hdMauD(d.d), cap = d.cap != null ? Object.keys(g.chan).find((q) => q !== String(t.sel) && g.chan[q].cap === d.cap) : null;
+    ct = `<div class="hdjc-h"><b class="mono">${esc(g.ma)}-${esc(t.sel)}</b><span class="hdcm" style="background:${m[0]}"></span>${L('Dây ' + esc(m[1]), esc(m[2]) + '线')}${d.tu ? ` · ${L('từ', '来自')} <b class="mono">${esc(d.tu)}</b>` : ''}</div>
+      ${d.tin ? `<div class="hdjc-b">${hdL(d.tin)}${d.n && nhom[d.n] ? ` · <span class="muted">${hdL(nhom[d.n].ten)}</span>` : ''}</div>` : ''}
+      ${cap ? `<div class="hdjc-b muted">${L('Đi cặp với', '成对')} ${esc(g.ma)}-${esc(cap)} (${esc(hdMauD(g.chan[cap].d)[1])}${g.chan[cap].tin ? ', ' + hdT(g.chan[cap].tin[0]) : ''})</div>` : ''}
+      ${d.canh ? `<div class="hdjc-b" style="color:var(--bad)">${hdL(d.canh)}</div>` : ''}`;
+  }
+  return `${ds.length > 1 ? `<div class="chips hdcg">${ds.map((q, i) => `<button class="${i === t.g ? 'on' : ''}" data-act="hdCG" data-k="${esc(k)}" data-i="${i}">${esc(q.ma)}</button>`).join('')}</div>` : ''}
+    ${g.ten ? `<div class="muted hdct">${hdL(g.ten)}</div>` : ''}
+    <div class="seg hdseg">${[['cn', 'Chức năng', '功能'], ['mau', 'Màu dây', '线色']].map(([v, a, b]) => `<button class="${t.m === v ? 'on' : ''}" data-act="hdCM" data-k="${esc(k)}" data-v="${v}">${L(a, b)}</button>`).join('')}</div>
+    <div class="hdcs"><svg viewBox="0 0 ${W} ${cao + 16}" width="100%" role="img" aria-label="${esc(g.ma)}">${svg}</svg></div>
+    <div class="chips hdgl">${chu.map(([v, c, ten]) => `<button class="${t.loc === v ? 'on' : ''}" data-act="hdCL" data-k="${esc(k)}" data-v="${esc(v)}"><i style="background:${c}"></i>${hdL(ten)}</button>`).join('')}</div>
+    <div class="hdjc">${ct}</div>${x.ghi ? `<div class="muted" style="margin-top:8px">${hdL(x.ghi)}</div>` : ''}`;
+}
+function hdDuong(x, mi) {
+  const k = S.hdMod + ':' + mi, t = hdTT(k), bo = x.bo || [], b = bo[t.n] || bo[0];
+  if (!b) return '';
+  const cot = x.cot || [], nc = Math.max(2, cot.length), W = 360, bx = Math.min(92, (W - 20) / nc - 14), gap = (W - nc * bx) / (nc + 1);
+  const cx = (i) => gap + i * (bx + gap) + bx / 2, day = b.day || [], cao = 40 + day.length * 40;
+  let svg = cot.map((c, i) => `<rect x="${cx(i) - bx / 2 - 4}" y="22" width="${bx + 8}" height="${cao - 14}" rx="8" fill="none" stroke="#94A3B8" stroke-width="1"/><text x="${cx(i)}" y="12" text-anchor="middle" font-size="11" fill="#64748B">${esc(Array.isArray(c) ? c[0] : c)}</text>`).join('');
+  day.forEach((w, i) => {
+    const y = 46 + i * 40, on = String(t.sel) === String(i), mo = t.sel !== '' && !on;
+    let g = `<g class="hdp" data-act="hdDS" data-k="${esc(k)}" data-i="${i}" opacity="${mo ? 0.25 : 1}">`;
+    for (let c = 0; c < nc - 1; c++) g += `<line x1="${cx(c) + bx / 2}" y1="${y}" x2="${cx(c + 1) - bx / 2}" y2="${y}" stroke="${hdMauD((w.mau || [])[c])[0] || '#94A3B8'}" stroke-width="${on ? 6 : 4}" stroke-linecap="round"/>`;
+    (w.diem || []).slice(0, nc).forEach((p, c) => { g += `<rect x="${cx(c) - bx / 2}" y="${y - 12}" width="${bx}" height="24" rx="4" fill="${on ? '#DBEAFE' : '#F1F5F9'}" stroke="#CBD5E1" stroke-width="0.6"/><text x="${cx(c)}" y="${y + 4}" text-anchor="middle" font-size="11" fill="#0F172A" font-family="ui-monospace,Menlo,monospace">${esc(p)}</text>`; });
+    svg += g + '</g>';
+  });
+  const w = day[t.sel];
+  const ct = w ? `<div class="hdjc-h"><b>${hdL(b.ten)}</b> · ${L('dây', '线')} ${Number(t.sel) + 1}/${day.length}</div><div class="hdjc-b">${(w.diem || []).map((p, c) => `<b class="mono">${esc(p)}</b>` + (c < (w.diem.length - 1) ? ` <span class="hdcm" style="background:${hdMauD((w.mau || [])[c])[0]}"></span>${esc(hdMauD((w.mau || [])[c])[1])} → ` : '')).join('')}</div>${w.tin ? `<div class="hdjc-b">${hdL(w.tin)}</div>` : ''}`
+    : `<span class="muted">${L('Bấm một dây để xem đường đi.', '点击一根线查看走向。')}</span>`;
+  return `${bo.length > 1 ? `<div class="chips hdcg">${bo.map((q, i) => `<button class="${i === t.n ? 'on' : ''}" data-act="hdDN" data-k="${esc(k)}" data-i="${i}">${hdL(q.ten)}</button>`).join('')}</div>` : ''}
+    <div class="hdcs"><svg viewBox="0 0 ${W} ${cao + 14}" width="100%" role="img" aria-label="${esc(b.ten ? b.ten[0] : '')}">${svg}</svg></div>
+    <div class="hdjc">${ct}</div>${x.ghi ? `<div class="muted" style="margin-top:8px">${hdL(x.ghi)}</div>` : ''}`;
+}
 function hdGiac(x, mi) {
   const k = S.hdMod + ':' + mi, nhom = x.nhom || {}, ds = x.giac || [], loc = (S.hdGN || {})[k] || '', chon = (S.hdGC || {})[k];
   const c = ds[chon], mau = (g) => (nhom[g] && /^#[0-9A-Fa-f]{6}$/.test(nhom[g].mau)) ? nhom[g].mau : '#64748B';
@@ -6273,6 +6339,8 @@ function hdGiac(x, mi) {
 }
 function hdMuc(x, mi) {
   if (x.loai === 'giac') return hdGiac(x, mi);
+  if (x.loai === 'chan') return hdChan(x, mi);
+  if (x.loai === 'duong') return hdDuong(x, mi);
   if (x.loai === 'den') return hdDen(x);
   if (x.loai === 'bang') return hdBang(x);
   if (x.loai === 'ds') return `<ul class="hdds">${(x.ds || []).map((d) => `<li>${hdL(d)}</li>`).join('')}</ul>`;
@@ -6599,6 +6667,12 @@ const ACT = {
   noteNew: () => noteEdit(''),
   khForm: () => khForm(), khDoi: (b) => khDoi(Number(b.dataset.k)), mitLuu: (b) => mitLuu(b),
   hdNhap: () => { const f = $('#hdFile'); if (f) { f.value = ''; f.click(); } }, hdXoa: (b) => hdXoa(b.dataset.m),
+  hdCG: (b) => { const t = hdTT(b.dataset.k); t.g = Number(b.dataset.i); t.sel = ''; t.loc = ''; render(); },
+  hdCM: (b) => { const t = hdTT(b.dataset.k); t.m = b.dataset.v; t.loc = ''; render(); },
+  hdCL: (b) => { const t = hdTT(b.dataset.k); t.loc = t.loc === b.dataset.v ? '' : b.dataset.v; render(); },
+  hdCP: (b) => { const t = hdTT(b.dataset.k); t.sel = t.sel === b.dataset.p ? '' : b.dataset.p; render(); },
+  hdDN: (b) => { const t = hdTT(b.dataset.k); t.n = Number(b.dataset.i); t.sel = ''; render(); },
+  hdDS: (b) => { const t = hdTT(b.dataset.k); t.sel = t.sel === b.dataset.i ? '' : b.dataset.i; render(); },
   hdGN: (b) => { const m = S.hdGN = S.hdGN || {}; m[b.dataset.mi] = m[b.dataset.mi] === b.dataset.g ? '' : b.dataset.g; render(); },
   hdGC: (b) => { const m = S.hdGC = S.hdGC || {}, i = Number(b.dataset.i); m[b.dataset.mi] = m[b.dataset.mi] === i ? undefined : i; render(); },
   hdMo: (b) => { S.hdMod = b.dataset.m; render(); window.scrollTo(0, 0); }, hdDen: (b) => { S.hdDen = b.dataset.v; render(); },

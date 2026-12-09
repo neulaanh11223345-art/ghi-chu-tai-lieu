@@ -1,4 +1,4 @@
-# Ghi chú & Tra cứu tài liệu · 笔记与资料查询 (v1.25.0)
+# Ghi chú & Tra cứu tài liệu · 笔记与资料查询 (v1.26.0)
 
 App riêng cho một người dùng: ghi chú ngay tại máy, tra cứu tài liệu (sổ tay, bản vẽ, quy trình), tra số dây điện theo bản vẽ, lưu thông số máy in theo từng chuyền và sản phẩm, tính DPI, tần số phun, delay, tra bảng chương trình PLC của từng chuyền, và tính tỉ số truyền servo theo biểu của từng chuyền.
 
@@ -13,21 +13,21 @@ App riêng cho một người dùng: ghi chú ngay tại máy, tra cứu tài li
 
 | File | Dùng để |
 |---|---|
-| `Code.gs-v1.25.0.txt` | Mã máy chủ, dán vào Apps Script của Google Sheet |
-| `app-v1.25.0.html` | App thật, gói trong một file (giống `docs/index.html`) |
-| `demo-v1.25.0.html` | Bản xem thử chạy hẳn trong trình duyệt, có máy chủ giả và dữ liệu mẫu `TEST-*` |
+| `Code.gs-v1.26.0.txt` | Mã máy chủ, dán vào Apps Script của Google Sheet |
+| `app-v1.26.0.html` | App thật, gói trong một file (giống `docs/index.html`) |
+| `demo-v1.26.0.html` | Bản xem thử chạy hẳn trong trình duyệt, có máy chủ giả và dữ liệu mẫu `TEST-*` |
 | `docs/` | Bộ PWA để đăng lên GitHub Pages: `index.html` (app thật), `demo.html` (bản xem thử), `sw.js`, `manifest.webmanifest`, `icons/` |
 | `src/` | Mã nguồn: `app.html`, `Code.gs`, `sw.js`, `config.json` (link máy chủ, phiên bản), `demo/`, `icons/` |
 | `tools/build.mjs` | Ghép `src/` thành các file trên: `node tools/build.mjs` (bản cũ ở thư mục gốc tự chuyển vào `ban-cu/`) |
 | `tests/` | `npm test`: kiểm thử máy chủ. `npm run e2e`: bấm thử toàn bộ luồng trên bản xem thử |
-| `ban-cu/` | Các bản trước (v1.0.0 → v1.24.0), giữ lại để đối chiếu hoặc quay lại khi cần |
-| `LICH-SU.md` | Điểm mới của từng bản trước (v1.0.0 → v1.23.0) |
+| `ban-cu/` | Các bản trước (v1.0.0 → v1.25.0), giữ lại để đối chiếu hoặc quay lại khi cần |
+| `LICH-SU.md` | Điểm mới của từng bản trước (v1.0.0 → v1.24.0) |
 
 > Chỉ sửa trong `src/`, rồi chạy `node tools/build.mjs`. Không sửa thẳng các file do lệnh này tạo ra.
 
 ## Xem thử ngay
 
-Mở `docs/demo.html` (hoặc `demo-v1.25.0.html`) bằng trình duyệt và đăng nhập bằng PIN **111111**.
+Mở `docs/demo.html` (hoặc `demo-v1.26.0.html`) bằng trình duyệt và đăng nhập bằng PIN **111111**.
 
 - Muốn thử khi mất mạng: **Thêm → Giả lập mất mạng**.
 - Bản xem thử chỉ dịch được vài câu mẫu, ví dụ "Thay lọc mực", "Kiểm tra áp suất meniscus", "Mass chung", "Nối đất".
@@ -35,7 +35,7 @@ Mở `docs/demo.html` (hoặc `demo-v1.25.0.html`) bằng trình duyệt và đ�
 ## Cài đặt (lần đầu)
 
 1. Tạo **Google Sheet mới** (để trống), rồi vào **Tiện ích mở rộng → Apps Script**.
-2. Xoá mã có sẵn, dán toàn bộ `Code.gs-v1.25.0.txt`, rồi bấm **Lưu**.
+2. Xoá mã có sẵn, dán toàn bộ `Code.gs-v1.26.0.txt`, rồi bấm **Lưu**.
 3. Chọn hàm `caiDatBanDau` → **Chạy** → cấp quyền khi Google hỏi. Hàm này sẽ:
    - tạo các trang;
    - tạo 4 nhóm tài liệu;
@@ -118,6 +118,18 @@ App làm đúng như file để số trùng với Excel. Lưu ý hai điểm c�
 - Số PB2 có thể lẻ vì độ lệch PB2 không được làm tròn. App hiện cả số lẻ ("Tính ra") và số đã làm tròn ("Nhập máy").
 - Số ở DPI mới được nhân tỉ lệ từ số đã làm tròn, nên có thể lệch 1 chấm so với tính thẳng từ khoảng cách.
 
+## Điểm mới của v1.26.0: sơ đồ chân giắc và đường dây
+
+Màn **Máy in → Hướng dẫn** có thêm hai loại mục:
+- **Sơ đồ chân** (`chan`): vẽ mặt giắc, mỗi chân là một chấm. Bấm **Chức năng** để tô theo nhóm (gia nhiệt, cảm biến, dữ liệu, cao áp…) hoặc **Màu dây** để tô đúng màu dây thật. Bấm một chân: hiện màu dây, đầu kia nối đi đâu, tín hiệu, chân đi cặp, cảnh báo cao áp nếu có. Bấm một nhóm ở chú thích để làm mờ các chân khác. Nhiều giắc trong một mục thì có nút chọn giắc.
+- **Đường dây** (`duong`): lần từng dây qua nhiều giắc (vd tủ → cáp nối dài → bộ chia → melter), mỗi đoạn tô màu dây của đoạn đó. Bấm một dây để làm nổi và xem đường đi.
+
+Định dạng trong file `.json`:
+- `chan`: `{ nhom: { mã: { ten, mau } }, giac: [{ ma, ten, so, cot, chan: { "số": { d: "RED", tu, tin: [vi, zh], n, cap, canh } } }] }` — `so` số chân, `cot` số chân mỗi hàng, `cap` đánh dấu hai chân đi cặp.
+- `duong`: `{ cot: [[vi, zh]…], bo: [{ ten, day: [{ diem: ["MOD1-1", "J1/P1-1", "J1-7"], mau: ["RED", "RED"] }] }] }`.
+
+Nâng cấp: đăng lại `app-v1.26.0.html` (hoặc thư mục `docs/`), rồi nhập lại file hướng dẫn `.json` mới. Máy chủ không đổi (đã nhận mọi loại mục từ 1.25.0), không phải dán lại Code.gs.
+
 ## Điểm mới của v1.25.0: sơ đồ giắc trên bo mạch
 
 Trong **Máy in → Hướng dẫn**, module có thêm loại mục **sơ đồ giắc**: vẽ bo mạch với từng giắc đúng vị trí, tô màu theo nhóm (vd ra gia nhiệt, nguồn gia nhiệt vào, cảm biến nhiệt độ / mức mực, bơm, nguồn, truyền thông).
@@ -132,21 +144,9 @@ Nâng cấp:
 2. Đăng lại `app-v1.25.0.html` (hoặc thư mục `docs/`).
 3. Nhập lại file hướng dẫn `.json` mới (module trùng mã được thay nội dung).
 
-## Điểm mới của v1.24.0: chuỗi truyền động trục trực quan
-
-Trong **Chương trình → Tỉ lệ truyền động**, bấm một trục rồi mở tab **Tốc độ**: đầu tab có thẻ **Chuỗi truyền động · 传动链**, vẽ từ trên xuống:
-- **Motor**: số vòng/phút và thanh đo 0–3000, vạch đỏ ở 2000. Vượt 2000 thì thẻ chuyển đỏ và có dòng cảnh báo.
-- **Hộp giảm tốc** (nếu có): tỉ số 1 : N và vòng/phút đầu ra.
-- **Từng cặp bánh răng**: bánh xanh (phía motor) và bánh tím (phía trục) quay đúng tỉ lệ vòng quay thật, kèm vòng/phút sau cặp đó.
-- **Trục ra**: đường kính, số sp mỗi vòng, vòng/phút; dải liệu chạy bên dưới, mỗi vạch là một sản phẩm; mm/s, m/phút, mm mỗi sp.
-
-Mọi thứ chạy chậm lại cho dễ nhìn (motor khoảng 1 vòng mỗi 1,2 giây), các khâu giữ đúng tỉ lệ với nhau. Có thêm **thanh kéo tốc độ máy** dưới các ô nhập: kéo là cả chuỗi tính lại ngay. Máy đặt chế độ giảm chuyển động thì hình đứng yên, số vẫn đúng.
-
-Nâng cấp: chỉ cần đăng lại `app-v1.24.0.html` (hoặc thư mục `docs/`). Máy chủ không đổi, không phải dán lại Code.gs.
-
 ## Các bản trước
 
-Điểm mới của các bản v1.0.0 → v1.23.0 (cách dùng chi tiết của từng màn: thông số máy in, tra dây theo mạch, tính toán, Chương trình, tỉ số servo, kế hoạch ca…) nằm ở [`LICH-SU.md`](LICH-SU.md).
+Điểm mới của các bản v1.0.0 → v1.24.0 (cách dùng chi tiết của từng màn: thông số máy in, tra dây theo mạch, tính toán, Chương trình, tỉ số servo, kế hoạch ca…) nằm ở [`LICH-SU.md`](LICH-SU.md).
 
 ## Quy ước dữ liệu
 

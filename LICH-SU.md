@@ -1,8 +1,20 @@
 # Lịch sử phiên bản · Ghi chú & Tra cứu tài liệu
 
-Điểm mới của các bản v1.0.0 → v1.23.0, bản mới đứng trước. Cách cài, cách dùng và bản mới nhất xem [`README.md`](README.md). File của các bản này nằm trong thư mục `ban-cu/`.
+Điểm mới của các bản v1.0.0 → v1.24.0, bản mới đứng trước. Cách cài, cách dùng và bản mới nhất xem [`README.md`](README.md). File của các bản này nằm trong thư mục `ban-cu/`.
 
 > Tên file, số bước kiểm thử, tên nút ghi trong từng mục là của đúng bản đó; app hiện tại có thể đã đổi.
+
+## Điểm mới của v1.24.0: chuỗi truyền động trục trực quan
+
+Trong **Chương trình → Tỉ lệ truyền động**, bấm một trục rồi mở tab **Tốc độ**: đầu tab có thẻ **Chuỗi truyền động · 传动链**, vẽ từ trên xuống:
+- **Motor**: số vòng/phút và thanh đo 0–3000, vạch đỏ ở 2000. Vượt 2000 thì thẻ chuyển đỏ và có dòng cảnh báo.
+- **Hộp giảm tốc** (nếu có): tỉ số 1 : N và vòng/phút đầu ra.
+- **Từng cặp bánh răng**: bánh xanh (phía motor) và bánh tím (phía trục) quay đúng tỉ lệ vòng quay thật, kèm vòng/phút sau cặp đó.
+- **Trục ra**: đường kính, số sp mỗi vòng, vòng/phút; dải liệu chạy bên dưới, mỗi vạch là một sản phẩm; mm/s, m/phút, mm mỗi sp.
+
+Mọi thứ chạy chậm lại cho dễ nhìn (motor khoảng 1 vòng mỗi 1,2 giây), các khâu giữ đúng tỉ lệ với nhau. Có thêm **thanh kéo tốc độ máy** dưới các ô nhập: kéo là cả chuỗi tính lại ngay. Máy đặt chế độ giảm chuyển động thì hình đứng yên, số vẫn đúng.
+
+Nâng cấp: chỉ cần đăng lại `app-v1.24.0.html` (hoặc thư mục `docs/`). Máy chủ không đổi, không phải dán lại Code.gs.
 
 ## Điểm mới của v1.23.0: Hướng dẫn máy in theo từng module
 

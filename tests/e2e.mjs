@@ -674,7 +674,7 @@ try {
   assert.match(await text('#main'), /TEST bo mạch[\s\S]*TEST đầu in/);
   await page.click('#main .hdmo[data-m="test-bo"]');
   await wait();
-  assert.equal(await page.locator('#main .hdnav button').count(), 5);
+  assert.equal(await page.locator('#main .hdnav button').count(), 7);
   assert.equal(await page.locator('#main .hdds b', { hasText: 'đậm' }).count(), 1, '**đậm** phải thành chữ đậm');
   // v1.25 Sơ đồ giắc: bấm nhóm làm nổi giắc cùng nhóm, bấm giắc xem nó nối gì
   assert.equal(await page.locator('#main .hdbd .hdj').count(), 3);
@@ -684,6 +684,21 @@ try {
   assert.match(await text('#main .hdjc'), /TJ1[\s\S]*TEST ra gia nhiệt[\s\S]*TEST mang 3 vùng nhiệt/);
   assert.equal(await page.locator('#main .hdj.chon').count(), 1);
   await shot('20a-so-do-giac');
+  // v1.26 Sơ đồ chân: chọn giắc, bấm chân xem dây / tín hiệu / chân đi cặp; đổi chế độ màu dây; lọc nhóm
+  await page.click('#main [data-act="hdCP"][data-p="1"]'); await wait(200);
+  assert.match(await text('#main .hdjc >> nth=1'), /TJ1-1[\s\S]*Đỏ[\s\S]*TP-A[\s\S]*TEST gia nhiệt \+[\s\S]*TJ1-4/);
+  await page.click('#main [data-act="hdCL"][data-v="cb"]'); await wait(200);
+  assert.equal(await page.locator('#main .hdp[data-act="hdCP"][opacity="0.2"]').count(), 2, 'lọc nhóm cảm biến: 2 chân gia nhiệt mờ');
+  await page.click('#main [data-act="hdCM"][data-v="mau"]'); await wait(200);
+  assert.match(await text('#main .hdgl >> nth=1'), /Đỏ[\s\S]*Trắng[\s\S]*Đen/);
+  await page.click('#main [data-act="hdCG"][data-i="1"]'); await wait(200);
+  assert.equal(await page.locator('#main [data-act="hdCP"]').count(), 1, 'giắc TJ2 có 1 chân có dây');
+  // Đường dây: chọn nhóm, bấm một dây xem đường đi qua các giắc
+  await page.click('#main [data-act="hdDS"][data-i="0"]'); await wait(200);
+  assert.match(await text('#main .hdjc >> nth=2'), /TA-1[\s\S]*Đỏ[\s\S]*TB-1[\s\S]*Đen[\s\S]*TC-7/);
+  await page.click('#main [data-act="hdDN"][data-i="1"]'); await wait(200);
+  assert.equal(await page.locator('#main [data-act="hdDS"]').count(), 1);
+  await shot('20a2-so-do-chan');
   assert.match(await text('#main .hdt'), /TEST L3[\s\S]*16384/);
   const denPrint = () => page.locator('#hdBo .hdl', { hasText: 'TEST PRINT' }).getAttribute('class');
   assert.match(await denPrint(), /s-t/);
