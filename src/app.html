@@ -549,13 +549,19 @@ table.hdt td.k{font-weight:700;color:var(--ink)}table.hdt td.n{font-variant-nume
 .hdanc{display:flex;gap:10px;align-items:center;margin-top:6px;font-size:12.5px}.hdanc .lk{border:0;background:none;color:var(--pri2);font-weight:600;padding:4px 0}.hdanc .zh{display:inline;margin-left:3px}
 /* v1.27 Ảnh giắc, chỉ tiếng Việt trong Hướng dẫn */
 .hdvi .zh{display:none!important}
-/* v1.29 Cuộn nguyên liệu */
-.cuonsvg{display:block;width:100%;max-width:440px;margin:0 auto}.cuonsvg .c0{fill:#FDE7D3;stroke:#94A3B8;stroke-width:1.5}.cuonsvg .ct1{fill:#E8D5B0;stroke:#8A5A2B;stroke-width:2}.cuonsvg .cx{fill:none;stroke:#C9A876;stroke-width:.7}
-.cuonsvg .cm{stroke:#2563EB;stroke-width:2.5;stroke-dasharray:7 5}.cuonsvg .cl0{fill:#fff;stroke:#64748B;stroke-width:1.5}.cuonsvg .cl{stroke:#94A3B8;stroke-width:.8}.cuonsvg .cl.nm{stroke:#2563EB}.cuonsvg .cl.nt{stroke:#8A5A2B}
-.cuonsvg .ct{font-size:13px;fill:#334155}.cuonsvg .ct.nm{fill:#2563EB;font-weight:600}.cuonsvg .ct.nt{fill:#8A5A2B;font-weight:600}
-.cuonlg{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;font-size:12.5px;color:var(--sub);margin:4px 0 8px}.cuonlg i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:4px;vertical-align:-2px}
-.cuonlg i.c0{background:#FDE7D3;border:1px solid #94A3B8}.cuonlg i.ct1{background:#E8D5B0;border:1px solid #8A5A2B}.cuonlg i.cm{border:2px dashed #2563EB}
-#cuBang{margin-top:8px}#cuBang tr.chon td{background:#EFF6FF;font-weight:600}#cuKq .big,#cuCon .big,#cuThang .big,#cuK .big{font-size:22px}.cuonlg2{margin-top:8px;font-size:13px;background:#FEF3C7;border-radius:8px;padding:8px 10px;color:#78350F}
+/* v1.29 Cuộn nguyên liệu: ô nhập và kết quả nằm trên hình */
+.cuoncard{padding:10px}.cuonkh{position:relative;aspect-ratio:430/330;margin:0 -2px}.cuonsvg{position:absolute;inset:0;width:100%;height:100%}
+.cuonsvg .c0{fill:#FDE7D3;stroke:#94A3B8;stroke-width:1.5}.cuonsvg .ct1{fill:#E8D5B0;stroke:#8A5A2B;stroke-width:2}.cuonsvg .cx{fill:none;stroke:#C9A876;stroke-width:.7}
+.cuonsvg .cm{stroke:#2563EB;stroke-width:2.5;stroke-dasharray:7 5}.cuonsvg .cl0{fill:#fff;stroke:#64748B;stroke-width:1.5}.cuonsvg .cl{fill:none;stroke:#94A3B8;stroke-width:1}.cuonsvg .ctx{font-size:11px;fill:#B45309}
+.cuonsvg .nm{stroke:#2563EB}.cuonsvg .nt{stroke:#8A5A2B}.cuonsvg .cd{fill:#94A3B8;stroke:none}.cuonsvg .cd.nm{fill:#2563EB}.cuonsvg .cd.nt{fill:#8A5A2B}
+.cutx{position:absolute;font-size:11.5px;color:var(--sub);white-space:nowrap;line-height:1.2}.cutx.nm{color:#2563EB;font-weight:600}.cutx.nt{color:#8A5A2B;font-weight:600}
+.cuin{position:absolute;height:clamp(24px,7.6vw,30px);box-sizing:border-box;border:1.5px solid #CBD5E1;border-radius:7px;background:#fffffff2;font-size:15px;font-weight:600;padding:0 5px;text-align:right;font-variant-numeric:tabular-nums;color:var(--ink,#0F172A)}
+.cuin:focus{outline:none;border-color:#2563EB;box-shadow:0 0 0 2px #2563EB33}.cuin.nm{border-color:#93C5FD;color:#1D4ED8}.cuin.nt{border-color:#D6B48A;color:#7C4A1E}
+.cukq{position:absolute;background:#FFF7ED;border:1.5px solid #FDBA74;border-radius:10px;padding:5px 7px;line-height:1.25}.cukq .k{font-size:11px;color:#9A3412}.cukq .big{font-size:clamp(16px,5vw,21px);font-weight:700;color:#7C2D12}.cukq .muted{font-size:11px}
+.cukq .cul{font-size:11px;font-weight:600;margin-top:2px}.cukq .cul.nho,.cukq .cul.lon{color:#B91C1C}
+.cuseg{margin:8px 0 6px}.cuseg button{font-size:12.5px;padding:6px 2px}.cuseg button b{font-weight:700}.cuhang{display:flex;gap:10px;flex-wrap:wrap;font-size:13px;color:var(--sub)}.cuhang label{display:flex;align-items:center;gap:4px}
+.cuin2{width:64px;height:30px;border:1.5px solid #CBD5E1;border-radius:7px;font-size:15px;font-weight:600;text-align:right;padding:0 5px}.cucon{font-size:13.5px;margin:6px 0 0}
+.cuonlg2{margin-top:8px;font-size:12px;background:#FEF3C7;border-radius:8px;padding:6px 9px;color:#78350F}
 /* v1.28 Cáp nhiều đoạn */
 .hdkb{font-size:13px;color:var(--sub);margin:0 0 8px;line-height:1.7}.hdkb .lk{border:0;background:none;color:var(--pri2);font-weight:600;padding:0;font-size:13px}.hdkb b{color:var(--ink,#0F172A)}
 .hdkd{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}.hdkd button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;padding:10px 12px;border:1.5px solid #5DCAA5;border-radius:12px;background:#fff;font-size:14px}.hdkd small{color:var(--sub);font-size:12px}
@@ -1679,52 +1685,59 @@ function cuonTinh(o) {
   if (g.t > 0 && g.k > 0 && g.k0 > 0) r.tTheoK = g.t * g.k / g.k0;
   return r;
 }
-function cuonHinh(r, o) {
-  const g = r.g, D0 = g.d0 > 0 ? g.d0 : 1, R = 118, s = (d) => Math.max(0, Math.min(R, (d || 0) / D0 * R)), c = 150;
-  const vong = (d, cls, extra) => d > 0 ? `<circle cx="${c}" cy="${c}" r="${s(d)}" class="${cls}"${extra || ''}/>` : '';
-  const nhan = (d, y, chu, cls) => d > 0 ? `<line x1="${c}" y1="${c - s(d)}" x2="${c + 150}" y2="${y}" class="cl ${cls}"/><text x="${c + 152}" y="${y + 4}" class="ct ${cls}">${chu}</text>` : '';
+// Hình cuộn: toạ độ theo khung 430×330; ô nhập và kết quả nằm thẳng trên hình (HTML đặt theo %, không vẽ lại khi gõ)
+const CU_W = 430, CU_H = 330, CU_C = [140, 168], CU_R = 116;
+const cuPct = (x, y) => `left:${x / CU_W * 100}%;top:${y / CU_H * 100}%`;
+// Dòng nhãn bên phải: [khoá, nhãn, y, lớp màu]
+const CU_NHAN = [['d0', 'Ban đầu', 30, 'n0'], ['dm', 'Màn hình', 72, 'nm'], ['dt', 'Đo thật', 114, 'nt'], ['loi', 'Lõi', 156, 'nl']];
+function cuonHinh(r) {
+  const g = r.g, D0 = g.d0 > 0 ? g.d0 : 1, [cx, cy] = CU_C, s = (d) => Math.max(0, Math.min(CU_R, (d || 0) / D0 * CU_R));
+  const vong = (d, cls, extra) => d > 0 ? `<circle cx="${cx}" cy="${cy}" r="${s(d)}" class="${cls}"${extra || ''}/>` : '';
   let xoan = '';
-  if (g.dt > 0) for (let d = (g.loi || 0) + (g.dt - (g.loi || 0)) / 9; d < g.dt; d += (g.dt - (g.loi || 0)) / 9) xoan += `<circle cx="${c}" cy="${c}" r="${s(d)}" class="cx"/>`;
-  return `<svg viewBox="0 0 430 300" class="cuonsvg" role="img" aria-label="Cuộn nguyên liệu">
+  if (g.dt > 0) { const a = g.loi > 0 ? g.loi : 0, b = (g.dt - a) / 9; if (b > 0) for (let d = a + b; d < g.dt - b / 2; d += b) xoan += `<circle cx="${cx}" cy="${cy}" r="${s(d)}" class="cx"/>`; }
+  // Đường dẫn từ mép mỗi vòng (phía trên-phải) tới ô nhập
+  const dan = CU_NHAN.map(([k, , y, cls]) => { const d = g[k]; if (!(d > 0)) return ''; const rr = s(d), a = -Math.PI / 4 + (k === 'loi' ? Math.PI / 5 : 0), x1 = cx + rr * Math.cos(a), y1 = cy + rr * Math.sin(a);
+    return `<polyline points="${x1.toFixed(1)},${y1.toFixed(1)} ${Math.max(x1 + 8, 262)},${y + 13} 272,${y + 13}" class="cl ${cls}"/><circle cx="${x1.toFixed(1)}" cy="${y1.toFixed(1)}" r="2.5" class="cd ${cls}"/>`; }).join('');
+  return `<svg viewBox="0 0 ${CU_W} ${CU_H}" class="cuonsvg" role="img" aria-label="Cuộn nguyên liệu">
     ${vong(g.d0, 'c0')}${vong(g.dt, 'ct1')}${xoan}${vong(g.dm, 'cm', ' fill="none"')}${vong(g.loi, 'cl0')}
-    <circle cx="${c}" cy="${c}" r="3" fill="#475569"/>
-    ${nhan(g.d0, 22, 'Ban đầu ' + so(g.d0, 1), 'n0')}${nhan(g.dm, 62, 'Màn hình ' + so(g.dm, 1), 'nm')}${nhan(g.dt, 102, 'Đo thật ' + so(g.dt, 1), 'nt')}${g.loi > 0 ? `<text x="${c}" y="${c + s(g.loi) + 14}" text-anchor="middle" class="ct">lõi ${so(g.loi, 0)}</text>` : ''}
+    <circle cx="${cx}" cy="${cy}" r="3" fill="#475569"/>${dan}
   </svg>`;
 }
 function cuonHtml() {
-  const o = cuonDoc(), o2 = (k) => CUON_O.find((x) => x[0] === k);
-  const o1 = (k) => { const [, ten, dv] = o2(k); return `<label class="f"><span class="l">${ten} <span class="muted">(${dv})</span></span><input class="i" id="cu_${k}" inputmode="decimal" autocomplete="off" value="${esc(o[k])}"></label>`; };
-  return `<div class="card"><div id="cuHinh"></div><div class="cuonlg"><span><i class="c0"></i>Đã chạy thật</span><span><i class="ct1"></i>Còn lại thật</span><span><i class="cm"></i>Màn hình báo</span></div>
-      <div id="cuKq"></div></div>
-    <div class="card"><div class="sec" style="margin-top:0">Số đo</div><div class="grid2">${['d0', 'dm', 'dt', 't'].map(o1).join('')}</div>
-      <div class="sec">PLC tính đường kính theo</div>
-      <div class="seg cuseg">${[['dai', 'Chiều dài đã chạy'], ['vong', 'Số vòng cuộn']].map(([v, t]) => `<button class="${o.cach === v ? 'on' : ''}" data-act="cuCach" data-v="${v}">${t}</button>`).join('')}</div>
-      <div class="muted">Chiều dài = số miếng × bước miếng hoặc encoder chiều dài (cách hay dùng). Số vòng = cảm biến đếm vòng trục cuộn. Chưa rõ thì cài theo một cách, chạy tiếp rồi đo lại: khớp là đúng cách.</div></div>
-    <div class="card"><div class="sec" style="margin-top:0">Hệ số tốc độ và thời gian còn lại</div><div class="grid2">${['k', 'p', 'v', 'loi'].map(o1).join('')}</div><div id="cuCon"></div></div>
-    <div class="card"><div class="sec" style="margin-top:0">Tính thẳng từ số miếng</div><div class="muted" style="margin-bottom:6px">Đo đường kính bằng thước ở 2 lần (dùng ô Đường kính lúc đầu và Đường kính đo thật), đếm số miếng chạy giữa 2 lần đo. Cần thêm bước miếng và hệ số tốc độ ở trên.</div>
-      <div class="grid2">${o1('n')}</div><div id="cuThang"></div></div>
-    <div class="card"><div class="sec" style="margin-top:0">Đã đổi hệ số tốc độ?</div><div class="muted" style="margin-bottom:6px">Nếu PLC không đưa hệ số tốc độ vào phép tính đường kính, mỗi lần đổi hệ số thì màn hình lệch đúng tỉ lệ hệ số mới ÷ hệ số cũ.</div>
-      <div class="grid2">${o1('k0')}</div><div id="cuK"></div></div>`;
+  const o = cuonDoc();
+  const oo = (k, x, y, w, cls) => `<input class="cuin ${cls || ''}" id="cu_${k}" inputmode="decimal" autocomplete="off" value="${esc(o[k])}" style="${cuPct(x, y)};width:${w / CU_W * 100}%">`;
+  const nhan = (t, x, y, cls) => `<span class="cutx ${cls || ''}" style="${cuPct(x, y)}">${t}</span>`;
+  const o1 = (k) => { const [, ten, dv] = CUON_O.find((x) => x[0] === k); return `<label class="f"><span class="l">${ten} <span class="muted">(${dv})</span></span><input class="i" id="cu_${k}" inputmode="decimal" autocomplete="off" value="${esc(o[k])}"></label>`; };
+  return `<div class="card cuoncard"><div class="cuonkh">
+      <div id="cuHinh"></div>
+      ${nhan('Độ dày đang cài (mm)', 2, 2)}${oo('t', 2, 18, 92)}
+      ${nhan('Hệ số tốc độ', 2, 280)}${oo('k', 2, 296, 52)}${nhan(': 1', 58, 304)}
+      ${CU_NHAN.map(([k, t, y, cls]) => nhan(t, 276, y + 4, cls) + oo(k, 352, y, 76, cls)).join('')}
+      <div class="cukq" id="cuKq" style="${cuPct(272, 184)};width:${156 / CU_W * 100}%"></div>
+    </div>
+    <div class="seg cuseg">${[['dai', 'Theo chiều dài'], ['vong', 'Theo số vòng']].map(([v, t]) => `<button class="${o.cach === v ? 'on' : ''}" data-act="cuCach" data-v="${v}">${t} <b id="cuB_${v}"></b></button>`).join('')}</div>
+    <div class="cuhang"><label>Bước <input class="cuin2" id="cu_p" inputmode="decimal" autocomplete="off" value="${esc(o.p)}"> mm</label><label>Tốc độ <input class="cuin2" id="cu_v" inputmode="decimal" autocomplete="off" value="${esc(o.v)}"> miếng/ph</label></div>
+    <div id="cuCon" class="cucon"></div>
+    <div class="cuonlg2">Giữ nguyên hệ số tốc độ, chỉ sửa độ dày. Hệ số tốc độ điều khiển motor cấp liệu: tăng nó để màn hình khớp là cấp liệu sai thật.</div></div>
+    <details class="card"><summary><b>Tính thêm</b> <span class="muted">· độ dày từ số miếng · đã đổi hệ số tốc độ</span></summary>
+      <div class="muted" style="margin:8px 0 6px">Đo đường kính bằng thước 2 lần (ô Ban đầu và Đo thật trên hình), đếm số miếng chạy giữa 2 lần đo.</div>
+      <div class="grid2">${o1('n')}${o1('k0')}</div><div id="cuThang"></div><div id="cuK"></div>
+      <div class="muted" style="margin-top:8px">Theo chiều dài: t mới = t cài × (D0² − D thật²) ÷ (D0² − D màn hình²). Theo số vòng: t mới = t cài × (D0 − D thật) ÷ (D0 − D màn hình). Tính thẳng: t = π × (D0² − D²) ÷ (4 × k × N × p).</div></details>`;
 }
 function veCuon() {
   const o = cuonDoc(); CUON_O.forEach(([k]) => { const e = $('#cu_' + k); if (e) o[k] = e.value; }); cuonLuu(o);
   const r = cuonTinh(o), g = r.g, f = (x) => so(x, 6), box = $('#cuKq'); if (!box) return;
-  $('#cuHinh').innerHTML = cuonHinh(r, o);
+  $('#cuHinh').innerHTML = cuonHinh(r);
+  [['dai', r.tDai], ['vong', r.tVong]].forEach(([v, x]) => { const e = $('#cuB_' + v); if (e) e.textContent = x ? so(x, 6) : ''; });
   const lech = g.dm != null && g.dt != null ? g.dm - g.dt : null;
-  box.innerHTML = r.tMoi ? `<div class="kpis">
-      <div class="kpi ${Math.abs(r.hs - 1) < 0.02 ? 'ok' : 'warn'}"><div class="k">Độ dày cần cài</div><div class="big" id="cuT">${f(r.tMoi)} mm</div><div class="muted">= ${f(g.t)} × ${so(r.hs, 3)}</div></div>
-      <div class="kpi"><div class="k">Màn hình lệch</div><div class="big">${lech > 0 ? '+' : ''}${so(lech, 1)} mm</div><div class="muted">${lech > 0 ? 'báo còn nhiều hơn thật → độ dày cài đang nhỏ' : lech < 0 ? 'báo còn ít hơn thật → độ dày cài đang lớn' : 'khớp'}</div></div></div>
-    <table class="t" id="cuBang"><tr><th>PLC tính theo</th><th>Hệ số</th><th>Độ dày mới</th></tr>
-      <tr class="${o.cach === 'dai' ? 'chon' : ''}"><td>Chiều dài</td><td class="n">× ${so(r.hsDai, 3)}</td><td class="n"><b>${f(r.tDai)}</b></td></tr>
-      <tr class="${o.cach === 'vong' ? 'chon' : ''}"><td>Số vòng</td><td class="n">× ${so(r.hsVong, 3)}</td><td class="n"><b>${f(r.tVong)}</b></td></tr></table>
-    <div class="cuonlg2">Giữ nguyên hệ số tốc độ ${g.k ? so(g.k, 2) + ' : 1' : ''}. <b>Đừng</b> sửa lệch bằng cách tăng hệ số tốc độ: hệ số này điều khiển motor cấp liệu, đổi nó là cấp liệu sai thật.</div>`
-    : `<div class="muted" style="margin-top:8px">Nhập đường kính lúc đầu, màn hình báo, đo thật (đều nhỏ hơn lúc đầu) và độ dày đang cài.</div>`;
-  $('#cuCon').innerHTML = r.conM ? `<div class="kpis"><div class="kpi"><div class="k">Còn lại tới lõi</div><div class="big">${so(r.conM, 0)} m</div><div class="muted">${so(r.conMieng, 0)} miếng</div></div>
-      <div class="kpi"><div class="k">Chạy thêm được</div><div class="big">${r.conPhut ? (r.conPhut >= 60 ? Math.floor(r.conPhut / 60) + ' giờ ' + Math.round(r.conPhut % 60) + ' phút' : so(r.conPhut, 0) + ' phút') : '—'}</div><div class="muted">theo độ dày ${f(r.tMoi || g.t)} mm</div></div></div>`
-    : `<div class="muted" style="margin-top:6px">Nhập bước miếng để ước tính còn chạy được bao lâu.</div>`;
+  box.innerHTML = r.tMoi ? `<div class="k">Độ dày cần cài</div><div class="big" id="cuT">${f(r.tMoi)} mm</div><div class="muted">= ${f(g.t)} × ${so(r.hs, 3)}</div>
+      <div class="cul ${lech > 0 ? 'nho' : lech < 0 ? 'lon' : ''}">${lech ? `Màn hình ${lech > 0 ? '+' : ''}${so(lech, 1)} mm → độ dày cài đang ${lech > 0 ? 'nhỏ' : 'lớn'}` : 'Màn hình khớp'}</div>`
+    : `<div class="muted">Nhập đường kính ban đầu, màn hình, đo thật (nhỏ hơn ban đầu) và độ dày đang cài.</div>`;
+  $('#cuCon').innerHTML = r.conM ? `Còn tới lõi <b>${so(r.conM, 0)} m</b> · ${so(r.conMieng, 0)} miếng${r.conPhut ? ` · chạy thêm <b>${r.conPhut >= 60 ? Math.floor(r.conPhut / 60) + ' giờ ' + Math.round(r.conPhut % 60) + ' phút' : so(r.conPhut, 0) + ' phút'}</b>` : ''}`
+    : `<span class="muted">Nhập bước miếng để biết còn chạy được bao lâu tới lõi.</span>`;
   $('#cuThang').innerHTML = r.tThang ? `<div class="kpis"><div class="kpi"><div class="k">Độ dày thật</div><div class="big" id="cuTT">${f(r.tThang)} mm</div><div class="muted">π × (D0² − D²) ÷ (4 × k × N × p)</div></div>
       <div class="kpi"><div class="k">Nguyên liệu đã chạy</div><div class="big">${so(g.k * g.n * g.p / 1000, 1)} m</div><div class="muted">k × N × p</div></div></div>` : '';
-  $('#cuK').innerHTML = r.tTheoK ? `<div class="kpis"><div class="kpi"><div class="k">Độ dày cần cài</div><div class="big">${f(r.tTheoK)} mm</div><div class="muted">= ${f(g.t)} × ${so(g.k, 2)} ÷ ${so(g.k0, 2)}</div></div>
+  $('#cuK').innerHTML = r.tTheoK ? `<div class="kpis"><div class="kpi"><div class="k">Theo hệ số đã đổi</div><div class="big">${f(r.tTheoK)} mm</div><div class="muted">= ${f(g.t)} × ${so(g.k, 2)} ÷ ${so(g.k0, 2)}</div></div>
       <div class="kpi ${r.hs && Math.abs(g.k / g.k0 - r.hs) / r.hs < 0.03 ? 'ok' : ''}"><div class="k">So với số đo</div><div class="big">${so(g.k / g.k0, 3)} / ${r.hs ? so(r.hs, 3) : '—'}</div><div class="muted">${r.hs && Math.abs(g.k / g.k0 - r.hs) / r.hs < 0.03 ? 'gần bằng nhau: lệch là do đổi hệ số' : 'khác nhau: lệch không chỉ do đổi hệ số'}</div></div></div>` : '';
 }
 VIEWS.tinh = {

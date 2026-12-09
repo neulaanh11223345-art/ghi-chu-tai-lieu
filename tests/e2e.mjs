@@ -786,12 +786,14 @@ try {
   assert.match(await text('#cuKq'), /\+48 mm[\s\S]*độ dày cài đang nhỏ/);
   await page.click('[data-act="cuCach"][data-v="vong"]'); await wait();
   assert.match(await text('#cuT'), /0,004756 mm/);
-  await page.fill('#cu_p', '50'); await page.fill('#cu_n', '10000'); await page.fill('#cu_k0', '1.2'); await wait(200);
-  assert.match(await text('#cuCon'), /Còn lại tới lõi[\s\S]*phút/);
+  assert.match(await text('#cuB_dai'), /0,00447/, 'nút chọn cách tính hiện luôn kết quả');
+  await page.fill('#cu_p', '50'); await page.click('.cuoncard + details summary'); await page.fill('#cu_n', '10000'); await page.fill('#cu_k0', '1.2'); await wait(200);
+  assert.match(await text('#cuCon'), /Còn tới lõi[\s\S]*phút/);
   assert.match(await text('#cuThang'), /Độ dày thật[\s\S]*950 m/);
   assert.match(await text('#cuK'), /1,583[\s\S]*1,585[\s\S]*lệch là do đổi hệ số/);
+  const rCu = await page.locator('#cuHinh circle.ct1').getAttribute('r');
   await page.fill('#cu_dt', '300'); await wait(200);
-  assert.match(await page.locator('#cuHinh text.nt').textContent(), /Đo thật 300/);
+  assert.ok(Number(await page.locator('#cuHinh circle.ct1').getAttribute('r')) < Number(rCu), 'gõ trên hình: vòng đo thật vẽ lại nhỏ hơn');
   await page.click('[data-act="cuCach"][data-v="dai"]'); await wait();
   assert.equal(await page.inputValue('#cu_dt'), '300', 'đổi cách tính vẫn giữ số đã nhập');
   await page.click('#ctMuc [data-m="io"]');
