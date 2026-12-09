@@ -1,4 +1,4 @@
-# Ghi chú & Tra cứu tài liệu · 笔记与资料查询 (v1.29.0)
+# Ghi chú & Tra cứu tài liệu · 笔记与资料查询 (v1.29.1)
 
 App riêng cho một người dùng: ghi chú ngay tại máy, tra cứu tài liệu (sổ tay, bản vẽ, quy trình), tra số dây điện theo bản vẽ, lưu thông số máy in theo từng chuyền và sản phẩm, tính DPI, tần số phun, delay, tra bảng chương trình PLC của từng chuyền, và tính tỉ số truyền servo theo biểu của từng chuyền.
 
@@ -13,9 +13,9 @@ App riêng cho một người dùng: ghi chú ngay tại máy, tra cứu tài li
 
 | File | Dùng để |
 |---|---|
-| `Code.gs-v1.29.0.txt` | Mã máy chủ, dán vào Apps Script của Google Sheet |
-| `app-v1.29.0.html` | App thật, gói trong một file (giống `docs/index.html`) |
-| `demo-v1.29.0.html` | Bản xem thử chạy hẳn trong trình duyệt, có máy chủ giả và dữ liệu mẫu `TEST-*` |
+| `Code.gs-v1.29.1.txt` | Mã máy chủ, dán vào Apps Script của Google Sheet |
+| `app-v1.29.1.html` | App thật, gói trong một file (giống `docs/index.html`) |
+| `demo-v1.29.1.html` | Bản xem thử chạy hẳn trong trình duyệt, có máy chủ giả và dữ liệu mẫu `TEST-*` |
 | `docs/` | Bộ PWA để đăng lên GitHub Pages: `index.html` (app thật), `demo.html` (bản xem thử), `sw.js`, `manifest.webmanifest`, `icons/` |
 | `src/` | Mã nguồn: `app.html`, `Code.gs`, `sw.js`, `config.json` (link máy chủ, phiên bản), `demo/`, `icons/` |
 | `tools/build.mjs` | Ghép `src/` thành các file trên: `node tools/build.mjs` (bản cũ ở thư mục gốc tự chuyển vào `ban-cu/`) |
@@ -27,7 +27,7 @@ App riêng cho một người dùng: ghi chú ngay tại máy, tra cứu tài li
 
 ## Xem thử ngay
 
-Mở `docs/demo.html` (hoặc `demo-v1.29.0.html`) bằng trình duyệt và đăng nhập bằng PIN **111111**.
+Mở `docs/demo.html` (hoặc `demo-v1.29.1.html`) bằng trình duyệt và đăng nhập bằng PIN **111111**.
 
 - Muốn thử khi mất mạng: **Thêm → Giả lập mất mạng**.
 - Bản xem thử chỉ dịch được vài câu mẫu, ví dụ "Thay lọc mực", "Kiểm tra áp suất meniscus", "Mass chung", "Nối đất".
@@ -35,7 +35,7 @@ Mở `docs/demo.html` (hoặc `demo-v1.29.0.html`) bằng trình duyệt và đ�
 ## Cài đặt (lần đầu)
 
 1. Tạo **Google Sheet mới** (để trống), rồi vào **Tiện ích mở rộng → Apps Script**.
-2. Xoá mã có sẵn, dán toàn bộ `Code.gs-v1.29.0.txt`, rồi bấm **Lưu**.
+2. Xoá mã có sẵn, dán toàn bộ `Code.gs-v1.29.1.txt`, rồi bấm **Lưu**.
 3. Chọn hàm `caiDatBanDau` → **Chạy** → cấp quyền khi Google hỏi. Hàm này sẽ:
    - tạo các trang;
    - tạo 4 nhóm tài liệu;
@@ -118,9 +118,9 @@ App làm đúng như file để số trùng với Excel. Lưu ý hai điểm c�
 - Số PB2 có thể lẻ vì độ lệch PB2 không được làm tròn. App hiện cả số lẻ ("Tính ra") và số đã làm tròn ("Nhập máy").
 - Số ở DPI mới được nhân tỉ lệ từ số đã làm tròn, nên có thể lệch 1 chấm so với tính thẳng từ khoảng cách.
 
-## Điểm mới của v1.29.0: tính độ dày cuộn nguyên liệu
+## Điểm mới của v1.29: tính độ dày cuộn nguyên liệu
 
-Màn **Máy in → Tính toán** có hai màn con: **Delay JA đầu in** (như cũ) và **Cuộn nguyên liệu**. Màn mới dùng khi PLC báo đường kính cuộn còn lại khác với đo thật, nghĩa là độ dày cài trong PLC đang sai.
+Màn **Chương trình (PLC)** có thêm mục **Cuộn nguyên liệu** (v1.29.1 chuyển từ Máy in → Tính toán sang đây). Mục này dùng khi PLC báo đường kính cuộn còn lại khác với đo thật, nghĩa là độ dày cài trong PLC đang sai.
 
 - Hình cuộn vẽ lại ngay khi nhập: vòng ban đầu, vòng màn hình báo (nét đứt xanh), vòng đo thật, lõi.
 - **Độ dày cần cài** theo hai cách PLC có thể tính đường kính:
@@ -132,7 +132,7 @@ Màn **Máy in → Tính toán** có hai màn con: **Delay JA đầu in** (như 
 - **Đã đổi hệ số tốc độ?**: so tỉ lệ hệ số mới ÷ cũ với tỉ lệ lệch đo được để biết lệch có phải do đổi hệ số.
 - Số nhập được giữ lại trên máy.
 
-Nâng cấp: đăng lại `app-v1.29.0.html` (hoặc thư mục `docs/`). Máy chủ không đổi chức năng, không cần dán lại Code.gs.
+Nâng cấp: đăng lại `app-v1.29.1.html` (hoặc thư mục `docs/`). Máy chủ không đổi chức năng, không cần dán lại Code.gs.
 
 ## Điểm mới của v1.28.0: cáp nhiều đoạn, dò dây từ tủ tới đầu in
 

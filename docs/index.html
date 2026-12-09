@@ -574,7 +574,7 @@ table.hdt td.k{font-weight:700;color:var(--ink)}table.hdt td.n{font-variant-nume
 <script>
 const API_URL = "";
 const MODE = "live";
-const APP_VER = "1.29.0";
+const APP_VER = "1.29.1";
 const DemoBackend = null;
 'use strict';
 // ============ Tiện ích chung ============
@@ -1646,7 +1646,7 @@ function giaTriDauIn(cv) {
   return o;
 }
 const fmt2 = (v) => Number.isInteger(v) ? String(v) : so(v, 2);
-// v1.29 Cuộn nguyên liệu: PLC tính đường kính còn lại từ độ dày cài đặt. Màn hình lệch với thước đo → tính độ dày cần cài.
+// v1.29 Cuộn nguyên liệu (màn Chương trình PLC): PLC tính đường kính còn lại từ độ dày cài đặt. Màn hình lệch với thước đo → tính độ dày cần cài.
 //   Theo chiều dài: π/4·(D0² − D²) = t·k·N·p  → t mới = t cài × (D0² − D thật²) ÷ (D0² − D màn hình²)
 //   Theo số vòng:   D = D0 − 2·t·số vòng       → t mới = t cài × (D0 − D thật) ÷ (D0 − D màn hình)
 //   Hệ số tốc độ k (nguyên liệu : chuyền) giữ nguyên trong lúc chạy thì triệt tiêu; tính thẳng: t = π·(D1² − D2²) ÷ (4·k·N·p)
@@ -1732,12 +1732,6 @@ function veCuon() {
 }
 VIEWS.tinh = {
   html() {
-    // v1.29 Hai màn: Delay JA đầu in (như cũ) và Cuộn nguyên liệu (độ dày cài PLC)
-    if (!S.tinhCh) { try { S.tinhCh = localStorage.getItem('gctl_tinhCh') || 'ja'; } catch (e) { S.tinhCh = 'ja'; } }
-    const chon = `<div class="seg tcch">${[['ja', 'Delay JA đầu in', '喷头延时JA'], ['cuon', 'Cuộn nguyên liệu', '原料卷']].map(([v, a, b]) => `<button class="${S.tinhCh === v ? 'on' : ''}" data-act="tinhCh" data-v="${v}">${L(a, b)}</button>`).join('')}</div>`;
-    return chon + (S.tinhCh === 'cuon' ? cuonHtml() : this.ja());
-  },
-  ja() {
     const cv = chonDauIn(), c = cvOf(cv); if (!c) return `<div class="card empty">—</div>`;
     const o = giaTriDauIn(cv), spId = dangChay(cv), sp = spOf(spId), ds = dsTinh(cv);
     return `<div class="chips plcl">${dsChuyen().map((x) => `<button class="${x.id === cv ? 'on' : ''}${dsTinh(x.id).length ? '' : ' trong'}" data-act="tcvChon" data-cv="${esc(x.id)}">${esc(x.ma)}</button>`).join('')}</div>
@@ -1759,7 +1753,6 @@ VIEWS.tinh = {
       <details class="card"><summary><b>${L('Bảng tra DPI theo Divider', 'DPI与分频对照表')}</b></summary><div id="tBangDPI"></div></details>`;
   },
   after() {
-    if (S.tinhCh === 'cuon') { $$('#main [id^="cu_"]').forEach((e) => e.addEventListener('input', veCuon)); veCuon(); return; }
     $$('#main [id^="t_"]').forEach((e) => { e.addEventListener('input', veTinh); e.addEventListener('change', veTinh); });
     const d = $('#main details'); if (d) d.addEventListener('toggle', veBangDPI);
     veTinh();
@@ -2425,6 +2418,10 @@ const CT_MUC = [
     html: () => '<div id="svBox"></div>', sau: () => {}, ve: () => veSV() },
   { id: 'driver', vi: 'Tham số driver', zh: '伺服参数', mo: 'Tra trục: MT伺服数据, địa chỉ PLC, so với tỉ lệ', ic: 'set', sheet: /伺服数据/,
     html: () => '<div id="dvBox"></div>', sau: () => {}, ve: () => veDV() },
+  // v1.29.1 Cuộn nguyên liệu: không cần bảng chương trình; ô nhập chỉ vẽ một lần để veCT() gọi lại không làm mất chữ đang gõ
+  { id: 'cuon', vi: 'Cuộn nguyên liệu', zh: '原料卷', mo: 'Đường kính màn hình lệch đo thật → độ dày cần cài, hệ số tốc độ, còn lại tới lõi', ic: 'tinh',
+    html: () => '<div id="cuBox"></div>', sau: () => {},
+    ve: () => { const b = $('#cuBox'); if (!b) return; if (!b.firstChild) { b.innerHTML = cuonHtml(); $$('#cuBox [id^="cu_"]').forEach((e) => e.addEventListener('input', veCuon)); } veCuon(); } },
   { id: 'sua', vi: 'Lịch sử sửa', zh: '修改记录', mo: 'Mỗi lần sửa chương trình PLC / HMI: đã sửa gì, ngày sửa lấy theo lúc nhập', ic: 'gc',
     html: () => '<div id="suaBox"></div>', sau: () => {}, ve: () => veSua() }
 ];
@@ -4625,7 +4622,6 @@ const ACT = {
   plcDiaChi: (b) => { S.pq = b.dataset.dc; const i = $('#pq'); if (i) i.value = S.pq; veKqPLC(); },
   goTinh: (b) => { S.tcv = b.dataset.cv; try { localStorage.setItem('gctl_tcv', S.tcv); } catch (e) { /* bỏ qua */ } go('tinh'); },
   goPLC: (b) => { if ($('#ov')) closeSheet(); S.pcv = b.dataset.cv; S.pq = b.dataset.dc; S.ctm = 'io'; try { localStorage.setItem('gctl_ctm', 'io'); } catch (e) { /* bỏ qua */ } try { localStorage.setItem('gctl_pcv', S.pcv); } catch (e) { /* bỏ qua */ } go('ct'); },
-  tinhCh: (b) => { S.tinhCh = b.dataset.v; try { localStorage.setItem('gctl_tinhCh', S.tinhCh); } catch (e) { /* bỏ qua */ } render(); },
   cuCach: (b) => { const o = cuonDoc(); CUON_O.forEach(([k]) => { const e = $('#cu_' + k); if (e) o[k] = e.value; }); o.cach = b.dataset.v; cuonLuu(o); render(); },
   tcvChon: (b) => { S.tcv = b.dataset.cv; try { localStorage.setItem('gctl_tcv', S.tcv); } catch (e) { /* bỏ qua */ } render(); },
   tSave: (b) => tSave(b.dataset.cv), tDel: (b) => tDel(b.dataset.id), tDungLai: (b) => tDungLai(b.dataset.id),
