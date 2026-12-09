@@ -15,7 +15,7 @@
  * App chỉ có MỘT người dùng (chủ app), nên không chia vai trò. Mọi thao tác trừ ping/đăng nhập vẫn phải có
  * token hợp lệ: link /exec là công khai, không kiểm token thì ai biết link cũng đọc được tài liệu.
  */
-var PHIEN_BAN = '1.26.0';
+var PHIEN_BAN = '1.27.0';
 var TZ = 'Asia/Ho_Chi_Minh';
 var HAN_PHIEN_NGAY = 30;            // đăng nhập giữ 30 ngày
 var TEP_TOI_DA = 25 * 1024 * 1024;  // 25 MB/tệp: Apps Script nhận tối đa ~50 MB mỗi lần gửi, base64 làm to thêm 1/3
@@ -95,19 +95,22 @@ var BANG = {
   MayInMa: ['ID', 'SanPham', 'CapNhat'],
   // v1.23: hướng dẫn máy in theo module. NoiDung = JSON một module ({id, ten, tom, nguon, muc: [...]}), nhập từ file .json qua app.
   // Tài liệu nhà cung cấp là tài liệu nội bộ/mật: nội dung chỉ nằm trong Google Sheet này, không ở repo.
-  HuongDan: ['ID', 'Ten', 'ThuTu', 'NoiDung', 'CapNhat', 'Xoa']
+  HuongDan: ['ID', 'Ten', 'ThuTu', 'NoiDung', 'CapNhat', 'Xoa'],
+  // v1.27: ảnh của hướng dẫn máy in (ảnh trong tài liệu nhà cung cấp, chỉ nằm trong Google Sheet riêng này).
+  // Một ảnh dài hơn một ô (tối đa 50.000 ký tự) nên chia thành nhiều dòng: cùng ID, Phan = 0, 1, 2…
+  HuongDanAnh: ['ID', 'Phan', 'DuLieu', 'CapNhat']
 };
 // Cột lưu dạng số (còn lại để dạng chữ "@" — tránh Sheets tự đổi "1-2" thành ngày, "007" thành 7)
 var COT_SO = {
   NguoiDung: ['HoatDong'], GhiChu: ['Xoa'], NhomTL: ['ThuTu', 'HoatDong'], TaiLieu: ['KichThuoc', 'PhienBan', 'HienHanh', 'Xoa'],
   DayDien: ['Trang', 'Xoa'], CauHinhMay: ['EncoderPPR', 'DuongKinh', 'SoCanh', 'Divider', 'DaiSP', 'TocDo', 'KhoangJA', 'KhoangPB', 'BuPB', 'GioiHan', 'Xoa'],
-  NhatKy: [], Chuyen: ['SoMau', 'ThuTu', 'HoatDong'], SanPham: ['HoatDong'], ChuyenSP: ['HoatDong'], ChaySP: ['Xoa'], ThongSo: ['SoMau', 'Xoa'], BangMay: ['Xoa'], ChuyenPLC: ['ThuTu', 'HoatDong'], GhiChuPLC: ['Xoa'], TinhDauIn: ['Xoa'], SanPhamPLC: ['ThuTu', 'HoatDong'], ChaySPPLC: ['Xoa'], KeHoachCa: ['Dem', 'DangChay'], KhMa: [], MayInMa: [], HuongDan: ['ThuTu', 'Xoa'],
+  NhatKy: [], Chuyen: ['SoMau', 'ThuTu', 'HoatDong'], SanPham: ['HoatDong'], ChuyenSP: ['HoatDong'], ChaySP: ['Xoa'], ThongSo: ['SoMau', 'Xoa'], BangMay: ['Xoa'], ChuyenPLC: ['ThuTu', 'HoatDong'], GhiChuPLC: ['Xoa'], TinhDauIn: ['Xoa'], SanPhamPLC: ['ThuTu', 'HoatDong'], ChaySPPLC: ['Xoa'], KeHoachCa: ['Dem', 'DangChay'], KhMa: [], MayInMa: [], HuongDan: ['ThuTu', 'Xoa'], HuongDanAnh: ['Phan'],
   MachDien: ['Trang', 'Xoa'], DongTo: ['TuDong', 'DenDong', 'Trang', 'Xoa'], TiSoServo: ['Xoa']
 };
 var COT_DD = { CauHinhMay: { DuongKinh: '0.###', KhoangJA: '0.####', KhoangPB: '0.####', BuPB: '0.###', GioiHan: '0.##', DaiSP: '0.##' } };
 var HANH_DONG_GHI = ['spChung', 'changePin', 'noteSave', 'noteDelete', 'groupSave', 'docUpload', 'docLink', 'docSave', 'docCurrent', 'docDelete',
   'wireSave', 'wireImport', 'wireDelete', 'cfgSave', 'cfgDelete', 'lineSave', 'productSave', 'lineProduct', 'runSet', 'paramSave', 'paramDelete', 'plcUpload', 'plcDelete', 'plcLineSave', 'plcNoteSave', 'plcNoteDelete', 'calcSave', 'calcDelete', 'circuitSave', 'circuitDelete',
-  'servoSave', 'servoDelete', 'plcSpImport', 'plcSpSave', 'plcRun', 'cmmsLink', 'khImport', 'khConfirm', 'khMap', 'mayInMap', 'hdImport', 'hdDelete'];
+  'servoSave', 'servoDelete', 'plcSpImport', 'plcSpSave', 'plcRun', 'cmmsLink', 'khImport', 'khConfirm', 'khMap', 'mayInMap', 'hdImport', 'hdDelete', 'hdAnhLuu'];
 var KIEU_TL = ['FILE', 'LINK'];
 var NHOM_MAU = [['Sổ tay thiết bị', '设备手册'], ['Bản vẽ điện', '电气图纸'], ['Quy trình', '操作规程'], ['Khác', '其他']];
 // Thông số máy in hiện tại (đầu in Galaxy 80 HM, bộ điều khiển Merlin D CE). Khoảng cách JA/PB lấy theo bảng tính của nhà cung cấp.
@@ -209,6 +212,8 @@ function dieuHuong(a, p, req) {
     case 'mayInMap': return luuMayInMa(p);
     case 'hdImport': return nhapHuongDan(p);
     case 'hdDelete': return xoaHuongDan(p);
+    case 'hdAnhLuu': return luuAnhHD(p);
+    case 'hdAnh': return docAnhHD(p);
     case 'cmmsLink': return noiCmms(p, u);
     case 'spChung': return dongBoDanhMuc(u);
     case 'translate': return dichMotDong(p);
@@ -1374,6 +1379,31 @@ function xoaHuongDan(p) {
   if (!x) throw loi('KHONG_THAY', 'Không thấy module · 找不到模块');
   if (!x.xoa) { x.xoa = 1; suaDong('HuongDan', x._r, thanhDong('HuongDan', x)); ghiNhatKy('xoa', 'HuongDan', x.id, { ten: x.ten }, null); }
   return { huongDan: dsHuongDan() };
+}
+
+// Ảnh hướng dẫn (v1.27): lưu chia khúc, đọc ghép lại. Ghi đè ảnh cùng ID: dùng lại dòng cũ, khúc thừa thì xoá trắng ID.
+var HD_ANH_KHUC = 45000, HD_ANH_TOI_DA = 4000000;
+function luuAnhHD(p) {
+  var id = catChu(p.id, 60), du = s(p.du);
+  if (!/^[A-Za-z0-9_-]+$/.test(id)) throw loi('SAI', 'Mã ảnh chỉ gồm chữ, số, - _ · 图片编号无效');
+  if (!/^data:image\/(jpeg|png|webp|gif);base64,[A-Za-z0-9+\/=]+$/.test(du)) throw loi('SAI', 'Ảnh không hợp lệ · 图片无效: ' + id);
+  if (du.length > HD_ANH_TOI_DA) throw loi('ANH_LON', 'Ảnh quá lớn · 图片过大: ' + id);
+  var khuc = [];
+  for (var i = 0; i < du.length; i += HD_ANH_KHUC) khuc.push(du.slice(i, i + HD_ANH_KHUC));
+  var cu = docBang('HuongDanAnh').filter(function (x) { return x.id === id; }).sort(function (a, b) { return a.phan - b.phan; });
+  var bay = thoiGianStr(), them = [];
+  khuc.forEach(function (k, i) {
+    var x = { id: id, phan: i, duLieu: k, capNhat: bay };
+    if (cu[i]) suaDong('HuongDanAnh', cu[i]._r, thanhDong('HuongDanAnh', x)); else them.push(thanhDong('HuongDanAnh', x));
+  });
+  for (var j = khuc.length; j < cu.length; j++) suaDong('HuongDanAnh', cu[j]._r, thanhDong('HuongDanAnh', { id: '', phan: 0, duLieu: '', capNhat: '' }));
+  themNhieu('HuongDanAnh', them);
+  return { id: id, khuc: khuc.length, capNhat: bay };
+}
+function docAnhHD(p) {
+  var id = s(p.id), ds = docBang('HuongDanAnh').filter(function (x) { return x.id === id; }).sort(function (a, b) { return a.phan - b.phan; });
+  if (!ds.length) throw loi('KHONG_THAY', 'Chưa có ảnh này, hãy nhập lại file hướng dẫn · 无此图片，请重新导入');
+  return { id: id, du: ds.map(function (x) { return x.duLieu; }).join(''), capNhat: ds[0].capNhat };
 }
 
 // ===================== Đồng bộ sản phẩm đang chạy với app Bảo dưỡng (v1.13) =====================

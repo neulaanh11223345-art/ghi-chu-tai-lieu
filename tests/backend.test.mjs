@@ -1022,3 +1022,19 @@ test('hướng dẫn máy in theo module: nhập file (thêm / thay theo ID), ki
   assert.deepEqual(r.huongDan.map((m) => m.id), ['test-bo', 'test-muc']);
   err(b.call('hdDelete', { id: 'khong-co' }, b.tk), 'KHONG_THAY');
 });
+
+test('ảnh hướng dẫn máy in: lưu chia khúc, đọc ghép lại, ghi đè ngắn hơn thì xoá khúc thừa', () => {
+  const b = setup();
+  const anh = (n) => 'data:image/png;base64,' + 'A'.repeat(n);
+  let r = ok(b.call('hdAnhLuu', { id: 'test-anh', du: anh(100000) }, b.tk));
+  assert.equal(r.khuc, 3);
+  assert.equal(ok(b.call('hdAnh', { id: 'test-anh' }, b.tk)).du, anh(100000));
+  r = ok(b.call('hdAnhLuu', { id: 'test-anh', du: anh(20) }, b.tk));
+  assert.equal(r.khuc, 1);
+  assert.equal(ok(b.call('hdAnh', { id: 'test-anh' }, b.tk)).du, anh(20));
+  assert.equal(rawRows(b, 'HuongDanAnh').filter((x) => x[0] === 'test-anh').length, 1, 'khúc thừa đã xoá trắng ID');
+  err(b.call('hdAnh', { id: 'khong-co' }, b.tk), 'KHONG_THAY');
+  err(b.call('hdAnhLuu', { id: 'x y', du: anh(10) }, b.tk), 'SAI');
+  err(b.call('hdAnhLuu', { id: 'ok', du: 'data:text/html;base64,AAAA' }, b.tk), 'SAI');
+  err(b.call('hdAnhLuu', { id: 'ok', du: '<script>' }, b.tk), 'SAI');
+});

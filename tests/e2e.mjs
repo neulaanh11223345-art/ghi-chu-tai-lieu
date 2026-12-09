@@ -105,8 +105,8 @@ try {
   // Nhắc dán lại Code.gs chỉ khi máy chủ cũ hơn bản app cần (bản chỉ đổi giao diện thì không nhắc)
   assert.equal(await page.locator('#lechBan').count(), 0);
   await page.evaluate(() => { S.data.phienBan = '1.22.1'; render(); });
-  assert.match(await text('#lechBan'), /Máy chủ đang chạy bản 1\.22\.1, app cần từ bản 1\.25\.0/);
-  await page.evaluate(() => { S.data.phienBan = '1.25.0'; render(); });
+  assert.match(await text('#lechBan'), /Máy chủ đang chạy bản 1\.22\.1, app cần từ bản 1\.27\.0/);
+  await page.evaluate(() => { S.data.phienBan = '1.27.0'; render(); });
   assert.equal(await page.locator('#lechBan').count(), 0, 'Code.gs 1.25.0 (loại mục hướng dẫn mới) thì không nhắc');
   ok('Trang chủ kiểu app bảo dưỡng: ô tổng quan, thanh dưới 5 nút, nút Cập nhật tải lại dữ liệu');
 
@@ -670,8 +670,17 @@ try {
   // 20a2. Hướng dẫn máy in: tách theo module (dữ liệu TEST); sơ đồ đèn đổi theo chờ in / đang in; nhập file .json thêm / thay module; xoá module
   await page.click('.seg button[data-v="hd"]');
   await wait();
-  assert.equal(await page.locator('#main .hdmo').count(), 2);
-  assert.match(await text('#main'), /TEST bo mạch[\s\S]*TEST đầu in/);
+  assert.equal(await page.locator('#main .hdmo').count(), 2, 'module tổng quan không nằm trong lưới ô');
+  assert.match(await text('#main'), /TEST sơ đồ tổng quan[\s\S]*TEST bo mạch[\s\S]*TEST đầu in/);
+  // v1.27 Ảnh tổng quan có điểm bấm: ảnh tải từ máy chủ, bấm ô mở đúng module / mục / giắc
+  await page.waitForSelector('#main .hdan:not(.cho) img[src^="data:image/png"]', { timeout: 5000 });
+  assert.equal(await page.locator('#main .hdhs').count(), 2);
+  await page.click('#main [data-act="hdZoom"]'); await wait(200);
+  assert.equal(await page.locator('#main .hdanw.zoom').count(), 1, 'phóng to ảnh');
+  await page.click('#main .hdhs[data-toi="test-bo#4@1"]'); await wait(300);
+  assert.match(await text('#main .hdtop'), /TEST bo mạch/);
+  assert.equal(await page.locator('#main .hdcg button.on', { hasText: 'TJ2' }).count(), 1, 'điểm bấm chọn sẵn giắc TJ2');
+  await page.click('#main .hdback'); await wait(300);
   await page.click('#main .hdmo[data-m="test-bo"]');
   await wait();
   assert.equal(await page.locator('#main .hdnav button').count(), 7);
@@ -685,6 +694,11 @@ try {
   assert.equal(await page.locator('#main .hdj.chon').count(), 1);
   await shot('20a-so-do-giac');
   // v1.26 Sơ đồ chân: chọn giắc, bấm chân xem dây / tín hiệu / chân đi cặp; đổi chế độ màu dây; lọc nhóm
+  await page.click('#main [data-act="hdCG"][data-i="0"]'); await wait(200);
+  // v1.27 Giắc có ảnh riêng; phần Hướng dẫn chỉ hiện tiếng Việt
+  assert.equal(await page.locator('#main .hdvi').count(), 1);
+  assert.equal(await page.locator('#main .hdang img[data-anh="test-tq"]').count(), 1, 'giắc TJ1 có ảnh');
+  assert.equal(await page.locator('#main .hdvi .zh:visible').count(), 0, 'không còn chữ Trung hiển thị');
   await page.click('#main [data-act="hdCP"][data-p="1"]'); await wait(200);
   assert.match(await text('#main .hdjc >> nth=1'), /TJ1-1[\s\S]*Đỏ[\s\S]*TP-A[\s\S]*TEST gia nhiệt \+[\s\S]*TJ1-4/);
   await page.click('#main [data-act="hdCL"][data-v="cb"]'); await wait(200);
@@ -694,6 +708,9 @@ try {
   await page.click('#main [data-act="hdCG"][data-i="1"]'); await wait(200);
   assert.equal(await page.locator('#main [data-act="hdCP"]').count(), 1, 'giắc TJ2 có 1 chân có dây');
   // Đường dây: chọn nhóm, bấm một dây xem đường đi qua các giắc
+  await page.click('#main [data-act="hdDA"][data-i="0"]'); await wait(200);
+  assert.equal(await page.locator('#main .hdag button.on').count(), 1);
+  assert.equal(await page.locator('#main .hdag + .hdang img[data-anh="test-tq"]').count(), 1, 'bấm ảnh đầu giắc của đường dây thì hiện ảnh');
   await page.click('#main [data-act="hdDS"][data-i="0"]'); await wait(200);
   assert.match(await text('#main .hdjc >> nth=2'), /TA-1[\s\S]*Đỏ[\s\S]*TB-1[\s\S]*Đen[\s\S]*TC-7/);
   await page.click('#main [data-act="hdDN"][data-i="1"]'); await wait(200);
@@ -710,8 +727,18 @@ try {
   await wait();
   await page.setInputFiles('#hdFile', fileURLToPath(new URL('./fixtures/TEST-huong-dan.json', import.meta.url)));
   await wait(800);
+  await page.waitForFunction(() => /1 mới, 1 cập nhật/.test((document.querySelector('.toast') || {}).textContent || ''), null, { timeout: 8000 });
   assert.equal(await page.locator('#main .hdmo').count(), 3);
-  assert.match(await text('.toast'), /1 mới, 1 cập nhật/);
+  // Ảnh trong file .json đã lên máy chủ: xoá bản trên máy rồi mở lại vẫn tải được
+  await page.evaluate(() => { Object.keys(localStorage).filter((k) => k.startsWith('hdA:')).forEach((k) => localStorage.removeItem(k)); });
+  await page.click('#main .hdmo[data-m="test-khi"]'); await wait(300);
+  await page.waitForSelector('#main .hdan:not(.cho) img[src^="data:image/png"]', { timeout: 5000 });
+  // Ô có thông tin: bấm hiện thông tin tại chỗ, nút "Mở chi tiết" mới chuyển trang
+  await page.click('#main .hdhs:has-text("TJ9")'); await wait(200);
+  assert.match(await text('#main .hdc .hdjc'), /TJ9[\s\S]*TEST giắc ảnh[\s\S]*TEST giắc này cấp nguồn/);
+  await page.click('#main [data-act="hdHT"]'); await wait(300);
+  assert.match(await text('#main .hdtop'), /TEST bo mạch/);
+  await page.click('#main .hdback'); await wait(300);
   await page.click('#main .hdmo[data-m="test-dau"]');
   await wait();
   assert.match(await text('#main'), /TEST đầu in v2[\s\S]*22,222/);

@@ -1,8 +1,22 @@
 # Lịch sử phiên bản · Ghi chú & Tra cứu tài liệu
 
-Điểm mới của các bản v1.0.0 → v1.24.0, bản mới đứng trước. Cách cài, cách dùng và bản mới nhất xem [`README.md`](README.md). File của các bản này nằm trong thư mục `ban-cu/`.
+Điểm mới của các bản v1.0.0 → v1.25.0, bản mới đứng trước. Cách cài, cách dùng và bản mới nhất xem [`README.md`](README.md). File của các bản này nằm trong thư mục `ban-cu/`.
 
 > Tên file, số bước kiểm thử, tên nút ghi trong từng mục là của đúng bản đó; app hiện tại có thể đã đổi.
+
+## Điểm mới của v1.25.0: sơ đồ giắc trên bo mạch
+
+Trong **Máy in → Hướng dẫn**, module có thêm loại mục **sơ đồ giắc**: vẽ bo mạch với từng giắc đúng vị trí, tô màu theo nhóm (vd ra gia nhiệt, nguồn gia nhiệt vào, cảm biến nhiệt độ / mức mực, bơm, nguồn, truyền thông).
+- Bấm một nhóm ở chú thích: các giắc cùng nhóm sáng lên, giắc khác mờ đi.
+- Bấm một giắc: dòng bên dưới hiện giắc đó nối gì và cách kiểm tra.
+- Mục loại `giac` trong file `.json`: `ti` (tỉ lệ rộng/cao của bo), `nhom` ({ mã: { ten, mau } }), `giac` ([{ ma, x, y, w, h (theo % ảnh bo), nhom, ten, ct, loai: 'phu' cho linh kiện phụ như rơ-le, cầu chì }]).
+
+Máy chủ giờ nhận mọi loại mục là chữ thường 2–10 ký tự, nên sau này thêm loại mục mới chỉ cần cập nhật app. Mục loại app chưa biết thì hiện dòng nhắc cập nhật app.
+
+Nâng cấp:
+1. Dán `Code.gs-v1.25.0.txt` vào Apps Script rồi triển khai lại (Deploy → Manage deployments → New version). Chưa dán thì trang chủ nhắc *app cần từ bản 1.25.0* và nhập file có sơ đồ giắc sẽ bị từ chối.
+2. Đăng lại `app-v1.25.0.html` (hoặc thư mục `docs/`).
+3. Nhập lại file hướng dẫn `.json` mới (module trùng mã được thay nội dung).
 
 ## Điểm mới của v1.24.0: chuỗi truyền động trục trực quan
 
