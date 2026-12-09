@@ -1,4 +1,4 @@
-# Ghi chú & Tra cứu tài liệu · 笔记与资料查询 (v1.28.0)
+# Ghi chú & Tra cứu tài liệu · 笔记与资料查询 (v1.29.0)
 
 App riêng cho một người dùng: ghi chú ngay tại máy, tra cứu tài liệu (sổ tay, bản vẽ, quy trình), tra số dây điện theo bản vẽ, lưu thông số máy in theo từng chuyền và sản phẩm, tính DPI, tần số phun, delay, tra bảng chương trình PLC của từng chuyền, và tính tỉ số truyền servo theo biểu của từng chuyền.
 
@@ -13,21 +13,21 @@ App riêng cho một người dùng: ghi chú ngay tại máy, tra cứu tài li
 
 | File | Dùng để |
 |---|---|
-| `Code.gs-v1.28.0.txt` | Mã máy chủ, dán vào Apps Script của Google Sheet |
-| `app-v1.28.0.html` | App thật, gói trong một file (giống `docs/index.html`) |
-| `demo-v1.28.0.html` | Bản xem thử chạy hẳn trong trình duyệt, có máy chủ giả và dữ liệu mẫu `TEST-*` |
+| `Code.gs-v1.29.0.txt` | Mã máy chủ, dán vào Apps Script của Google Sheet |
+| `app-v1.29.0.html` | App thật, gói trong một file (giống `docs/index.html`) |
+| `demo-v1.29.0.html` | Bản xem thử chạy hẳn trong trình duyệt, có máy chủ giả và dữ liệu mẫu `TEST-*` |
 | `docs/` | Bộ PWA để đăng lên GitHub Pages: `index.html` (app thật), `demo.html` (bản xem thử), `sw.js`, `manifest.webmanifest`, `icons/` |
 | `src/` | Mã nguồn: `app.html`, `Code.gs`, `sw.js`, `config.json` (link máy chủ, phiên bản), `demo/`, `icons/` |
 | `tools/build.mjs` | Ghép `src/` thành các file trên: `node tools/build.mjs` (bản cũ ở thư mục gốc tự chuyển vào `ban-cu/`) |
 | `tests/` | `npm test`: kiểm thử máy chủ. `npm run e2e`: bấm thử toàn bộ luồng trên bản xem thử |
-| `ban-cu/` | Các bản trước (v1.0.0 → v1.26.0), giữ lại để đối chiếu hoặc quay lại khi cần |
+| `ban-cu/` | Các bản trước (v1.0.0 → v1.27.0), giữ lại để đối chiếu hoặc quay lại khi cần |
 | `LICH-SU.md` | Điểm mới của từng bản trước (v1.0.0 → v1.25.0) |
 
 > Chỉ sửa trong `src/`, rồi chạy `node tools/build.mjs`. Không sửa thẳng các file do lệnh này tạo ra.
 
 ## Xem thử ngay
 
-Mở `docs/demo.html` (hoặc `demo-v1.28.0.html`) bằng trình duyệt và đăng nhập bằng PIN **111111**.
+Mở `docs/demo.html` (hoặc `demo-v1.29.0.html`) bằng trình duyệt và đăng nhập bằng PIN **111111**.
 
 - Muốn thử khi mất mạng: **Thêm → Giả lập mất mạng**.
 - Bản xem thử chỉ dịch được vài câu mẫu, ví dụ "Thay lọc mực", "Kiểm tra áp suất meniscus", "Mass chung", "Nối đất".
@@ -35,7 +35,7 @@ Mở `docs/demo.html` (hoặc `demo-v1.28.0.html`) bằng trình duyệt và đ�
 ## Cài đặt (lần đầu)
 
 1. Tạo **Google Sheet mới** (để trống), rồi vào **Tiện ích mở rộng → Apps Script**.
-2. Xoá mã có sẵn, dán toàn bộ `Code.gs-v1.28.0.txt`, rồi bấm **Lưu**.
+2. Xoá mã có sẵn, dán toàn bộ `Code.gs-v1.29.0.txt`, rồi bấm **Lưu**.
 3. Chọn hàm `caiDatBanDau` → **Chạy** → cấp quyền khi Google hỏi. Hàm này sẽ:
    - tạo các trang;
    - tạo 4 nhóm tài liệu;
@@ -118,6 +118,22 @@ App làm đúng như file để số trùng với Excel. Lưu ý hai điểm c�
 - Số PB2 có thể lẻ vì độ lệch PB2 không được làm tròn. App hiện cả số lẻ ("Tính ra") và số đã làm tròn ("Nhập máy").
 - Số ở DPI mới được nhân tỉ lệ từ số đã làm tròn, nên có thể lệch 1 chấm so với tính thẳng từ khoảng cách.
 
+## Điểm mới của v1.29.0: tính độ dày cuộn nguyên liệu
+
+Màn **Máy in → Tính toán** có hai màn con: **Delay JA đầu in** (như cũ) và **Cuộn nguyên liệu**. Màn mới dùng khi PLC báo đường kính cuộn còn lại khác với đo thật, nghĩa là độ dày cài trong PLC đang sai.
+
+- Hình cuộn vẽ lại ngay khi nhập: vòng ban đầu, vòng màn hình báo (nét đứt xanh), vòng đo thật, lõi.
+- **Độ dày cần cài** theo hai cách PLC có thể tính đường kính:
+  - Theo chiều dài đã chạy: t mới = t cài × (D0² − D thật²) ÷ (D0² − D màn hình²).
+  - Theo số vòng cuộn: t mới = t cài × (D0 − D thật) ÷ (D0 − D màn hình).
+- Hệ số tốc độ (nguyên liệu : chuyền) không đổi trong lúc chạy thì không ảnh hưởng cách chỉnh. App nhắc không sửa lệch bằng hệ số tốc độ.
+- **Còn lại tới lõi**: số mét, số miếng và thời gian chạy thêm, theo bước miếng và tốc độ chuyền.
+- **Tính thẳng từ số miếng**: t = π × (D0² − D²) ÷ (4 × k × N × p).
+- **Đã đổi hệ số tốc độ?**: so tỉ lệ hệ số mới ÷ cũ với tỉ lệ lệch đo được để biết lệch có phải do đổi hệ số.
+- Số nhập được giữ lại trên máy.
+
+Nâng cấp: đăng lại `app-v1.29.0.html` (hoặc thư mục `docs/`). Máy chủ không đổi chức năng, không cần dán lại Code.gs.
+
 ## Điểm mới của v1.28.0: cáp nhiều đoạn, dò dây từ tủ tới đầu in
 
 Màn **Máy in → Hướng dẫn** có thêm loại mục **cáp nhiều đoạn** (`cap`), dùng cho cáp gồm nhiều đoạn nối tiếp (vd từ tủ điều khiển qua cáp nối dài tới đầu in):
@@ -133,25 +149,6 @@ Khung dữ liệu: `{ loai:'cap', khuon:{ mã:{ anh, vb:[rộng,cao], r, N, xy:{
 Nâng cấp:
 1. Đăng lại `app-v1.28.0.html` (hoặc thư mục `docs/`). Máy chủ không đổi chức năng: đang chạy Code.gs 1.27.0 thì không cần dán lại (dán `Code.gs-v1.28.0.txt` cũng được).
 2. Nhập file hướng dẫn `.json` mới (nhận riêng, có ảnh bản vẽ cáp).
-
-## Điểm mới của v1.27.0: ảnh thật, sơ đồ tổng quan, bấm từng chân trên ảnh
-
-Màn **Máy in → Hướng dẫn** giờ xem theo ba tầng, dùng chính ảnh trong tài liệu:
-1. **Sơ đồ tổng quan** hệ thống in nằm ngay đầu màn. Bấm ô viền xanh trên ảnh (tủ DCE, printbar, tủ khí nén, melter, từng cáp) để mở bộ phận đó.
-2. **Bản vẽ cả cáp / ảnh cả bo**: bấm từng đầu giắc để tới ảnh mặt giắc.
-3. **Ảnh mặt giắc**: mỗi chân là một chấm tô màu theo nhóm. Bấm chân thì hiện chân số mấy, tín hiệu gì, dây màu gì, đi từ đâu tới đâu, kèm nút **Mở chi tiết**.
-
-Thêm:
-- Loại mục **ảnh** (`anh`): `{ anh: 'mã ảnh', ti, diem: [{ x, y, w, h (theo % ảnh), nhan, ten, ct, toi: 'module#mục@giắc', mau, kieu: 'chan' }] }`. Ô có `ct` thì bấm hiện thông tin tại chỗ; ô chỉ có `toi` thì chuyển thẳng. `kieu: 'chan'` vẽ thành chấm tròn không nhãn.
-- Module có `tongQuan: true` hiện ở đầu màn Hướng dẫn, không nằm trong lưới ô.
-- Sơ đồ chân và đường dây có ảnh riêng cho từng giắc.
-- Ảnh nằm trong file `.json` (`"anh": { mã: "data:image/…" }`). Khi nhập file, app gửi từng ảnh lên bảng mới **HuongDanAnh** (chia nhiều ô vì một ô Sheet chỉ chứa 50.000 ký tự). Lúc xem mới tải về và giữ lại trên máy. Ảnh chỉ nằm trong Google Sheet riêng của bạn, không ở repo.
-- Phần Hướng dẫn chỉ hiện tiếng Việt.
-
-Nâng cấp:
-1. Dán `Code.gs-v1.27.0.txt` vào Apps Script rồi triển khai lại (Deploy → Manage deployments → New version). Chưa dán thì trang chủ nhắc *app cần từ bản 1.27.0* và ảnh không tải lên được.
-2. Đăng lại `app-v1.27.0.html` (hoặc thư mục `docs/`).
-3. Nhập lại file hướng dẫn `.json` mới — có mạng, chờ app báo tải xong ảnh.
 
 ## Các bản trước
 

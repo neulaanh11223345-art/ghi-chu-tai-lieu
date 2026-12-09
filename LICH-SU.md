@@ -1,8 +1,27 @@
 # Lịch sử phiên bản · Ghi chú & Tra cứu tài liệu
 
-Điểm mới của các bản v1.0.0 → v1.26.0, bản mới đứng trước. Cách cài, cách dùng và bản mới nhất xem [`README.md`](README.md). File của các bản này nằm trong thư mục `ban-cu/`.
+Điểm mới của các bản v1.0.0 → v1.27.0, bản mới đứng trước. Cách cài, cách dùng và bản mới nhất xem [`README.md`](README.md). File của các bản này nằm trong thư mục `ban-cu/`.
 
 > Tên file, số bước kiểm thử, tên nút ghi trong từng mục là của đúng bản đó; app hiện tại có thể đã đổi.
+
+## Điểm mới của v1.27.0: ảnh thật, sơ đồ tổng quan, bấm từng chân trên ảnh
+
+Màn **Máy in → Hướng dẫn** giờ xem theo ba tầng, dùng chính ảnh trong tài liệu:
+1. **Sơ đồ tổng quan** hệ thống in nằm ngay đầu màn. Bấm ô viền xanh trên ảnh (tủ DCE, printbar, tủ khí nén, melter, từng cáp) để mở bộ phận đó.
+2. **Bản vẽ cả cáp / ảnh cả bo**: bấm từng đầu giắc để tới ảnh mặt giắc.
+3. **Ảnh mặt giắc**: mỗi chân là một chấm tô màu theo nhóm. Bấm chân thì hiện chân số mấy, tín hiệu gì, dây màu gì, đi từ đâu tới đâu, kèm nút **Mở chi tiết**.
+
+Thêm:
+- Loại mục **ảnh** (`anh`): `{ anh: 'mã ảnh', ti, diem: [{ x, y, w, h (theo % ảnh), nhan, ten, ct, toi: 'module#mục@giắc', mau, kieu: 'chan' }] }`. Ô có `ct` thì bấm hiện thông tin tại chỗ; ô chỉ có `toi` thì chuyển thẳng. `kieu: 'chan'` vẽ thành chấm tròn không nhãn.
+- Module có `tongQuan: true` hiện ở đầu màn Hướng dẫn, không nằm trong lưới ô.
+- Sơ đồ chân và đường dây có ảnh riêng cho từng giắc.
+- Ảnh nằm trong file `.json` (`"anh": { mã: "data:image/…" }`). Khi nhập file, app gửi từng ảnh lên bảng mới **HuongDanAnh** (chia nhiều ô vì một ô Sheet chỉ chứa 50.000 ký tự). Lúc xem mới tải về và giữ lại trên máy. Ảnh chỉ nằm trong Google Sheet riêng của bạn, không ở repo.
+- Phần Hướng dẫn chỉ hiện tiếng Việt.
+
+Nâng cấp:
+1. Dán `Code.gs-v1.27.0.txt` vào Apps Script rồi triển khai lại (Deploy → Manage deployments → New version). Chưa dán thì trang chủ nhắc *app cần từ bản 1.27.0* và ảnh không tải lên được.
+2. Đăng lại `app-v1.27.0.html` (hoặc thư mục `docs/`).
+3. Nhập lại file hướng dẫn `.json` mới — có mạng, chờ app báo tải xong ảnh.
 
 ## Điểm mới của v1.26.0: sơ đồ chân giắc và đường dây
 

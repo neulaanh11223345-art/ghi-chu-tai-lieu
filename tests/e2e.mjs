@@ -552,6 +552,21 @@ try {
   await page.waitForSelector('.toast:has-text("cũng được cập nhật")', { timeout: 5000 });
   await wait(300);
   assert.match(await text('#tPhanCung'), /trục\/辊径 119,8 mm/);
+  // v1.29 Cuộn nguyên liệu: lệch đường kính màn hình / đo thật → độ dày cần cài, theo chiều dài hoặc số vòng; hình cuộn vẽ lại khi nhập
+  await page.click('[data-act="tinhCh"][data-v="cuon"]'); await wait();
+  assert.equal(await page.locator('#cuHinh svg circle.cm').count(), 1, 'hình cuộn có vòng màn hình báo');
+  assert.match(await text('#cuT'), /0,00447 mm/);
+  assert.match(await text('#cuKq'), /\+48 mm[\s\S]*độ dày cài đang nhỏ/);
+  await page.click('[data-act="cuCach"][data-v="vong"]'); await wait();
+  assert.match(await text('#cuT'), /0,004756 mm/);
+  await page.fill('#cu_p', '50'); await page.fill('#cu_n', '10000'); await page.fill('#cu_k0', '1.2'); await wait(200);
+  assert.match(await text('#cuCon'), /Còn lại tới lõi[\s\S]*phút/);
+  assert.match(await text('#cuThang'), /Độ dày thật[\s\S]*950 m/);
+  assert.match(await text('#cuK'), /1,583[\s\S]*1,585[\s\S]*lệch là do đổi hệ số/);
+  await page.fill('#cu_dt', '300'); await wait(200);
+  assert.match(await page.locator('#cuHinh text.nt').textContent(), /Đo thật 300/);
+  await page.click('[data-act="cuCach"][data-v="dai"]'); await page.click('[data-act="tinhCh"][data-v="ja"]'); await wait();
+  assert.equal(await page.locator('#t_encoderPPR').count(), 1);
   await tab('may');
   assert.match(await text('#main .row.line[data-id="CV16"] .enc'), /119,8 mm/);
   await page.click('.tabs .tab[data-v="home"]');
