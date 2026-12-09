@@ -670,7 +670,7 @@ try {
   // 20a2. Hướng dẫn máy in: tách theo module (dữ liệu TEST); sơ đồ đèn đổi theo chờ in / đang in; nhập file .json thêm / thay module; xoá module
   await page.click('.seg button[data-v="hd"]');
   await wait();
-  assert.equal(await page.locator('#main .hdmo').count(), 2, 'module tổng quan không nằm trong lưới ô');
+  assert.equal(await page.locator('#main .hdmo').count(), 3, 'module tổng quan không nằm trong lưới ô');
   assert.match(await text('#main'), /TEST sơ đồ tổng quan[\s\S]*TEST bo mạch[\s\S]*TEST đầu in/);
   // v1.27 Ảnh tổng quan có điểm bấm: ảnh tải từ máy chủ, bấm ô mở đúng module / mục / giắc
   await page.waitForSelector('#main .hdan:not(.cho) img[src^="data:image/png"]', { timeout: 5000 });
@@ -725,10 +725,32 @@ try {
   assert.match(await text('#main .hdb'), /TEST dấu hiệu[\s\S]*TEST xử lý/);
   await page.click('#main .hdback');
   await wait();
+  // v1.28 Cáp nhiều đoạn: chọn đoạn → giắc trên ảnh → MOD → chân đặt trên ảnh; nút nối sang đoạn kia; khuôn không có toạ độ thì chọn theo danh sách
+  await page.click('#main .hdmo[data-m="test-cap"]'); await wait(300);
+  assert.equal(await page.locator('#main .hdkd button').count(), 2, 'màn đầu có 2 đoạn');
+  await page.click('#main .hdkd button >> nth=0'); await wait(200);
+  assert.equal(await page.locator('#main .hdan .hdhs').count(), 2, 'ảnh đoạn 1 có 2 giắc');
+  await page.click('#main .hdhs:has-text("TA")'); await wait(200);
+  await page.click('#main .hdhs:has-text("MOD1")'); await wait(200);
+  assert.equal(await page.locator('#main .hdkp').count(), 6, 'khuôn 6 chân đặt trên ảnh');
+  assert.equal(await page.locator('#main .hdkp.trong').count(), 3, '3 chân trống');
+  await page.click('#main .hdkp[aria-label="4"]'); await wait(200);
+  assert.match(await text('#main .hdkg .hdjc'), /TA-MOD1-4[\s\S]*TEST cảm biến[\s\S]*Xanh dương[\s\S]*TJ-MOD1-3[\s\S]*TEST đoạn 2[\s\S]*TP-MOD1-3[\s\S]*Xanh lá/);
+  assert.match(await text('#main .hdkb'), /Cả cáp[\s\S]*TEST đoạn 1[\s\S]*TA[\s\S]*MOD1/);
+  await page.click('#main .hdkt'); await wait(200);
+  assert.match(await text('#main .hdkb'), /TEST đoạn 2[\s\S]*TP[\s\S]*MOD1/);
+  assert.match(await text('#main .hdkc'), /TEST số chân mờ/);
+  assert.equal(await page.locator('#main .hdkq polygon').count(), 1, 'MOD vẽ nghiêng: ô bấm là đa giác');
+  assert.match(await text('#main .hdkg .hdjc'), /TP-MOD1-3[\s\S]*TK-MOD1-3[\s\S]*Cắm sang[\s\S]*TEST đoạn 1[\s\S]*TJ-MOD1-3/);
+  assert.equal(await page.locator('#main .hdkl button').count(), 2, 'danh sách: 2 chân có dây');
+  await page.click('#main .hdkb .lk >> nth=0'); await wait(200);
+  assert.equal(await page.locator('#main .hdkd button').count(), 2, 'về màn chọn đoạn');
+  await page.click('#main .hdback');
+  await wait();
   await page.setInputFiles('#hdFile', fileURLToPath(new URL('./fixtures/TEST-huong-dan.json', import.meta.url)));
   await wait(800);
   await page.waitForFunction(() => /1 mới, 1 cập nhật/.test((document.querySelector('.toast') || {}).textContent || ''), null, { timeout: 8000 });
-  assert.equal(await page.locator('#main .hdmo').count(), 3);
+  assert.equal(await page.locator('#main .hdmo').count(), 4);
   // Ảnh trong file .json đã lên máy chủ: xoá bản trên máy rồi mở lại vẫn tải được
   await page.evaluate(() => { Object.keys(localStorage).filter((k) => k.startsWith('hdA:')).forEach((k) => localStorage.removeItem(k)); });
   await page.click('#main .hdmo[data-m="test-khi"]'); await wait(300);
@@ -744,8 +766,8 @@ try {
   assert.match(await text('#main'), /TEST đầu in v2[\s\S]*22,222/);
   await page.click('[data-act="hdXoa"]');
   await wait();
-  assert.equal(await page.locator('#main .hdmo').count(), 2);
-  ok('Hướng dẫn máy in theo module: xem, sơ đồ đèn, nhập file .json, xoá module');
+  assert.equal(await page.locator('#main .hdmo').count(), 3);
+  ok('Hướng dẫn máy in theo module: xem, sơ đồ đèn, cáp nhiều đoạn, nhập file .json, xoá module');
 
   // 20b. Chương trình: 16 chuyền PLC riêng (khác 9 chuyền máy in); chọn chuyền rồi gõ địa chỉ → ra ngay chú thích
   await tab('ct');
