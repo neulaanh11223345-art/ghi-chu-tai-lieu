@@ -549,6 +549,16 @@ table.hdt td.k{font-weight:700;color:var(--ink)}table.hdt td.n{font-variant-nume
 .hdanc{display:flex;gap:10px;align-items:center;margin-top:6px;font-size:12.5px}.hdanc .lk{border:0;background:none;color:var(--pri2);font-weight:600;padding:4px 0}.hdanc .zh{display:inline;margin-left:3px}
 /* v1.27 Ảnh giắc, chỉ tiếng Việt trong Hướng dẫn */
 .hdvi .zh{display:none!important}
+/* v1.28 Cáp nhiều đoạn */
+.hdkb{font-size:13px;color:var(--sub);margin:0 0 8px;line-height:1.7}.hdkb .lk{border:0;background:none;color:var(--pri2);font-weight:600;padding:0;font-size:13px}.hdkb b{color:var(--ink,#0F172A)}
+.hdkd{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}.hdkd button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;padding:10px 12px;border:1.5px solid #5DCAA5;border-radius:12px;background:#fff;font-size:14px}.hdkd small{color:var(--sub);font-size:12px}
+.hdkq{position:absolute;inset:0;width:100%;height:100%}.hdkq polygon{fill:#2563EB1A;stroke:#2563EB;stroke-width:2;vector-effect:non-scaling-stroke;cursor:pointer}.hdkq polygon.chon{fill:#2563EB55}
+.hdkn{position:absolute;transform:translate(-50%,-115%);background:#2563EB;color:#fff;font-size:10.5px;font-weight:600;padding:1px 5px;border-radius:5px;white-space:nowrap;pointer-events:none}
+.hdkp{position:absolute;padding:0;border-radius:50%;border:1.5px solid #334155;background:color-mix(in srgb,var(--c,#94A3B8) 60%,transparent)}.hdkp.trong{background:none;border:1.5px dashed #94A3B8}.hdkp.chon{background:var(--c);box-shadow:0 0 0 2px #fff,0 0 0 4px #2563EB;z-index:2}
+.hdkg{display:flex;gap:10px;align-items:flex-start}.hdkm{flex:0 0 52%;min-width:0}.hdkm.nho{flex-basis:40%}.hdkg>.hdjc{flex:1;min-width:0;margin:0}
+.hdkl{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:5px;margin-top:10px}.hdkl>*{font-size:12.5px;padding:5px 8px;border:1px solid var(--line);border-radius:8px;background:#fff;text-align:left}.hdkl span{color:#94A3B8}.hdkl button.on{border:2px solid #2563EB}
+.hdkc{background:#FAEEDA;border:1px solid #EF9F27;color:#633806;border-radius:8px;padding:8px 10px;font-size:13px;margin-bottom:8px}
+.hdkt{display:block;width:100%;text-align:left;margin-top:8px;padding:7px 9px;background:#E1F5EE;border:1px solid #5DCAA5;border-radius:8px;font-size:13px;color:#085041}
 .hdang{margin:8px 0}.hdag{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}.hdag button{font-size:12.5px;padding:5px 10px;border:1px solid var(--line);background:#fff;border-radius:999px}.hdag button.on{background:#DBEAFE;border-color:#93C5FD;color:#1E3A8A}
 </style>
 </head>
@@ -3883,7 +3893,7 @@ function hdDen(x) {
 //   { loai:'duong', cot:[[vi,zh]…], bo:[{ ten:[vi,zh], day:[{ diem:['MOD1-1','J1/P1-1','J1-7'], mau:['RED','RED'] }] }], ghi }
 const HD_MAU = { RED: ['#D63B3B', 'Đỏ', '红'], BLK: ['#1F1F1F', 'Đen', '黑'], BLACK: ['#1F1F1F', 'Đen', '黑'], WHT: ['#F4F4F0', 'Trắng', '白'], WHI: ['#F4F4F0', 'Trắng', '白'],
   GRN: ['#2E9B4E', 'Xanh lá', '绿'], BLU: ['#2F6FD6', 'Xanh dương', '蓝'], YEL: ['#E8C21E', 'Vàng', '黄'], BRN: ['#8A5A2B', 'Nâu', '棕'], ORG: ['#EE8A24', 'Cam', '橙'],
-  VIO: ['#7C3AED', 'Tím', '紫'], GRY: ['#9CA3AF', 'Xám', '灰'] };
+  VIO: ['#7C3AED', 'Tím', '紫'], GRY: ['#9CA3AF', 'Xám', '灰'], DRAIN: ['#B4B2A9', 'Dây xả (drain)', '屏蔽地线'] };
 const hdMauD = (d) => HD_MAU[String(d || '').toUpperCase()] || ['#9CA3AF', String(d || '?'), String(d || '?')];
 const hdTT = (k) => { const m = S.hdCT = S.hdCT || {}; return m[k] = m[k] || { g: 0, m: 'cn', sel: '', loc: '', n: 0 }; };
 function hdChan(x, mi) {
@@ -3991,7 +4001,7 @@ function hdToi(toi) {
   const m = /^([A-Za-z0-9_-]+)(?:#(\d+))?(?:@(\d+))?$/.exec(String(toi || ''));
   if (!m || !hdDs().some((x) => x.id === m[1])) { toast(L('Chưa có module này, hãy nhập file hướng dẫn mới', '无此模块，请导入新文件'), true); return; }
   S.hdMod = m[1];
-  if (m[2] != null && m[3] != null) { const t = hdTT(m[1] + ':' + m[2]); t.g = Number(m[3]); t.sel = ''; t.loc = ''; }
+  if (m[2] != null && m[3] != null) { const t = hdTT(m[1] + ':' + m[2]); t.g = Number(m[3]); t.sel = ''; t.loc = ''; t.cd = Number(m[3]); t.cg = ''; t.cm = ''; t.cp = ''; }
   render();
   const e = m[2] != null ? $('#hdm' + m[2]) : null;
   if (e) e.scrollIntoView({ block: 'start' }); else window.scrollTo(0, 0);
@@ -4008,6 +4018,93 @@ function hdGiac(x, mi) {
       : `<span class="muted">${L('Bấm một giắc trên bo để xem nó nối gì.', '点击板上的插座查看其连接。')}</span>`}</div>
     ${x.ghi ? `<div class="muted" style="margin-top:8px">${hdL(x.ghi)}</div>` : ''}`;
 }
+// v1.28 Cáp nhiều đoạn (loai 'cap'): ảnh cả đoạn cáp → mặt giắc → MOD → chân, chân đặt đúng chỗ trên ảnh bản vẽ.
+//   { loai:'cap', khuon:{ mã:{ anh, ti, vb:[rộng,cao], r, xy:{ 'số chân':[x,y] } } },
+//     doan:[{ id, ten, ma, bv, dai, anh, ti, tom,
+//       giac:[{ id, mo, o:[x,y,w,h], anh, ti, dat, mod:[{ so, o:[x,y,w,h] | q:[[x,y]…], k:'mã khuôn', N }] }],
+//       day:['A.1.2|RED|Tín hiệu|B.1.2|1', …], run:{ '1':'cỡ dây · chiều dài' }, noi:{ B:'d2.C' } }], canh, ghi }
+//   Mọi toạ độ ô bấm tính theo % ảnh. Hai giắc trong noi cắm thẳng vào nhau: chân cùng MOD, cùng số.
+//   Khuôn không có xy (bản vẽ mờ số chân) thì chọn chân theo danh sách.
+const HD_CAP_DAY = new WeakMap();
+function hdCapDay(d) {
+  let m = HD_CAP_DAY.get(d);
+  if (m) return m;
+  m = {};
+  (d.day || []).forEach((s) => {
+    const [a, c, tin, b, run] = String(s).split('|');
+    if (!a) return;
+    const w = { a, b: b || '', c: c || '', tin: tin || '', run: run || '' };
+    (m[a] = m[a] || []).push(w); if (w.b) (m[w.b] = m[w.b] || []).push(w);
+  });
+  HD_CAP_DAY.set(d, m);
+  return m;
+}
+const hdCapSo = (v, mx) => Math.max(0, Math.min(mx, Number(v) || 0));
+const hdCapO = (o) => `left:${hdCapSo(o[0], 100)}%;top:${hdCapSo(o[1], 100)}%;width:${hdCapSo(o[2], 100) || 8}%;height:${hdCapSo(o[3], 100) || 8}%`;
+// Khung ảnh có ô bấm: o = [[nhãn, toạ độ o hoặc q, act-v, chọn?]]
+function hdCapAnh(id, ti, k, o, them) {
+  id = String(id || ''); const du = hdAnhCo(id); if (id && !du) setTimeout(() => hdTaiAnh(id), 0);
+  const q = o.filter((x) => x[2]), h = o.filter((x) => x[1] && !x[2]);
+  return `<div class="hdanw"><div class="hdan${du ? '' : ' cho'}" data-anh="${esc(id)}" style="aspect-ratio:${Math.max(0.2, Math.min(6, Number(ti) || 1.4))}">
+    <img data-anh="${esc(id)}" alt="" ${du ? `src="${du}"` : ''}><span class="hdan-tb">${L('Đang tải ảnh…', '图片加载中…')}</span>
+    ${h.map(([nhan, oo, , v, chon]) => `<button class="hdhs${chon ? ' chon' : ''}" data-act="hdKa" data-k="${esc(k)}" data-v="${esc(v)}" style="${hdCapO(oo)}"><span>${esc(nhan)}</span></button>`).join('')}
+    ${q.length ? `<svg class="hdkq" viewBox="0 0 100 100" preserveAspectRatio="none">${q.map(([, , pts, v, chon]) => `<polygon class="hdp${chon ? ' chon' : ''}" data-act="hdKa" data-k="${esc(k)}" data-v="${esc(v)}" points="${pts.map((p) => hdCapSo(p[0], 100) + ',' + hdCapSo(p[1], 100)).join(' ')}"/>`).join('')}</svg>
+      ${q.map(([nhan, , pts]) => { const top = pts.reduce((a, p) => (p[1] < a[1] ? p : a), pts[0]); return `<span class="hdkn" style="left:${hdCapSo(top[0], 100)}%;top:${hdCapSo(top[1], 100)}%">${esc(nhan)}</span>`; }).join('')}` : ''}
+    ${them || ''}</div></div>`;
+}
+function hdCap(x, mi) {
+  const k = S.hdMod + ':' + mi, t = hdTT(k), ds = x.doan || [];
+  if (t.cd === undefined) t.cd = ds.length === 1 ? 0 : -1;
+  const d = ds[t.cd], g = d && (d.giac || []).find((q) => q.id === t.cg), md = g && (g.mod || []).find((q) => String(q.so) === String(t.cm));
+  const v = (...a) => a.join(','), tenD = (q) => hdL(q.ten || [q.id, q.id]), tenG = (q) => esc(q.id) + (q.mo ? ' · ' + hdL(q.mo) : '');
+  const bc = [[L('Cả cáp', '整条电缆'), v('')]];
+  if (d) bc.push([tenD(d), v(t.cd)]); if (g) bc.push([tenG(g), v(t.cd, g.id)]); if (md) bc.push(['MOD' + esc(md.so), v(t.cd, g.id, md.so)]);
+  const dau = `<div class="hdkb" data-capk="${esc(k)}">${bc.map(([a, b], i) => i < bc.length - 1 ? `<button class="lk" data-act="hdKa" data-k="${esc(k)}" data-v="${esc(b)}">${a}</button> ›` : `<b>${a}</b>`).join(' ')}</div>`;
+  const ghi = x.ghi ? `<div class="muted" style="margin-top:8px">${hdL(x.ghi)}</div>` : '';
+  if (!d) return dau + `<div class="hdkd">${ds.map((q, i) => `<button data-act="hdKa" data-k="${esc(k)}" data-v="${i}"><b>${tenD(q)} ›</b>${q.ma ? `<span class="mono">${esc(q.ma)}</span>` : ''}${q.bv ? `<small>${L('Bản vẽ', '图纸')} ${esc(q.bv)}${q.dai ? ' · ' + esc(q.dai) : ''}</small>` : ''}</button>`).join('')}</div>` + (x.tom ? `<div class="muted" style="margin-top:8px">${hdL(x.tom)}</div>` : '') + ghi;
+  if (!g) return dau + hdCapAnh(d.anh, d.ti, k, (d.giac || []).map((q) => [q.id + (q.nhan ? ' ' + q.nhan : ''), q.o || [0, 0, 10, 10], null, v(t.cd, q.id)]))
+    + `${d.tom ? `<div class="muted" style="margin-top:8px">${hdL(d.tom)}</div>` : ''}<div class="chips hdcg" style="margin-top:8px">${(d.giac || []).map((q) => `<button data-act="hdKa" data-k="${esc(k)}" data-v="${esc(v(t.cd, q.id))}">${tenG(q)}</button>`).join('')}</div>`;
+  if (!md) return dau + hdCapAnh(g.anh, g.ti, k, (g.mod || []).map((q) => ['MOD' + q.so, q.o, q.q || null, v(t.cd, g.id, q.so)]))
+    + `${g.tom ? `<div class="muted" style="margin-top:8px">${hdL(g.tom)}</div>` : ''}<div class="chips hdcg" style="margin-top:8px">${(g.mod || []).map((q) => `<button data-act="hdKa" data-k="${esc(k)}" data-v="${esc(v(t.cd, g.id, q.so))}">MOD${esc(q.so)}${q.ten ? ' · ' + hdL(q.ten) : ''}</button>`).join('')}</div>
+      ${g.dat ? `<div class="hdjc" style="margin-top:8px">${hdL(g.dat)}</div>` : ''}`;
+  // Mức chân (ghi chú chung chỉ hiện ở màn chọn đoạn)
+  const kh = (x.khuon || {})[md.k] || {}, N = Math.max(1, Math.min(60, Number(md.N || kh.N) || 25)), idx = hdCapDay(d);
+  const chan = (n) => (idx[g.id + '.' + md.so + '.' + n] || [])[0];
+  const mau = (c) => hdMauD(c)[0], p = String(t.cp || '');
+  const xy = kh.xy && Object.keys(kh.xy).length ? kh.xy : null, vb = kh.vb || [100, 100], r = Number(kh.r) || 4;
+  let hinh;
+  if (xy) {
+    const pin = Object.keys(xy).map((n) => { const w = chan(n), [px, py] = xy[n], dk = r * 2 / vb[0] * 100, dh = r * 2 / vb[1] * 100;
+      return `<button class="hdkp${w ? '' : ' trong'}${p === n ? ' chon' : ''}" ${w ? `data-act="hdKa" data-k="${esc(k)}" data-v="${esc(v(t.cd, g.id, md.so, n))}"` : 'disabled'} aria-label="${esc(n)}"
+        style="left:${px / vb[0] * 100 - dk / 2}%;top:${py / vb[1] * 100 - dh / 2}%;width:${dk}%;height:${dh}%;${w ? '--c:' + mau(w.c) : ''}"></button>`; }).join('');
+    hinh = `<div class="hdkm">${hdCapAnh(kh.anh, kh.ti || vb[0] / vb[1], k, [], pin)}</div>`;
+  } else {
+    // Ảnh mặt giắc nhỏ, đánh dấu MOD đang xem
+    hinh = `<div class="hdkm nho">${hdCapAnh(g.anh, g.ti, k, [['MOD' + md.so, md.o, md.q || null, v(t.cd, g.id), true]])}</div>`;
+  }
+  const w = p ? chan(p) : null;
+  let the = `<div class="hdjc">${xy ? L('Chấm màu là chân có dây (màu theo màu dây), vòng nét đứt là chân trống. Bấm một chân.', '彩点为有线针脚（按线色），虚线圈为空针。点击针脚。') : L('Bấm một chân trong danh sách bên dưới.', '点击下方列表中的针脚。')}${kh.ghi ? `<div class="muted" style="margin-top:4px">${hdL(kh.ghi)}</div>` : ''}</div>`;
+  if (w) {
+    const ta = g.id + '.' + md.so + '.' + p, kia = w.a === ta ? w.b : w.a, fm = (s) => s.replace(/^(\w+)\.(\d+)\.(\d+)$/, '$1-MOD$2-$3');
+    const tiep = (gi, ten) => {
+      const nn = (d.noi || {})[gi]; if (!nn) return '';
+      const [dd, gg] = String(nn).split('.'), j = ds.findIndex((q) => q.id === dd); if (j < 0) return '';
+      const [, mm, so] = (gi === g.id ? ta : kia).split('.'), w2 = (hdCapDay(ds[j])[gg + '.' + mm + '.' + so] || [])[0];
+      return `<button class="hdkt" data-act="hdKa" data-k="${esc(k)}" data-v="${esc(v(j, gg, mm, so))}">${ten} <b>${tenD(ds[j])}</b>: <b class="mono">${esc(gg)}-MOD${esc(mm)}-${esc(so)}</b>${w2 ? `<br><span class="hdcm" style="background:${mau(w2.c)}"></span>${esc(hdMauD(w2.c)[1])} · ${esc(w2.tin)}` : ` · ${L('chân trống', '空针')}`} ›</button>`;
+    };
+    const kg = kia.split('.')[0];
+    the = `<div class="hdjc"><div class="hdjc-h"><b class="mono">${esc(fm(ta))}</b></div>
+      <div class="hdjc-b">${L('Tín hiệu', '信号')}: <b>${esc(w.tin)}</b></div>
+      <div class="hdjc-b"><span class="hdcm" style="background:${mau(w.c)}"></span>${L('Màu dây', '线色')}: ${esc(hdMauD(w.c)[1])}</div>
+      ${kia ? `<div class="hdjc-b">${L('Đầu kia', '另一端')}: <b class="mono">${esc(fm(kia))}</b>${(d.giac || []).some((q) => q.id === kg) ? ` <button class="lk" data-act="hdKa" data-k="${esc(k)}" data-v="${esc(v(t.cd, ...kia.split('.')))}">${L('Xem', '查看')} ›</button>` : ''}</div>` : ''}
+      ${w.run || (d.run || {})[w.run] ? `<div class="hdjc-b muted">Run ${esc(w.run)}${(d.run || {})[w.run] ? ' · ' + esc(d.run[w.run]) : ''}</div>` : ''}
+      ${tiep(kg, L('Đi tiếp sang', '继续到'))}${tiep(g.id, L('Cắm sang', '对插到'))}</div>`;
+  }
+  const dsChan = `<div class="hdkl">${Array.from({ length: N }, (_, i) => String(i + 1)).map((n) => { const q = chan(n);
+    return q ? `<button class="${p === n ? 'on' : ''}" data-act="hdKa" data-k="${esc(k)}" data-v="${esc(v(t.cd, g.id, md.so, n))}"><span class="hdcm" style="background:${mau(q.c)}"></span><b>${n}</b> · ${esc(q.tin.split(' · ')[0])}</button>`
+      : `<span>${n} · ${L('trống', '空')}</span>`; }).join('')}</div>`;
+  return dau + `${!xy && (x.canh || md.canh) ? `<div class="hdkc">${hdL(md.canh || x.canh)}</div>` : ''}<div class="hdkg">${hinh}${the}</div>` + dsChan;
+}
 // Mục của module tổng quan hiện ngay trên trang danh sách: khoá trạng thái theo mã module tổng quan
 function hdMucTQ(tq, x, i) { const cu = S.hdMod; S.hdMod = tq.id; try { return hdMuc(x, i); } finally { S.hdMod = cu; } }
 function hdMuc(x, mi) {
@@ -4015,6 +4112,7 @@ function hdMuc(x, mi) {
   if (x.loai === 'giac') return hdGiac(x, mi);
   if (x.loai === 'chan') return hdChan(x, mi);
   if (x.loai === 'duong') return hdDuong(x, mi);
+  if (x.loai === 'cap') return hdCap(x, mi);
   if (x.loai === 'den') return hdDen(x);
   if (x.loai === 'bang') return hdBang(x);
   if (x.loai === 'ds') return `<ul class="hdds">${(x.ds || []).map((d) => `<li>${hdL(d)}</li>`).join('')}</ul>`;
@@ -4363,6 +4461,13 @@ const ACT = {
     t.sel = String(t.sel) === b.dataset.i ? '' : b.dataset.i; render();
   },
   hdHT: (b) => hdToi(b.dataset.toi),
+  // Cáp nhiều đoạn: data-v = 'đoạn,giắc,MOD,chân' (bỏ trống phía sau = lên mức trên). Đổi mức thì cuộn về đầu mục nếu đang ở dưới
+  hdKa: (b) => {
+    const t = hdTT(b.dataset.k), a = String(b.dataset.v || '').split(','), cu = [t.cd, t.cg, t.cm].join('|');
+    t.cd = a[0] === '' ? -1 : Number(a[0]); t.cg = a[1] || ''; t.cm = a[2] || ''; t.cp = a[3] || '';
+    render();
+    if (cu !== [t.cd, t.cg, t.cm].join('|')) { const e = $$('[data-capk]').find((q) => q.dataset.capk === b.dataset.k); if (e && e.getBoundingClientRect().top < 0) e.scrollIntoView({ block: 'start' }); }
+  },
   hdZoom: (b) => { const t = hdTT(b.dataset.k); t.zoom = !t.zoom; render(); },
   hdCG: (b) => { const t = hdTT(b.dataset.k); t.g = Number(b.dataset.i); t.sel = ''; t.loc = ''; render(); },
   hdCM: (b) => { const t = hdTT(b.dataset.k); t.m = b.dataset.v; t.loc = ''; render(); },

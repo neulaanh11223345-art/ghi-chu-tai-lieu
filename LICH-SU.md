@@ -1,8 +1,20 @@
 # Lịch sử phiên bản · Ghi chú & Tra cứu tài liệu
 
-Điểm mới của các bản v1.0.0 → v1.25.0, bản mới đứng trước. Cách cài, cách dùng và bản mới nhất xem [`README.md`](README.md). File của các bản này nằm trong thư mục `ban-cu/`.
+Điểm mới của các bản v1.0.0 → v1.26.0, bản mới đứng trước. Cách cài, cách dùng và bản mới nhất xem [`README.md`](README.md). File của các bản này nằm trong thư mục `ban-cu/`.
 
 > Tên file, số bước kiểm thử, tên nút ghi trong từng mục là của đúng bản đó; app hiện tại có thể đã đổi.
+
+## Điểm mới của v1.26.0: sơ đồ chân giắc và đường dây
+
+Màn **Máy in → Hướng dẫn** có thêm hai loại mục:
+- **Sơ đồ chân** (`chan`): vẽ mặt giắc, mỗi chân là một chấm. Bấm **Chức năng** để tô theo nhóm (gia nhiệt, cảm biến, dữ liệu, cao áp…) hoặc **Màu dây** để tô đúng màu dây thật. Bấm một chân: hiện màu dây, đầu kia nối đi đâu, tín hiệu, chân đi cặp, cảnh báo cao áp nếu có. Bấm một nhóm ở chú thích để làm mờ các chân khác. Nhiều giắc trong một mục thì có nút chọn giắc.
+- **Đường dây** (`duong`): lần từng dây qua nhiều giắc (vd tủ → cáp nối dài → bộ chia → melter), mỗi đoạn tô màu dây của đoạn đó. Bấm một dây để làm nổi và xem đường đi.
+
+Định dạng trong file `.json`:
+- `chan`: `{ nhom: { mã: { ten, mau } }, giac: [{ ma, ten, so, cot, chan: { "số": { d: "RED", tu, tin: [vi, zh], n, cap, canh } } }] }` — `so` số chân, `cot` số chân mỗi hàng, `cap` đánh dấu hai chân đi cặp.
+- `duong`: `{ cot: [[vi, zh]…], bo: [{ ten, day: [{ diem: ["MOD1-1", "J1/P1-1", "J1-7"], mau: ["RED", "RED"] }] }] }`.
+
+Nâng cấp: đăng lại `app-v1.26.0.html` (hoặc thư mục `docs/`), rồi nhập lại file hướng dẫn `.json` mới. Máy chủ không đổi (đã nhận mọi loại mục từ 1.25.0), không phải dán lại Code.gs.
 
 ## Điểm mới của v1.25.0: sơ đồ giắc trên bo mạch
 
