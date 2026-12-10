@@ -549,19 +549,21 @@ table.hdt td.k{font-weight:700;color:var(--ink)}table.hdt td.n{font-variant-nume
 .hdanc{display:flex;gap:10px;align-items:center;margin-top:6px;font-size:12.5px}.hdanc .lk{border:0;background:none;color:var(--pri2);font-weight:600;padding:4px 0}.hdanc .zh{display:inline;margin-left:3px}
 /* v1.27 Ảnh giắc, chỉ tiếng Việt trong Hướng dẫn */
 .hdvi .zh{display:none!important}
-/* v1.29 Cuộn nguyên liệu: ô nhập và kết quả nằm trên hình */
-.cuoncard{padding:10px}.cuonkh{position:relative;aspect-ratio:430/330;margin:0 -2px}.cuonsvg{position:absolute;inset:0;width:100%;height:100%}
-.cuonsvg .c0{fill:#FDE7D3;stroke:#94A3B8;stroke-width:1.5}.cuonsvg .ct1{fill:#E8D5B0;stroke:#8A5A2B;stroke-width:2}.cuonsvg .cx{fill:none;stroke:#C9A876;stroke-width:.7}
-.cuonsvg .cm{stroke:#2563EB;stroke-width:2.5;stroke-dasharray:7 5}.cuonsvg .cl0{fill:#fff;stroke:#64748B;stroke-width:1.5}.cuonsvg .cl{fill:none;stroke:#94A3B8;stroke-width:1}.cuonsvg .ctx{font-size:11px;fill:#B45309}
-.cuonsvg .nm{stroke:#2563EB}.cuonsvg .nt{stroke:#8A5A2B}.cuonsvg .cd{fill:#94A3B8;stroke:none}.cuonsvg .cd.nm{fill:#2563EB}.cuonsvg .cd.nt{fill:#8A5A2B}
-.cutx{position:absolute;font-size:11.5px;color:var(--sub);white-space:nowrap;line-height:1.2}.cutx.nm{color:#2563EB;font-weight:600}.cutx.nt{color:#8A5A2B;font-weight:600}
-.cuin{position:absolute;height:clamp(24px,7.6vw,30px);box-sizing:border-box;border:1.5px solid #CBD5E1;border-radius:7px;background:#fffffff2;font-size:15px;font-weight:600;padding:0 5px;text-align:right;font-variant-numeric:tabular-nums;color:var(--ink,#0F172A)}
-.cuin:focus{outline:none;border-color:#2563EB;box-shadow:0 0 0 2px #2563EB33}.cuin.nm{border-color:#93C5FD;color:#1D4ED8}.cuin.nt{border-color:#D6B48A;color:#7C4A1E}
-.cukq{position:absolute;background:#FFF7ED;border:1.5px solid #FDBA74;border-radius:10px;padding:5px 7px;line-height:1.25}.cukq .k{font-size:11px;color:#9A3412}.cukq .big{font-size:clamp(16px,5vw,21px);font-weight:700;color:#7C2D12}.cukq .muted{font-size:11px}
-.cukq .cul{font-size:11px;font-weight:600;margin-top:2px}.cukq .cul.nho,.cukq .cul.lon{color:#B91C1C}
-.cuseg{margin:8px 0 6px}.cuseg button{font-size:12.5px;padding:6px 2px}.cuseg button b{font-weight:700}.cuhang{display:flex;gap:10px;flex-wrap:wrap;font-size:13px;color:var(--sub)}.cuhang label{display:flex;align-items:center;gap:4px}
-.cuin2{width:64px;height:30px;border:1.5px solid #CBD5E1;border-radius:7px;font-size:15px;font-weight:600;text-align:right;padding:0 5px}.cucon{font-size:13.5px;margin:6px 0 0}
-.cuonlg2{margin-top:8px;font-size:12px;background:#FEF3C7;border-radius:8px;padding:6px 9px;color:#78350F}
+/* v1.29 Cuộn nguyên liệu: ô nhập và kết quả nằm trên hình (v1.29.3 bảng màu: xám đã chạy · vàng nâu còn lại · chàm màn hình · xanh lá kết quả) */
+.cuoncard{padding:10px}.cuonkh{position:relative;aspect-ratio:430/330;margin:0 -2px;background:linear-gradient(180deg,#F8FAFF,#EEF2FB);border-radius:14px}.cuonsvg{position:absolute;inset:0;width:100%;height:100%}
+.cuonsvg .c0{fill:url(#cuHa);stroke:#94A3B8;stroke-width:1.5;stroke-dasharray:3 3}.cuonsvg .ct1{fill:url(#cuGv);stroke:#B45309;stroke-width:2.2}.cuonsvg .cx{fill:none;stroke:#C98A3A;stroke-opacity:.45;stroke-width:.8}
+.cuonsvg .cm{stroke:#4F46E5;stroke-width:2.6;stroke-dasharray:8 5;stroke-linecap:round}.cuonsvg .cl0{fill:url(#cuGl);stroke:#64748B;stroke-width:1.6}.cuonsvg .cl{fill:none;stroke:#94A3B8;stroke-width:1.1}
+.cuonsvg .nm{stroke:#4F46E5}.cuonsvg .nt{stroke:#B45309}.cuonsvg .cd{fill:#94A3B8;stroke:#fff;stroke-width:1.2}.cuonsvg .cd.nm{fill:#4F46E5}.cuonsvg .cd.nt{fill:#B45309}
+.cutx{position:absolute;font-size:11.5px;color:#475569;white-space:nowrap;line-height:1.2;font-weight:500}.cutx.nm{color:#4F46E5;font-weight:700}.cutx.nt{color:#B45309;font-weight:700}
+.cuin{position:absolute;height:clamp(24px,7.6vw,30px);box-sizing:border-box;border:1.5px solid #CBD5E1;border-left-width:4px;border-radius:8px;background:#fff;font-size:15px;font-weight:700;padding:0 6px;text-align:right;font-variant-numeric:tabular-nums;color:#0F172A;box-shadow:0 1px 2px rgba(15,23,42,.06)}
+.cuin:focus{outline:none;border-color:#6366F1;box-shadow:0 0 0 3px #6366F133}.cuin.n0,.cuin.nl{border-left-color:#94A3B8}.cuin.nm{border-color:#C7D2FE;border-left-color:#4F46E5;color:#3730A3}.cuin.nt{border-color:#F5D0A3;border-left-color:#B45309;color:#7C2D12}
+.cukq{position:absolute;box-sizing:border-box;background:linear-gradient(160deg,#ECFDF5,#D1FAE5);border:1.5px solid #34D399;border-radius:12px;padding:6px 8px;line-height:1.25;box-shadow:0 2px 6px rgba(16,185,129,.15)}.cukq .k{font-size:11px;color:#047857;font-weight:600}
+.cukq .big{font-size:clamp(16px,5vw,21px);font-weight:800;color:#065F46;white-space:nowrap}.cukq .big small{font-size:12px;font-weight:600}.cukq .muted{font-size:11px;color:#047857}.cukq .cul{font-size:11px;font-weight:600;margin-top:3px;color:#047857}.cukq .cul.nho,.cukq .cul.lon{color:#E11D48}
+.cuseg{margin:8px 0 6px;background:#EEF2FF}.cuseg button{font-size:12.5px;padding:6px 2px;color:#64748B}.cuseg button b{font-weight:700}.cuseg button.on{color:#3730A3}.cuseg button.on b{color:#4F46E5}
+.cuhang{display:flex;gap:10px;flex-wrap:wrap;font-size:13px;color:#475569}.cuhang label{display:flex;align-items:center;gap:4px}
+.cuin2{width:64px;height:30px;border:1.5px solid #CBD5E1;border-radius:8px;font-size:15px;font-weight:700;text-align:right;padding:0 6px;color:#0F172A}.cuin2:focus{outline:none;border-color:#6366F1;box-shadow:0 0 0 3px #6366F133}
+.cucon{font-size:13.5px;margin:8px 0 0;padding:7px 10px;background:#F0F9FF;border:1px solid #BAE6FD;border-radius:10px;color:#0C4A6E}.cucon b{color:#0369A1}
+.cuonlg2{margin-top:8px;font-size:12px;background:#FFFBEB;border:1px solid #FDE68A;border-radius:10px;padding:6px 9px;color:#92400E}
 /* v1.28 Cáp nhiều đoạn */
 .hdkb{font-size:13px;color:var(--sub);margin:0 0 8px;line-height:1.7}.hdkb .lk{border:0;background:none;color:var(--pri2);font-weight:600;padding:0;font-size:13px}.hdkb b{color:var(--ink,#0F172A)}
 .hdkd{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}.hdkd button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;padding:10px 12px;border:1.5px solid #5DCAA5;border-radius:12px;background:#fff;font-size:14px}.hdkd small{color:var(--sub);font-size:12px}
@@ -1699,6 +1701,10 @@ function cuonHinh(r) {
   const dan = CU_NHAN.map(([k, , y, cls]) => { const d = g[k]; if (!(d > 0)) return ''; const rr = s(d), a = -Math.PI / 4 + (k === 'loi' ? Math.PI / 5 : 0), x1 = cx + rr * Math.cos(a), y1 = cy + rr * Math.sin(a);
     return `<polyline points="${x1.toFixed(1)},${y1.toFixed(1)} ${Math.max(x1 + 8, 262)},${y + 13} 272,${y + 13}" class="cl ${cls}"/><circle cx="${x1.toFixed(1)}" cy="${y1.toFixed(1)}" r="2.5" class="cd ${cls}"/>`; }).join('');
   return `<svg viewBox="0 0 ${CU_W} ${CU_H}" class="cuonsvg" role="img" aria-label="Cuộn nguyên liệu">
+    <defs><radialGradient id="cuGv" cx="45%" cy="40%" r="65%"><stop offset="0" stop-color="#FCE7BF"/><stop offset=".65" stop-color="#F2C987"/><stop offset="1" stop-color="#DDA556"/></radialGradient>
+      <radialGradient id="cuGl" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#E2E8F0"/></radialGradient>
+      <pattern id="cuHa" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" fill="#F1F5F9"/><line x1="0" y1="0" x2="0" y2="7" stroke="#DCE3EC" stroke-width="2.4"/></pattern></defs>
+    <ellipse cx="${cx + 4}" cy="${cy + s(g.d0) + 2}" rx="${s(g.d0) * 0.8}" ry="6" fill="#0F172A" opacity=".06"/>
     ${vong(g.d0, 'c0')}${vong(g.dt, 'ct1')}${xoan}${vong(g.dm, 'cm', ' fill="none"')}${vong(g.loi, 'cl0')}
     <circle cx="${cx}" cy="${cy}" r="3" fill="#475569"/>${dan}
   </svg>`;
@@ -1730,7 +1736,7 @@ function veCuon() {
   $('#cuHinh').innerHTML = cuonHinh(r);
   [['dai', r.tDai], ['vong', r.tVong]].forEach(([v, x]) => { const e = $('#cuB_' + v); if (e) e.textContent = x ? so(x, 6) : ''; });
   const lech = g.dm != null && g.dt != null ? g.dm - g.dt : null;
-  box.innerHTML = r.tMoi ? `<div class="k">Độ dày cần cài</div><div class="big" id="cuT">${f(r.tMoi)} mm</div><div class="muted">= ${f(g.t)} × ${so(r.hs, 3)}</div>
+  box.innerHTML = r.tMoi ? `<div class="k">Độ dày cần cài</div><div class="big" id="cuT">${f(r.tMoi)} <small>mm</small></div><div class="muted">= ${f(g.t)} × ${so(r.hs, 3)}</div>
       <div class="cul ${lech > 0 ? 'nho' : lech < 0 ? 'lon' : ''}">${lech ? `Màn hình ${lech > 0 ? '+' : ''}${so(lech, 1)} mm → độ dày cài đang ${lech > 0 ? 'nhỏ' : 'lớn'}` : 'Màn hình khớp'}</div>`
     : `<div class="muted">Nhập đường kính ban đầu, màn hình, đo thật (nhỏ hơn ban đầu) và độ dày đang cài.</div>`;
   $('#cuCon').innerHTML = r.conM ? `Còn tới lõi <b>${so(r.conM, 0)} m</b> · ${so(r.conMieng, 0)} miếng${r.conPhut ? ` · chạy thêm <b>${r.conPhut >= 60 ? Math.floor(r.conPhut / 60) + ' giờ ' + Math.round(r.conPhut % 60) + ' phút' : so(r.conPhut, 0) + ' phút'}</b>` : ''}`
