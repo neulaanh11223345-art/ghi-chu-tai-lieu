@@ -1,8 +1,24 @@
 # Lịch sử phiên bản · Ghi chú & Tra cứu tài liệu
 
-Điểm mới của các bản v1.0.0 → v1.28.0, bản mới đứng trước. Cách cài, cách dùng và bản mới nhất xem [`README.md`](README.md). File của các bản này nằm trong thư mục `ban-cu/`.
+Điểm mới của các bản v1.0.0 → v1.29.3, bản mới đứng trước. Cách cài, cách dùng và bản mới nhất xem [`README.md`](README.md). File của các bản này nằm trong thư mục `ban-cu/`.
 
 > Tên file, số bước kiểm thử, tên nút ghi trong từng mục là của đúng bản đó; app hiện tại có thể đã đổi.
+
+## Điểm mới của v1.29: tính độ dày cuộn nguyên liệu
+
+Màn **Chương trình (PLC)** có thêm mục **Cuộn nguyên liệu** (v1.29.1 chuyển từ Máy in → Tính toán sang đây). Mục này dùng khi PLC báo đường kính cuộn còn lại khác với đo thật, nghĩa là độ dày cài trong PLC đang sai.
+
+- Gọn trong một màn hình: các ô nhập (độ dày đang cài, hệ số tốc độ, đường kính ban đầu, màn hình báo, đo thật, lõi) và kết quả nằm thẳng trên hình cuộn (v1.29.2). Bảng màu (v1.29.3): phần đã chạy xám gạch chéo, phần còn lại vàng nâu, vòng màn hình báo chàm, kết quả xanh lá; mỗi ô nhập cùng màu với vòng nó chỉ vào. Hình vẽ lại ngay khi gõ: vòng ban đầu, vòng màn hình báo (nét đứt xanh), vòng đo thật, lõi.
+- **Độ dày cần cài** theo hai cách PLC có thể tính đường kính:
+  - Theo chiều dài đã chạy: t mới = t cài × (D0² − D thật²) ÷ (D0² − D màn hình²).
+  - Theo số vòng cuộn: t mới = t cài × (D0 − D thật) ÷ (D0 − D màn hình).
+- Hệ số tốc độ (nguyên liệu : chuyền) không đổi trong lúc chạy thì không ảnh hưởng cách chỉnh. App nhắc không sửa lệch bằng hệ số tốc độ.
+- **Còn lại tới lõi**: số mét, số miếng và thời gian chạy thêm, theo bước miếng và tốc độ chuyền.
+- **Tính thẳng từ số miếng**: t = π × (D0² − D²) ÷ (4 × k × N × p).
+- **Đã đổi hệ số tốc độ?**: so tỉ lệ hệ số mới ÷ cũ với tỉ lệ lệch đo được để biết lệch có phải do đổi hệ số.
+- Số nhập được giữ lại trên máy.
+
+Nâng cấp: đăng lại `app-v1.29.3.html` (hoặc thư mục `docs/`). Máy chủ không đổi chức năng, không cần dán lại Code.gs.
 
 ## Điểm mới của v1.28.0: cáp nhiều đoạn, dò dây từ tủ tới đầu in
 
