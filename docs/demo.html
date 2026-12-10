@@ -424,7 +424,17 @@ header.bar button.barbtn.quay svg{animation:quay 1s linear infinite;color:var(--
 .mtiles.gon .mt-purple .mic{background:#EFEAFD;color:#6E4BE0}.mtiles.gon .mt-orange .mic{background:#FEF1E4;color:#D9650B}
 .sec .btn.cn{white-space:nowrap;flex:none}.sec .btn.cn .zh{display:inline;margin-left:4px;font-size:.88em;opacity:.85;color:inherit}
 .hello.gon{padding:10px 14px}.hello .lnhd{margin:3px 0 0;font-size:12px;gap:6px}.hello .lnhd .lc{margin-left:0}.hello .lnhd .zh,.hello .lnhd small{display:none!important}.hello .hd .lc{font-size:11.5px;margin-top:1px}
-.hsua{display:flex;align-items:stretch;padding:0;overflow:hidden;margin-top:12px}.hsua .hsm{flex:1;min-width:0;display:flex;align-items:center;gap:12px;padding:12px 14px;border:0;background:none;text-align:left;font:inherit;color:inherit}
+.hsua{display:flex;align-items:stretch;padding:0;overflow:hidden;margin-top:12px}
+.sxhome{display:block;width:100%;margin-top:14px;padding:14px 14px 12px;border:0;border-radius:20px;text-align:left;color:#fff;font:inherit;position:relative;overflow:hidden;
+  background:linear-gradient(135deg,#1E3A8A 0%,#4338CA 48%,#0E9F9A 100%);box-shadow:0 8px 20px rgba(67,56,202,.25)}
+.sxhome::after{content:'';position:absolute;right:-40px;top:-40px;width:150px;height:150px;border-radius:50%;background:rgba(255,255,255,.08)}
+.sxh-top{display:flex;align-items:center;gap:12px}.sxh-ic{width:42px;height:42px;border-radius:13px;background:rgba(255,255,255,.18);display:grid;place-items:center;flex:none}.sxh-ic svg{width:22px;height:22px}
+.sxh-t{flex:1;min-width:0;display:flex;flex-direction:column}.sxh-t b{font-size:18px}.sxh-ca{font-size:13px;opacity:.9;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.sxh-ca .zh{color:#C7D2FE}
+.sxh-v{font-size:26px;opacity:.8}
+.sxh-st{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px;position:relative;z-index:1}
+.sxh-st>span{background:rgba(255,255,255,.14);border-radius:12px;padding:7px 9px;font-size:11.5px;line-height:1.25;display:flex;flex-direction:column;border-top:3px solid #5EEAD4}
+.sxh-st b{font-size:20px;font-weight:800}.sxh-st b small{font-size:12px;opacity:.8;font-weight:600}.sxh-st .p2{border-top-color:#C7D2FE}.sxh-st .p2.co{border-top-color:#FBBF24;background:rgba(251,191,36,.22)}.sxh-st .p3{border-top-color:#A5B4FC}
+.sxhome .zh{color:rgba(255,255,255,.72)!important}.sxh-loi{display:block;margin-top:8px;font-size:12.5px;font-weight:600;color:#FDE68A}.hsua .hsm{flex:1;min-width:0;display:flex;align-items:center;gap:12px;padding:12px 14px;border:0;background:none;text-align:left;font:inherit;color:inherit}
 .hsua .hsic{width:40px;height:40px;border-radius:12px;background:#EEF2FF;color:#4F46E5;display:grid;place-items:center;flex:none}.hsua .hsic svg{width:20px;height:20px}
 .hsua .hst{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.hsua .hst b{font-size:15px}.hsua .hsn{font-size:12.5px;color:var(--sub)}
 .hsua .hsl{font-size:12.5px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.hsua .hsl i{font-style:normal;font-size:10.5px;font-weight:700;padding:1px 5px;border-radius:5px;margin-right:5px;background:#DBEAFE;color:#1D4ED8}.hsua .hsl i.hmi{background:#FCE7F3;color:#BE185D}
@@ -587,7 +597,7 @@ table.hdt td.k{font-weight:700;color:var(--ink)}table.hdt td.n{font-variant-nume
 <script>
 const API_URL = "";
 const MODE = "demo";
-const APP_VER = "1.31.0";
+const APP_VER = "1.32.0";
 const DemoBackend = (function () {
 // ===== Giả lập dịch vụ Google Apps Script (dùng cho bản xem thử và kiểm tra) =====
 // SpreadsheetApp, CacheService, LockService, PropertiesService, Utilities,
@@ -984,7 +994,7 @@ var DriveApp = (function () {
  * App chỉ có MỘT người dùng (chủ app), nên không chia vai trò. Mọi thao tác trừ ping/đăng nhập vẫn phải có
  * token hợp lệ: link /exec là công khai, không kiểm token thì ai biết link cũng đọc được tài liệu.
  */
-var PHIEN_BAN = '1.31.0';
+var PHIEN_BAN = '1.32.0';
 var TZ = 'Asia/Ho_Chi_Minh';
 var HAN_PHIEN_NGAY = 30;            // đăng nhập giữ 30 ngày
 var TEP_TOI_DA = 25 * 1024 * 1024;  // 25 MB/tệp: Apps Script nhận tối đa ~50 MB mỗi lần gửi, base64 làm to thêm 1/3
@@ -3037,6 +3047,7 @@ function norm(s) { return String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '
 const L = (vi, zh) => `<span class="vi">${vi}</span>${zh ? `<span class="zh">${zh}</span>` : ''}`;
 const TT = (k) => L(T[k][0], T[k][1]);
 const T = {
+  sx: ['Sản xuất', '生产'],
   tim: ['Tìm', '搜索'], gc: ['Ghi chú', '笔记'], tl: ['Tài liệu', '资料'], day: ['Tra dây', '查线号'], tinh: ['Tính toán', '计算'], hd: ['Hướng dẫn', '说明'],
   cai: ['Cài đặt', '设置'], app: ['Ghi chú & Tài liệu', '笔记与资料'],
   timGoiY: ['Tìm ghi chú, tài liệu, số dây, nội dung ghi chú… không dấu cũng được', '搜索笔记、资料、线号、备注内容…'],
@@ -3371,7 +3382,7 @@ const TABS = ['home', 'gc', 'tim', 'mayin', 'them'];
 const SUB_MAYIN = ['may', 'tinh', 'day', 'hd'];
 const TRONG_THEM = ['tl', 'ct', 'cai', 'them'];
 // Trang con mở từ "Thêm": đầu trang có nút quay lại (giống app Bảo dưỡng)
-const CHA_VIEW = { tl: 'them', ct: 'them' };
+const CHA_VIEW = { tl: 'them', ct: 'them', sx: 'home' };
 function go(v) { if (v === 'mayin') v = S.subMay || 'may'; if (v === 'cai') v = 'them'; if (SUB_MAYIN.indexOf(v) >= 0) S.subMay = v; S.view = v; render(); window.scrollTo(0, 0); }
 const tabCua = (v) => SUB_MAYIN.indexOf(v) >= 0 ? 'mayin' : TRONG_THEM.indexOf(v) >= 0 ? 'them' : TABS.indexOf(v) >= 0 ? v : 'home';
 // Chữ trên hình tròn: tên người Việt lấy chữ đầu của tên (từ cuối, "Bùi Văn Chung" → C); từ cuối viết thường (tên mặc định "Chủ app") thì lấy từ đầu
@@ -6831,8 +6842,7 @@ VIEWS.home = {
       <div class="hd"><b>${homNay.slice(8, 10)}/${homNay.slice(5, 7)}/${homNay.slice(0, 4)}</b><div class="muted">${thu[0]} · ${thu[1]}</div>${S.lanCuoi ? `<div class="muted lc" id="lanCuoi">${T.lanCuoi[0]} ${gioPhut(S.lanCuoi)}</div>` : ''}</div></div>
       ${S.Q.length ? `<button class="alert${S.Q.some((q) => q.err) ? ' bad' : ''}" data-act="qOpen">${IC.canh}<span class="main">${L(S.Q.length + ' việc đang chờ gửi lên máy chủ', S.Q.length + '项待发送到服务器')}</span></button>` : ''}
       ${lech ? `<div class="alert bad" id="lechBan">${IC.canh}<span class="main">${L('Máy chủ đang chạy bản ' + esc(D.phienBan) + ', app cần từ bản ' + MAY_CHU_CAN + ' — dán Code.gs mới nhất rồi bấm ↻ Cập nhật', '服务器版本 ' + esc(D.phienBan) + '，应用需要 ' + MAY_CHU_CAN + ' 以上 — 请粘贴最新 Code.gs 后点 ↻ 更新')}</span></div>` : ''}
-      <div class="sec">${L('Sản xuất', '生产')}<button class="btn cn" data-act="khForm" id="khBtn">${IC.up}${L('Nhập kế hoạch', '导入计划')}</button></div>
-      ${khLoiHtml()}${homeSX(plc, nChay)}
+      ${homeSxO(plc, nChay)}
       ${homeSua(sua)}
       <div class="sec">${L('Lối tắt', '快捷入口')}</div>
       <div class="mtiles gon">
@@ -6845,6 +6855,27 @@ VIEWS.home = {
       </div>
       <div class="sec">${L(T.ganDay[0], T.ganDay[1])}<button class="btn cn" data-act="goV" data-v="gc">${L('Tất cả', '全部')}</button></div>
       ${D.ghiChu.filter((x) => !x.loai).sort((a, b) => String(b.capNhat).localeCompare(String(a.capNhat))).slice(0, 2).map((x) => rowGC(x)).join('') || `<div class="card empty">—</div>`}`;
+  }
+};
+// v1.32 Ô "Sản xuất" ở trang chủ: ca đang chạy + 3 số (chuyền chạy, đổi mã, ca có kế hoạch); bấm → trang Sản xuất (chọn ca · chuyền · đổi mã · nhập kế hoạch)
+function homeSxO(plc, nChay) {
+  khDoiLenMayChu();
+  const kh = khNap(), dang = khCaDang(), ba = khBaCa(), caD = ba.find((o) => khKhoa(o) === dang), nDoi = kh ? sxDoiDs().length : 0, nKh = ba.filter((o) => o.kh).length;
+  const ca = caD && kh ? L('Đang: ' + esc(khNhanCa(caD, true)), '当前：' + esc(khNhanZh(caD))) : kh ? L('Chưa chọn ca', '未选班次') : L('Chưa nhập kế hoạch', '尚未导入计划');
+  const loi = khLoiHtml();
+  return `<button class="sxhome" data-act="goV" data-v="sx" id="homeSxBtn">
+    <span class="sxh-top"><span class="sxh-ic">${IC.lich}</span><span class="sxh-t"><b>${L('Sản xuất', '生产')}</b><span class="sxh-ca">${ca}</span></span><span class="sxh-v">›</span></span>
+    <span class="sxh-st">
+      <span class="p1"><b>${nChay}<small>/${plc.length}</small></b>${L('chuyền chạy', '条在产')}</span>
+      <span class="p2${nDoi ? ' co' : ''}"><b>${kh ? nDoi : '–'}</b>${L('đổi mã', '换料')}</span>
+      <span class="p3"><b>${nKh}<small>/${ba.length}</small></b>${L('ca có kế hoạch', '班有计划')}</span></span>
+    ${loi ? `<span class="sxh-loi">⚠ ${L('Kế hoạch có lỗi — mở để xem', '计划有错误')}</span>` : ''}</button>`;
+}
+VIEWS.sx = {
+  html() {
+    const plc = dsCPLC(), nChay = plc.filter((c) => spChay(c.id)).length;
+    return `<div class="sec" style="margin-top:6px">${L('Theo ca', '班次')}<button class="btn cn" data-act="khForm" id="khBtn">${IC.up}${L('Nhập kế hoạch', '导入计划')}</button></div>
+      ${khLoiHtml()}${homeSX(plc, nChay)}`;
   }
 };
 // Ô "Lịch sử sửa PLC/HMI": số lần sửa (PLC / HMI, 7 ngày qua) và lần gần nhất; bấm → Ghi chú lọc Sửa PLC/HMI; nút + → ghi lần sửa mới

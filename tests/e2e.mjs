@@ -68,16 +68,25 @@ try {
   assert.match(await text('#main .hello'), /Chủ app/);
   // v1.15 Trang chủ: lưới chuyền với sản phẩm đang chạy; đầu trang có nút ↻ cập nhật ở mọi trang
   // v1.19: trang chủ chỉ có 3 ô: Chuyền sản xuất · Chọn ca sản xuất · Thay đổi mã sản phẩm
-  assert.equal(await page.locator('#main .sxo').count(), 3);
+  // v1.32: trang chủ chỉ còn 1 ô Sản xuất (ca đang chạy + 3 số); bấm vào → trang Sản xuất có 3 ô như trước + nút Nhập kế hoạch
+  assert.equal(await page.locator('#main .sxo').count(), 0);
+  assert.match(await text('#homeSxBtn'), /Sản xuất[\s\S]*Chưa nhập kế hoạch[\s\S]*1\s*\/16[\s\S]*chuyền chạy[\s\S]*–[\s\S]*đổi mã/);
   assert.equal(await page.locator('#main .lnc').count(), 0, 'không hiện lưới các chuyền trên màn chính');
+  await page.click('#homeSxBtn'); await wait();
+  assert.match(await text('header.bar h1'), /Sản xuất/);
+  assert.equal(await page.locator('header.bar .back').count(), 1, 'trang Sản xuất có nút quay lại');
+  assert.equal(await page.locator('#main .sxo').count(), 3);
+  assert.equal(await page.locator('#main #khBtn').count(), 1);
   assert.match(await text('#sxCaBtn'), /Chưa nhập kế hoạch/);
   await page.click('#sxLinesBtn'); await wait();
   assert.equal(await page.locator('#ov .lnc').count(), 16);
   assert.match(await text('#ov .lnc[data-cv="PL06"]'), /TEST SIZE A/);
   await page.click('#ov [data-act="close"]'); await wait(300);
+  await page.click('header.bar .back'); await wait();
   assert.match(await text('#main .lnhd'), /Đồng bộ với app Bảo dưỡng/);
   assert.equal(await page.locator('header.bar #capNhatBtn').count(), 1);
   assert.equal(await page.locator('header.bar .back').count(), 0, 'trang chủ không có nút quay lại');
+  await page.click('#homeSxBtn'); await wait();
   await page.click('#sxLinesBtn'); await wait();
   await page.click('#ov .lnc[data-cv="PL06"]'); await wait();
   assert.match(await text('#ctHeroBox'), /06[\s\S]*TEST SIZE A/, 'bấm ô chuyền mở màn Chương trình đúng chuyền');
@@ -1236,6 +1245,7 @@ try {
   // Máy chủ bỏ kế hoạch quá 7 ngày theo giờ thật của nó; file mẫu có ngày cố định 02–03/12 nên trong test cho máy chủ giả giữ lâu hơn, để test không phụ thuộc ngày chạy
   await page.evaluate(() => { window.__gioThu = '2026-12-02 20:00:00'; DemoBackend.giuKH(3650); });   // giữ đến hết test
   await page.click('.tabs .tab[data-v="home"]'); await wait();
+  await page.click('#homeSxBtn'); await wait();
   await page.click('#khBtn'); await wait();
   assert.deepEqual(await page.evaluate(() => [khNgay('26/12/03'), khNgay('03/12/26'), khNgay('02/12/2026'), khNgay('2026/12/02'), khNgay('2026-12-2')]),
     ['2026-12-03', '2026-12-03', '2026-12-02', '2026-12-02', '2026-12-02'], 'đọc ngày trên file: yy/mm/dd, dd/mm/yy (chọn cách gần hôm nay), dd/mm/yyyy, yyyy/mm/dd');

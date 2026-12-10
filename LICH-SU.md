@@ -1,8 +1,20 @@
 # Lịch sử phiên bản · Ghi chú & Tra cứu tài liệu
 
-Điểm mới của các bản v1.0.0 → v1.29.3, bản mới đứng trước. Cách cài, cách dùng và bản mới nhất xem [`README.md`](README.md). File của các bản này nằm trong thư mục `ban-cu/`.
+Điểm mới của các bản v1.0.0 → v1.30.0, bản mới đứng trước. Cách cài, cách dùng và bản mới nhất xem [`README.md`](README.md). File của các bản này nằm trong thư mục `ban-cu/`.
 
 > Tên file, số bước kiểm thử, tên nút ghi trong từng mục là của đúng bản đó; app hiện tại có thể đã đổi.
+
+## Điểm mới của v1.30.0: Tỉ lệ truyền động đọc được sheet "伺服配置" kiểu cũ
+
+Chương trình (PLC) → **Tỉ lệ truyền động** giờ đọc được cả bảng chương trình kiểu cũ (VKY06, 08, 12, 17, 18, 21…), sheet tên **伺服配置**, ngoài sheet **J4伺服配置** như trước.
+
+- Cột dò theo tiêu đề: NO, 名称, 功能, 3 cặp 齿轮比, 直径, 速比(外i) Z1/Z2, các cột SIZEn# trong nhóm 规格每转片数 (tên quy cách lấy ở dòng dưới tiêu đề), 最高片数, MT速比 分母/分子, 单位 (nếu có), 一转脉冲数 / 一转移动量 (dòng dưới tiêu đề là số xung encoder và 360).
+- Công thức chép từ chính các ô của sheet theo 功能 (输送, 相位, 凸轮, 凸轮1, 基准, 定位…); 功能 để trống tính như 输送.
+- Sheet có công thức gõ tay khác nhau từng dòng: với mỗi trục, app chọn cách tính khớp số trong sheet (vd MT速比 = Z1 × số sp / Z2); không khớp cách nào thì dùng cách mặc định của 功能 và tô cam ô khác.
+- Màn tính thử chỉ hiện 3 cặp bánh răng, không có ampli, PA03/PA27 và cam (sheet cũ không có).
+- Đã kiểm với bảng thật: VKY06 96/96 trục, VKY08 171/171, VKY17 96/96, VKY18 95/96 (trục còn lại sai thật trong sheet).
+
+Nâng cấp: đăng lại `app-v1.30.0.html` (hoặc thư mục `docs/`). Máy chủ không đổi, không cần dán lại Code.gs.
 
 ## Điểm mới của v1.29: tính độ dày cuộn nguyên liệu
 
