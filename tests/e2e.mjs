@@ -1136,9 +1136,26 @@ try {
   assert.equal(await page.inputValue('#pq'), 'L5000', 'bấm địa chỉ thì mở Kiểm tra I/O');
   assert.equal(await page.locator('#ctMuc .ctmo.on[data-m="io"]').count(), 1);
   await page.fill('#pq', '');
+  // v1.30 Sheet "伺服配置" kiểu cũ (chuyền 23, 6 trục TEST): 3 cặp bánh răng, 功能 trống tính như 输送, cách tính MT theo từng trục, trục T1-6 cố ý sai Z2
+  await chonCv('PL23');
+  await page.click('#ctMuc [data-m="tiso"]');
+  await page.waitForFunction(() => document.querySelectorAll('#svBox .row.svr2').length === 6, null, { timeout: 15000 });
+  assert.match(await text('#svBox'), /5\/6/, 'khớp sheet 5/6 (T1-6 sai Z2 trong sheet)');
+  assert.match(await page.locator('#svBox .row.svr2', { hasText: 'T1-1' }).textContent(), /27\/760/);
+  assert.match(await page.locator('#svBox .row.svr2', { hasText: 'T1-4' }).textContent(), /输送/, '功能 trống → 输送');
+  const svCu = await page.evaluate(() => { const d = svCua('PL23'); return [d.cu, d.specs.map((s) => s.ten).join('|'), d.truc.find((a) => a.code === 'T1-5').bien.mt]; });
+  assert.deepEqual(svCu, [true, 'TEST-238|TEST-278', 'zs'], 'quy cách lấy dòng dưới tiêu đề; T1-5 dùng MT = Z1×sp / Z2 như trong sheet');
+  await page.locator('#svBox .row.svr2', { hasText: 'T1-6' }).click(); await wait();
+  await page.click('#ov .dtabs[data-nhom="sv"] button[data-p="mt"]'); await wait(200);
+  assert.match(await text('#svKq'), /1\/6[\s\S]*1\/1/, 'tính ra Z1/Z2 = 1/6, sheet ghi 1/1');
+  assert.ok(await page.locator('#svKq td.doi').count() >= 2, 'ô khác sheet tô cam');
+  assert.doesNotMatch(await text('#svKq'), /PA03|凸轮一周期/, 'sheet cũ không có PA03/PA27 và cam');
+  assert.equal(await page.locator('#ov .svpair[data-k="3"]:visible').count(), 0, 'chỉ 3 cặp bánh răng');
+  await page.click('#ov [data-act="close"]'); await wait();
+  await page.click('#ctMuc [data-m="io"]'); await wait();
   await chonCv('PL01');
   await wait();
-  ok('Tỉ số servo: đọc sheet J4伺服配置, khớp sheet 6/6, lọc trục, đổi bánh răng tính thử, quy cách khác');
+  ok('Tỉ số servo: đọc sheet J4伺服配置, khớp sheet 6/6, lọc trục, đổi bánh răng tính thử, quy cách khác; sheet 伺服配置 kiểu cũ');
 
   // 20c. Tải bảng cho chuyền 01 (file .xlsx thật, nén); file hỏng bị báo trước khi tải lên; thêm chuyền PLC mới
   await page.click('#plcTT [data-act="plcForm"]');

@@ -1,4 +1,4 @@
-# Ghi chú & Tra cứu tài liệu · 笔记与资料查询 (v1.29.3)
+# Ghi chú & Tra cứu tài liệu · 笔记与资料查询 (v1.30.0)
 
 App riêng cho một người dùng: ghi chú ngay tại máy, tra cứu tài liệu (sổ tay, bản vẽ, quy trình), tra số dây điện theo bản vẽ, lưu thông số máy in theo từng chuyền và sản phẩm, tính DPI, tần số phun, delay, tra bảng chương trình PLC của từng chuyền, và tính tỉ số truyền servo theo biểu của từng chuyền.
 
@@ -13,21 +13,21 @@ App riêng cho một người dùng: ghi chú ngay tại máy, tra cứu tài li
 
 | File | Dùng để |
 |---|---|
-| `Code.gs-v1.29.3.txt` | Mã máy chủ, dán vào Apps Script của Google Sheet |
-| `app-v1.29.3.html` | App thật, gói trong một file (giống `docs/index.html`) |
-| `demo-v1.29.3.html` | Bản xem thử chạy hẳn trong trình duyệt, có máy chủ giả và dữ liệu mẫu `TEST-*` |
+| `Code.gs-v1.30.0.txt` | Mã máy chủ, dán vào Apps Script của Google Sheet |
+| `app-v1.30.0.html` | App thật, gói trong một file (giống `docs/index.html`) |
+| `demo-v1.30.0.html` | Bản xem thử chạy hẳn trong trình duyệt, có máy chủ giả và dữ liệu mẫu `TEST-*` |
 | `docs/` | Bộ PWA để đăng lên GitHub Pages: `index.html` (app thật), `demo.html` (bản xem thử), `sw.js`, `manifest.webmanifest`, `icons/` |
 | `src/` | Mã nguồn: `app.html`, `Code.gs`, `sw.js`, `config.json` (link máy chủ, phiên bản), `demo/`, `icons/` |
 | `tools/build.mjs` | Ghép `src/` thành các file trên: `node tools/build.mjs` (bản cũ ở thư mục gốc tự chuyển vào `ban-cu/`) |
 | `tests/` | `npm test`: kiểm thử máy chủ. `npm run e2e`: bấm thử toàn bộ luồng trên bản xem thử |
-| `ban-cu/` | Các bản trước (v1.0.0 → v1.27.0), giữ lại để đối chiếu hoặc quay lại khi cần |
+| `ban-cu/` | Các bản trước (v1.0.0 → v1.28.0), giữ lại để đối chiếu hoặc quay lại khi cần |
 | `LICH-SU.md` | Điểm mới của từng bản trước (v1.0.0 → v1.25.0) |
 
 > Chỉ sửa trong `src/`, rồi chạy `node tools/build.mjs`. Không sửa thẳng các file do lệnh này tạo ra.
 
 ## Xem thử ngay
 
-Mở `docs/demo.html` (hoặc `demo-v1.29.3.html`) bằng trình duyệt và đăng nhập bằng PIN **111111**.
+Mở `docs/demo.html` (hoặc `demo-v1.30.0.html`) bằng trình duyệt và đăng nhập bằng PIN **111111**.
 
 - Muốn thử khi mất mạng: **Thêm → Giả lập mất mạng**.
 - Bản xem thử chỉ dịch được vài câu mẫu, ví dụ "Thay lọc mực", "Kiểm tra áp suất meniscus", "Mass chung", "Nối đất".
@@ -35,7 +35,7 @@ Mở `docs/demo.html` (hoặc `demo-v1.29.3.html`) bằng trình duyệt và đ�
 ## Cài đặt (lần đầu)
 
 1. Tạo **Google Sheet mới** (để trống), rồi vào **Tiện ích mở rộng → Apps Script**.
-2. Xoá mã có sẵn, dán toàn bộ `Code.gs-v1.29.3.txt`, rồi bấm **Lưu**.
+2. Xoá mã có sẵn, dán toàn bộ `Code.gs-v1.30.0.txt`, rồi bấm **Lưu**.
 3. Chọn hàm `caiDatBanDau` → **Chạy** → cấp quyền khi Google hỏi. Hàm này sẽ:
    - tạo các trang;
    - tạo 4 nhóm tài liệu;
@@ -118,6 +118,18 @@ App làm đúng như file để số trùng với Excel. Lưu ý hai điểm c�
 - Số PB2 có thể lẻ vì độ lệch PB2 không được làm tròn. App hiện cả số lẻ ("Tính ra") và số đã làm tròn ("Nhập máy").
 - Số ở DPI mới được nhân tỉ lệ từ số đã làm tròn, nên có thể lệch 1 chấm so với tính thẳng từ khoảng cách.
 
+## Điểm mới của v1.30.0: Tỉ lệ truyền động đọc được sheet "伺服配置" kiểu cũ
+
+Chương trình (PLC) → **Tỉ lệ truyền động** giờ đọc được cả bảng chương trình kiểu cũ (VKY06, 08, 12, 17, 18, 21…), sheet tên **伺服配置**, ngoài sheet **J4伺服配置** như trước.
+
+- Cột dò theo tiêu đề: NO, 名称, 功能, 3 cặp 齿轮比, 直径, 速比(外i) Z1/Z2, các cột SIZEn# trong nhóm 规格每转片数 (tên quy cách lấy ở dòng dưới tiêu đề), 最高片数, MT速比 分母/分子, 单位 (nếu có), 一转脉冲数 / 一转移动量 (dòng dưới tiêu đề là số xung encoder và 360).
+- Công thức chép từ chính các ô của sheet theo 功能 (输送, 相位, 凸轮, 凸轮1, 基准, 定位…); 功能 để trống tính như 输送.
+- Sheet có công thức gõ tay khác nhau từng dòng: với mỗi trục, app chọn cách tính khớp số trong sheet (vd MT速比 = Z1 × số sp / Z2); không khớp cách nào thì dùng cách mặc định của 功能 và tô cam ô khác.
+- Màn tính thử chỉ hiện 3 cặp bánh răng, không có ampli, PA03/PA27 và cam (sheet cũ không có).
+- Đã kiểm với bảng thật: VKY06 96/96 trục, VKY08 171/171, VKY17 96/96, VKY18 95/96 (trục còn lại sai thật trong sheet).
+
+Nâng cấp: đăng lại `app-v1.30.0.html` (hoặc thư mục `docs/`). Máy chủ không đổi, không cần dán lại Code.gs.
+
 ## Điểm mới của v1.29: tính độ dày cuộn nguyên liệu
 
 Màn **Chương trình (PLC)** có thêm mục **Cuộn nguyên liệu** (v1.29.1 chuyển từ Máy in → Tính toán sang đây). Mục này dùng khi PLC báo đường kính cuộn còn lại khác với đo thật, nghĩa là độ dày cài trong PLC đang sai.
@@ -133,22 +145,6 @@ Màn **Chương trình (PLC)** có thêm mục **Cuộn nguyên liệu** (v1.29.
 - Số nhập được giữ lại trên máy.
 
 Nâng cấp: đăng lại `app-v1.29.3.html` (hoặc thư mục `docs/`). Máy chủ không đổi chức năng, không cần dán lại Code.gs.
-
-## Điểm mới của v1.28.0: cáp nhiều đoạn, dò dây từ tủ tới đầu in
-
-Màn **Máy in → Hướng dẫn** có thêm loại mục **cáp nhiều đoạn** (`cap`), dùng cho cáp gồm nhiều đoạn nối tiếp (vd từ tủ điều khiển qua cáp nối dài tới đầu in):
-1. Chọn đoạn cáp.
-2. Ảnh cả đoạn cáp lấy từ bản vẽ: bấm vào đúng chỗ giắc trên ảnh (kèm ghi chú giắc cắm vào đâu).
-3. Ảnh mặt giắc: bấm vào MOD (ô bấm có thể là hình nghiêng nếu bản vẽ vẽ nghiêng).
-4. Ảnh phóng to MOD: chân đặt đúng vị trí trên ảnh, tô theo màu dây. Bấm chân: tín hiệu, màu dây, đầu kia, run, cỡ dây. Nút xanh **Đi tiếp sang / Cắm sang** nhảy sang chân tương ứng ở đoạn cáp kia.
-
-Khi bản vẽ mờ số chân, mục hiện cảnh báo, ảnh nhỏ đánh dấu MOD đang xem và cho chọn chân theo danh sách. Thanh đường dẫn phía trên (Cả cáp › Đoạn › Giắc › MOD) để quay lại.
-
-Khung dữ liệu: `{ loai:'cap', khuon:{ mã:{ anh, vb:[rộng,cao], r, N, xy:{ chân:[x,y] } } }, doan:[{ id, ten, ma, bv, dai, anh, ti, giac:[{ id, mo, o:[x,y,w,h], anh, ti, dat, mod:[{ so, o | q:[[x,y]…], k, N }] }], day:['A.1.2|RED|Tín hiệu|B.1.2|1'], run:{}, noi:{ B:'d2.C' } }], canh }`. Ô bấm `o`, `q` tính theo % ảnh; toạ độ chân `xy` tính theo khung `vb` của ảnh khuôn. Điểm bấm ở ảnh tổng quan trỏ `module#mục@đoạn` thì mở thẳng đoạn đó.
-
-Nâng cấp:
-1. Đăng lại `app-v1.28.0.html` (hoặc thư mục `docs/`). Máy chủ không đổi chức năng: đang chạy Code.gs 1.27.0 thì không cần dán lại (dán `Code.gs-v1.28.0.txt` cũng được).
-2. Nhập file hướng dẫn `.json` mới (nhận riêng, có ảnh bản vẽ cáp).
 
 ## Các bản trước
 

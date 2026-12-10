@@ -1,8 +1,24 @@
 # Lịch sử phiên bản · Ghi chú & Tra cứu tài liệu
 
-Điểm mới của các bản v1.0.0 → v1.27.0, bản mới đứng trước. Cách cài, cách dùng và bản mới nhất xem [`README.md`](README.md). File của các bản này nằm trong thư mục `ban-cu/`.
+Điểm mới của các bản v1.0.0 → v1.28.0, bản mới đứng trước. Cách cài, cách dùng và bản mới nhất xem [`README.md`](README.md). File của các bản này nằm trong thư mục `ban-cu/`.
 
 > Tên file, số bước kiểm thử, tên nút ghi trong từng mục là của đúng bản đó; app hiện tại có thể đã đổi.
+
+## Điểm mới của v1.28.0: cáp nhiều đoạn, dò dây từ tủ tới đầu in
+
+Màn **Máy in → Hướng dẫn** có thêm loại mục **cáp nhiều đoạn** (`cap`), dùng cho cáp gồm nhiều đoạn nối tiếp (vd từ tủ điều khiển qua cáp nối dài tới đầu in):
+1. Chọn đoạn cáp.
+2. Ảnh cả đoạn cáp lấy từ bản vẽ: bấm vào đúng chỗ giắc trên ảnh (kèm ghi chú giắc cắm vào đâu).
+3. Ảnh mặt giắc: bấm vào MOD (ô bấm có thể là hình nghiêng nếu bản vẽ vẽ nghiêng).
+4. Ảnh phóng to MOD: chân đặt đúng vị trí trên ảnh, tô theo màu dây. Bấm chân: tín hiệu, màu dây, đầu kia, run, cỡ dây. Nút xanh **Đi tiếp sang / Cắm sang** nhảy sang chân tương ứng ở đoạn cáp kia.
+
+Khi bản vẽ mờ số chân, mục hiện cảnh báo, ảnh nhỏ đánh dấu MOD đang xem và cho chọn chân theo danh sách. Thanh đường dẫn phía trên (Cả cáp › Đoạn › Giắc › MOD) để quay lại.
+
+Khung dữ liệu: `{ loai:'cap', khuon:{ mã:{ anh, vb:[rộng,cao], r, N, xy:{ chân:[x,y] } } }, doan:[{ id, ten, ma, bv, dai, anh, ti, giac:[{ id, mo, o:[x,y,w,h], anh, ti, dat, mod:[{ so, o | q:[[x,y]…], k, N }] }], day:['A.1.2|RED|Tín hiệu|B.1.2|1'], run:{}, noi:{ B:'d2.C' } }], canh }`. Ô bấm `o`, `q` tính theo % ảnh; toạ độ chân `xy` tính theo khung `vb` của ảnh khuôn. Điểm bấm ở ảnh tổng quan trỏ `module#mục@đoạn` thì mở thẳng đoạn đó.
+
+Nâng cấp:
+1. Đăng lại `app-v1.28.0.html` (hoặc thư mục `docs/`). Máy chủ không đổi chức năng: đang chạy Code.gs 1.27.0 thì không cần dán lại (dán `Code.gs-v1.28.0.txt` cũng được).
+2. Nhập file hướng dẫn `.json` mới (nhận riêng, có ảnh bản vẽ cáp).
 
 ## Điểm mới của v1.27.0: ảnh thật, sơ đồ tổng quan, bấm từng chân trên ảnh
 
