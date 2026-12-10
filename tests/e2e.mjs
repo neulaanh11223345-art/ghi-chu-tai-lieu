@@ -1210,7 +1210,8 @@ try {
   ok('Tìm bằng ghi chú ở mọi mục (thông số, PLC…), bấm vào mở đúng chỗ; lọc "Chỉ ghi chú"');
 
   // 19a. v1.19 Kế hoạch sản xuất: nhập file → Chọn ca sản xuất (ca đang làm + 2 ca sau) → Xác nhận đổi cả xưởng; Thay đổi mã: từ mã → mã
-  await page.evaluate(() => { window.__gioThu = '2026-12-02 20:00:00'; });
+  // Máy chủ bỏ kế hoạch quá 7 ngày theo giờ thật của nó; file mẫu có ngày cố định 02–03/12 nên trong test cho máy chủ giả giữ lâu hơn, để test không phụ thuộc ngày chạy
+  await page.evaluate(() => { window.__gioThu = '2026-12-02 20:00:00'; DemoBackend.giuKH(3650); });   // giữ đến hết test
   await page.click('.tabs .tab[data-v="home"]'); await wait();
   await page.click('#khBtn'); await wait();
   assert.deepEqual(await page.evaluate(() => [khNgay('26/12/03'), khNgay('03/12/26'), khNgay('02/12/2026'), khNgay('2026/12/02'), khNgay('2026-12-2')]),
