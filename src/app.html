@@ -423,7 +423,12 @@ header.bar button.barbtn.quay svg{animation:quay 1s linear infinite;color:var(--
 .mtiles.gon .mt-sky .mic{background:#E3F0FD;color:#1C7FE0}.mtiles.gon .mt-cyan .mic{background:#DDF3FA;color:#0F93B8}
 .mtiles.gon .mt-purple .mic{background:#EFEAFD;color:#6E4BE0}.mtiles.gon .mt-orange .mic{background:#FEF1E4;color:#D9650B}
 .sec .btn.cn{white-space:nowrap;flex:none}.sec .btn.cn .zh{display:inline;margin-left:4px;font-size:.88em;opacity:.85;color:inherit}
-.hello.gon{padding:10px 14px}.hello.gon .avt{width:42px;height:42px;font-size:17px}.hello.gon .hm b{font-size:16.5px}
+.hello.gon{padding:10px 14px}.hello .lnhd{margin:3px 0 0;font-size:12px;gap:6px}.hello .lnhd .lc{margin-left:0}.hello .lnhd .zh,.hello .lnhd small{display:none!important}.hello .hd .lc{font-size:11.5px;margin-top:1px}
+.hsua{display:flex;align-items:stretch;padding:0;overflow:hidden;margin-top:12px}.hsua .hsm{flex:1;min-width:0;display:flex;align-items:center;gap:12px;padding:12px 14px;border:0;background:none;text-align:left;font:inherit;color:inherit}
+.hsua .hsic{width:40px;height:40px;border-radius:12px;background:#EEF2FF;color:#4F46E5;display:grid;place-items:center;flex:none}.hsua .hsic svg{width:20px;height:20px}
+.hsua .hst{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.hsua .hst b{font-size:15px}.hsua .hsn{font-size:12.5px;color:var(--sub)}
+.hsua .hsl{font-size:12.5px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.hsua .hsl i{font-style:normal;font-size:10.5px;font-weight:700;padding:1px 5px;border-radius:5px;margin-right:5px;background:#DBEAFE;color:#1D4ED8}.hsua .hsl i.hmi{background:#FCE7F3;color:#BE185D}
+.hsua .hsv{font-size:22px;color:#94A3B8}.hsua .hsp{flex:none;width:52px;border:0;border-left:1px solid var(--line);background:#F8FAFC;color:var(--pri2);display:grid;place-items:center}.hsua .hsp svg{width:20px;height:20px}.hello.gon .avt{width:42px;height:42px;font-size:17px}.hello.gon .hm b{font-size:16.5px}
 /* Lối tắt dạng ô màu (cùng kiểu 3 ô sản xuất) */
 .mtiles.gon .mtile{position:relative;overflow:hidden;border:0;color:#fff;border-radius:18px;padding:12px 11px;min-height:118px;box-shadow:0 5px 14px -8px rgba(20,40,90,.45)}
 .mtiles.gon .mtile:after{content:'';position:absolute;right:-22px;bottom:-22px;width:70px;height:70px;border-radius:50%;background:rgba(255,255,255,.12)}
@@ -4383,19 +4388,18 @@ VIEWS.home = {
     const lech = D.phienBan && soSanhBan(D.phienBan, MAY_CHU_CAN) < 0;
     const sua = D.ghiChu.filter((x) => x.loai).sort((a, b) => String(b.lucTao).localeCompare(String(a.lucTao)));
     const nChay = plc.filter((c) => spChay(c.id)).length;
-    return `<div class="card hello gon"><span class="avt">${esc(chuDau())}</span><div class="hm"><b>${esc(ten)}</b><div class="muted">${L(T.app[0], T.app[1])}</div></div>
-      <div class="hd"><b>${homNay.slice(8, 10)}/${homNay.slice(5, 7)}/${homNay.slice(0, 4)}</b><div class="muted">${thu[0]} · ${thu[1]}</div></div></div>
+    // v1.31 Trang chủ gọn: thẻ chào gồm luôn đồng bộ + giờ cập nhật; lịch sử sửa PLC/HMI gom một ô; ghi chú gần đây 2 dòng
+    return `<div class="card hello gon"><span class="avt">${esc(chuDau())}</span><div class="hm"><b>${esc(ten)}</b>
+        <div class="lnhd">${homeDongBo()}</div></div>
+      <div class="hd"><b>${homNay.slice(8, 10)}/${homNay.slice(5, 7)}/${homNay.slice(0, 4)}</b><div class="muted">${thu[0]} · ${thu[1]}</div>${S.lanCuoi ? `<div class="muted lc" id="lanCuoi">${T.lanCuoi[0]} ${gioPhut(S.lanCuoi)}</div>` : ''}</div></div>
       ${S.Q.length ? `<button class="alert${S.Q.some((q) => q.err) ? ' bad' : ''}" data-act="qOpen">${IC.canh}<span class="main">${L(S.Q.length + ' việc đang chờ gửi lên máy chủ', S.Q.length + '项待发送到服务器')}</span></button>` : ''}
       ${lech ? `<div class="alert bad" id="lechBan">${IC.canh}<span class="main">${L('Máy chủ đang chạy bản ' + esc(D.phienBan) + ', app cần từ bản ' + MAY_CHU_CAN + ' — dán Code.gs mới nhất rồi bấm ↻ Cập nhật', '服务器版本 ' + esc(D.phienBan) + '，应用需要 ' + MAY_CHU_CAN + ' 以上 — 请粘贴最新 Code.gs 后点 ↻ 更新')}</span></div>` : ''}
       <div class="sec">${L('Sản xuất', '生产')}<button class="btn cn" data-act="khForm" id="khBtn">${IC.up}${L('Nhập kế hoạch', '导入计划')}</button></div>
-      <div class="lnhd">${homeDongBo()}${S.lanCuoi ? `<span class="lc" id="lanCuoi">${T.lanCuoi[0]} · ${T.lanCuoi[1]} ${gioPhut(S.lanCuoi)}</span>` : ''}</div>
       ${khLoiHtml()}${homeSX(plc, nChay)}
-      <div class="sec">${L('Sửa PLC/HMI', 'PLC/HMI修改')}<button class="btn cn" data-act="noteSuaPLC" data-loai="PLC">${IC.plus}${L('Ghi lần sửa', '记录')}</button></div>
-      ${sua.slice(0, 4).map((x) => rowGC(x)).join('') || `<div class="card muted qtrong">${L('Chưa có lần sửa nào — mỗi lần sửa chương trình PLC/HMI bấm "Ghi lần sửa".', '暂无记录 — 每次修改PLC/HMI程序后点“记录”。')}</div>`}
+      ${homeSua(sua)}
       <div class="sec">${L('Lối tắt', '快捷入口')}</div>
       <div class="mtiles gon">
-        ${oTong('mt-blue', 'gc', IC.gc, T.gc, soLon(D.ghiChu.length), em(tuan + ' sửa trong 7 ngày', '近7天' + tuan + '条'))}
-        ${oTong('mt-orange', 'tl', IC.tl, T.tl, soLon(tlNhom().length), em('đang hiệu lực' + (nOff ? ' · ' + nOff + ' xem offline' : ''), '现行' + (nOff ? ' · 离线' + nOff : '')))}
+                ${oTong('mt-orange', 'tl', IC.tl, T.tl, soLon(tlNhom().length), em('đang hiệu lực' + (nOff ? ' · ' + nOff + ' xem offline' : ''), '现行' + (nOff ? ' · 离线' + nOff : '')))}
         ${oTong('mt-cyan', 'ct', IC.ct, T.ct, soLon(coBang, '/' + plc.length), em('chuyền có bảng PLC · ' + (D.ghiChuPLC || []).length + ' ghi chú', '条产线有PLC表 · 备注' + (D.ghiChuPLC || []).length))}
         ${oTong('mt-teal', 'may', IC.may, ['Thông số', '喷码参数'], soLon(daGhi, '/' + cvs.length), (cvs.some((c) => !coPhanCung(c)) ? `<span class="warnx">${L(cvs.filter((c) => !coPhanCung(c)).length + ' thiếu encoder', cvs.filter((c) => !coPhanCung(c)).length + '条缺编码器')}</span>` : ''))}
         ${oTong('mt-sky', 'tinh', IC.tinh, T.tinh, soLon(daTinh, '/' + cvs.length), lechDau ? `<span class="warnx">${L(lechDau + ' đầu in JA lệch', lechDau + '个喷头JA偏差')}</span>` : em('đầu in đã lưu bảng tính', '个喷头已保存'))}
@@ -4403,9 +4407,20 @@ VIEWS.home = {
         ${oTong('mt-indigo', 'hd', IC.hd, ['Hướng dẫn máy in', '喷码机说明'], soLon(hdDs().filter((m) => !m.tongQuan).length, ' module'), hdDs().length ? em(hdDs().filter((m) => !m.tongQuan).slice(0, 3).map((m) => esc(m.ten[0])).join(' · ') + ' …', '') : em('chưa nhập', '未导入'))}
       </div>
       <div class="sec">${L(T.ganDay[0], T.ganDay[1])}<button class="btn cn" data-act="goV" data-v="gc">${L('Tất cả', '全部')}</button></div>
-      ${D.ghiChu.filter((x) => !x.loai).sort((a, b) => String(b.capNhat).localeCompare(String(a.capNhat))).slice(0, 3).map((x) => rowGC(x)).join('') || `<div class="card empty">—</div>`}`;
+      ${D.ghiChu.filter((x) => !x.loai).sort((a, b) => String(b.capNhat).localeCompare(String(a.capNhat))).slice(0, 2).map((x) => rowGC(x)).join('') || `<div class="card empty">—</div>`}`;
   }
 };
+// Ô "Lịch sử sửa PLC/HMI": số lần sửa (PLC / HMI, 7 ngày qua) và lần gần nhất; bấm → Ghi chú lọc Sửa PLC/HMI; nút + → ghi lần sửa mới
+function homeSua(sua) {
+  const n7 = sua.filter((x) => String(x.lucTao).slice(0, 10) >= new Date(Date.now() + 7 * 3600000 - 6 * 86400000).toISOString().slice(0, 10)).length;
+  const nP = sua.filter((x) => x.loai === 'PLC').length, x = sua[0], cv = x && dsCPLC().find((c) => c.id === x.chuyen);
+  return `<div class="card hsua"><button class="hsm" data-act="homeSua" id="homeSuaBtn"><span class="hsic">${IC.gc}</span>
+      <span class="hst"><b>${L('Lịch sử sửa PLC/HMI', 'PLC/HMI修改记录')}</b>
+        <span class="hsn">${sua.length ? L(sua.length + ' lần · PLC ' + nP + ' · HMI ' + (sua.length - nP) + (n7 ? ' · ' + n7 + ' trong 7 ngày' : ''), sua.length + '次') : L('Chưa có lần sửa nào', '暂无记录')}</span>
+        ${x ? `<span class="hsl"><i class="${x.loai.toLowerCase()}">${x.loai}</i>${cv ? esc(cv.ma) + ' · ' : ''}${esc(String(x.lucTao).slice(8, 10) + '/' + String(x.lucTao).slice(5, 7))} · ${esc(x.tieuDe || '')}</span>` : ''}</span>
+      <span class="hsv">›</span></button>
+    <button class="hsp" data-act="noteSuaPLC" data-loai="PLC" aria-label="Ghi lần sửa" title="Ghi lần sửa · 记录">${IC.plus}</button></div>`;
+}
 // Một ô chuyền ở trang chủ: mã, sản phẩm đang chạy (đồng bộ với app Bảo dưỡng), lần sửa PLC/HMI gần nhất. Bấm → màn Chương trình của chuyền đó
 function homeLineCard(c) {
   const ch = spChay(c.id), sp = ch && ch.sp, b = bangCua(c.id);
@@ -4648,7 +4663,8 @@ function fileMauDay() {
 const ACT = {
   close: closeSheet, goBack: () => go(CHA_VIEW[S.view] || 'home'), homeLine: (b) => { closeSheet(); try { localStorage.setItem('gctl_pcv', b.dataset.cv); } catch (e) { /* bỏ qua */ } S.pcv = b.dataset.cv; go('ct'); },
   goCai: () => go('them'), qOpen: () => go('them'), goV: (b) => go(b.dataset.v), capNhat,
-  theChon: (b) => { S.the = b.dataset.t; render(); }, nhomChon: (b) => { S.nhom = b.dataset.n; render(); },
+  theChon: (b) => { S.the = b.dataset.t; render(); },
+  homeSua: () => { S.the = '§sua'; go('gc'); }, nhomChon: (b) => { S.nhom = b.dataset.n; render(); },
   noteNew: () => noteEdit(''),
   khForm: () => khForm(), khDoi: (b) => khDoi(Number(b.dataset.k)), mitLuu: (b) => mitLuu(b),
   hdNhap: () => { const f = $('#hdFile'); if (f) { f.value = ''; f.click(); } }, hdXoa: (b) => hdXoa(b.dataset.m),

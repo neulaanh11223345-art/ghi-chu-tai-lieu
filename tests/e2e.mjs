@@ -59,8 +59,8 @@ try {
   assert.match(await text('header.bar h1'), /Trang chủ/);
   assert.match(await text('header.bar h1'), /首页/);
   assert.match(await text('#netInfo'), /Đã đồng bộ/);
-  assert.equal(await page.locator('#main .mtile').count(), 7);
-  for (const v of ['gc', 'tl', 'may', 'tinh', 'day', 'ct', 'hd']) assert.equal(await page.locator(`#main .mtile[data-v="${v}"]`).count(), 1, 'thiếu ô ' + v);
+  assert.equal(await page.locator('#main .mtile').count(), 6, 'v1.31: bỏ ô Ghi chú (đã có ở thanh dưới), lưới 3×2');
+  for (const v of ['tl', 'may', 'tinh', 'day', 'ct', 'hd']) assert.equal(await page.locator(`#main .mtile[data-v="${v}"]`).count(), 1, 'thiếu ô ' + v);
   assert.match(await text('.mtile[data-v="day"]'), /3\s*mạch/);
   assert.match(await text('.mtile[data-v="day"]'), /1 cần kiểm tra/);
   assert.match(await text('.mtile[data-v="ct"]'), /\/16/);
@@ -994,6 +994,12 @@ try {
   await page.click('.chips [data-act="theChon"][data-t="§sua"]'); await wait();
   assert.equal(await page.locator('#main .row.note').count(), 2, 'lọc Sửa PLC / HMI ở mục Ghi chú');
   assert.match(await text('#main .row.note'), /Sửa (PLC|HMI) · Chuyền 06/);
+  await page.click('.chips [data-act="theChon"][data-t=""]'); await wait();
+  // v1.31 Trang chủ: lịch sử sửa gom một ô (số lần + lần gần nhất); bấm → Ghi chú lọc Sửa PLC/HMI
+  await tab('home');
+  assert.match(await text('#homeSuaBtn'), /2 lần · PLC 1 · HMI 1[\s\S]*TEST đổi nút màn hình chính/);
+  await page.click('#homeSuaBtn'); await wait();
+  assert.equal(await page.locator('#main .row.note').count(), 2, 'ô lịch sử sửa mở Ghi chú lọc sẵn Sửa PLC/HMI');
   await page.click('.chips [data-act="theChon"][data-t=""]'); await wait();
   await tab('ct'); await wait(600);
   // Nhập danh mục từ Excel: cùng tên + chuyền thì cập nhật, chưa có thì thêm
