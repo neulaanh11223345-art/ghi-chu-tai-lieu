@@ -176,5 +176,6 @@ function pdfMau(dong) {
 return {
   call: function (req) { return JSON.parse(JSON.stringify(xuLy(JSON.parse(JSON.stringify(req))))); },
   net: __net,
-  giuKH: function (n) { KH_GIU_NGAY = n; }   // test: số ngày máy chủ giả giữ kế hoạch (file mẫu có ngày cố định)
+  giuKH: function (n) { KH_GIU_NGAY = n; },  // test: số ngày máy chủ giả giữ kế hoạch (file mẫu có ngày cố định)
+  bang: function (ten) { return SpreadsheetApp.getActive().getSheetByName(ten); }   // test: ghi thẳng vào sheet như máy khác ghi
 };
