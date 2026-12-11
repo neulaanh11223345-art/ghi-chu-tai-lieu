@@ -1630,6 +1630,42 @@ try {
   assert.equal(await page.evaluate(() => DemoBackend.bang('TocDoTruc').data.slice(1).filter((r) => r[0] && r[9] === 1).length), 1);
   ok('v1.36: Tính tốc độ — tự khai trục A/B/C/D, v · vòng lô · vòng motor · lệnh, cảnh báo kẹp / vượt tối đa / chạm 4000 / hết cuộn, lưu Google Sheet');
 
+  // v1.37 Ghi chú ra Excel: nút trên màn Ghi chú xuất đúng danh sách đang lọc (tất cả / Sửa PLC-HMI / một thẻ), có link ảnh Drive
+  // Thêm tại chỗ một ghi chú sửa PLC có 2 ảnh và ký tự đặc biệt (chỉ trong app, không ghi máy chủ) để kiểm cột Loại, link ảnh, ô lọc Sửa PLC/HMI
+  await page.evaluate(() => { const g = TODAY() + ' 09:00:00', cv = (dsCPLC()[0] || {}).id || '';
+    S.data.ghiChu.push({ id: 'GCTEST994', tieuDe: 'TEST sửa PLC xuất Excel', tieuDeDich: 'TEST 修改PLC', noiDung: 'TEST & <M570> "đổi"', noiDungDich: '', the: [], anh: ['TESTANH1', 'TESTANH2'],
+      maMay: '', lucTao: g, capNhat: g, loai: 'PLC', chuyen: cv });
+    S.the = ''; go('gc'); }); await wait();
+  const gcTai = async () => {
+    const [d] = await Promise.all([page.waitForEvent('download'), page.click('#gcXuat')]);
+    const x = readFileSync(await d.path()).toString('utf8');
+    return { ten: d.suggestedFilename(), x, ids: [...x.matchAll(/<c r="A(\d+)"[^>]*><is><t xml:space="preserve">([^<]*)</g)].filter((m) => m[1] !== '1').map((m) => m[2]) };
+  };
+  const gcHien = () => page.evaluate(() => dsGCLoc().map((x) => x.id));
+  let gx = await gcTai(), gHien = await gcHien();
+  assert.match(gx.ten, /^Ghi-chu_\d{4}-\d{2}-\d{2}\.xlsx$/);
+  assert.deepEqual(gx.ids, gHien, 'đủ mọi ghi chú, đúng thứ tự trên màn');
+  assert.equal(gHien.length, await page.evaluate(() => DL().ghiChu.length));
+  assert.match(await text('#gcDem'), new RegExp('^' + gHien.length + ' ghi chú'));
+  for (const h of ['Tiêu đề · 标题', 'Nội dung (中文) · 中文内容', 'Link ảnh (Google Drive) · 图片链接']) assert.ok(gx.x.includes(h), 'thiếu cột ' + h);
+  assert.ok(gx.x.includes('https://drive.google.com/file/d/TESTANH1/view\nhttps://drive.google.com/file/d/TESTANH2/view'), 'mỗi ảnh một link, cùng một ô');
+  assert.ok(gx.x.includes('TEST &amp; &lt;M570&gt; &quot;đổi&quot;'), 'ký tự đặc biệt được thoát đúng XML');
+  assert.ok(gx.x.includes('Sửa PLC · 改PLC'), 'cột Loại');
+  assert.match(await page.textContent('.toast'), new RegExp('Đã xuất ' + gHien.length + ' ghi chú'));
+  // Lọc một thẻ → chỉ ghi chú có thẻ đó, tên file ghi thẻ
+  const the1 = await page.evaluate(() => { const t = {}; DL().ghiChu.forEach((x) => (x.the || []).forEach((y) => { t[y] = 1; })); return Object.keys(t).sort()[0]; });
+  await page.click(`.chips [data-act="theChon"][data-t="${the1}"]`); await wait();
+  gx = await gcTai(); gHien = await gcHien();
+  assert.ok(gHien.length > 0 && gHien.length < (await page.evaluate(() => DL().ghiChu.length)));
+  assert.deepEqual(gx.ids, gHien); assert.ok(gx.ten.startsWith('Ghi-chu_' + the1.replace(/\s+/g, '-') + '_'), gx.ten);
+  // Lọc Sửa PLC / HMI: có thì xuất (tên file ghi Sua-PLC-HMI), danh sách trống thì không có nút
+  await page.click('.chips [data-act="theChon"][data-t="§sua"]'); await wait();
+  gx = await gcTai(); gHien = await gcHien();
+  assert.match(gx.ten, /^Ghi-chu_Sua-PLC-HMI_/); assert.deepEqual(gx.ids, gHien); assert.ok(gHien.includes('GCTEST994'));
+  assert.ok(gHien.length < (await page.evaluate(() => DL().ghiChu.length)));
+  await page.evaluate(() => { S.data.ghiChu = S.data.ghiChu.filter((x) => x.id !== 'GCTEST994'); S.the = ''; render(); });
+  ok('v1.37: Ghi chú xuất Excel đúng danh sách đang lọc, song ngữ, có link ảnh');
+
   assert.deepEqual(errs, [], 'Có lỗi JavaScript:\n' + errs.join('\n'));
   ok('Không có lỗi JavaScript trong console');
   console.log(`\nE2E: ${step} bước đều đạt`);

@@ -617,6 +617,8 @@ table.hdt td.k{font-weight:700;color:var(--ink)}table.hdt td.n{font-variant-nume
 .hdkc{background:#FAEEDA;border:1px solid #EF9F27;color:#633806;border-radius:8px;padding:8px 10px;font-size:13px;margin-bottom:8px}
 .hdkt{display:block;width:100%;text-align:left;margin-top:8px;padding:7px 9px;background:#E1F5EE;border:1px solid #5DCAA5;border-radius:8px;font-size:13px;color:#085041}
 .hdang{margin:8px 0}.hdag{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}.hdag button{font-size:12.5px;padding:5px 10px;border:1px solid var(--line);background:#fff;border-radius:999px}.hdag button.on{background:#DBEAFE;border-color:#93C5FD;color:#1E3A8A}
+/* v1.37 Ghi chú: số ghi chú đang lọc + nút Xuất Excel trên cùng */
+.gcx{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 8px}.gcx .muted{font-size:13px}.gcx .muted .zh{display:inline;margin-left:4px}.gcx .btn svg{width:18px;height:18px}.gcx .btn .zh{display:inline;margin-left:4px;font-size:.85em}
 /* v1.36 Tính tốc độ: bảng trục — cột cảnh báo ở màn rộng, dòng cảnh báo dưới mỗi trục trên điện thoại */
 .vt-n label.f{margin:0}.vt-n input.i{font-size:20px;font-weight:700;font-variant-numeric:tabular-nums}
 .vt-bk{padding:6px}.vt-wrap{overflow-x:auto}.vt-gy{font-size:12.5px;margin:8px 6px 2px}
@@ -801,7 +803,7 @@ table.hdt td.k{font-weight:700;color:var(--ink)}table.hdt td.n{font-variant-nume
 <script>
 const API_URL = "";
 const MODE = "live";
-const APP_VER = "1.36.0";
+const APP_VER = "1.37.0";
 const DemoBackend = null;
 'use strict';
 // ============ Tiện ích chung ============
@@ -1347,14 +1349,20 @@ function secGhiChuKhac(ds, q) {
 function debounce(fn, ms) { let t; return (...a) => { clearTimeout(t); t = setTimeout(() => fn(...a), ms); }; }
 
 // ============ Ghi chú ============
+// Danh sách ghi chú đang hiện ở màn Ghi chú (theo ô lọc: tất cả / Sửa PLC-HMI / một thẻ) — nút Xuất Excel xuất đúng danh sách này
+function dsGCLoc() {
+  const sua = S.the === '§sua';
+  return S.data.ghiChu.filter((x) => !S.the || (sua ? x.loai : (x.the || []).indexOf(S.the) >= 0))
+    .sort((a, b) => sua ? String(b.lucTao).localeCompare(String(a.lucTao)) : String(b.capNhat).localeCompare(String(a.capNhat)));
+}
 VIEWS.gc = {
   html() {
     const D = S.data, tags = {};
     D.ghiChu.forEach((x) => (x.the || []).forEach((t) => { tags[t] = (tags[t] || 0) + 1; }));
     const sua = S.the === '§sua', nSua = D.ghiChu.filter((x) => x.loai).length;
-    const ds = D.ghiChu.filter((x) => !S.the || (sua ? x.loai : (x.the || []).indexOf(S.the) >= 0))
-      .sort((a, b) => sua ? String(b.lucTao).localeCompare(String(a.lucTao)) : String(b.capNhat).localeCompare(String(a.capNhat)));
-    return `<div class="chips"><button class="${!S.the ? 'on' : ''}" data-act="theChon" data-t="">${L(T.tatCa[0], T.tatCa[1])}</button><button class="${sua ? 'on' : ''}" data-act="theChon" data-t="§sua">${L('Sửa PLC / HMI', '改PLC / HMI')} <span class="muted">${nSua}</span></button>${Object.keys(tags).sort().map((t) => `<button class="${S.the === t ? 'on' : ''}" data-act="theChon" data-t="${esc(t)}">#${esc(t)} <span class="muted">${tags[t]}</span></button>`).join('')}</div>
+    const ds = dsGCLoc();
+    return `<div class="gcx"><span class="muted" id="gcDem">${L(ds.length + ' ghi chú', ds.length + ' 条笔记')}</span>${ds.length ? `<button class="btn ghost sm" id="gcXuat" data-act="gcXuat">${IC.xls}${L('Xuất Excel', '导出Excel')}</button>` : ''}</div>
+    <div class="chips"><button class="${!S.the ? 'on' : ''}" data-act="theChon" data-t="">${L(T.tatCa[0], T.tatCa[1])}</button><button class="${sua ? 'on' : ''}" data-act="theChon" data-t="§sua">${L('Sửa PLC / HMI', '改PLC / HMI')} <span class="muted">${nSua}</span></button>${Object.keys(tags).sort().map((t) => `<button class="${S.the === t ? 'on' : ''}" data-act="theChon" data-t="${esc(t)}">#${esc(t)} <span class="muted">${tags[t]}</span></button>`).join('')}</div>
       ${ds.length ? ds.map((x) => rowGC(x)).join('') : `<div class="card empty">—</div>`}
       <button class="btn fab" id="fabNote" data-act="${sua ? 'noteSuaPLC' : 'noteNew'}">${IC.plus}${L(T.themGC[0], T.themGC[1])}</button>`;
   }
@@ -5321,13 +5329,26 @@ async function luuFile(blob, name) {
   const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click();
   setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1500);
 }
+// Trang Ghi chú trong Excel: dùng chung cho nút Xuất Excel ở màn Ghi chú và bản xuất toàn bộ (mục Thêm).
+// Ảnh nằm trong Google Drive của app: cột cuối là link mở từng ảnh (mỗi ảnh một dòng trong ô), người có quyền Drive mới mở được.
+function sheetGhiChu(ds) {
+  return { name: 'Ghi chú · 笔记', w: [14, 32, 28, 48, 40, 22, 14, 10, 19, 19, 16, 10, 52],
+    head: ['Mã · 编号', 'Tiêu đề · 标题', 'Tiêu đề (中文) · 中文标题', 'Nội dung · 内容', 'Nội dung (中文) · 中文内容', 'Thẻ · 标签', 'Mã máy · 设备编号', 'Số ảnh · 图片数', 'Tạo lúc (ngày sửa) · 创建时间（修改日期）', 'Cập nhật · 更新时间', 'Loại · 类型', 'Chuyền · 产线', 'Link ảnh (Google Drive) · 图片链接'],
+    rows: ds.map((x) => [x.id, x.tieuDe, x.tieuDeDich, x.noiDung, x.noiDungDich, (x.the || []).join(', '), x.maMay, (x.anh || []).length, x.lucTao, x.capNhat,
+      x.loai && GC_LOAI[x.loai] ? GC_LOAI[x.loai][0] + ' · ' + GC_LOAI[x.loai][1] : '', x.loai && plcOf(x.chuyen) ? plcOf(x.chuyen).ma : '',
+      (x.anh || []).map((a) => 'https://drive.google.com/file/d/' + a + '/view').join('\n')]) };
+}
+// Nút Xuất Excel ở màn Ghi chú: chỉ ghi chú đang hiện (theo ô lọc), sắp như trên màn; tên file ghi thêm ô lọc
+function xuatGhiChu() {
+  const ds = dsGCLoc(); if (!ds.length) return;
+  const loc = !S.the ? '' : S.the === '§sua' ? '_Sua-PLC-HMI' : '_' + String(S.the).replace(/[\\/:*?"<>|\s]+/g, '-').slice(0, 40);
+  luuFile(xlsx([sheetGhiChu(ds)]), 'Ghi-chu' + loc + '_' + TODAY() + '.xlsx');
+  toast(L('Đã xuất ' + ds.length + ' ghi chú ra Excel', '已导出 ' + ds.length + ' 条笔记'));
+}
 function xuatExcel() {
   const D = S.data, nh = (id) => tenNhom(id);
   const b = xlsx([
-    { name: 'Ghi chú · 笔记', w: [14, 32, 28, 48, 40, 22, 14, 10, 19, 19, 16, 10],
-      head: ['Mã · 编号', 'Tiêu đề · 标题', 'Tiêu đề (中文) · 中文标题', 'Nội dung · 内容', 'Nội dung (中文) · 中文内容', 'Thẻ · 标签', 'Mã máy · 设备编号', 'Số ảnh · 图片数', 'Tạo lúc (ngày sửa) · 创建时间（修改日期）', 'Cập nhật · 更新时间', 'Loại · 类型', 'Chuyền · 产线'],
-      rows: D.ghiChu.map((x) => [x.id, x.tieuDe, x.tieuDeDich, x.noiDung, x.noiDungDich, (x.the || []).join(', '), x.maMay, (x.anh || []).length, x.lucTao, x.capNhat,
-        x.loai ? GC_LOAI[x.loai][0] + ' · ' + GC_LOAI[x.loai][1] : '', x.loai && plcOf(x.chuyen) ? plcOf(x.chuyen).ma : '']) },
+    sheetGhiChu(D.ghiChu.slice().sort((a, b2) => String(b2.capNhat).localeCompare(String(a.capNhat)))),
     { name: 'Tài liệu · 资料', w: [14, 32, 28, 26, 10, 10, 12, 28, 12, 36, 20, 19],
       head: ['Mã · 编号', 'Tên · 名称', 'Tên (中文) · 中文名称', 'Nhóm · 分组', 'Loại · 类型', 'Phiên bản · 版本', 'Hiệu lực · 现行', 'Tên tệp · 文件名', 'Kích thước · 大小', 'Link · 链接', 'Thẻ · 标签', 'Cập nhật · 更新时间'],
       rows: D.taiLieu.slice().sort((a, b2) => String(a.maTL).localeCompare(String(b2.maTL)) || b2.phienBan - a.phienBan).map((x) => [x.id, x.ten, x.tenDich, nh(x.nhom), x.kieu === 'LINK' ? 'Link · 链接' : 'Tệp · 文件', x.phienBan, x.hienHanh ? 'Có · 是' : '', x.tenTep, x.kichThuoc ? kb(x.kichThuoc) : '', x.url, (x.the || []).join(', '), x.capNhat]) },
@@ -5467,7 +5488,7 @@ const ACT = {
   tSave: (b) => tSave(b.dataset.cv), tDel: (b) => tDel(b.dataset.id), tDungLai: (b) => tDungLai(b.dataset.id),
   qSend: () => { S.Q.forEach((q) => { q.err = ''; }); guiHangCho(true).then(render); },
   qDrop: async (b) => { if (!window.confirm('Bỏ việc chờ gửi này? · 删除此待发送项？')) return; S.Q.splice(Number(b.dataset.i), 1); await saveQ(); await refresh(); render(); },
-  export: xuatExcel, groups: groupsForm, audit: auditView, pinChange: pinForm,
+  export: xuatExcel, gcXuat: xuatGhiChu, groups: groupsForm, audit: auditView, pinChange: pinForm,
   pinSave: async () => {
     try { const d = await api('changePin', { cu: $('#pCu').value, moi: $('#pMoi').value }); S.tk = d.token; await store.set('tk', S.tk); closeSheet(); tt('daLuu'); }
     catch (e) { toast(errMsg(e), true); }
