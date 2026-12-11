@@ -1,4 +1,4 @@
-# Ghi chú & Tra cứu tài liệu · 笔记与资料查询 (v1.36.0)
+# Ghi chú & Tra cứu tài liệu · 笔记与资料查询 (v1.37.0)
 
 App riêng cho một người dùng: ghi chú ngay tại máy, tra cứu tài liệu (sổ tay, bản vẽ, quy trình), tra số dây điện theo bản vẽ, lưu thông số máy in theo từng chuyền và sản phẩm, tính DPI, tần số phun, delay, tra bảng chương trình PLC của từng chuyền, và tính tỉ số truyền servo theo biểu của từng chuyền.
 
@@ -13,21 +13,21 @@ App riêng cho một người dùng: ghi chú ngay tại máy, tra cứu tài li
 
 | File | Dùng để |
 |---|---|
-| `Code.gs-v1.36.0.txt` | Mã máy chủ, dán vào Apps Script của Google Sheet |
-| `app-v1.36.0.html` | App thật, gói trong một file (giống `docs/index.html`) |
-| `demo-v1.36.0.html` | Bản xem thử chạy hẳn trong trình duyệt, có máy chủ giả và dữ liệu mẫu `TEST-*` |
+| `Code.gs-v1.37.0.txt` | Mã máy chủ, dán vào Apps Script của Google Sheet |
+| `app-v1.37.0.html` | App thật, gói trong một file (giống `docs/index.html`) |
+| `demo-v1.37.0.html` | Bản xem thử chạy hẳn trong trình duyệt, có máy chủ giả và dữ liệu mẫu `TEST-*` |
 | `docs/` | Bộ PWA để đăng lên GitHub Pages: `index.html` (app thật), `demo.html` (bản xem thử), `sw.js`, `manifest.webmanifest`, `icons/` |
 | `src/` | Mã nguồn: `app.html`, `Code.gs`, `sw.js`, `config.json` (link máy chủ, phiên bản), `demo/`, `icons/` |
 | `tools/build.mjs` | Ghép `src/` thành các file trên: `node tools/build.mjs` (bản cũ ở thư mục gốc tự chuyển vào `ban-cu/`) |
 | `tests/` | `npm test`: kiểm thử máy chủ. `npm run e2e`: bấm thử toàn bộ luồng trên bản xem thử |
-| `ban-cu/` | Các bản trước (v1.0.0 → v1.35.0), giữ lại để đối chiếu hoặc quay lại khi cần |
-| `LICH-SU.md` | Điểm mới của từng bản trước (v1.0.0 → v1.33.0) |
+| `ban-cu/` | Các bản trước (v1.0.0 → v1.36.0), giữ lại để đối chiếu hoặc quay lại khi cần |
+| `LICH-SU.md` | Điểm mới của từng bản trước (v1.0.0 → v1.35.0) |
 
 > Chỉ sửa trong `src/`, rồi chạy `node tools/build.mjs`. Không sửa thẳng các file do lệnh này tạo ra.
 
 ## Xem thử ngay
 
-Mở `docs/demo.html` (hoặc `demo-v1.36.0.html`) bằng trình duyệt và đăng nhập bằng PIN **111111**.
+Mở `docs/demo.html` (hoặc `demo-v1.37.0.html`) bằng trình duyệt và đăng nhập bằng PIN **111111**.
 
 - Muốn thử khi mất mạng: **Thêm → Giả lập mất mạng**.
 - Bản xem thử chỉ dịch được vài câu mẫu, ví dụ "Thay lọc mực", "Kiểm tra áp suất meniscus", "Mass chung", "Nối đất".
@@ -35,7 +35,7 @@ Mở `docs/demo.html` (hoặc `demo-v1.36.0.html`) bằng trình duyệt và đ�
 ## Cài đặt (lần đầu)
 
 1. Tạo **Google Sheet mới** (để trống), rồi vào **Tiện ích mở rộng → Apps Script**.
-2. Xoá mã có sẵn, dán toàn bộ `Code.gs-v1.36.0.txt`, rồi bấm **Lưu**.
+2. Xoá mã có sẵn, dán toàn bộ `Code.gs-v1.37.0.txt`, rồi bấm **Lưu**.
 3. Chọn hàm `caiDatBanDau` → **Chạy** → cấp quyền khi Google hỏi. Hàm này sẽ:
    - tạo các trang;
    - tạo 4 nhóm tài liệu;
@@ -77,7 +77,7 @@ Thanh dưới có 5 nút: **Trang chủ · Ghi chú · Tìm (nút tròn ở gi�
 |---|---|
 | **Trang chủ · 首页** | Lời chào, ngày; mục **Sản xuất** (Chọn ca sản xuất, Chuyền sản xuất, Thay đổi mã sản phẩm, nút **Nhập kế hoạch**); các lần **Sửa PLC/HMI** gần đây; 6 ô **Lối tắt** (bấm vào mở thẳng phần đó); ghi chú gần đây |
 | **Tìm · 搜索** | Một ô tìm chung cho ghi chú, tài liệu, số dây và mạch điện. Gõ không dấu cũng được ("loc muc"), gõ chữ Trung cũng được |
-| **Ghi chú · 笔记** | Tiêu đề, nội dung, thẻ, mã máy và tối đa 6 ảnh chụp tại chỗ (ảnh tự thu nhỏ). Lọc theo thẻ. Lúc mất mạng vẫn ghi và sửa được |
+| **Ghi chú · 笔记** | Tiêu đề, nội dung, thẻ, mã máy và tối đa 6 ảnh chụp tại chỗ (ảnh tự thu nhỏ). Lọc theo thẻ, nút **Xuất Excel** xuất đúng danh sách đang lọc (v1.37). Lúc mất mạng vẫn ghi và sửa được |
 | **Tài liệu · 资料** | Tải lên PDF, Word, Excel hoặc ảnh (tối đa 25 MB), hoặc dán link Google Drive cho tệp lớn hơn. Một tài liệu có nhiều phiên bản, và đúng một bản **Đang hiệu lực**. Bấm **Lưu xem khi mất mạng** để mở được cả khi không có sóng |
 | **Máy in · 喷码机** | Gom ba màn của máy in phun, chọn ở thanh trên: **Thông số**, **Tính toán**, **Tra dây** |
 | **Chương trình · PLC程序** | Chọn chuyền sản xuất (16 chuyền, danh sách riêng với máy in). Chia thành các **ô mục**: **Kiểm tra I/O** (gõ đúng địa chỉ như `M570` là ra ngay địa chỉ đó ứng với gì, kèm ghi chú và lịch sử), **Tỉ lệ truyền động** (v1.9–1.10), **Tham số driver** (v1.10), **Cuộn nguyên liệu** (v1.29) và **Tốc độ trục** (v1.36) |
@@ -120,6 +120,16 @@ App làm đúng như file để số trùng với Excel. Lưu ý hai điểm c�
 - Số PB2 có thể lẻ vì độ lệch PB2 không được làm tròn. App hiện cả số lẻ ("Tính ra") và số đã làm tròn ("Nhập máy").
 - Số ở DPI mới được nhân tỉ lệ từ số đã làm tròn, nên có thể lệch 1 chấm so với tính thẳng từ khoảng cách.
 
+## Điểm mới của v1.37.0: Ghi chú xuất ra Excel
+
+- Màn **Ghi chú** có thêm dòng đầu: số ghi chú đang hiện và nút **Xuất Excel · 导出Excel**.
+- Nút xuất **đúng danh sách đang hiện** theo ô lọc: Tất cả, **Sửa PLC/HMI**, hoặc một thẻ. Tên file có tên ô lọc và ngày, ví dụ `Ghi-chu_2026-12-11.xlsx`, `Ghi-chu_Sua-PLC-HMI_2026-12-11.xlsx`, `Ghi-chu_TEST-01_2026-12-11.xlsx`.
+- File có một trang **Ghi chú · 笔记**, tiêu đề cột song ngữ: mã, tiêu đề và nội dung (Việt và Trung), thẻ, mã máy, số ảnh, ngày tạo, ngày cập nhật, loại, chuyền, và cột mới **Link ảnh (Google Drive)**, mỗi ảnh một dòng. Ảnh vẫn để riêng tư: chỉ tài khoản chủ sheet mở được link.
+- Trên điện thoại, file mở bằng bảng chia sẻ (lưu vào Tệp, gửi Zalo…); trên máy tính, file tải thẳng về.
+- Nút **Xuất Excel** trong **Thêm** (xuất toàn bộ dữ liệu) dùng cùng trang ghi chú này, nên cũng có thêm cột link ảnh.
+
+Nâng cấp: đăng lại `app-v1.37.0.html` (hoặc thư mục `docs/`). Máy chủ chỉ đổi số phiên bản, không bắt buộc dán lại Code.gs.
+
 ## Điểm mới của v1.36.0: Tính tốc độ trục
 
 Mục mới **Tốc độ trục · 轴速度** ở màn **Chương trình**, cạnh **Cuộn nguyên liệu**.
@@ -142,26 +152,9 @@ Mục mới **Tốc độ trục · 轴速度** ở màn **Chương trình**, c�
 
 Nâng cấp: đăng lại `app-v1.36.0.html` (hoặc thư mục `docs/`) **và cập nhật Code.gs lên 1.36.0**. Nếu đã cài script Tự cập nhật máy chủ thì script tự làm trong vòng 1 giờ; nếu chưa thì dán `Code.gs-v1.36.0.txt` như lần cài đặt. Khi máy chủ chưa lên 1.36.0, mục này báo chưa lưu được trục và Trang chủ nhắc cập nhật.
 
-## Điểm mới của v1.35.0: giao diện máy tính sáng, thoáng
-
-Chỉ đổi khi mở trên **máy tính** (màn từ 1024px). Điện thoại giữ nguyên.
-
-- **Thanh bên trái** nền trắng thay thanh dưới: biểu tượng nét mảnh, tên song ngữ, mục đang mở nền xanh nhạt. Các màn được chia nhóm **Sản xuất**, **Máy in**, **Khác**. Bốn màn Máy in mở thẳng từ thanh bên, không còn hàng nút con ở đầu trang.
-- **Thanh trên**: tiêu đề lớn song ngữ, trạng thái **Trực tuyến · 在线**, giờ cập nhật lần cuối, tên người dùng. Bấm tên để mở Cài đặt.
-- **Trang chủ**:
-  - ảnh nền dây chuyền in phun (hình vẽ, không phải ảnh thật) với lời chào, ngày và trạng thái đồng bộ app Bảo dưỡng;
-  - 6 ô số liệu nền trắng số lớn: Chuyền đang chạy, Đổi mã ca này, Cần bổ sung, Chuyền có thông số, Sửa PLC/HMI 7 ngày, Ghi chú 7 ngày. Số **đỏ** khi cần chú ý;
-  - **Sản xuất theo ca**: 3 ca, ca đang chạy tô xanh, mọi chuyền kèm sản phẩm đang chạy (bấm để mở chương trình chuyền đó);
-  - **Ghi chú trong tuần**: ghi chú và lần sửa PLC/HMI từ thứ Hai đến Chủ nhật, có nút lùi tuần và **Tuần này**;
-  - **Cần bổ sung**: 5 mục đầu của chuông, có nút bổ sung ngay;
-  - **Lối tắt**: 9 ô vuông (Ghi chú mới, Ghi sửa PLC, Tìm kiếm, Tài liệu, Chương trình, Thông số, Tính toán, Tra dây, Hướng dẫn).
-- Màn **Sản xuất** và thẻ đầu màn **Chương trình** dùng nền trắng; màu chỉ còn cho trạng thái.
-
-Nâng cấp: đăng lại `app-v1.35.0.html` (hoặc thư mục `docs/`). Máy chủ chỉ đổi số phiên bản, không bắt buộc dán lại Code.gs.
-
 ## Các bản trước
 
-Điểm mới của các bản v1.0.0 → v1.34.0 (cách dùng chi tiết của từng màn: thông số máy in, tra dây theo mạch, tính toán, Chương trình, tỉ số servo, kế hoạch ca…) nằm ở [`LICH-SU.md`](LICH-SU.md).
+Điểm mới của các bản v1.0.0 → v1.35.0 (cách dùng chi tiết của từng màn: thông số máy in, tra dây theo mạch, tính toán, Chương trình, tỉ số servo, kế hoạch ca…) nằm ở [`LICH-SU.md`](LICH-SU.md).
 
 ## Quy ước dữ liệu
 
@@ -174,5 +167,5 @@ Nâng cấp: đăng lại `app-v1.35.0.html` (hoặc thư mục `docs/`). Máy c
 
 ```
 npm test        # 58 bài kiểm thử máy chủ (chạy Code.gs trong máy chủ giả)
-npm run e2e     # build + Playwright bấm 45 bước trên docs/demo.html, không được có lỗi JavaScript
+npm run e2e     # build + Playwright bấm 46 bước trên docs/demo.html, không được có lỗi JavaScript
 ```

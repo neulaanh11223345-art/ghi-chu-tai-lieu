@@ -1,8 +1,25 @@
 # Lịch sử phiên bản · Ghi chú & Tra cứu tài liệu
 
-Điểm mới của các bản v1.0.0 → v1.34.0, bản mới đứng trước. Cách cài, cách dùng và bản mới nhất xem [`README.md`](README.md). File của các bản này nằm trong thư mục `ban-cu/`.
+Điểm mới của các bản v1.0.0 → v1.35.0, bản mới đứng trước. Cách cài, cách dùng và bản mới nhất xem [`README.md`](README.md). File của các bản này nằm trong thư mục `ban-cu/`.
 
 > Tên file, số bước kiểm thử, tên nút ghi trong từng mục là của đúng bản đó; app hiện tại có thể đã đổi.
+
+## Điểm mới của v1.35.0: giao diện máy tính sáng, thoáng
+
+Chỉ đổi khi mở trên **máy tính** (màn từ 1024px). Điện thoại giữ nguyên.
+
+- **Thanh bên trái** nền trắng thay thanh dưới: biểu tượng nét mảnh, tên song ngữ, mục đang mở nền xanh nhạt. Các màn được chia nhóm **Sản xuất**, **Máy in**, **Khác**. Bốn màn Máy in mở thẳng từ thanh bên, không còn hàng nút con ở đầu trang.
+- **Thanh trên**: tiêu đề lớn song ngữ, trạng thái **Trực tuyến · 在线**, giờ cập nhật lần cuối, tên người dùng. Bấm tên để mở Cài đặt.
+- **Trang chủ**:
+  - ảnh nền dây chuyền in phun (hình vẽ, không phải ảnh thật) với lời chào, ngày và trạng thái đồng bộ app Bảo dưỡng;
+  - 6 ô số liệu nền trắng số lớn: Chuyền đang chạy, Đổi mã ca này, Cần bổ sung, Chuyền có thông số, Sửa PLC/HMI 7 ngày, Ghi chú 7 ngày. Số **đỏ** khi cần chú ý;
+  - **Sản xuất theo ca**: 3 ca, ca đang chạy tô xanh, mọi chuyền kèm sản phẩm đang chạy (bấm để mở chương trình chuyền đó);
+  - **Ghi chú trong tuần**: ghi chú và lần sửa PLC/HMI từ thứ Hai đến Chủ nhật, có nút lùi tuần và **Tuần này**;
+  - **Cần bổ sung**: 5 mục đầu của chuông, có nút bổ sung ngay;
+  - **Lối tắt**: 9 ô vuông (Ghi chú mới, Ghi sửa PLC, Tìm kiếm, Tài liệu, Chương trình, Thông số, Tính toán, Tra dây, Hướng dẫn).
+- Màn **Sản xuất** và thẻ đầu màn **Chương trình** dùng nền trắng; màu chỉ còn cho trạng thái.
+
+Nâng cấp: đăng lại `app-v1.35.0.html` (hoặc thư mục `docs/`). Máy chủ chỉ đổi số phiên bản, không bắt buộc dán lại Code.gs.
 
 ## Điểm mới của v1.34.0: Máy in chia mục rõ, chuông nhắc thiếu, tự cập nhật
 
