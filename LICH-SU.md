@@ -1,8 +1,21 @@
 # Lịch sử phiên bản · Ghi chú & Tra cứu tài liệu
 
-Điểm mới của các bản v1.0.0 → v1.33.0, bản mới đứng trước. Cách cài, cách dùng và bản mới nhất xem [`README.md`](README.md). File của các bản này nằm trong thư mục `ban-cu/`.
+Điểm mới của các bản v1.0.0 → v1.34.0, bản mới đứng trước. Cách cài, cách dùng và bản mới nhất xem [`README.md`](README.md). File của các bản này nằm trong thư mục `ban-cu/`.
 
 > Tên file, số bước kiểm thử, tên nút ghi trong từng mục là của đúng bản đó; app hiện tại có thể đã đổi.
+
+## Điểm mới của v1.34.0: Máy in chia mục rõ, chuông nhắc thiếu, tự cập nhật
+
+- **Tự cập nhật:** mở app là tải dữ liệu mới, sau đó cứ **5 phút** tải lại một lần, và tải lại khi quay về app sau hơn 1 phút. Dữ liệu ghi thẳng vào Google Sheet (từ máy khác, hoặc sửa tay trong sheet) hiện lên mà không phải bấm Cập nhật. Nếu đang mở một hộp hoặc đang gõ, app chỉ tải ngầm và vẽ lại màn sau khi đóng hộp, nên không mất chữ đang gõ.
+- **Chuông 🔔 trên thanh đầu** (mọi màn): số trên chuông là số việc còn thiếu để một sản phẩm đi xuyên suốt **Kế hoạch ca → chương trình PLC → sản phẩm máy in → thông số máy in**. Bấm chuông ra danh sách chia theo nhóm, mỗi dòng có nút đi thẳng tới chỗ cần sửa:
+  - Kế hoạch → PLC: mã trong kế hoạch ca chưa khớp sản phẩm nào, hoặc chuyền có kế hoạch mà chưa có sản phẩm PLC đang chạy.
+  - Máy in: chuyền chưa chọn sản phẩm máy in, sản phẩm đang chạy chưa có thông số.
+  - Phần cứng máy in: chuyền thiếu encoder / con lăn.
+  - Kết nối app Bảo dưỡng: bảng kế hoạch chung lỗi hoặc mất kết nối.
+- **Máy in → danh sách chuyền** chia mục: hai số đầu trang (chuyền đang chạy / tổng, chuyền đã có thông số), rồi **Đang chạy**, **Chưa chọn sản phẩm**, **Công cụ** (So sánh thông số, Encoder & con lăn). Mỗi chuyền là một thẻ: tên, trạng thái đủ / thiếu, sản phẩm, vạch chia · DPI · số sp/phút · kHz. Máy tính bảng / máy tính xếp 2 cột.
+- **Màn một chuyền:** trên cùng là **chuỗi sản phẩm** 4 bước (Kế hoạch ca, Chương trình PLC, Máy in, Thông số), bước nào thiếu thì báo vàng. Dưới là sản phẩm đang chạy, rồi 3 thẻ: **Sản phẩm** (các sản phẩm khác, thêm mới), **Lịch sử** (mọi lần đổi kèm khoảng ngày), **Phần cứng** (encoder, con lăn, đầu in).
+
+Nâng cấp: đăng lại `app-v1.34.0.html` (hoặc thư mục `docs/`). Máy chủ chỉ đổi số phiên bản, không bắt buộc dán lại Code.gs.
 
 ## Điểm mới của v1.33.0: máy in tự đổi theo sản phẩm đang chạy
 

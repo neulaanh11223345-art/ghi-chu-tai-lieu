@@ -617,6 +617,27 @@ table.hdt td.k{font-weight:700;color:var(--ink)}table.hdt td.n{font-variant-nume
 .hdkc{background:#FAEEDA;border:1px solid #EF9F27;color:#633806;border-radius:8px;padding:8px 10px;font-size:13px;margin-bottom:8px}
 .hdkt{display:block;width:100%;text-align:left;margin-top:8px;padding:7px 9px;background:#E1F5EE;border:1px solid #5DCAA5;border-radius:8px;font-size:13px;color:#085041}
 .hdang{margin:8px 0}.hdag{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}.hdag button{font-size:12.5px;padding:5px 10px;border:1px solid var(--line);background:#fff;border-radius:999px}.hdag button.on{background:#DBEAFE;border-color:#93C5FD;color:#1E3A8A}
+/* v1.36 Tính tốc độ: bảng trục — cột cảnh báo ở màn rộng, dòng cảnh báo dưới mỗi trục trên điện thoại */
+.vt-n label.f{margin:0}.vt-n input.i{font-size:20px;font-weight:700;font-variant-numeric:tabular-nums}
+.vt-bk{padding:6px}.vt-wrap{overflow-x:auto}.vt-gy{font-size:12.5px;margin:8px 6px 2px}
+.vt-t{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+.vt-t th{font-size:12px;font-weight:600;color:var(--sub);text-align:right;padding:6px;border-bottom:1px solid var(--line);vertical-align:bottom;line-height:1.25}.vt-t th:first-child{text-align:left}
+.vt-t th small{display:block;font-weight:400;font-size:11px}.vt-t th .zh{font-size:10.5px}
+.vt-t td{text-align:right;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top;white-space:nowrap}
+.vt-r[data-act]{cursor:pointer}.vt-r[data-act]:hover td{background:var(--gd-soft,#F3F6FB)}.vt-r.co td{border-bottom-color:transparent}
+.vt-ten{text-align:left!important;white-space:normal!important;min-width:96px}.vt-ten>b{display:block;font-size:14.5px;overflow-wrap:anywhere}
+.vt-loai,.vt-phu{display:block;font-size:11.5px;color:var(--sub);line-height:1.35}.vt-phu{color:#475569}.vt-phu b{font-weight:600;color:var(--ink)}.vt-phu .zh{font-size:10.5px}.vt-phu .zh,.vt-c6 .zh,.vt-cb .zh{display:inline;margin-left:4px}
+.vt-l b{font-size:16px;color:var(--pri)}.vt-l small{display:block;font-size:11px;color:var(--sub)}
+.vt-t td.vt-x,.vt-t td.vt-x b{color:var(--bad);font-weight:700}
+.vt-c6{display:none}.vt-cb td{text-align:left;white-space:normal;padding:0 6px 8px;font-size:12.5px;color:#92400E}
+.vt-cb td,.vt-c6{line-height:1.4}.vt-cb svg,.vt-c6 svg{width:15px;height:15px;color:var(--warn);vertical-align:-3px;margin-right:4px;float:left}.vt-cb span,.vt-c6 span{display:block;overflow:hidden}
+.vt-cb td{background:var(--warnbg);border-radius:0 0 10px 10px}
+@media (max-width:599px){.cttabs{grid-template-columns:repeat(4,1fr)}}
+.vt-ct p{font-size:13px;line-height:1.55;margin:8px 0 0}.vt-ct summary{cursor:pointer}
+.vt-kl{font-size:13px;color:var(--sub);margin:0 0 6px}.vt-seg{display:grid;grid-template-columns:1fr 1fr;gap:3px}.vt-seg button{font-size:13px;padding:7px 6px;text-align:left}.vt-seg button b{color:var(--pri);margin-right:3px}
+.vt-seg button .zh{display:inline;margin-left:4px;font-size:11px}
+.vt-xem{margin:4px 0 6px;border:1px solid var(--line);border-radius:12px;padding:8px;background:#F8FAFC}.vt-xem>.l{font-size:12.5px;color:var(--sub);margin:0 4px 4px}.vt-xem .zh{display:inline;margin-left:4px}
+@media (min-width:700px){.vt-c6{display:table-cell;text-align:left!important;white-space:normal!important;font-size:12.5px;color:#92400E;min-width:150px}.vt-cb{display:none}.vt-r.co td{border-bottom-color:var(--line)}}
 /* ===================== v1.35 Giao diện máy tính — sáng, thoáng, màu chỉ dùng cho trạng thái (giống app Bảo dưỡng 2.90) =====================
    Chỉ áp dụng từ 1024px; điện thoại giữ nguyên. Thanh dưới thành thanh bên trắng bên trái (biểu tượng nét mảnh, mục đang chọn nền xanh nhạt);
    thanh trên tiêu đề lớn song ngữ, trạng thái Trực tuyến, giờ cập nhật, tên + vai trò; Trang chủ có ảnh nền, ô số liệu trắng số lớn. */
@@ -855,6 +876,7 @@ const IC = {
   back: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>',
   cn: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 11a8 8 0 0 0-14.3-4.9L4 8"/><path d="M4 3v5h5"/><path d="M4 13a8 8 0 0 0 14.3 4.9L20 16"/><path d="M20 21v-5h-5"/></svg>',
   set: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>',
+  toc: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3.5 17a8.5 8.5 0 1 1 17 0"/><path d="M12 17l4.5-5.5"/><circle cx="12" cy="17" r="1.3"/><path d="M6 13l1 .6M12 8.5V9.7M18 13l-1 .6"/></svg>',
   khoa: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>',
   ra: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3"/><path d="M10 17l-5-5 5-5M5 12h11"/></svg>',
   canh: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17v.5"/></svg>',
@@ -1019,6 +1041,8 @@ function gopKetQua(action, d) {
   if (d.mayInMa) D.mayInMa = Object.assign(D.mayInMa || {}, d.mayInMa);
   if (d.huongDan) D.huongDan = d.huongDan;
   if (action === 'servoDelete') D.tiSoServo = (D.tiSoServo || []).filter((x) => x.id !== d.id);
+  if (d.tocDoTruc) { D.tocDoTruc = D.tocDoTruc || []; upsert(D.tocDoTruc, d.tocDoTruc); }
+  if (action === 'speedDelete') D.tocDoTruc = (D.tocDoTruc || []).filter((x) => x.id !== d.id);
   if (d.ghiChuPLC) { D.ghiChuPLC = D.ghiChuPLC || []; upsert(D.ghiChuPLC, d.ghiChuPLC); }
   if (action === 'plcNoteDelete') D.ghiChuPLC = (D.ghiChuPLC || []).filter((x) => x.id !== d.id);
   if (d.sanPham) { D.sanPham = D.sanPham || []; if (d.sanPham.hoatDong === 0) D.sanPham = D.sanPham.filter((x) => x.id !== d.sanPham.id); else upsert(D.sanPham, d.sanPham); }
@@ -1105,6 +1129,11 @@ const APDUNG = {
     upsert(S.data.tiSoServo, Object.assign({}, p, { id: maTuOp('SV', op), banhRang: p.banhRang.join(','), soSP: String(p.soSP), duongKinh: String(p.duongKinh), diChuyen: String(p.diChuyen), ghiChuDich: '', lucTao: new Date(Date.now() + 7 * 3600000).toISOString().slice(0, 19).replace('T', ' '), dichTay: {}, _cho: op }));
   },
   servoDelete(op, p) { S.data.tiSoServo = (S.data.tiSoServo || []).filter((x) => x.id !== p.id); },
+  speedSave(op, p) {
+    S.data.tocDoTruc = S.data.tocDoTruc || [];
+    upsert(S.data.tocDoTruc, Object.assign({}, p, { id: p.id || maTuOp('VT', op), capNhat: new Date(Date.now() + 7 * 3600000).toISOString().slice(0, 19).replace('T', ' '), _cho: op }));
+  },
+  speedDelete(op, p) { S.data.tocDoTruc = (S.data.tocDoTruc || []).filter((x) => x.id !== p.id); },
   plcRun(op, p) { S.data.chaySPPLC = S.data.chaySPPLC || []; upsert(S.data.chaySPPLC, { id: maTuOp('CQ', op), chuyen: p.chuyen, sanPham: p.sanPham, ten: p.ten, ghiChu: p.ghiChu, lucTao: new Date(Date.now() + 7 * 3600000).toISOString().slice(0, 19).replace('T', ' '), _cho: op }); },
   khImport(op, p) {
     S.data.keHoach = S.data.keHoach || [];
@@ -1953,6 +1982,173 @@ function veCuon() {
   $('#cuK').innerHTML = r.tTheoK ? `<div class="kpis"><div class="kpi"><div class="k">Theo hệ số đã đổi</div><div class="big">${f(r.tTheoK)} mm</div><div class="muted">= ${f(g.t)} × ${so(g.k, 2)} ÷ ${so(g.k0, 2)}</div></div>
       <div class="kpi ${r.hs && Math.abs(g.k / g.k0 - r.hs) / r.hs < 0.03 ? 'ok' : ''}"><div class="k">So với số đo</div><div class="big">${so(g.k / g.k0, 3)} / ${r.hs ? so(r.hs, 3) : '—'}</div><div class="muted">${r.hs && Math.abs(g.k / g.k0 - r.hs) / r.hs < 0.03 ? 'gần bằng nhau: lệch là do đổi hệ số' : 'khác nhau: lệch không chỉ do đổi hệ số'}</div></div></div>` : '';
 }
+// ---- v1.36 Tính tốc độ (màn Chương trình, cạnh Cuộn nguyên liệu) ----
+// Trục do người dùng tự khai theo chuyền PLC: tên, kiểu công thức, các số của máy, tên thanh ghi lệnh — lưu Google Sheet (trang TocDoTruc),
+// máy khác mở app cũng thấy. Repo công khai nên không ghi sẵn tên trục, số hay thanh ghi của máy thật.
+// N (miếng/phút) nhập chung cho chuyền, dùng chung với tab Tốc độ của Tỉ lệ truyền động. π lấy 3,1415926 cho khớp PLC.
+// Không tính lực căng ra Newton: máy dùng mô-men servo trên cần dao động, không có load cell.
+const VT_PI = 3.1415926, VT_TOI_DA = 3000;
+const VT_O_TD = ['toiDa', 'Vòng motor tối đa (trống = ' + VT_TOI_DA + ')', 'v/ph'];
+const VT_LOAI = {
+  A: { vi: 'Servo kéo liệu', zh: '伺服送料', o: [['l', 'L · chiều dài mỗi miếng', 'mm'], ['d', 'D · đường kính lô', 'mm'], ['z1', 'Z1 · răng puly motor', ''], ['z2', 'Z2 · răng lô', ''],
+    ['lRef', 'L tham chiếu (tính % kéo)', 'mm'], VT_O_TD] },
+  B: { vi: 'Servo dao / cam', zh: '伺服刀/凸轮', o: [['z1', 'Z1 · răng puly motor', ''], ['z2', 'Z2 · răng lô', ''], ['p', 'P · số sản phẩm mỗi vòng', ''], VT_O_TD] },
+  C: { vi: 'Cuộn xả', zh: '放卷', o: [['l', 'L · chiều dài mỗi miếng', 'mm'], ['d0', 'D0 · đường kính cuộn đầy', 'mm'], ['t', 't · độ dày liệu', 'mm'], ['k', 'K · hệ số', ''],
+    ['s', 'S · số miếng đã chạy', 'miếng'], ['can', 'Vị trí cần', ''], ['canBang', 'Vị trí cân bằng', ''], ['tangToc', 'Hệ số tăng tốc', ''], ['moMen', 'Mô-men đặt', '']] },
+  D: { vi: 'Lô kéo lần một', zh: '第一牵引辊', o: [['l', 'L · chiều dài mỗi miếng', 'mm'], ['d', 'D · đường kính lô', 'mm'], ['can', 'Vị trí cần', ''], ['canBang', 'Vị trí cân bằng', '']] }
+};
+const vtKep = (v, a, b) => Math.min(b, Math.max(a, v));
+// Số hiện không có dấu chấm nghìn: lệnh / vòng quay đem gõ vào màn HMI, "1.592" dễ đọc nhầm thành 1,592
+const vtSo = (v, n) => Number(v).toLocaleString('vi-VN', { maximumFractionDigits: n === undefined ? 1 : n, useGrouping: false });
+// Tính một trục ở tốc độ máy N (null = chưa nhập: chỉ ra các số không phụ thuộc N). Ô trống của vị trí cần / cân bằng / S / tăng tốc tính là 0.
+function vtTinh(x, N) {
+  const ts = x.thongSo || {}, g = {}, r = { canh: [] }, coN = N !== null && N !== undefined && N >= 0;
+  ((VT_LOAI[x.loai] || {}).o || []).forEach(([k]) => { g[k] = cuonN(ts[k] === undefined || ts[k] === null ? '' : ts[k]); });
+  const o0 = (k) => g[k] === null ? 0 : g[k];
+  if (x.loai === 'A') {
+    if (g.l > 0 && coN) r.v = N * g.l / 1000;
+    if (g.l > 0 && g.d > 0) {
+      if (coN) r.vongLo = N * g.l / (VT_PI * g.d);
+      r.lenhTho = Math.round(g.l * 2500 / (g.d * VT_PI)); r.lenh = vtKep(r.lenhTho, 50, 10000);
+    }
+    if (g.z1 > 0 && g.z2 > 0) { r.tu = g.z2 * 4; r.mau = g.z1; if (r.vongLo !== undefined) r.vongMotor = r.vongLo * g.z2 / g.z1; }
+    if (g.l > 0 && g.lRef > 0) r.keo = (g.l / g.lRef - 1) * 100;
+  } else if (x.loai === 'B') {
+    if (g.p > 0 && coN) { r.vongLo = N / g.p; if (g.z1 > 0 && g.z2 > 0) r.vongMotor = r.vongLo * g.z2 / g.z1; }
+  } else if (x.loai === 'C') {
+    if (g.l > 0 && g.d0 > 0 && g.t !== null && g.t >= 0) {
+      const trong = g.d0 * g.d0 - 4 * o0('s') * g.l * g.t / VT_PI;
+      r.dk = Math.max(75, trong > 0 ? Math.sqrt(trong) : 0);
+      if (coN) {
+        const v = N * g.l; r.v = v / 1000; r.vongLo = v / (VT_PI * r.dk);
+        if (g.k !== null) {
+          r.coBan = Math.round(v * g.k / r.dk);
+          r.bu = vtKep((o0('can') - o0('canBang')) / r.dk * 185, -100, o0('tangToc') * 10000 / r.dk);
+          r.lenhTho = r.coBan + r.bu; r.lenh = vtKep(r.lenhTho, -4000, 4000);
+        }
+      }
+    }
+    if (g.moMen !== null) r.moMenNoi = g.moMen * 0.65;
+  } else if (x.loai === 'D') {
+    if (g.l > 0 && g.d > 0) {
+      r.lenhTho = Math.round(g.l / 4 / (VT_PI * g.d) * 10000) + Math.trunc((o0('can') - o0('canBang')) / 15);
+      r.lenh = vtKep(r.lenhTho, 10, 10000);
+    }
+  }
+  // Cảnh báo: lệnh bị kẹp, vòng motor vượt tối đa, lệnh cuộn xả chạm 4000, cuộn xả hết (D = 75)
+  if (x.loai === 'C') {
+    if (r.lenh !== undefined && Math.abs(r.lenhTho) >= 4000) r.canh.push(L('Lệnh chạm ' + (r.lenhTho < 0 ? '−' : '') + '4000 (tính ra ' + vtSo(r.lenhTho, 1) + ')', '指令到达' + (r.lenhTho < 0 ? '−' : '') + '4000'));
+    if (r.dk !== undefined && r.dk <= 75) r.canh.push(L('D = 75: hết cuộn', 'D = 75：料卷用完'));
+  } else if (r.lenh !== undefined && r.lenh !== r.lenhTho) r.canh.push(L('Lệnh bị kẹp ở ' + vtSo(r.lenh, 0) + ' (tính ra ' + vtSo(r.lenhTho, 0) + ')', '指令被限制在 ' + vtSo(r.lenh, 0)));
+  const toiDa = g.toiDa > 0 ? g.toiDa : VT_TOI_DA;
+  if (r.vongMotor > toiDa) { r.vuot = true; r.canh.push(L('Vòng motor vượt ' + vtSo(toiDa, 0) + ' v/ph', '电机转速超过 ' + vtSo(toiDa, 0) + ' rpm')); }
+  return r;
+}
+const vtCu = () => !!(DL().phienBan && soSanhBan(DL().phienBan, '1.36.0') < 0);
+const vtDs = (cv) => (DL().tocDoTruc || []).filter((x) => x.chuyen === cv).sort((a, b) => (Number(a.thuTu) || 0) - (Number(b.thuTu) || 0) || String(a.ten).localeCompare(String(b.ten)));
+const vtNDang = () => { const e = $('#vtN'); return e ? cuonN(e.value) : null; };
+// Một trục = một dòng bảng; cảnh báo nằm ở cột cuối (màn rộng) hoặc dòng dưới (điện thoại)
+function vtHang(x, N, bam) {
+  const r = vtTinh(x, N), t = VT_LOAI[x.loai] || { vi: x.loai }, d = (v, n) => v === undefined ? '<span class="muted">—</span>' : vtSo(v, n), phu = [];
+  const P = (vi, zh, v) => `${vi}${zh ? `<span class="zh">${zh}</span>` : ''} <b>${v}</b>`;
+  if (r.tu) phu.push(P('Tử/mẫu', '分子/分母', vtSo(r.tu, 3) + '/' + vtSo(r.mau, 3)));
+  if (r.keo !== undefined) phu.push(P('Kéo', '牵引', (r.keo > 0 ? '+' : '') + vtSo(r.keo, 2) + ' %'));
+  if (r.dk !== undefined) phu.push(P('D', '', vtSo(r.dk, 1) + ' mm'));
+  if (r.coBan !== undefined) phu.push(P('Cơ bản', '基本', vtSo(r.coBan, 0)) + ' · ' + P('bù', '补偿', (r.bu < 0 ? '−' : '+') + vtSo(Math.abs(r.bu), 1)));
+  if (r.moMenNoi !== undefined) phu.push(P('Mô-men nối cuộn', '接料转矩', vtSo(r.moMenNoi, 2)));
+  const cb = r.canh.length ? `${IC.canh}<span>${r.canh.join('<br>')}</span>` : '';
+  return `<tr class="vt-r${r.canh.length ? ' co' : ''}"${bam ? ` data-act="vtSua" data-id="${esc(x.id)}"` : ''}>
+      <td class="vt-ten"><b>${esc(x.ten || '—')}</b><span class="vt-loai">${esc(x.loai)} · ${esc(t.vi)}</span>${phu.map((p) => `<span class="vt-phu">${p}</span>`).join('')}</td>
+      <td>${d(r.v, 1)}</td><td>${d(r.vongLo, 1)}</td><td${r.vuot ? ' class="vt-x"' : ''}>${d(r.vongMotor, 1)}</td>
+      <td class="vt-l${r.lenh !== undefined && r.lenh !== r.lenhTho ? ' vt-x' : ''}">${r.lenh === undefined ? d() : `<b>${vtSo(r.lenh, 1)}</b>`}${x.nhan && x.loai !== 'B' ? `<small>${esc(x.nhan)}</small>` : ''}</td>
+      <td class="vt-c6">${cb}</td></tr>${cb ? `<tr class="vt-cb"><td colspan="5">${cb}</td></tr>` : ''}`;
+}
+function vtBang(ds, N, bam) {
+  return `<div class="vt-wrap"><table class="vt-t"><thead><tr><th>${L('Trục', '轴')}</th><th>v <small>m/ph</small></th><th>${L('Vòng lô', '辊转速')} <small>v/ph</small></th>
+    <th>${L('Vòng motor', '电机转速')} <small>v/ph</small></th><th>${L('Lệnh', '指令')}</th><th class="vt-c6">${L('Cảnh báo', '警告')}</th></tr></thead>
+    <tbody>${ds.map((x) => vtHang(x, N, bam)).join('')}</tbody></table></div>`;
+}
+const VT_CT = `<details class="card vt-ct"><summary><b>${L('Công thức', '公式')}</b> <span class="muted">· π = 3,1415926 · N = miếng/phút</span></summary>
+  <p><b>A · Servo kéo liệu</b>: v = N × L ÷ 1000 (m/ph) · vòng lô = N × L ÷ (π × D) · vòng motor = vòng lô × Z2 ÷ Z1 · lệnh = làm tròn(L × 2500 ÷ (D × π)), giữ trong 50…10000 · tử số = Z2 × 4, mẫu số = Z1 · kéo % = (L ÷ L tham chiếu − 1) × 100</p>
+  <p><b>B · Servo dao / cam</b>: vòng lô = N ÷ P · vòng motor = N ÷ P × Z2 ÷ Z1</p>
+  <p><b>C · Cuộn xả</b>: v = N × L (mm/ph) · D = √(D0² − 4 × S × L × t ÷ π), nhỏ nhất 75 · lệnh cơ bản = làm tròn(v × K ÷ D) · bù = (cần − cân bằng) ÷ D × 185, giữ trong −100…tăng tốc × 10000 ÷ D · lệnh = cơ bản + bù, giữ trong ±4000 · vòng lô = v ÷ (π × D) · mô-men nối cuộn = mô-men × 0,65</p>
+  <p><b>D · Lô kéo lần một</b>: lệnh = làm tròn(L ÷ 4 ÷ (π × D) × 10000) + phần nguyên của (cần − cân bằng) ÷ 15, giữ trong 10…10000</p>
+  <p class="muted">Cảnh báo khi lệnh bị kẹp, vòng motor vượt mức tối đa nhập cho trục (trống = ${VT_TOI_DA}), lệnh cuộn xả chạm 4000, D = 75 (hết cuộn). Không tính lực căng ra Newton: máy dùng mô-men servo trên cần dao động, không có load cell.</p></details>`;
+// Khung (ô N) chỉ vẽ lại khi đổi chuyền để veCT() gọi lại không làm mất chữ đang gõ; bảng vẽ lại mỗi lần
+function vtVe() {
+  const b = $('#vtBox'); if (!b) return;
+  const cv = chuyenChon(), c = plcOf(cv);
+  if (!c) { b.dataset.cv = ''; b.innerHTML = `<div class="card empty">${L('Chưa có chuyền PLC nào.', '暂无PLC产线。')}</div>`; return; }
+  if (b.dataset.cv !== cv || !$('#vtN')) {
+    b.dataset.cv = cv;
+    b.innerHTML = `<div class="card vt-n"><label class="f"><span class="l">${L('Tốc độ máy N (miếng/phút) · chuyền ' + esc(c.ma), '机速 N（片/分）· ' + esc(c.ma) + ' 线')}</span>
+      <input class="i" id="vtN" inputmode="decimal" autocomplete="off" value="${tdS(cv) || ''}" placeholder="miếng/phút · 片/分"></label></div>
+      <div id="vtBang"></div>${VT_CT}`;
+    $('#vtN').addEventListener('input', (e) => { tdDat('gctl_tdS', cv, String(e.target.value).replace(',', '.')); vtBangVe(); });
+  }
+  vtBangVe();
+}
+function vtBangVe() {
+  const box = $('#vtBang'); if (!box) return;
+  const cv = chuyenChon(), c = plcOf(cv) || {}, ds = vtDs(cv), N = vtNDang();
+  box.innerHTML = `${vtCu() ? `<div class="alert">${IC.canh}<span class="main">${L('Máy chủ đang chạy bản ' + esc(DL().phienBan) + ': cần Code.gs 1.36.0 mới lưu được trục. Script Tự cập nhật sẽ tự nâng, hoặc dán Code.gs mới.', '服务器版本 ' + esc(DL().phienBan) + '：需 Code.gs 1.36.0 才能保存轴')}</span></div>` : ''}
+    ${ds.length ? `<div class="card vt-bk">${vtBang(ds, N, true)}${N === null ? `<div class="muted vt-gy">${L('Nhập tốc độ máy N để tính v và vòng quay. Lệnh của kiểu A, D không phụ thuộc N.', '输入机速 N 以计算线速度和转速。A、D 型指令与 N 无关。')}</div>` : `<div class="muted vt-gy">${L('Bấm một dòng để sửa số của trục.', '点击一行修改该轴参数。')}</div>`}</div>`
+    : `<div class="card empty">${L('Chuyền ' + esc(c.ma || '') + ' chưa có trục nào. Bấm Thêm trục: đặt tên, chọn kiểu công thức, nhập số của máy — lưu vào Google Sheet, máy khác mở app cũng thấy.', esc(c.ma || '') + ' 线暂无轴。点“添加轴”：命名、选公式类型、输入机器参数——保存到 Google 表格。')}</div>`}
+    <div class="btns vt-btns"><button class="btn" data-act="vtThem">${IC.plus}${L('Thêm trục', '添加轴')}</button></div>`;
+}
+// Form thêm / sửa trục (bảng trượt): đổi kiểu không mất số đã gõ ở kiểu khác cho tới khi đóng
+function vtForm(id) {
+  const cv = chuyenChon(), x = id ? (DL().tocDoTruc || []).find((t) => t.id === id) : null;
+  if (id && !x) return;
+  const ds = vtDs(cv);
+  S.vtF = { id: x ? x.id : '', chuyen: x ? x.chuyen : cv, ten: x ? x.ten : '', loai: x && VT_LOAI[x.loai] ? x.loai : 'A', nhan: x ? x.nhan || '' : '',
+    thongSo: Object.assign({}, x ? x.thongSo : {}), thuTu: x ? Number(x.thuTu) || 0 : ds.reduce((m, t) => Math.max(m, Number(t.thuTu) || 0), 0) + 1 };
+  sheet(x ? L('Sửa trục', '编辑轴') : L('Thêm trục', '添加轴'), '<div id="vtFm"></div>', () => vtFormVe());
+}
+function vtFormVe() {
+  const f = S.vtF, box = $('#vtFm'); if (!f || !box) return;
+  const t = VT_LOAI[f.loai];
+  box.innerHTML = `<label class="f"><span class="l">${L('Tên trục (tự đặt)', '轴名称（自定）')}</span><input class="i" id="vtTen" maxlength="60" autocomplete="off" value="${esc(f.ten)}"></label>
+    <div class="l vt-kl">${L('Kiểu công thức', '公式类型')}</div>
+    <div class="seg vt-seg">${Object.keys(VT_LOAI).map((k) => `<button class="${k === f.loai ? 'on' : ''}" data-act="vtLoai" data-v="${k}"><b>${k}</b> ${VT_LOAI[k].vi}<span class="zh">${VT_LOAI[k].zh}</span></button>`).join('')}</div>
+    <div class="grid2">${t.o.map(([k, ten, dv]) => `<label class="f"><span class="l">${esc(ten)}${dv ? ` <span class="muted">(${dv})</span>` : ''}</span><input class="i vt-o" data-o="${k}" inputmode="decimal" autocomplete="off" value="${esc(f.thongSo[k] === undefined ? '' : f.thongSo[k])}"></label>`).join('')}</div>
+    ${f.loai === 'B' ? '' : `<label class="f"><span class="l">${L('Tên thanh ghi lệnh (tự ghi, không bắt buộc)', '指令寄存器名称（选填）')}</span><input class="i" id="vtNhan" maxlength="20" autocomplete="off" value="${esc(f.nhan)}"></label>`}
+    ${f.loai === 'C' || f.loai === 'D' ? `<div class="muted vt-gy">${L('Ô trống tính là 0: ' + (f.loai === 'C' ? 'S, vị trí cần, cân bằng, tăng tốc.' : 'vị trí cần, cân bằng.'), '空格按 0 计算。')}</div>` : ''}
+    <div id="vtXem"></div>
+    <div class="btns"><button class="btn" data-act="vtLuu">${L('Lưu', '保存')}</button>${f.id ? `<button class="btn ghost" data-act="vtXoa">${L('Xoá trục', '删除轴')}</button>` : ''}</div>`;
+  $('#vtTen').addEventListener('input', (e) => { f.ten = e.target.value; vtXemVe(); });
+  const nh = $('#vtNhan'); if (nh) nh.addEventListener('input', (e) => { f.nhan = e.target.value; vtXemVe(); });
+  $$('#vtFm .vt-o').forEach((o) => o.addEventListener('input', () => { f.thongSo[o.dataset.o] = o.value; vtXemVe(); }));
+  vtXemVe();
+}
+function vtXemVe() {
+  const f = S.vtF, box = $('#vtXem'); if (!f || !box) return;
+  const N = vtNDang();
+  box.innerHTML = `<div class="vt-xem"><div class="l">${N === null ? L('Kết quả (chưa nhập N ở màn chính)', '结果（主界面未输入 N）') : L('Kết quả ở N = ' + vtSo(N, 1), '结果：N = ' + vtSo(N, 1))}</div>${vtBang([f], N, false)}</div>`;
+}
+async function vtLuu() {
+  const f = S.vtF; if (!f) return;
+  if (vtCu()) { toast(L('Máy chủ cũ: cần Code.gs 1.36.0 mới lưu được trục', '服务器版本旧：请更新 Code.gs 1.36.0'), true); return; }
+  const ten = String(f.ten || '').trim();
+  if (!ten) { toast(L('Nhập tên trục', '请输入轴名称'), true); const e = $('#vtTen'); if (e) e.focus(); return; }
+  const ts = {};
+  for (const [k, ten1] of VT_LOAI[f.loai].o) {
+    const v = String(f.thongSo[k] === undefined || f.thongSo[k] === null ? '' : f.thongSo[k]).trim();
+    if (v === '') continue;
+    const n = cuonN(v);
+    if (n === null) { toast(L('Số không hợp lệ: ' + ten1, '数值无效：' + ten1), true); return; }
+    ts[k] = String(n);
+  }
+  const p = { id: f.id, chuyen: f.chuyen, ten, loai: f.loai, nhan: f.loai === 'B' ? '' : String(f.nhan || '').trim(), thongSo: ts, thuTu: f.thuTu };
+  const r = await ghi('speedSave', p, 'Trục tốc độ ' + ten, (op) => APDUNG.speedSave(op, p));
+  if (r.ok) { if (!r.queued) tt('daLuu'); S.vtF = null; closeSheet(); vtBangVe(); }
+}
+async function vtXoa() {
+  const f = S.vtF; if (!f || !f.id || !confirmXoa()) return;
+  const id = f.id;
+  const r = await ghi('speedDelete', { id }, 'Xoá trục tốc độ ' + f.ten, (op) => APDUNG.speedDelete(op, { id }));
+  if (r.ok) { if (!r.queued) tt('daXoa'); S.vtF = null; closeSheet(); vtBangVe(); }
+}
 VIEWS.tinh = {
   html() {
     const cv = chonDauIn(), c = cvOf(cv); if (!c) return `<div class="card empty">—</div>`;
@@ -2782,6 +2978,9 @@ const CT_MUC = [
   { id: 'cuon', vi: 'Cuộn nguyên liệu', zh: '原料卷', mo: 'Đường kính màn hình lệch đo thật → độ dày cần cài, hệ số tốc độ, còn lại tới lõi', ic: 'tinh',
     html: () => '<div id="cuBox"></div>', sau: () => {},
     ve: () => { const b = $('#cuBox'); if (!b) return; if (!b.firstChild) { b.innerHTML = cuonHtml(); $$('#cuBox [id^="cu_"]').forEach((e) => e.addEventListener('input', veCuon)); } veCuon(); } },
+  // v1.36 Tính tốc độ: trục do người dùng tự khai, lưu Google Sheet; không cần bảng chương trình
+  { id: 'tocdo', vi: 'Tốc độ trục', zh: '轴速度', mo: 'Tự khai trục (servo kéo liệu, dao/cam, cuộn xả, lô kéo) → v, vòng lô, vòng motor, lệnh, cảnh báo', ic: 'toc',
+    html: () => '<div id="vtBox"></div>', sau: () => {}, ve: () => vtVe() },
   { id: 'sua', vi: 'Lịch sử sửa', zh: '修改记录', mo: 'Mỗi lần sửa chương trình PLC / HMI: đã sửa gì, ngày sửa lấy theo lúc nhập', ic: 'gc',
     html: () => '<div id="suaBox"></div>', sau: () => {}, ve: () => veSua() }
 ];
@@ -4379,7 +4578,7 @@ VIEWS.cai = {
 // ============ Trang chủ (v1.6): lời chào, ô tổng quan bấm vào mở thẳng từng phần, nút Cập nhật ============
 // Bản Code.gs cũ nhất mà app này chạy được. Bản app chỉ đổi giao diện (như v1.7.0) không cần dán lại Code.gs,
 // nên chỉ nhắc khi máy chủ cũ hơn số này. Lần nào Code.gs có thay đổi thật thì nâng số này lên đúng bản đó.
-const MAY_CHU_CAN = '1.27.0';
+const MAY_CHU_CAN = '1.36.0';
 const soSanhBan = (a, b) => { const x = String(a).split('.').map(Number), y = String(b).split('.').map(Number); for (let i = 0; i < 3; i++) { if ((x[i] || 0) !== (y[i] || 0)) return (x[i] || 0) - (y[i] || 0); } return 0; };
 const THU = [['Chủ nhật', '星期日'], ['Thứ Hai', '星期一'], ['Thứ Ba', '星期二'], ['Thứ Tư', '星期三'], ['Thứ Năm', '星期四'], ['Thứ Sáu', '星期五'], ['Thứ Bảy', '星期六']];
 const gioPhut = (t) => { const d = new Date(t + 7 * 3600000); return d.toISOString().slice(11, 16) + ' ' + d.toISOString().slice(8, 10) + '/' + d.toISOString().slice(5, 7); };
@@ -5255,6 +5454,11 @@ const ACT = {
   plcDiaChi: (b) => { S.pq = b.dataset.dc; const i = $('#pq'); if (i) i.value = S.pq; veKqPLC(); },
   goTinh: (b) => { S.tcv = b.dataset.cv; try { localStorage.setItem('gctl_tcv', S.tcv); } catch (e) { /* bỏ qua */ } go('tinh'); },
   goPLC: (b) => { if ($('#ov')) closeSheet(); S.pcv = b.dataset.cv; S.pq = b.dataset.dc; S.ctm = 'io'; try { localStorage.setItem('gctl_ctm', 'io'); } catch (e) { /* bỏ qua */ } try { localStorage.setItem('gctl_pcv', S.pcv); } catch (e) { /* bỏ qua */ } go('ct'); },
+  vtThem: () => vtForm(''),
+  vtSua: (b) => vtForm(b.dataset.id),
+  vtLoai: (b) => { if (S.vtF) { S.vtF.loai = b.dataset.v; vtFormVe(); } },
+  vtLuu: () => vtLuu(),
+  vtXoa: () => vtXoa(),
   cuCach: (b) => { const o = cuonDoc(); CUON_O.forEach(([k]) => { const e = $('#cu_' + k); if (e) o[k] = e.value; }); o.cach = b.dataset.v; cuonLuu(o); render(); },
   tcvChon: (b) => { S.tcv = b.dataset.cv; try { localStorage.setItem('gctl_tcv', S.tcv); } catch (e) { /* bỏ qua */ } render(); },
   tSave: (b) => tSave(b.dataset.cv), tDel: (b) => tDel(b.dataset.id), tDungLai: (b) => tDungLai(b.dataset.id),

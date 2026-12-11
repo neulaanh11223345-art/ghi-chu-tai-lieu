@@ -789,6 +789,36 @@ test('tỉ số servo: lưu lần xác nhận theo chuyền PLC + mã trục, gi
   for (const a of ['servoSave', 'servoDelete']) err(b.call(a, {}, 'gia.mao'), 'HET_PHIEN');
 });
 
+// ===== v1.36.0: công cụ Tính tốc độ — trục do người dùng khai, số giả =====
+test('tính tốc độ: lưu trục theo chuyền PLC, chỉ giữ ô nhập của đúng kiểu, sửa ghi đè có nhật ký, xoá chỉ đánh dấu', () => {
+  const b = setup('demo');
+  const p = { chuyen: 'PL06', ten: 'TEST-Trục kéo', loai: 'A', nhan: 'TEST-R1', thongSo: { l: '100', d: '50', z1: '10', z2: '20', lRef: '99,5', toiDa: '', d0: '999', la: 'x' } };
+  const x = ok(b.call('speedSave', p, b.tk, 'op-v1')).tocDoTruc;
+  assert.equal(x.id, 'VTOPV1'); assert.equal(x.chuyen, 'PL06'); assert.equal(x.loai, 'A'); assert.equal(x.nhan, 'TEST-R1');
+  assert.deepEqual(x.thongSo, { l: '100', d: '50', z1: '10', z2: '20', lRef: '99.5' }, 'bỏ ô trống và ô không thuộc kiểu A');
+  assert.equal(ok(b.call('speedSave', p, b.tk, 'op-v1')).dup, true);
+  const y = ok(b.call('speedSave', { id: x.id, chuyen: 'PL23', ten: 'TEST-Trục kéo 2', loai: 'b', thongSo: { z1: '1', z2: '3', p: '2' } }, b.tk, 'op-v2')).tocDoTruc;
+  assert.equal(y.id, x.id, 'sửa thì giữ ID'); assert.equal(y.chuyen, 'PL06', 'sửa không đổi chuyền'); assert.equal(y.loai, 'B');
+  assert.deepEqual(y.thongSo, { z1: '1', z2: '3', p: '2' });
+  const z = ok(b.call('speedSave', { chuyen: 'PL06', ten: 'TEST-Cuộn', loai: 'C', thongSo: { l: '100', d0: '600', t: '0.5', k: '1000', s: '0', can: '10', canBang: '0', tangToc: '1', moMen: '50' } }, b.tk)).tocDoTruc;
+  const ds = ok(b.call('data', {}, b.tk)).tocDoTruc;
+  assert.deepEqual(ds.map((t) => t.ten).sort(), ['TEST-Cuộn', 'TEST-Trục kéo 2']);
+  assert.equal(rawRows(b, 'TocDoTruc').length, 2, 'sửa không thêm dòng');
+  err(b.call('speedSave', Object.assign({}, p, { ten: ' ' }), b.tk), 'TRONG');
+  err(b.call('speedSave', Object.assign({}, p, { loai: 'E' }), b.tk), 'SO');
+  err(b.call('speedSave', Object.assign({}, p, { thongSo: { l: 'abc' } }), b.tk), 'SO');
+  err(b.call('speedSave', Object.assign({}, p, { thongSo: { d: '1e12' } }), b.tk), 'SO');
+  err(b.call('speedSave', Object.assign({}, p, { chuyen: 'KHONG' }), b.tk), 'KHONG_THAY');
+  err(b.call('speedSave', Object.assign({}, p, { id: 'VTKHONG' }), b.tk), 'KHONG_THAY');
+  ok(b.call('speedDelete', { id: z.id }, b.tk));
+  assert.equal(ok(b.call('speedDelete', { id: z.id }, b.tk)).dup, true);
+  assert.ok(!ok(b.call('data', {}, b.tk)).tocDoTruc.some((t) => t.id === z.id));
+  assert.ok(rawRows(b, 'TocDoTruc').some((r) => r[0] === z.id));
+  err(b.call('speedSave', { id: z.id, ten: 'TEST', loai: 'C' }, b.tk), 'KHONG_THAY', 'trục đã xoá không sửa được');
+  assert.deepEqual(ok(b.call('audit', { bang: 'TocDoTruc', khoa: x.id }, b.tk)).nhatKy.map((n) => n.hanhDong), ['sua', 'tao']);
+  for (const a of ['speedSave', 'speedDelete']) err(b.call(a, {}, 'gia.mao'), 'HET_PHIEN');
+});
+
 // ===== v1.5.0: bảng tính Encoder/Delay/Alignment lưu theo đầu in, có lịch sử =====
 const TINH1 = { encoderPPR: '2500', duongKinh: '120', soCanh: 4, divider: '49', kheHoPB1: '0', lechPB2: '1,8', daiSP: '190', tocDo: '850', dpiMoi: '74.86', dpiLapTrinh: '1200' };
 test('bảng tính đầu in: lưu đúng các ô xanh, mỗi lần lưu một dòng mới (lịch sử), máy 2 màu nhận JA1–8, opId không trùng', () => {

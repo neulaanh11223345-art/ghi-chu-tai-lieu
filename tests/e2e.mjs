@@ -116,9 +116,9 @@ try {
   // Nhắc dán lại Code.gs chỉ khi máy chủ cũ hơn bản app cần (bản chỉ đổi giao diện thì không nhắc)
   assert.equal(await page.locator('#lechBan').count(), 0);
   await page.evaluate(() => { S.data.phienBan = '1.22.1'; render(); });
-  assert.match(await text('#lechBan'), /Máy chủ đang chạy bản 1\.22\.1, app cần từ bản 1\.27\.0/);
-  await page.evaluate(() => { S.data.phienBan = '1.27.0'; render(); });
-  assert.equal(await page.locator('#lechBan').count(), 0, 'Code.gs 1.25.0 (loại mục hướng dẫn mới) thì không nhắc');
+  assert.match(await text('#lechBan'), /Máy chủ đang chạy bản 1\.22\.1, app cần từ bản 1\.36\.0/);
+  await page.evaluate(() => { S.data.phienBan = '1.36.0'; render(); });
+  assert.equal(await page.locator('#lechBan').count(), 0, 'Code.gs 1.36.0 (thêm trang TocDoTruc của Tính tốc độ) thì không nhắc');
   ok('Trang chủ kiểu app bảo dưỡng: ô tổng quan, thanh dưới 5 nút, nút Cập nhật tải lại dữ liệu');
 
   // 2. Trang Tìm: gõ không dấu ra cả ghi chú, tài liệu, dây
@@ -792,7 +792,7 @@ try {
   assert.match((await text('#ov .ctlg')).replace(/\s+/g, ' '), /01.*02.*03.*04.*09.*10.*15.*21.*23.*06.*08.*12.*17.*18.*16.*13/);
   await page.click('#ov [data-act="close"]');
   // v1.12: mục mặc định là Sản phẩm; tra địa chỉ ở mục Kiểm tra I/O
-  assert.equal(await page.locator('#ctMuc .ctmo').count(), 6, 'ô mục: Sản phẩm, Kiểm tra I/O, Tỉ lệ truyền động, Tham số driver, Cuộn nguyên liệu, Lịch sử sửa');
+  assert.equal(await page.locator('#ctMuc .ctmo').count(), 7, 'ô mục: Sản phẩm, Kiểm tra I/O, Tỉ lệ truyền động, Tham số driver, Cuộn nguyên liệu, Tốc độ trục, Lịch sử sửa');
   // v1.29.1 Cuộn nguyên liệu (mục của Chương trình PLC): lệch đường kính màn hình / đo thật → độ dày cần cài, theo chiều dài hoặc số vòng; hình cuộn vẽ lại khi nhập
   await page.click('#ctMuc [data-m="cuon"]'); await wait();
   assert.equal(await page.locator('#cuHinh svg circle.cm').count(), 1, 'hình cuộn có vòng màn hình báo');
@@ -1569,6 +1569,66 @@ try {
   assert.equal(await page.locator('#main .mtiles').count(), 1);
   assert.notEqual(await page.evaluate(() => getComputedStyle(document.querySelector('#caiBtn')).display), 'none');
   ok('v1.35: giao diện máy tính — thanh bên trắng, tiêu đề lớn, Trực tuyến, ô số liệu trắng, ghi chú trong tuần, cần bổ sung, lối tắt; điện thoại giữ nguyên');
+
+  // v1.36 Tính tốc độ (màn Chương trình, cạnh Cuộn nguyên liệu): trục do người dùng tự khai, lưu Google Sheet. Số giả.
+  await page.evaluate(() => go('ct')); await wait();
+  await page.click('.ctmo[data-m="tocdo"]'); await wait();
+  assert.match(await text('#vtBox'), /chưa có trục nào/);
+  await page.fill('#vtN', '600');
+  const vtThem = async (ten, loai, o, nhan) => {
+    await page.click('[data-act="vtThem"]'); await page.waitForSelector('#vtFm');
+    await page.fill('#vtTen', ten);
+    await page.click(`[data-act="vtLoai"][data-v="${loai}"]`);
+    for (const [k, v] of Object.entries(o)) await page.fill(`#vtFm .vt-o[data-o="${k}"]`, v);
+    if (nhan) await page.fill('#vtNhan', nhan);
+    await page.click('[data-act="vtLuu"]'); await wait();
+  };
+  const vtO = (ten) => page.evaluate((ten) => { const r = [...document.querySelectorAll('#vtBang tr.vt-r')].find((x) => x.querySelector('.vt-ten>b').textContent === ten);
+    if (!r) return null; const td = [...r.querySelectorAll('td')].map((t) => t.innerText.replace(/\s+/g, ' ').trim()); const cb = r.nextElementSibling;
+    return { td, canh: cb && cb.classList.contains('vt-cb') ? cb.innerText.replace(/\s+/g, ' ') : '' }; }, ten);
+  await vtThem('TEST-Kéo 1', 'A', { l: '200', d: '100', z1: '20', z2: '50', lRef: '199' }, 'TEST-R1');
+  let vo = await vtO('TEST-Kéo 1');
+  assert.deepEqual(vo.td.slice(1, 4), ['120', '382', '954,9'], 'v = N×L/1000; vòng lô = N×L/(π×D); vòng motor = vòng lô×Z2/Z1');
+  assert.match(vo.td[4], /^1592 TEST-R1$/, 'lệnh = làm tròn(L×2500/(D×π)), không có dấu chấm nghìn');
+  assert.match(vo.td[0], /Tử\/mẫu.*200\/20/); assert.match(vo.td[0], /Kéo.*\+0,5 %/);
+  assert.equal(vo.canh, '');
+  // Sửa: D quá nhỏ → lệnh bị kẹp ở 10000, vòng motor vượt 3000
+  await page.click('#vtBang tr.vt-r[data-act="vtSua"]'); await page.waitForSelector('#vtFm');
+  assert.equal(await page.inputValue('#vtTen'), 'TEST-Kéo 1');
+  await page.fill('#vtFm .vt-o[data-o="d"]', '5'); await wait(200);
+  assert.match(await text('#vtXem'), /10000/, 'xem trước tính ngay khi gõ');
+  await page.click('[data-act="vtLuu"]'); await wait();
+  vo = await vtO('TEST-Kéo 1');
+  assert.match(vo.td[4], /^10000/); assert.match(vo.canh, /Lệnh bị kẹp ở 10000 \(tính ra 31831\)/); assert.match(vo.canh, /Vòng motor vượt 3000/);
+  await vtThem('TEST-Dao 1', 'B', { z1: '10', z2: '30', p: '2' });
+  vo = await vtO('TEST-Dao 1');
+  assert.deepEqual(vo.td.slice(1, 5), ['—', '300', '900', '—'], 'vòng lô = N/P; vòng motor = N/P×Z2/Z1');
+  await vtThem('TEST-Cuộn 1', 'C', { l: '100', d0: '400', t: '0,2', k: '5', s: '2000', can: '20', canBang: '10', tangToc: '2', moMen: '50' }, 'TEST-R3');
+  vo = await vtO('TEST-Cuộn 1');
+  assert.deepEqual(vo.td.slice(1, 3), ['60', '57,8']); assert.match(vo.td[4], /^913,6 TEST-R3$/, 'lệnh = làm tròn(v×K/D) + bù');
+  assert.match(vo.td[0], /D 330,3 mm/); assert.match(vo.td[0], /Cơ bản.*908.*bù.*\+5,6/); assert.match(vo.td[0], /Mô-men nối cuộn.*32,5/);
+  await vtThem('TEST-Lô 1', 'D', { l: '100', d: '50', can: '-20', canBang: '0' });
+  vo = await vtO('TEST-Lô 1');
+  assert.match(vo.td[4], /^1591$/, 'lệnh = làm tròn(L/4/(π×D)×10000) + phần nguyên((cần − cân bằng)/15)');
+  await vtThem('TEST-Cuộn 2', 'C', { l: '100', d0: '200', t: '1', k: '50', s: '100000' });
+  vo = await vtO('TEST-Cuộn 2');
+  assert.match(vo.canh, /Lệnh chạm 4000/); assert.match(vo.canh, /D = 75: hết cuộn/);
+  // Lưu ở Google Sheet: trang TocDoTruc, ô nhập theo đúng kiểu; N nhớ trên máy cho cả tab Tốc độ của Tỉ lệ truyền động
+  const vtSh = await page.evaluate(() => DemoBackend.bang('TocDoTruc').data.slice(1).filter((r) => r[0]).map((r) => [r[2], r[3], r[4], r[5]]));
+  assert.equal(vtSh.length, 5);
+  assert.deepEqual(vtSh.find((r) => r[0] === 'TEST-Kéo 1'), ['TEST-Kéo 1', 'A', JSON.stringify({ l: '200', d: '5', z1: '20', z2: '50', lRef: '199' }), 'TEST-R1']);
+  assert.equal(await page.evaluate(() => tdS(chuyenChon())), 600);
+  await page.setViewportSize({ width: 1440, height: 900 }); await wait(600);
+  assert.equal(await page.evaluate(() => getComputedStyle(document.querySelector('#vtBang td.vt-c6')).display), 'table-cell', 'màn rộng: cảnh báo thành cột');
+  await page.mouse.move(0, 0); await shot('45-tinh-toc-do');
+  await page.setViewportSize({ width: 390, height: 844 }); await wait(600);
+  // Xoá: chỉ đánh dấu ở Sheet, bảng bỏ dòng
+  await page.click('#vtBang tr.vt-r[data-id] >> nth=1'); await page.waitForSelector('#vtFm');
+  const vtTen = await page.inputValue('#vtTen');
+  await page.click('[data-act="vtXoa"]'); await wait();
+  assert.equal(await vtO(vtTen), null);
+  assert.equal(await page.evaluate(() => DemoBackend.bang('TocDoTruc').data.slice(1).filter((r) => r[0] && r[9] === 1).length), 1);
+  ok('v1.36: Tính tốc độ — tự khai trục A/B/C/D, v · vòng lô · vòng motor · lệnh, cảnh báo kẹp / vượt tối đa / chạm 4000 / hết cuộn, lưu Google Sheet');
 
   assert.deepEqual(errs, [], 'Có lỗi JavaScript:\n' + errs.join('\n'));
   ok('Không có lỗi JavaScript trong console');

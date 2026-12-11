@@ -15,7 +15,7 @@
  * App chỉ có MỘT người dùng (chủ app), nên không chia vai trò. Mọi thao tác trừ ping/đăng nhập vẫn phải có
  * token hợp lệ: link /exec là công khai, không kiểm token thì ai biết link cũng đọc được tài liệu.
  */
-var PHIEN_BAN = '1.35.0';
+var PHIEN_BAN = '1.36.0';
 var TZ = 'Asia/Ho_Chi_Minh';
 var HAN_PHIEN_NGAY = 30;            // đăng nhập giữ 30 ngày
 var TEP_TOI_DA = 25 * 1024 * 1024;  // 25 MB/tệp: Apps Script nhận tối đa ~50 MB mỗi lần gửi, base64 làm to thêm 1/3
@@ -98,19 +98,23 @@ var BANG = {
   HuongDan: ['ID', 'Ten', 'ThuTu', 'NoiDung', 'CapNhat', 'Xoa'],
   // v1.27: ảnh của hướng dẫn máy in (ảnh trong tài liệu nhà cung cấp, chỉ nằm trong Google Sheet riêng này).
   // Một ảnh dài hơn một ô (tối đa 50.000 ký tự) nên chia thành nhiều dòng: cùng ID, Phan = 0, 1, 2…
-  HuongDanAnh: ['ID', 'Phan', 'DuLieu', 'CapNhat']
+  HuongDanAnh: ['ID', 'Phan', 'DuLieu', 'CapNhat'],
+  // v1.36: trục của công cụ Tính tốc độ (màn Chương trình), theo chuyền PLC. Người dùng tự đặt tên trục, chọn kiểu công thức
+  // (A servo kéo liệu, B servo dao/cam, C cuộn xả, D lô kéo lần một) và nhập số; repo không chứa tên trục, số hay thanh ghi của máy thật.
+  // ThongSo = JSON các ô nhập của kiểu đó (chữ số); Nhan = tên thanh ghi lệnh người dùng tự ghi. Sửa thì ghi đè dòng, nhật ký giữ số cũ.
+  TocDoTruc: ['ID', 'Chuyen', 'Ten', 'Loai', 'ThongSo', 'Nhan', 'ThuTu', 'CapNhat', 'OpId', 'Xoa']
 };
 // Cột lưu dạng số (còn lại để dạng chữ "@" — tránh Sheets tự đổi "1-2" thành ngày, "007" thành 7)
 var COT_SO = {
   NguoiDung: ['HoatDong'], GhiChu: ['Xoa'], NhomTL: ['ThuTu', 'HoatDong'], TaiLieu: ['KichThuoc', 'PhienBan', 'HienHanh', 'Xoa'],
   DayDien: ['Trang', 'Xoa'], CauHinhMay: ['EncoderPPR', 'DuongKinh', 'SoCanh', 'Divider', 'DaiSP', 'TocDo', 'KhoangJA', 'KhoangPB', 'BuPB', 'GioiHan', 'Xoa'],
   NhatKy: [], Chuyen: ['SoMau', 'ThuTu', 'HoatDong'], SanPham: ['HoatDong'], ChuyenSP: ['HoatDong'], ChaySP: ['Xoa'], ThongSo: ['SoMau', 'Xoa'], BangMay: ['Xoa'], ChuyenPLC: ['ThuTu', 'HoatDong'], GhiChuPLC: ['Xoa'], TinhDauIn: ['Xoa'], SanPhamPLC: ['ThuTu', 'HoatDong'], ChaySPPLC: ['Xoa'], KeHoachCa: ['Dem', 'DangChay'], KhMa: [], MayInMa: [], HuongDan: ['ThuTu', 'Xoa'], HuongDanAnh: ['Phan'],
-  MachDien: ['Trang', 'Xoa'], DongTo: ['TuDong', 'DenDong', 'Trang', 'Xoa'], TiSoServo: ['Xoa']
+  MachDien: ['Trang', 'Xoa'], DongTo: ['TuDong', 'DenDong', 'Trang', 'Xoa'], TiSoServo: ['Xoa'], TocDoTruc: ['ThuTu', 'Xoa']
 };
 var COT_DD = { CauHinhMay: { DuongKinh: '0.###', KhoangJA: '0.####', KhoangPB: '0.####', BuPB: '0.###', GioiHan: '0.##', DaiSP: '0.##' } };
 var HANH_DONG_GHI = ['spChung', 'changePin', 'noteSave', 'noteDelete', 'groupSave', 'docUpload', 'docLink', 'docSave', 'docCurrent', 'docDelete',
   'wireSave', 'wireImport', 'wireDelete', 'cfgSave', 'cfgDelete', 'lineSave', 'productSave', 'lineProduct', 'runSet', 'paramSave', 'paramDelete', 'plcUpload', 'plcDelete', 'plcLineSave', 'plcNoteSave', 'plcNoteDelete', 'calcSave', 'calcDelete', 'circuitSave', 'circuitDelete',
-  'servoSave', 'servoDelete', 'plcSpImport', 'plcSpSave', 'plcRun', 'cmmsLink', 'khImport', 'khConfirm', 'khMap', 'mayInMap', 'hdImport', 'hdDelete', 'hdAnhLuu'];
+  'servoSave', 'servoDelete', 'plcSpImport', 'plcSpSave', 'plcRun', 'cmmsLink', 'khImport', 'khConfirm', 'khMap', 'mayInMap', 'hdImport', 'hdDelete', 'hdAnhLuu', 'speedSave', 'speedDelete'];
 var KIEU_TL = ['FILE', 'LINK'];
 var NHOM_MAU = [['Sổ tay thiết bị', '设备手册'], ['Bản vẽ điện', '电气图纸'], ['Quy trình', '操作规程'], ['Khác', '其他']];
 // Thông số máy in hiện tại (đầu in Galaxy 80 HM, bộ điều khiển Merlin D CE). Khoảng cách JA/PB lấy theo bảng tính của nhà cung cấp.
@@ -203,6 +207,8 @@ function dieuHuong(a, p, req) {
     case 'calcDelete': return xoaTinhDauIn(p);
     case 'servoSave': return luuTiSoServo(p, op);
     case 'servoDelete': return xoaTiSoServo(p);
+    case 'speedSave': return luuTocDoTruc(p, op);
+    case 'speedDelete': return xoaTocDoTruc(p);
     case 'plcSpImport': return nhapSanPhamPLC(p);
     case 'plcSpSave': return luuSanPhamPLC(p, op);
     case 'plcRun': return chaySanPhamPLC(p, op, u);
@@ -432,7 +438,7 @@ function apDich(x, cu, p, truong, truongDich, dichTay) {
 // ===================== Dữ liệu tổng =====================
 function layDuLieu(u) {
   var cmms = keoCmms(u);
-  ['GhiChu', 'NhomTL', 'TaiLieu', 'DayDien', 'CauHinhMay', 'NhatKy', 'Chuyen', 'SanPham', 'ChuyenSP', 'ChaySP', 'ThongSo', 'BangMay', 'ChuyenPLC', 'GhiChuPLC', 'TinhDauIn', 'MachDien', 'DongTo', 'TiSoServo', 'SanPhamPLC', 'ChaySPPLC', 'MayInMa', 'HuongDan'].forEach(trang);
+  ['GhiChu', 'NhomTL', 'TaiLieu', 'DayDien', 'CauHinhMay', 'NhatKy', 'Chuyen', 'SanPham', 'ChuyenSP', 'ChaySP', 'ThongSo', 'BangMay', 'ChuyenPLC', 'GhiChuPLC', 'TinhDauIn', 'MachDien', 'DongTo', 'TiSoServo', 'SanPhamPLC', 'ChaySPPLC', 'MayInMa', 'HuongDan', 'TocDoTruc'].forEach(trang);
   var kh = khChung();
   var chuyenPLC = docBang('ChuyenPLC');
   if (!chuyenPLC.length) chuyenPLC = taoChuyenPLC();
@@ -458,6 +464,7 @@ function layDuLieu(u) {
     bangMay: docBang('BangMay').filter(function (x) { return !x.xoa; }).map(congKhai),
     tinhDauIn: docBang('TinhDauIn').filter(function (x) { return !x.xoa; }).map(sachGCP),
     tiSoServo: docBang('TiSoServo').filter(function (x) { return !x.xoa; }).map(sachTSV),
+    tocDoTruc: docBang('TocDoTruc').filter(function (x) { return !x.xoa; }).map(sachTDT),
     sanPhamPLC: docBang('SanPhamPLC').filter(function (x) { return x.hoatDong; }).map(sachSPP),
     chaySPPLC: docBang('ChaySPPLC').filter(function (x) { return !x.xoa; }).map(congKhai),
     keHoach: kh.keHoach,
@@ -1717,6 +1724,56 @@ function xoaTiSoServo(p) {
   x.xoa = 1;
   suaDong('TiSoServo', x._r, thanhDong('TiSoServo', x));
   ghiNhatKy('xoa', 'TiSoServo', x.id, truoc, null);
+  return { id: x.id };
+}
+
+// ===================== Tính tốc độ: trục do người dùng khai (v1.36) =====================
+// App tính trong máy; ở đây chỉ giữ tên, kiểu công thức và các ô nhập. Ô trống = chưa nhập (khác số 0).
+var TDT_LOAI = { A: ['l', 'd', 'z1', 'z2', 'lRef', 'toiDa'], B: ['z1', 'z2', 'p', 'toiDa'],
+  C: ['l', 'd0', 't', 'k', 's', 'can', 'canBang', 'tangToc', 'moMen'], D: ['l', 'd', 'can', 'canBang'] };
+function sachTDT(x) { var o = congKhai(x); o.thongSo = docJson(x.thongSo, {}); return o; }
+function thongSoTDT(loai, v) {
+  v = v && typeof v === 'object' ? v : {};
+  var o = {};
+  TDT_LOAI[loai].forEach(function (k) {
+    var t = s(v[k]).replace(',', '.');
+    if (t === '') return;
+    var n = Number(t);
+    if (!isFinite(n) || Math.abs(n) > 1e9) throw loi('SO', 'Số không hợp lệ: ' + k + ' · 数值无效');
+    o[k] = String(n);
+  });
+  return o;
+}
+function luuTocDoTruc(p, op) {
+  var ds = docBang('TocDoTruc');
+  if (op) { var t = ds.filter(function (x) { return x.opId === op; })[0]; if (t) return { dup: true, tocDoTruc: sachTDT(t) }; }
+  var ten = catChu(p.ten, 60), loai = s(p.loai).toUpperCase();
+  if (!ten) throw loi('TRONG', 'Thiếu tên trục · 缺少轴名称');
+  if (!TDT_LOAI[loai]) throw loi('SO', 'Kiểu công thức không hợp lệ · 公式类型无效');
+  var cu = s(p.id) ? ds.filter(function (x) { return x.id === s(p.id) && !x.xoa; })[0] : null;
+  if (s(p.id) && !cu) throw loi('KHONG_THAY', 'Không thấy trục · 找不到轴');
+  var cv = cu ? { id: cu.chuyen } : timChuyenPLC(p.chuyen);
+  var x = { id: cu ? cu.id : op ? maTuOp('VT', op) : idMoi('VT', dsIdCo(ds)), chuyen: cv.id, ten: ten, loai: loai,
+    thongSo: JSON.stringify(thongSoTDT(loai, p.thongSo)), nhan: catChu(p.nhan, 20), thuTu: soHuu(p.thuTu, cu ? cu.thuTu : 0),
+    capNhat: thoiGianStr(), opId: op || '', xoa: 0 };
+  var sau = sachTDT(x);
+  if (cu) {
+    suaDong('TocDoTruc', cu._r, thanhDong('TocDoTruc', x));
+    ghiNhatKy('sua', 'TocDoTruc', x.id, sachTDT(cu), sau);
+  } else {
+    themNhieu('TocDoTruc', [thanhDong('TocDoTruc', x)]);
+    ghiNhatKy('tao', 'TocDoTruc', x.id, null, sau);
+  }
+  return { tocDoTruc: sau };
+}
+function xoaTocDoTruc(p) {
+  var ds = docBang('TocDoTruc'), x = ds.filter(function (t) { return t.id === s(p.id); })[0];
+  if (!x) throw loi('KHONG_THAY', 'Không thấy trục · 找不到轴');
+  if (x.xoa) return { id: x.id, dup: true };
+  var truoc = sachTDT(x);
+  x.xoa = 1; x.capNhat = thoiGianStr();
+  suaDong('TocDoTruc', x._r, thanhDong('TocDoTruc', x));
+  ghiNhatKy('xoa', 'TocDoTruc', x.id, truoc, null);
   return { id: x.id };
 }
 
