@@ -15,7 +15,9 @@ if (SHOTS) mkdirSync(SHOTS, { recursive: true });
 
 const browser = await pw.chromium.launch();
 const errs = [];
-const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, hasTouch: true, acceptDownloads: true });
+// Giờ trình duyệt theo giờ Việt Nam như máy thật ở nhà máy: máy chủ ghi giờ VN, còn "giờ máy" lấy theo trình duyệt,
+// chạy theo UTC thì từ 0h đến 7h sáng hai bên lệch ngày và bước chọn tay sản phẩm máy in hỏng oan
+const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, hasTouch: true, acceptDownloads: true, timezoneId: 'Asia/Ho_Chi_Minh' });
 const page = await ctx.newPage();
 page.on('pageerror', (e) => errs.push('pageerror: ' + e.message));
 page.on('console', (m) => { if (m.type() === 'error') errs.push('console: ' + m.text()); });
@@ -1496,6 +1498,77 @@ try {
   await page.click('#ov [data-act="close"]'); await wait(400);
   assert.ok((await text('#main')).includes('TEST ghi thẳng vào sheet 2'), 'đóng hộp thì thấy dữ liệu mới');
   ok('v1.34: chuông nhắc thiếu, Máy in chia mục, màn chuyền có chuỗi sản phẩm và 3 thẻ, tự cập nhật 5 phút không làm mất việc đang làm');
+
+  // v1.35 Giao diện máy tính (từ 1024px): thanh bên trắng thay thanh dưới, tiêu đề lớn song ngữ, Trực tuyến + giờ cập nhật + tên,
+  // Trang chủ có ảnh nền, 6 ô số liệu trắng (đỏ khi cần chú ý), Sản xuất theo ca, ghi chú trong tuần (lùi / tới), Cần bổ sung, lối tắt.
+  // Điện thoại giữ nguyên.
+  await page.evaluate(() => { closeSheet(); go('home'); });
+  await page.setViewportSize({ width: 1440, height: 900 }); await wait(600);
+  const mt = await page.evaluate(() => ({
+    shell: document.querySelector('#app').classList.contains('shell'),
+    tabs: getComputedStyle(document.querySelector('.tabs')).display,
+    side: getComputedStyle(document.querySelector('.gd-side')).backgroundColor,
+    nav: document.querySelectorAll('.gd-side .gd-nav').length,
+    on: (document.querySelector('.gd-nav.on') || {}).dataset.v,
+    h1: getComputedStyle(document.querySelector('header.bar h1 .vi')).fontSize,
+    av: getComputedStyle(document.querySelector('#caiBtn')).display,
+    kpi: document.querySelectorAll('.gd-kpis .gd-kpi').length,
+    mtiles: document.querySelectorAll('#main .mtiles').length,
+    ban: !!document.querySelector('#gdBan svg'),
+    bs: chuongDS().length,
+    tile: document.querySelectorAll('#gdTat .gd-tile').length
+  }));
+  assert.ok(mt.shell, 'đổi cỡ qua 1024px thì tự vẽ lại theo bố cục máy tính');
+  assert.equal(mt.tabs, 'none', 'máy tính không còn thanh dưới');
+  assert.equal(mt.side, 'rgb(255, 255, 255)', 'thanh bên nền trắng');
+  assert.equal(mt.nav, 11); assert.equal(mt.on, 'home');
+  assert.equal(mt.h1, '24px', 'tiêu đề lớn');
+  assert.equal(mt.av, 'none', 'hình tròn chữ cái thay bằng ô tên + vai trò');
+  assert.equal(mt.kpi, 6); assert.equal(mt.mtiles, 0, 'trang chủ máy tính không dùng ô màu của điện thoại');
+  assert.ok(mt.ban, 'có ảnh nền'); assert.equal(mt.tile, 9);
+  assert.match(await text('#syncOk'), /Trực tuyến/); assert.match(await text('#syncOk'), /在线/);
+  assert.match(await text('#gdMe'), /Chủ app/); assert.match(await text('#gdMe'), /Người dùng · 用户/);
+  assert.match(await text('#gdLuc'), /Cập nhật lúc/);
+  // Ô Cần bổ sung: số bằng chuông, đỏ khi còn mục; bấm mở danh sách chuông
+  assert.ok(mt.bs > 0);
+  assert.equal(await text('#gdKpiBs .gd-kn'), String(mt.bs));
+  assert.equal(await page.evaluate(() => getComputedStyle(document.querySelector('#gdKpiBs .gd-kn')).color), 'rgb(180, 35, 24)', 'số cần chú ý màu đỏ');
+  assert.equal(await page.evaluate(() => getComputedStyle(document.querySelector('#gdKpiSua .gd-kn')).color), 'rgb(20, 33, 61)', 'số bình thường màu chữ');
+  await page.click('#gdKpiBs'); await wait();
+  assert.match(await text('#ov'), /Cần bổ sung/); await page.click('#ov [data-act="close"]'); await wait(300);
+  // Ghi chú trong tuần: một ghi chú hôm nay hiện ở "Tuần này", lùi một tuần thì không thấy, bấm "Tuần này" quay lại
+  await page.evaluate(() => { const g = TODAY() + ' 08:00:00'; DemoBackend.bang('GhiChu').appendRow(['GCTEST993', 'TEST ghi chú trong tuần', '', 'TEST nội dung', '', '', '', '', g, g, '', '', '', '', '']); });
+  await page.evaluate(() => { S.lanCuoi = Date.now() - 5 * 60000 - 1000; S.thuCN = 0; tuCapNhatTick(); });
+  await page.waitForFunction(() => (document.querySelector('#gdTuan') || {}).textContent.includes('TEST ghi chú trong tuần'), null, { timeout: 10000 });
+  assert.match(await text('#gdTuanNhan'), /Tuần này/);
+  await page.click('#gdTuan [data-act="gdTuan"][data-d="-1"]'); await wait(300);
+  assert.match(await text('#gdTuanNhan'), /Tuần trước/);
+  assert.ok(!(await text('#gdTuan')).includes('TEST ghi chú trong tuần'));
+  await page.click('#gdTuan [data-act="gdTuan"][data-d="0"]'); await wait(300);
+  assert.ok((await text('#gdTuan')).includes('TEST ghi chú trong tuần'));
+  await page.click('#gdTuan .gd-wr[data-id="GCTEST993"]'); await wait();
+  assert.match(await text('#ov'), /TEST ghi chú trong tuần/); await page.click('#ov [data-act="close"]'); await wait(300);
+  await page.mouse.move(0, 0);
+  await shot('44-may-tinh-trang-chu');
+  // Thanh bên: Thông số mở thẳng (không còn hàng nút con), tiêu đề là tên màn; Cài đặt không lặp danh sách "Các mục"
+  await page.click('.gd-nav[data-v="may"]'); await wait();
+  assert.match(await text('header.bar h1'), /Thông số/);
+  assert.equal(await page.locator('#main .seg').count(), 0);
+  assert.equal(await page.evaluate(() => document.querySelector('.gd-nav.on').dataset.v), 'may');
+  await page.click('.gd-nav[data-v="sx"]'); await wait();
+  assert.equal(await page.evaluate(() => getComputedStyle(document.querySelector('.sxo.ca')).backgroundColor), 'rgb(255, 255, 255)', 'màn Sản xuất nền trắng');
+  await page.click('#gdMe'); await wait();
+  assert.match(await text('header.bar h1'), /Cài đặt/);
+  assert.ok(!(await text('#main')).includes('Các mục'));
+  assert.equal(await page.evaluate(() => document.querySelector('.gd-nav.on').dataset.v), 'them');
+  // Về khổ điện thoại: thanh dưới, ô màu, hình tròn chữ cái như cũ
+  await page.evaluate(() => go('home'));
+  await page.setViewportSize({ width: 390, height: 844 }); await wait(600);
+  assert.equal(await page.locator('.gd-side').count(), 0);
+  assert.equal(await page.evaluate(() => getComputedStyle(document.querySelector('.tabs')).display), 'grid');
+  assert.equal(await page.locator('#main .mtiles').count(), 1);
+  assert.notEqual(await page.evaluate(() => getComputedStyle(document.querySelector('#caiBtn')).display), 'none');
+  ok('v1.35: giao diện máy tính — thanh bên trắng, tiêu đề lớn, Trực tuyến, ô số liệu trắng, ghi chú trong tuần, cần bổ sung, lối tắt; điện thoại giữ nguyên');
 
   assert.deepEqual(errs, [], 'Có lỗi JavaScript:\n' + errs.join('\n'));
   ok('Không có lỗi JavaScript trong console');

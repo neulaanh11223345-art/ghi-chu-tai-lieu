@@ -617,6 +617,162 @@ table.hdt td.k{font-weight:700;color:var(--ink)}table.hdt td.n{font-variant-nume
 .hdkc{background:#FAEEDA;border:1px solid #EF9F27;color:#633806;border-radius:8px;padding:8px 10px;font-size:13px;margin-bottom:8px}
 .hdkt{display:block;width:100%;text-align:left;margin-top:8px;padding:7px 9px;background:#E1F5EE;border:1px solid #5DCAA5;border-radius:8px;font-size:13px;color:#085041}
 .hdang{margin:8px 0}.hdag{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}.hdag button{font-size:12.5px;padding:5px 10px;border:1px solid var(--line);background:#fff;border-radius:999px}.hdag button.on{background:#DBEAFE;border-color:#93C5FD;color:#1E3A8A}
+/* ===================== v1.35 Giao diện máy tính — sáng, thoáng, màu chỉ dùng cho trạng thái (giống app Bảo dưỡng 2.90) =====================
+   Chỉ áp dụng từ 1024px; điện thoại giữ nguyên. Thanh dưới thành thanh bên trắng bên trái (biểu tượng nét mảnh, mục đang chọn nền xanh nhạt);
+   thanh trên tiêu đề lớn song ngữ, trạng thái Trực tuyến, giờ cập nhật, tên + vai trò; Trang chủ có ảnh nền, ô số liệu trắng số lớn. */
+.gd-side,.gd-luc,.gd-me{display:none}
+@media (min-width:1024px){
+  :root{--gd-w:248px;--gd-bg:#E8F0FD;--gd-ink3:#8592A6;--gd-soft:#F3F6FB}
+  #app.shell{padding-left:var(--gd-w)}
+  .shell .tabs{display:none}
+  .gd-side{display:flex;flex-direction:column;position:fixed;left:0;top:0;bottom:0;width:var(--gd-w);background:#fff;border-right:1px solid var(--line);z-index:25;padding:18px 14px;overflow-y:auto}
+  .gd-brand{display:flex;align-items:center;gap:10px;padding:2px 8px 18px}
+  .gd-brand svg{width:38px;height:38px;flex:none}
+  .gd-brand b{display:block;font-size:15px;font-weight:800;line-height:1.2}
+  .gd-brand small{display:block;font-size:12px;color:var(--gd-ink3)}
+  .gd-nhom{color:var(--gd-ink3);font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:16px 12px 6px}
+  .gd-nhom .zh{display:inline;margin-left:6px;font-size:11.5px;color:var(--gd-ink3);font-weight:500;letter-spacing:0}
+  .gd-nav{display:flex;align-items:center;gap:11px;width:100%;border:0;background:none;color:var(--ink);text-align:left;padding:9px 12px;border-radius:12px;margin:1px 0;font-size:14.5px;font-weight:600;line-height:1.2;cursor:pointer}
+  .gd-nav svg{width:21px;height:21px;flex:none;color:var(--sub);stroke-width:1.6}
+  .gd-nav .zh{font-size:11.5px;font-weight:400;color:var(--gd-ink3)}
+  .gd-nav:hover{background:var(--gd-soft)}
+  .gd-nav.on{background:var(--gd-bg);color:var(--pri2)}
+  .gd-nav.on svg,.gd-nav.on .zh{color:var(--pri2)}
+  .gd-nav em{margin-left:auto;font-style:normal;background:var(--badbg);color:var(--bad);border-radius:9px;min-width:20px;height:20px;font-size:11.5px;font-weight:700;display:grid;place-items:center;padding:0 6px}
+  .gd-grow{flex:1}
+  .gd-ver{font-size:11.5px;color:var(--gd-ink3);padding:8px 12px;font-variant-numeric:tabular-nums}
+  .shell header.bar{height:76px;padding:0 32px;gap:12px}
+  .shell header.bar .lgo,.shell header.bar .back,.shell header.bar button.av{display:none}
+  .shell header.bar h1{display:flex;align-items:baseline;flex-wrap:nowrap;min-width:0}
+  .shell header.bar h1 .demo{align-self:center;margin:0 10px 0 0}
+  .shell header.bar h1 .vi{font-size:24px;font-weight:800;letter-spacing:-.01em;flex:0 1 auto;min-width:0}
+  .shell header.bar h1 .zh{display:block;font-size:20px;font-weight:600;color:var(--sub);flex:0 1000 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .shell header.bar h1 .zh::before{content:'·';margin:0 10px;color:var(--gd-ink3)}
+  .shell #syncOk{height:34px;padding:0 13px 0 11px;border-color:transparent;background:var(--okbg);color:var(--ok);font-size:13px}
+  .shell #syncOk .zh{display:inline;margin-left:5px;font-size:12px;color:var(--ok)}
+  .gd-luc{display:block;font-size:12.5px;color:var(--gd-ink3);white-space:nowrap;line-height:1.25;text-align:right}
+  .gd-luc .zh{font-size:11.5px;color:var(--gd-ink3)}
+  header.bar button.gd-me{display:flex;align-items:center;gap:10px;border:0;border-radius:0;background:none;color:var(--ink);padding:4px 4px 4px 12px;border-left:1px solid var(--line);margin-left:2px;cursor:pointer;text-align:left;flex:none}
+  .gd-me i{width:38px;height:38px;border-radius:50%;background:var(--gd-bg);color:var(--pri2);font-weight:800;font-size:15px;font-style:normal;display:grid;place-items:center;flex:none}
+  .gd-me b{display:block;font-size:14px;line-height:1.2;max-width:150px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .gd-me em{display:inline-block;margin-top:3px;font-style:normal;font-size:11.5px;font-weight:700;color:var(--pri2);background:var(--gd-bg);border-radius:999px;padding:1px 9px;white-space:nowrap}
+  .shell main{padding:24px 32px 48px;max-width:1280px}
+  .shell main.gd-rong{max-width:1520px}
+  .shell .fab{right:40px;bottom:32px}
+  .shell .card{border-radius:16px}
+  /* ---- Trang chủ máy tính ---- */
+  .gd-home{display:flex;flex-direction:column;gap:20px}
+  .gd-home .alert{margin:0}
+  .gd-ban{position:relative;height:190px;border-radius:20px;overflow:hidden;background:#fff;border:1px solid var(--line)}
+  .gd-ban>svg{position:absolute;right:0;top:0;width:72%;height:100%;color:var(--pri2);
+    -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 38%);mask-image:linear-gradient(90deg,transparent 0,#000 38%)}
+  .gd-bantx{position:relative;padding:32px 36px;max-width:58%;display:flex;flex-direction:column;gap:6px}
+  .gd-bantx>b{font-size:28px;font-weight:800;letter-spacing:-.01em;line-height:1.2}
+  .gd-bantx>b .zh{font-size:17px;font-weight:500;margin-top:2px}
+  .gd-bantx>span{font-size:14px;color:var(--sub)}
+  .gd-bantx .zh{color:var(--gd-ink3)}
+  .gd-bantx .sy{font-size:13.5px;font-weight:600}
+  .gd-bantx .sy .vi,.gd-bantx .sy .zh{display:inline}.gd-bantx .sy .zh{margin-left:6px}
+  .gd-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px}
+  .gd-kpi{display:flex;flex-direction:column;align-items:flex-start;gap:4px;border:1px solid var(--line);background:#fff;border-radius:16px;padding:16px 18px;text-align:left;cursor:pointer;min-width:0}
+  .gd-kpi:hover{border-color:#A9C3F0}
+  .gd-kn{font-size:38px;font-weight:800;line-height:1.05;letter-spacing:-.02em;color:var(--ink);font-variant-numeric:tabular-nums}
+  .gd-kn small{font-size:17px;font-weight:600;color:var(--gd-ink3);letter-spacing:0}
+  .gd-kpi.gd-do .gd-kn{color:var(--bad)}
+  .gd-kl{font-size:14px;font-weight:700;line-height:1.3;margin-top:6px}
+  .gd-kl .zh{font-weight:400;font-size:12.5px;color:var(--gd-ink3)}
+  .gd-ks{font-size:12.5px;color:var(--sub);line-height:1.35}
+  .gd-ks .zh{font-size:12px;color:var(--gd-ink3)}
+  .gd-ks b{color:var(--bad)}
+  .gd-cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(330px,420px);gap:20px;align-items:start}
+  .gd-col{display:flex;flex-direction:column;gap:20px;min-width:0}
+  .gd-card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px 20px}
+  .gd-h{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+  .gd-h h3{margin:0;font-size:16.5px;font-weight:800;flex:1;min-width:0;display:flex;align-items:baseline;gap:6px}
+  .gd-h h3 .zh{display:inline;font-weight:500;color:var(--gd-ink3);font-size:13.5px}
+  .gd-h .btn{padding:7px 14px;font-size:13.5px;border-radius:10px}
+  .gd-h .btn .zh{display:inline;margin-left:4px;color:inherit;opacity:.85}
+  .gd-lk{border:0;background:none;color:var(--pri2);font-weight:700;font-size:13px;padding:4px 2px;cursor:pointer;white-space:nowrap}
+  .gd-lk .zh{display:inline;margin-left:4px;color:var(--pri2);opacity:.8}
+  .gd-wnav{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--sub);font-weight:600;white-space:nowrap}
+  .gd-wnav .zh{display:inline;margin-left:4px}
+  .gd-nb{width:32px;height:32px;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--sub);display:grid;place-items:center;padding:0;cursor:pointer;font-size:17px;line-height:1}
+  .gd-nb.nay{width:auto;padding:0 10px;font-size:12.5px;font-weight:700}
+  .gd-wr{display:grid;grid-template-columns:62px minmax(0,1fr) auto;gap:14px;align-items:center;border:0;border-top:1px solid var(--line);background:none;padding:10px 4px;text-align:left;cursor:pointer;width:100%}
+  .gd-wr:first-child{border-top:0}
+  .gd-wr:hover{background:var(--gd-soft)}
+  .gd-wd{display:flex;flex-direction:column;line-height:1.2}
+  .gd-wd b{font-size:13px}
+  .gd-wd small{font-size:12px;color:var(--gd-ink3);font-variant-numeric:tabular-nums}
+  .gd-wm{min-width:0;line-height:1.3}
+  .gd-wm b{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .gd-wm small{display:block;font-size:12px;color:var(--gd-ink3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .gd-lo{font-style:normal;font-size:11.5px;font-weight:700;border-radius:999px;padding:2px 9px;white-space:nowrap;background:var(--gd-soft);color:var(--sub)}
+  .gd-lo.plc{background:#E7EFFE;color:#1E5EEA}.gd-lo.hmi{background:#EFEAFD;color:#6E4BE0}
+  .gd-wempty{color:var(--gd-ink3);font-size:13.5px;padding:18px 4px;text-align:center}
+  .gd-ca{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+  .gd-ca>span{border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:13px;font-weight:600;color:var(--sub)}
+  .gd-ca>span.co{color:var(--ink)}
+  .gd-ca>span.dang{background:var(--gd-bg);border-color:#BCD2F7;color:var(--pri2)}
+  .gd-ca .zh{display:inline;margin-left:5px;font-size:12px}
+  .gd-lns{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+  .gd-ln{display:flex;flex-direction:column;gap:2px;border:1px solid var(--line);border-radius:12px;background:#fff;padding:10px 12px;text-align:left;cursor:pointer;min-width:0}
+  .gd-ln:hover{border-color:#A9C3F0}
+  .gd-ln b{font-size:14px}
+  .gd-ln span{font-size:12.5px;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .gd-ln.mo span{color:var(--warn)}
+  .gd-ln.dung{background:var(--gd-soft)}
+  .gd-ln.dung span{color:var(--gd-ink3)}
+  .gd-bs{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;border-top:1px solid var(--line);padding:10px 4px}
+  .gd-bs:first-child{border-top:0}
+  .gd-bs>span{min-width:0;font-size:13.5px;line-height:1.35}
+  .gd-bs small{display:block;font-size:12px;color:var(--gd-ink3)}
+  .gd-bs .btn{padding:6px 12px;font-size:12.5px;border-radius:10px}
+  .gd-bs .btn .zh{display:inline;margin-left:4px;color:inherit;opacity:.85}
+  .gd-tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+  .gd-tile{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;aspect-ratio:1/1;border:1px solid var(--line);background:#fff;border-radius:16px;padding:10px 6px;text-align:center;cursor:pointer;min-width:0;color:var(--ink)}
+  .gd-tile:hover{border-color:#A9C3F0;background:#F6F9FF}
+  .gd-tile svg{width:28px;height:28px;stroke-width:1.5;color:var(--sub);margin-bottom:4px}
+  .gd-tile b{font-size:13px;line-height:1.25;font-weight:700;max-width:100%;overflow-wrap:anywhere}
+  .gd-tile .zh{font-size:11.5px;color:var(--gd-ink3);line-height:1.2}
+  .gd-tile em{position:absolute;top:8px;right:8px;font-style:normal;font-size:11.5px;font-weight:700;color:var(--bad);background:var(--badbg);border-radius:999px;padding:1px 7px}
+  .gd-tile.chinh{background:var(--pri2);border-color:var(--pri2);color:#fff}
+  .gd-tile.chinh svg,.gd-tile.chinh .zh{color:#fff}
+  .gd-tile.chinh:hover{background:#2560C8}
+  /* Màn Sản xuất: ba ô nền trắng như ô số liệu; đổi mã có việc thì số màu cam */
+  .shell .sxo{background:#fff;color:var(--ink);border:1px solid var(--line);box-shadow:none;border-radius:18px;padding:18px 20px;cursor:pointer}
+  .shell .sxo:hover{border-color:#A9C3F0}
+  .shell .sxo:after{display:none}
+  .shell .sxo .sxic{background:var(--gd-soft);color:var(--sub)}
+  .shell .sxo .sxic svg{stroke-width:1.6}
+  .shell .sxo b .zh,.shell .sxo .sxv .zh{color:var(--gd-ink3);opacity:1}
+  .shell .sxo em{color:var(--sub);opacity:1}
+  .shell .sxo .sxso{font-size:38px}
+  .shell .sxo .sxso small{color:var(--gd-ink3);opacity:1}
+  .shell .sxo.dm.co .sxso{color:var(--warn)}
+  .shell .sxchips span{background:#fff;border:1px solid var(--line);color:var(--sub);opacity:1}
+  .shell .sxchips span.co{color:var(--ink);background:#fff}
+  .shell .sxchips span.dang{background:var(--gd-bg);border-color:#BCD2F7;color:var(--pri2)}
+  .shell .sxdc span{background:var(--gd-soft);color:var(--sub)}
+  .shell .sxdc span.co{background:var(--warnbg);color:var(--warn)}
+  /* Thẻ đầu màn Chương trình: nền trắng, chữ đậm (trước là khối xanh đậm) */
+  .shell .cthero{background:#fff;color:var(--ink);border:1px solid var(--line);box-shadow:none;border-radius:18px;padding:18px 20px 20px}
+  .shell .cthero .zh{color:var(--gd-ink3)}
+  .shell .cth-line{background:var(--gd-soft);border-color:var(--line);color:var(--ink)}
+  .shell .cth-file,.shell .cth-meta{color:var(--sub)}
+  .shell .cth-k,.shell .cthf span{color:var(--gd-ink3)}
+  .shell .cth-ten.mo{color:var(--sub)}
+  .shell .cth-meta .pill{background:var(--gd-bg);color:var(--pri2);border-color:transparent}
+  .shell .cth-sync{color:var(--ok)}.shell .cth-sync.bad{color:var(--warn)}.shell .cth-sync small{color:var(--gd-ink3)}.shell .cth-sync b{color:var(--ink)}
+  .shell .cthf{background:var(--gd-soft)}
+  .shell .cth-btn{background:var(--pri2);color:#fff}.shell .cth-btn .zh{color:#fff;opacity:.85}
+}
+@media (min-width:1024px) and (max-width:1439px){.gd-luc{display:none}}
+@media (min-width:1024px) and (max-width:1279px){
+  .gd-cols{grid-template-columns:minmax(0,1fr)}
+  .shell header.bar h1 .vi{font-size:21px}
+  .shell header.bar h1 .zh{font-size:17px}
+}
 </style>
 </head>
 <body>
@@ -624,7 +780,7 @@ table.hdt td.k{font-weight:700;color:var(--ink)}table.hdt td.n{font-variant-nume
 <script>
 const API_URL = "";
 const MODE = "live";
-const APP_VER = "1.34.0";
+const APP_VER = "1.35.0";
 const DemoBackend = null;
 'use strict';
 // ============ Tiện ích chung ============
@@ -987,7 +1143,8 @@ function renderBar() {
   // Hàng chờ còn việc → nút "n chờ gửi" (bấm mở hàng chờ); mất mạng → "Mất mạng"; còn lại "Đã đồng bộ"
   $('#netInfo').innerHTML = (S.offline ? `<span class="pill off"><i></i>${L(T.matMang[0], T.matMang[1])}</span>` : '') +
     (n ? `<button id="qBtn" class="pill ${loi ? 'loi' : 'cho'}" data-act="qOpen"><i></i>${S.sending ? L(T.dangGui[0], T.dangGui[1]) : L(n + ' ' + (loi ? T.loiGui[0] : T.choGui[0]), loi ? T.loiGui[1] : T.choGui[1])}</button>`
-      : !S.offline ? `<span class="pill" id="syncOk"><i></i>${L(T.daDongBo[0], T.daDongBo[1])}</span>` : '');
+      : !S.offline ? `<span class="pill" id="syncOk"><i></i>${laMT() ? L('Trực tuyến', '在线') : L(T.daDongBo[0], T.daDongBo[1])}</span>` : '');
+  const gl = $('#gdLuc'); if (gl) gl.innerHTML = S.lanCuoi ? L(T.lanCuoi[0] + ' ' + gioPhut(S.lanCuoi), T.lanCuoi[1] + ' ' + gioPhut(S.lanCuoi)) : '';
   const bd = $('.tabs .tab[data-v="home"] .bdg'); if (bd) { bd.textContent = n; bd.hidden = !n; }
   const cb = $('#chuongBtn');
   if (cb && S.data) { let k = 0; try { k = chuongDS().length; } catch (e) { /* dữ liệu chưa đủ: chuông để trống */ } const so = cb.querySelector('.cbdg'); so.textContent = k > 99 ? '99+' : k; so.hidden = !k; cb.classList.toggle('co', !!k); }
@@ -995,15 +1152,18 @@ function renderBar() {
 function render() {
   const app = $('#app');
   S.daGo = false; S.choVe = false;
+  app.classList.toggle('shell', !!(S.tk && S.data));
   if (!S.tk) { renderLogin(); return; }
   if (!S.data) { app.innerHTML = `<div class="empty" style="padding-top:40vh">${TT('dangTai')}</div>`; return; }
-  const v = VIEWS[S.view] || VIEWS.home, laMay = SUB_MAYIN.indexOf(S.view) >= 0, tab = tabCua(S.view), tieuDe = laMay ? 'mayin' : T[S.view] ? S.view : tab;
-  const seg = laMay ? `<div class="seg">${SUB_MAYIN.map((k) => `<button class="${S.view === k ? 'on' : ''}" data-act="sub" data-v="${k}">${L(T[k][0], T[k][1])}</button>`).join('')}</div>` : '';
+  const v = VIEWS[S.view] || VIEWS.home, laMay = SUB_MAYIN.indexOf(S.view) >= 0, tab = tabCua(S.view), mt = laMT();
+  // Máy tính: thanh bên đã có đủ bốn màn Máy in nên bỏ hàng nút con, tiêu đề là tên màn; "Thêm" thành "Cài đặt"
+  const tieuDe = mt && S.view === 'them' ? 'cai' : laMay && !mt ? 'mayin' : T[S.view] ? S.view : tab;
+  const seg = laMay && !mt ? `<div class="seg">${SUB_MAYIN.map((k) => `<button class="${S.view === k ? 'on' : ''}" data-act="sub" data-v="${k}">${L(T[k][0], T[k][1])}</button>`).join('')}</div>` : '';
   const cha = CHA_VIEW[S.view];
   app.innerHTML = `<header class="bar">${cha ? `<button class="back" data-act="goBack" aria-label="Quay lại · 返回">${IC.back}</button>` : `<span class="lgo">${IC.logo}</span>`}<h1>${IS_DEMO ? `<span class="demo">${T.demo[0]} · ${T.demo[1]}</span>` : ''}${L(T[tieuDe][0], T[tieuDe][1])}</h1>
-    <span id="netInfo"></span><button class="barbtn chuong" id="chuongBtn" data-act="chuong" aria-label="Cần bổ sung · 需补充" title="Cần bổ sung · 需补充">${IC.bell}<span class="cbdg" hidden></span></button><button class="barbtn${S.dangCN ? ' quay' : ''}" id="capNhatBtn" data-act="capNhat" aria-label="Cập nhật · 更新" title="Cập nhật · 更新">${IC.cn}</button><button class="av" data-act="goCai" aria-label="Cài đặt · 设置" id="caiBtn">${esc(chuDau())}</button></header>
-    <main id="main">${seg}${v.html()}</main>
-    <nav class="tabs">${TABS.map((k) => `<button class="tab${k === 'tim' ? ' sc' : ''}${tab === k ? ' on' : ''}" data-v="${k}" aria-label="${T[k][0]} · ${T[k][1]}"><span class="tic">${IC[k]}${k === 'home' ? '<span class="bdg" hidden></span>' : ''}</span>${L(T[k][0], T[k][1])}</button>`).join('')}</nav>`;
+    <span id="netInfo"></span><span class="gd-luc" id="gdLuc"></span><button class="barbtn chuong" id="chuongBtn" data-act="chuong" aria-label="Cần bổ sung · 需补充" title="Cần bổ sung · 需补充">${IC.bell}<span class="cbdg" hidden></span></button><button class="barbtn${S.dangCN ? ' quay' : ''}" id="capNhatBtn" data-act="capNhat" aria-label="Cập nhật · 更新" title="Cập nhật · 更新">${IC.cn}</button><button class="av" data-act="goCai" aria-label="Cài đặt · 设置" id="caiBtn">${esc(chuDau())}</button>${mt ? gdMe() : ''}</header>
+    <main id="main"${mt && S.view === 'home' ? ' class="gd-rong"' : ''}>${seg}${v.html()}</main>
+    <nav class="tabs">${TABS.map((k) => `<button class="tab${k === 'tim' ? ' sc' : ''}${tab === k ? ' on' : ''}" data-v="${k}" aria-label="${T[k][0]} · ${T[k][1]}"><span class="tic">${IC[k]}${k === 'home' ? '<span class="bdg" hidden></span>' : ''}</span>${L(T[k][0], T[k][1])}</button>`).join('')}</nav>${mt ? gdSide() : ''}`;
   renderBar();
   if (v.after) v.after();
 }
@@ -4557,9 +4717,135 @@ async function hdXoa(id) {
   if (!r.ok) return;
   S.hdMod = ''; render(); toast(L('Đã xoá module', '已删除模块'));
 }
+// ============ v1.35 Giao diện máy tính (từ 1024px; điện thoại giữ nguyên) ============
+// Thanh bên trắng thay thanh dưới; thanh trên tiêu đề lớn song ngữ + Trực tuyến + giờ cập nhật + tên;
+// Trang chủ: ảnh nền nhà máy, ô số liệu trắng số lớn (đỏ khi cần chú ý), Sản xuất theo ca, ghi chú trong tuần, cần bổ sung, lối tắt.
+const laMT = () => !!(window.matchMedia && window.matchMedia('(min-width:1024px)').matches);
+const GD_MENU = [
+  [null, [['home', 'home', T.home], ['tim', 'tim', ['Tìm kiếm', '搜索']], ['gc', 'gc', T.gc]]],
+  [T.sx, [['sx', 'lich', T.sx], ['ct', 'ct', T.ct]]],
+  [['Máy in', '喷码机'], [['may', 'may', T.may], ['tinh', 'tinh', T.tinh], ['day', 'day', T.day], ['hd', 'hd', T.hd]]],
+  [['Khác', '其他'], [['tl', 'tl', T.tl], ['them', 'cai', T.cai]]]
+];
+function gdSide() {
+  const v = S.view === 'cai' ? 'them' : S.view, nQ = S.Q.length;
+  return `<nav class="gd-side" aria-label="Menu · 菜单"><div class="gd-brand">${IC.logo.replace(/lg1/g, 'lg1gd')}<span><b>${T.app[0]}</b><small>${T.app[1]}</small></span></div>
+    ${GD_MENU.map(([nh, ds]) => (nh ? `<div class="gd-nhom">${L(nh[0], nh[1])}</div>` : '') + ds.map(([k, ic, ten]) =>
+      `<button class="gd-nav${v === k ? ' on' : ''}" data-act="goV" data-v="${k}">${IC[ic]}<span>${L(ten[0], ten[1])}</span>${k === 'home' && nQ ? `<em>${nQ}</em>` : ''}</button>`).join('')).join('')}
+    <div class="gd-grow"></div><div class="gd-ver">v${esc(APP_VER)}</div></nav>`;
+}
+function gdMe() {
+  const ten = (S.data && S.data.toi && S.data.toi.ten) || 'Chủ app';
+  return `<button class="gd-me" data-act="goCai" id="gdMe" title="Cài đặt · 设置"><i>${esc(chuDau())}</i><span><b>${esc(ten)}</b><em>Người dùng · 用户</em></span></button>`;
+}
+// Ảnh nền: dây chuyền có đầu in phun đang in lên sản phẩm, mái nhà xưởng phía sau. Vẽ bằng nét (không phải ảnh thật), theo màu chủ đạo
+const GD_ART = `<svg viewBox="0 0 900 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true" fill="none">
+  <defs><linearGradient id="gdSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="currentColor" stop-opacity=".16"/><stop offset="1" stop-color="currentColor" stop-opacity=".03"/></linearGradient></defs>
+  <rect width="900" height="200" fill="url(#gdSky)"/>
+  <g fill="currentColor" fill-opacity=".07"><circle cx="770" cy="48" r="72"/><circle cx="620" cy="18" r="38"/></g>
+  <path d="M100 200V108l60-34v34l60-34v34l60-34v34l60-34v34l60-34v34l60-34v34l60-34v34l60-34v34l60-34v126z" fill="currentColor" fill-opacity=".09"/>
+  <g fill="currentColor" fill-opacity=".18">${Array.from({ length: 8 }, (_, i) => `<rect x="${360 + i * 62}" y="118" width="36" height="14" rx="2"/>`).join('')}</g>
+  <g stroke="currentColor" stroke-opacity=".4" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M200 176h620"/><path d="M200 188h620"/>${Array.from({ length: 11 }, (_, i) => `<circle cx="${214 + i * 59}" cy="182" r="5"/>`).join('')}
+    ${Array.from({ length: 7 }, (_, i) => `<rect x="${236 + i * 84}" y="160" width="48" height="16" rx="5"/>`).join('')}
+    <path d="M520 80h70v40h-70z"/><path d="M532 120v10h46v-10M555 60v20M540 60h30"/>
+    <path d="M548 146v4M555 140v10M562 146v4" stroke-dasharray="2 5"/>
+  </g>
+  <g fill="currentColor" fill-opacity=".45">${[0, 1, 2, 3].map((i) => `<rect x="${245 + i * 84}" y="165" width="${18 + (i % 2) * 8}" height="2.4" rx="1"/><rect x="${245 + i * 84}" y="170" width="24" height="2.4" rx="1"/>`).join('')}</g>
+</svg>`;
+function gdHome() {
+  const D = S.data, homNay = TODAY(), thu = THU[new Date(homNay + 'T00:00:00Z').getUTCDay()], ten = (D.toi && D.toi.ten) || 'Chủ app';
+  const cvs = dsChuyen(), daGhi = cvs.filter((c) => (D.thongSo || []).some((t) => t.chuyen === c.id)).length, thieuPc = cvs.filter((c) => !coPhanCung(c)).length;
+  const lechDau = cvs.filter((c) => lechTinh(tinhMoiNhat(c.id)).length).length;
+  const mach = D.machDien || [], canKT = mach.filter((x) => x.canKiemTra).length + D.dayDien.filter((x) => x.canKiemTra).length;
+  khDoiLenMayChu();
+  const plc = dsCPLC(), nChay = plc.filter((c) => spChay(c.id)).length, kh = khNap(), ba = khBaCa(), dang = khCaDang();
+  const caD = ba.find((o) => khKhoa(o) === dang), nDoi = kh ? sxDoiDs().length : 0;
+  let bs = []; try { bs = chuongDS(); } catch (e) { /* dữ liệu chưa đủ: để trống */ }
+  const tu7 = new Date(Date.now() + 7 * 3600000 - 6 * 86400000).toISOString().slice(0, 10), sua = D.ghiChu.filter((x) => x.loai);
+  const n7 = sua.filter((x) => String(x.lucTao).slice(0, 10) >= tu7).length, gc = D.ghiChu.filter((x) => !x.loai), gc7 = gc.filter((x) => String(x.capNhat).slice(0, 10) >= tu7).length;
+  const lech = D.phienBan && soSanhBan(D.phienBan, MAY_CHU_CAN) < 0;
+  const caTx = caD && kh ? L('Ca: ' + esc(khNhanCa(caD, true)), '班次：' + esc(khNhanZh(caD))) : kh ? L('Chưa chọn ca', '未选班次') : L('Chưa nhập kế hoạch', '尚未导入计划');
+  const kpi = (id, act, v, so, t, sub, dO) => `<button class="gd-kpi${dO ? ' gd-do' : ''}" id="${id}" data-act="${act}"${v ? ` data-v="${v}"` : ''}>
+    <span class="gd-kn">${so}</span><span class="gd-kl">${L(t[0], t[1])}</span>${sub ? `<span class="gd-ks">${sub}</span>` : ''}</button>`;
+  const tile = (act, v, ic, t, em, chinh, data) => `<button class="gd-tile${chinh ? ' chinh' : ''}" data-act="${act}"${v ? ` data-v="${v}"` : ''}${data || ''}>${ic}<b>${t[0]}</b><span class="zh">${t[1]}</span>${em ? `<em>${em}</em>` : ''}</button>`;
+  return `<div class="gd-home">
+    <section class="gd-ban" id="gdBan">${GD_ART}
+      <div class="gd-bantx"><b>${L('Xin chào, ' + esc(ten), '你好，' + esc(ten))}</b>
+        <span>${thu[0]} · ${homNay.slice(8, 10)}/${homNay.slice(5, 7)}/${homNay.slice(0, 4)} <span class="zh" style="display:inline">${thu[1]}</span></span>
+        <span>${homeDongBo()}</span></div></section>
+    ${S.Q.length ? `<button class="alert${S.Q.some((q) => q.err) ? ' bad' : ''}" data-act="qOpen">${IC.canh}<span class="main">${L(S.Q.length + ' việc đang chờ gửi lên máy chủ', S.Q.length + '项待发送到服务器')}</span></button>` : ''}
+    ${lech ? `<div class="alert bad" id="lechBan">${IC.canh}<span class="main">${L('Máy chủ đang chạy bản ' + esc(D.phienBan) + ', app cần từ bản ' + MAY_CHU_CAN + ' — dán Code.gs mới nhất rồi bấm ↻ Cập nhật', '服务器版本 ' + esc(D.phienBan) + '，应用需要 ' + MAY_CHU_CAN + ' 以上 — 请粘贴最新 Code.gs 后点 ↻ 更新')}</span></div>` : ''}
+    <div class="gd-kpis">
+      ${kpi('gdKpiChay', 'goV', 'sx', `${nChay}<small>/${plc.length}</small>`, ['Chuyền đang chạy', '在产产线'], caTx)}
+      ${kpi('gdKpiDoi', 'sxDoi', '', kh ? nDoi : '–', ['Đổi mã ca này', '本班换料'], kh ? (nDoi ? L('chuyền đổi sản phẩm', '条线换料') : L('Không có đổi mã', '无换料')) : L('Chưa nhập kế hoạch', '尚未导入计划'))}
+      ${kpi('gdKpiBs', 'chuong', '', bs.length, ['Cần bổ sung', '需补充'], bs.length ? gdBsTom(bs) : L('Đã đủ', '已齐全'), bs.length > 0)}
+      ${kpi('gdKpiTs', 'goV', 'may', `${daGhi}<small>/${cvs.length}</small>`, ['Chuyền có thông số', '有参数产线'], thieuPc ? `<b>${L(thieuPc + ' thiếu encoder', thieuPc + '条缺编码器')}</b>` : L('máy in phun', '喷码机'))}
+      ${kpi('gdKpiSua', 'homeSua', '', n7, ['Sửa PLC/HMI 7 ngày', '7天PLC/HMI修改'], L('tổng ' + sua.length + ' lần', '共' + sua.length + '次'))}
+      ${kpi('gdKpiGc', 'goV', 'gc', gc7, ['Ghi chú 7 ngày', '7天笔记'], L('tổng ' + gc.length + ' ghi chú', '共' + gc.length + '条'))}
+    </div>
+    <div class="gd-cols">
+      <div class="gd-col">
+        <section class="gd-card" id="gdSx"><div class="gd-h"><h3>${L('Sản xuất theo ca', '班次生产')}</h3>
+          <button class="btn" data-act="sxCa" id="gdCaBtn">${L('Chọn ca', '选班次')}</button><button class="gd-lk" data-act="goV" data-v="sx">${L('Mở', '打开')} ›</button></div>
+          ${kh ? `<div class="gd-ca">${ba.map((o) => { const n = khNhanCa(o); return `<span class="${o.kh ? 'co' : ''}${khKhoa(o) === dang ? ' dang' : ''}">${o.kh ? '●' : '○'} ${esc(n.tuong || n.goc)} ${esc(n.tuongZh || n.gocZh)}</span>`; }).join('')}</div>` : `<div class="gd-ca"><span>${L('Chưa nhập kế hoạch ca', '尚未导入班次计划')}</span></div>`}
+          <div class="gd-lns">${plc.slice().sort((a, b) => String(a.ma).localeCompare(String(b.ma), 'vi', { numeric: true })).map((c) => gdLine(c, caD)).join('') || `<div class="gd-wempty">—</div>`}</div></section>
+        ${gdTuanHtml()}
+      </div>
+      <div class="gd-col">
+        <section class="gd-card" id="gdBs"><div class="gd-h"><h3>${L('Cần bổ sung', '需补充')}</h3>${bs.length ? `<button class="gd-lk" data-act="chuong">${L('Tất cả ' + bs.length, '全部' + bs.length)} ›</button>` : ''}</div>
+          ${bs.length ? bs.slice(0, 5).map((x) => `<div class="gd-bs"><span>${x.cv ? `<b>${esc(x.cv)}</b> · ` : ''}${esc(x.vi)}<small>${esc(x.zh)}</small></span>
+            <button class="btn${x.nhom === 'pc' || x.nhom === 'kn' ? ' ghost' : ''}" data-act="${x.act}"${Object.keys(x.data || {}).map((d) => ` data-${d}="${esc(x.data[d])}"`).join('')}>${L(x.nut[0], x.nut[1])}</button></div>`).join('')
+            : `<div class="gd-wempty">${L('Không còn gì cần bổ sung', '没有需要补充的内容')}</div>`}</section>
+        <section class="gd-card" id="gdTat"><div class="gd-h"><h3>${L('Lối tắt', '快捷入口')}</h3></div><div class="gd-tiles">
+          ${tile('noteNew', '', IC.plus, ['Ghi chú mới', '新建笔记'], '', true)}
+          ${tile('noteSuaPLC', '', IC.gc, ['Ghi sửa PLC', '记录PLC修改'], '', false, ' data-loai="PLC"')}
+          ${tile('goV', 'tim', IC.tim, ['Tìm kiếm', '搜索'])}
+          ${tile('goV', 'tl', IC.tl, T.tl)}
+          ${tile('goV', 'ct', IC.ct, T.ct)}
+          ${tile('goV', 'may', IC.may, T.may, thieuPc)}
+          ${tile('goV', 'tinh', IC.tinh, T.tinh, lechDau)}
+          ${tile('goV', 'day', IC.day, T.day, canKT)}
+          ${tile('goV', 'hd', IC.hd, T.hd)}
+        </div></section>
+      </div>
+    </div></div>`;
+}
+const GD_BS = { sx: ['kế hoạch', '计划'], mi: ['máy in', '喷码'], pc: ['phần cứng', '硬件'], kn: ['kết nối', '连接'] };
+function gdBsTom(bs) {
+  const k = CHUONG_NHOM.map((n) => [n[0], bs.filter((x) => x.nhom === n[0]).length]).filter((x) => x[1]);
+  return L(k.map(([n, c]) => c + ' ' + GD_BS[n][0]).join(' · '), k.map(([n, c]) => GD_BS[n][1] + c).join(' · '));
+}
+// Một chuyền trong ô Sản xuất: mã + sản phẩm đang chạy; dừng ca này thì nhạt; bấm → màn Chương trình của chuyền
+function gdLine(c, caD) {
+  const ch = spChay(c.id), tenSp = ch ? (ch.sp ? ch.sp.ten : ch.lan.ten) : '';
+  const dung = caD && caD.kh && !((caD.kh.theo || {})[maCmms(c.ma)] || []).length;
+  return `<button class="gd-ln${dung ? ' dung' : tenSp ? '' : ' mo'}" data-act="homeLine" data-cv="${esc(c.id)}"><b>${esc(tenChuyen(c))}</b>
+    <span>${dung ? '⏸ Dừng ca này · 停机' : tenSp ? esc(tenSp) : 'Chưa chọn SP · 未选'}</span></button>`;
+}
+// Ghi chú và lần sửa PLC/HMI trong một tuần (thứ Hai → Chủ nhật), có nút lùi / tới / tuần này
+function gdTuanHtml() {
+  const off = S.gdTuan || 0, d0 = new Date(TODAY() + 'T00:00:00Z'), dow = (d0.getUTCDay() + 6) % 7;
+  const ngay = (i) => new Date(d0.getTime() + (off * 7 - dow + i) * 86400000).toISOString().slice(0, 10), tu = ngay(0), den = ngay(6);
+  const dm = (x) => x.slice(8, 10) + '/' + x.slice(5, 7), luc = (x) => String(x.lucTao || x.capNhat || '');
+  const ds = (S.data.ghiChu || []).filter((x) => { const d = luc(x).slice(0, 10); return d >= tu && d <= den; }).sort((a, b) => luc(b).localeCompare(luc(a)));
+  const nhan = off === 0 ? ['Tuần này', '本周'] : off === -1 ? ['Tuần trước', '上周'] : ['Tuần', '周'];
+  const row = (x) => { const d = luc(x).slice(0, 10), w = THU[new Date(d + 'T00:00:00Z').getUTCDay()], c = x.chuyen ? plcOf(x.chuyen) : null;
+    return `<button class="gd-wr" data-act="noteView" data-id="${esc(x.id)}"><span class="gd-wd"><b>${w[0]}</b><small>${dm(d)}</small></span>
+      <span class="gd-wm"><b>${esc(x.tieuDe || '—')}</b><small>${c ? esc(tenChuyen(c)) + ' · ' : ''}${esc(String(x.noiDung || x.tieuDeDich || '').slice(0, 90))}</small></span>
+      <em class="gd-lo ${x.loai ? x.loai.toLowerCase() : ''}">${x.loai ? GC_LOAI[x.loai][0] : 'Ghi chú'}</em></button>`; };
+  return `<section class="gd-card" id="gdTuan"><div class="gd-h"><h3>${L('Ghi chú trong tuần', '本周笔记')}</h3>
+    <span class="gd-wnav"><button class="gd-nb" data-act="gdTuan" data-d="-1" aria-label="Tuần trước · 上周">‹</button><span id="gdTuanNhan">${L(nhan[0], nhan[1])} ${dm(tu)} – ${dm(den)}</span>
+      <button class="gd-nb" data-act="gdTuan" data-d="1" aria-label="Tuần sau · 下周"${off >= 0 ? ' disabled style="opacity:.4"' : ''}>›</button>${off ? `<button class="gd-nb nay" data-act="gdTuan" data-d="0">${L('Tuần này', '本周')}</button>` : ''}</span></div>
+    <div class="gd-wl">${ds.slice(0, 8).map(row).join('') || `<div class="gd-wempty">${L('Không có ghi chú trong tuần', '该周无笔记')}</div>`}</div>
+    ${ds.length > 8 ? `<button class="gd-lk" data-act="goV" data-v="gc">${L('Xem tất cả ' + ds.length, '查看全部' + ds.length)} ›</button>` : ''}</section>`;
+}
+// Đổi cỡ cửa sổ qua mốc 1024px thì vẽ lại theo bố cục mới
+if (window.matchMedia) { const mq = window.matchMedia('(min-width:1024px)'), ve = () => { if (S.tk && S.data) render(); }; if (mq.addEventListener) mq.addEventListener('change', ve); else if (mq.addListener) mq.addListener(ve); }
 const oTong = (mau, v, ic, ten, so, them) => `<button class="mtile ${mau}" data-act="goV" data-v="${v}"><span class="mic">${ic}</span><span class="mtx"><span>${L(ten[0], ten[1])}</span>${so}${them || ''}</span></button>`;
 VIEWS.home = {
   html() {
+    if (laMT()) return gdHome();
     const D = S.data, homNay = TODAY(), thu = THU[new Date(homNay + 'T00:00:00Z').getUTCDay()], ten = (D.toi && D.toi.ten) || 'Chủ app';
     const tuan = D.ghiChu.filter((x) => String(x.capNhat).slice(0, 10) >= new Date(Date.now() + 7 * 3600000 - 6 * 86400000).toISOString().slice(0, 10)).length;
     const cvs = dsChuyen(), daGhi = cvs.filter((c) => (D.thongSo || []).some((t) => t.chuyen === c.id)).length;
@@ -4661,11 +4947,13 @@ function homeDongBo() {
 VIEWS.them = {
   html() {
     const D = S.data, r = (v, ic, ten, sub) => `<button class="row" data-act="goV" data-v="${v}">${ic}<div class="main"><div class="nm">${L(ten[0], ten[1])}</div><div class="sub">${sub}</div></div></button>`;
-    return `<div class="sec">${L(T.mucKhac[0], T.mucKhac[1])}</div>
+    // Máy tính: bỏ danh sách "Các mục" (thanh bên đã có)
+    const muc = laMT() ? '' : `<div class="sec">${L(T.mucKhac[0], T.mucKhac[1])}</div>
       ${r('tl', IC.tl, T.tl, tlNhom().length + ' đang hiệu lực · 现行 ' + tlNhom().length)}
       ${r('ct', IC.ct, T.ct, dsCPLC().length + ' chuyền · ' + dsCPLC().length + '条产线')}
       ${r('day', IC.day, T.day, (D.machDien || []).length + ' mạch · ' + D.dayDien.length + ' dây · ' + (D.machDien || []).length + '个回路 · ' + D.dayDien.length + '段线')}
-      ${r('tinh', IC.tinh, T.tinh, 'Encoder / Delay / Alignment')}
+      ${r('tinh', IC.tinh, T.tinh, 'Encoder / Delay / Alignment')}`;
+    return `${muc}
       <div class="sec">${L(T.ungDung[0], T.ungDung[1])}</div>
       <div class="card" id="banApp"><div style="display:flex;align-items:center;gap:10px"><div style="flex:1">
         <div><b>${L('Phiên bản app', '应用版本')}</b> <span class="mono">${APP_VER}</span></div>
@@ -4894,6 +5182,7 @@ function fileMauDay() {
 const ACT = {
   close: closeSheet, goBack: () => go(CHA_VIEW[S.view] || 'home'), homeLine: (b) => { closeSheet(); try { localStorage.setItem('gctl_pcv', b.dataset.cv); } catch (e) { /* bỏ qua */ } S.pcv = b.dataset.cv; go('ct'); },
   goCai: () => go('them'), qOpen: () => go('them'), goV: (b) => go(b.dataset.v), capNhat,
+  gdTuan: (b) => { const d = +b.dataset.d; S.gdTuan = d ? Math.max(-52, Math.min(0, (S.gdTuan || 0) + d)) : 0; const el = $('#gdTuan'); if (el) el.outerHTML = gdTuanHtml(); },
   theChon: (b) => { S.the = b.dataset.t; render(); },
   homeSua: () => { S.the = '§sua'; go('gc'); }, nhomChon: (b) => { S.nhom = b.dataset.n; render(); },
   noteNew: () => noteEdit(''),

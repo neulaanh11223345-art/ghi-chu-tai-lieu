@@ -1,8 +1,16 @@
 # Lịch sử phiên bản · Ghi chú & Tra cứu tài liệu
 
-Điểm mới của các bản v1.0.0 → v1.32.0, bản mới đứng trước. Cách cài, cách dùng và bản mới nhất xem [`README.md`](README.md). File của các bản này nằm trong thư mục `ban-cu/`.
+Điểm mới của các bản v1.0.0 → v1.33.0, bản mới đứng trước. Cách cài, cách dùng và bản mới nhất xem [`README.md`](README.md). File của các bản này nằm trong thư mục `ban-cu/`.
 
 > Tên file, số bước kiểm thử, tên nút ghi trong từng mục là của đúng bản đó; app hiện tại có thể đã đổi.
+
+## Điểm mới của v1.33.0: máy in tự đổi theo sản phẩm đang chạy
+
+- Mở **Máy in → Thông số** hoặc một chuyền: máy in của chuyền tự chuyển sang sản phẩm máy in tương ứng với sản phẩm PLC đang chạy (đã chọn một lần, hoặc khớp tên). Chỉ tự đổi khi PLC đổi mã **sau** lần chọn máy in gần nhất — chọn tay sau đó thì app giữ lựa chọn tay.
+- Mỗi sản phẩm một bộ cài đặt (như trước, không ghi đè). Sản phẩm cũ và bộ cài đặt của nó được giữ trong **Lịch sử đổi sản phẩm** của chuyền: mỗi lần đổi kèm phiên bản cài đặt áp dụng lúc đó, bấm Xem để mở lại.
+- **Nhắc bổ sung**: đầu danh sách máy in có ô "Cần bổ sung cài đặt máy in" — sản phẩm đang chạy chưa có thông số (nút Bổ sung) và sản phẩm PLC chưa có sản phẩm máy in tương ứng (nút Chọn). Trong màn một chuyền, thẻ đang chạy cũng nhắc nếu chưa có cài đặt.
+
+Nâng cấp: đăng lại `app-v1.33.0.html` (hoặc thư mục `docs/`). Máy chủ không đổi, không cần dán lại Code.gs.
 
 ## Điểm mới của v1.32.0: một ô Sản xuất
 
