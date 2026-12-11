@@ -1330,7 +1330,25 @@ try {
   assert.match(await text('#ov .mitp.ok'), /Theo chương trình PLC[\s\S]*TEST SIZE B/);
   assert.match(await text('#ov .card.spl.on'), /TEST-SP05/);
   await page.click('#ov [data-act="close"]'); await wait(300);
-  ok('Máy in đổi theo sản phẩm PLC (chọn sản phẩm máy in tương ứng một lần)');
+  // v1.33 Máy in tự đổi: TEST SIZE A đã có sản phẩm máy in tương ứng (SPTEST06) → PLC chuyền 06 đổi sang SIZE A thì mở phần máy in là tự đổi,
+  // sản phẩm cũ (SP05) vẫn trong lịch sử; SP06 chưa có thông số ở chuyền 06 → nhắc bổ sung
+  const spA = await page.evaluate(() => (spDs().find((s) => s.ten === 'TEST SIZE A') || {}).id);
+  await page.evaluate(async (a) => { const p = { plcSp: a, sanPham: 'SPTEST06' }; await ghi('mayInMap', p, 'TEST map', (op) => APDUNG.mayInMap(op, p)); }, spA);
+  await page.evaluate(async (a) => { const p = { chuyen: 'PL06', sanPham: a, ten: 'TEST SIZE A', ghiChu: '' }; await ghi('plcRun', p, 'TEST đổi PLC', (op) => APDUNG.plcRun(op, p)); }, spA);
+  // đang ở màn máy in nên đổi ngay sau khi PLC đổi
+  await page.waitForFunction(() => dangChay('CV06') === 'SPTEST06', null, { timeout: 10000 }); await wait(400);
+  await tab('home'); await tab('may');
+  assert.match(await text('#mitNhac'), /Cần bổ sung cài đặt máy in[\s\S]*Chuyền 06[\s\S]*TEST-SP06[\s\S]*chưa có thông số/);
+  await page.click('#main [data-act="lineView"][data-id="CV06"]'); await wait();
+  assert.match(await text('#ov .mitp.ok'), /Theo chương trình PLC[\s\S]*TEST SIZE A/);
+  assert.equal(await page.locator('#ov #mitBoSung').count(), 1, 'thẻ đang chạy nhắc bổ sung cài đặt');
+  assert.match(await text('#ov .mitls'), /TEST-SP06[\s\S]*Chưa có cài đặt[\s\S]*TEST-SP05/, 'lịch sử đổi giữ sản phẩm cũ');
+  await page.click('#ov [data-act="close"]'); await wait(300);
+  // Chọn tay lại SP05 (mới hơn lần đổi PLC) → không bị tự đổi đè
+  await page.evaluate(async () => { const p = { chuyen: 'CV06', sanPham: 'SPTEST05', tuNgay: gioMay().slice(0, 10) }; await ghi('runSet', p, 'TEST chọn tay', (op) => APDUNG.runSet(op, p)); });
+  await tab('home'); await tab('may'); await wait(600);
+  assert.equal(await page.evaluate(() => dangChay('CV06')), 'SPTEST05', 'chọn tay sau lần đổi PLC thì giữ');
+  ok('Máy in đổi theo sản phẩm PLC (chọn sản phẩm máy in tương ứng một lần); tự đổi, nhắc bổ sung, lịch sử đổi');
 
   // 19b. v1.13 Đồng bộ sản phẩm đang chạy (máy chủ mở file Google Sheet của app Bảo dưỡng): tắt / bật lại bằng link
   await page.click('#caiBtn'); await wait();

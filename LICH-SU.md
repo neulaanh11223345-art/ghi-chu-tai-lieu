@@ -1,8 +1,17 @@
 # Lịch sử phiên bản · Ghi chú & Tra cứu tài liệu
 
-Điểm mới của các bản v1.0.0 → v1.30.0, bản mới đứng trước. Cách cài, cách dùng và bản mới nhất xem [`README.md`](README.md). File của các bản này nằm trong thư mục `ban-cu/`.
+Điểm mới của các bản v1.0.0 → v1.31.0, bản mới đứng trước. Cách cài, cách dùng và bản mới nhất xem [`README.md`](README.md). File của các bản này nằm trong thư mục `ban-cu/`.
 
 > Tên file, số bước kiểm thử, tên nút ghi trong từng mục là của đúng bản đó; app hiện tại có thể đã đổi.
+
+## Điểm mới của v1.31.0: trang chủ gọn
+
+- Thẻ đầu trang gồm luôn trạng thái đồng bộ app Bảo dưỡng và giờ cập nhật (bỏ dòng riêng).
+- **Lịch sử sửa PLC/HMI** gom thành một ô: số lần sửa (PLC / HMI, trong 7 ngày) và lần gần nhất. Bấm ô → mục Ghi chú lọc sẵn Sửa PLC/HMI; nút **+** bên phải để ghi lần sửa mới.
+- Lối tắt còn 6 ô, lưới 3×2 (bỏ ô Ghi chú vì đã có ở thanh dưới).
+- Ghi chú gần đây hiện 2 dòng.
+
+Nâng cấp: đăng lại `app-v1.31.0.html` (hoặc thư mục `docs/`). Máy chủ không đổi, không cần dán lại Code.gs.
 
 ## Điểm mới của v1.30.0: Tỉ lệ truyền động đọc được sheet "伺服配置" kiểu cũ
 
