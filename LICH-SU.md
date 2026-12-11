@@ -1,8 +1,15 @@
 # Lịch sử phiên bản · Ghi chú & Tra cứu tài liệu
 
-Điểm mới của các bản v1.0.0 → v1.31.0, bản mới đứng trước. Cách cài, cách dùng và bản mới nhất xem [`README.md`](README.md). File của các bản này nằm trong thư mục `ban-cu/`.
+Điểm mới của các bản v1.0.0 → v1.32.0, bản mới đứng trước. Cách cài, cách dùng và bản mới nhất xem [`README.md`](README.md). File của các bản này nằm trong thư mục `ban-cu/`.
 
 > Tên file, số bước kiểm thử, tên nút ghi trong từng mục là của đúng bản đó; app hiện tại có thể đã đổi.
+
+## Điểm mới của v1.32.0: một ô Sản xuất
+
+- Trang chủ chỉ còn **một ô Sản xuất** nhiều màu: ca đang chạy và 3 số (chuyền đang chạy / tổng, số chuyền đổi mã, số ca có kế hoạch). Kế hoạch lỗi thì ô báo ngay.
+- Bấm ô → trang **Sản xuất** (có nút quay lại): Chọn ca sản xuất, Chuyền sản xuất, Thay đổi mã sản phẩm và nút Nhập kế hoạch, như trước.
+
+Nâng cấp: đăng lại `app-v1.32.0.html` (hoặc thư mục `docs/`). Máy chủ không đổi, không cần dán lại Code.gs.
 
 ## Điểm mới của v1.31.0: trang chủ gọn
 

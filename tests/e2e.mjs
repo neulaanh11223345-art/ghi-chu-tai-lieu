@@ -528,7 +528,7 @@ try {
   // 15b. v1.6 Encoder và trục theo chuyền: danh sách báo chuyền chưa nhập, sửa ở form chuyền, Tính toán lấy số của chuyền,
   // lưu bảng tính với trục khác thì chuyền cập nhật theo; nhập sai bị chặn
   await tab('may');
-  assert.match(await text('#main .row.line[data-id="CV01"] .enc'), /Encoder 2500 · trục\/辊径 120 mm · Edges 4/);
+  assert.equal(await page.locator('#main .row.line[data-id="CV01"] .enc').count(), 0, 'v1.34: đủ encoder / trục thì thẻ chuyền không nhắc');
   assert.match(await text('#main .row.line[data-id="CV16"] .enc'), /Chưa nhập encoder/);
   await page.click('#encBtn');
   await wait();
@@ -562,7 +562,10 @@ try {
   await wait(300);
   assert.match(await text('#tPhanCung'), /trục\/辊径 119,8 mm/);
   await tab('may');
-  assert.match(await text('#main .row.line[data-id="CV16"] .enc'), /119,8 mm/);
+  assert.equal(await page.locator('#main .row.line[data-id="CV16"] .enc').count(), 0, 'nhập đủ rồi thì hết nhắc');
+  await page.click('#main .row.line[data-id="CV16"]'); await wait();
+  assert.match(await text('#lvEnc'), /119,8 mm/, 'màn chuyền → Phần cứng có trục mới');
+  await page.click('#ov [data-act="close"]'); await wait(300);
   await page.click('.tabs .tab[data-v="home"]');
   await wait();
   assert.match(await text('.mtile[data-v="may"]'), /1 thiếu encoder/);
@@ -1338,7 +1341,10 @@ try {
   // đang ở màn máy in nên đổi ngay sau khi PLC đổi
   await page.waitForFunction(() => dangChay('CV06') === 'SPTEST06', null, { timeout: 10000 }); await wait(400);
   await tab('home'); await tab('may');
-  assert.match(await text('#mitNhac'), /Cần bổ sung cài đặt máy in[\s\S]*Chuyền 06[\s\S]*TEST-SP06[\s\S]*chưa có thông số/);
+  assert.match(await text('#mitNhac'), /cần bổ sung cài đặt máy in[\s\S]*Chuyền 06/);
+  await page.click('#mitNhac'); await wait();
+  assert.match(await text('#ov'), /Chuyền 06[\s\S]*TEST-SP06[\s\S]*chưa có thông số/, 'bấm dòng nhắc mở chuông, đủ chi tiết');
+  await page.click('#ov [data-act="close"]'); await wait(300);
   await page.click('#main [data-act="lineView"][data-id="CV06"]'); await wait();
   assert.match(await text('#ov .mitp.ok'), /Theo chương trình PLC[\s\S]*TEST SIZE A/);
   assert.equal(await page.locator('#ov #mitBoSung').count(), 1, 'thẻ đang chạy nhắc bổ sung cài đặt');
@@ -1442,6 +1448,54 @@ try {
   for (const n of nhan) assert.match(n, /[一-鿿]/, 'tab thiếu tiếng Trung: ' + n);
   await shot('10-trang-chu');
   ok('Nhãn song ngữ Việt · 中文');
+
+  // 21. v1.34 Chuông nhắc thiếu (mọi màn), Máy in phân mục, màn chuyền có chuỗi sản phẩm + 3 thẻ, tự cập nhật 5 phút
+  // Lần tải lại ở bước 19 làm bản xem thử đặt lại dữ liệu (PIN về 111111) nên có thể phải đăng nhập lại
+  await page.waitForSelector('#pinPad, #main'); await wait(800);
+  if (await page.locator('#pinPad').count()) await bamPin('111111');
+  if (await page.locator('#pinPad').count()) await bamPin('274815');
+  await page.waitForSelector('#main'); await page.evaluate(() => closeSheet()); await tab('may'); await wait();
+  const nChuong = await page.evaluate(() => chuongDS().length);
+  assert.ok(nChuong > 0, 'bản xem thử có mục cần bổ sung');
+  assert.equal(await text('#chuongBtn .cbdg'), String(nChuong), 'số trên chuông');
+  const secs = (await page.locator('#main .sec').allTextContents()).join(' | ');
+  assert.match(secs, /Đang chạy[\s\S]*Chưa chọn sản phẩm[\s\S]*Công cụ/, 'Máy in chia mục');
+  assert.match(await text('#mkChay'), /\d+\/9/);
+  await page.click('#chuongBtn'); await wait();
+  assert.equal(await page.locator('#ov .bel-r').count(), nChuong, 'mỗi mục một dòng');
+  assert.match(await text('#ov'), /Máy in[\s\S]*Phần cứng máy in/);
+  await page.click('#ov .bel-r [data-act="lineEdit"] >> nth=0'); await wait();
+  assert.equal(await page.locator('#ov #lEnc').count(), 1, 'nút Nhập của mục encoder mở đúng form chuyền');
+  await page.click('#ov [data-act="close"]'); await wait(300);
+  // Màn một chuyền: chuỗi kế hoạch → PLC → máy in → thông số; thẻ Sản phẩm / Lịch sử / Phần cứng
+  await page.click('#main .row.line[data-id="CV01"]'); await wait();
+  assert.equal(await page.locator('#lvChuoi .lvc-r').count(), 4);
+  assert.match(await text('#lvChuoi'), /Kế hoạch ca[\s\S]*Chương trình PLC[\s\S]*Máy in[\s\S]*TEST-SP01[\s\S]*Thông số máy in/);
+  assert.ok(await page.isVisible('#ov .lvp[data-k="sp"]'));
+  await page.click('#lvSeg [data-k="pc"]');
+  assert.ok(await page.isVisible('#lvEnc') && !(await page.isVisible('#ov .lvp[data-k="sp"]')), 'thẻ Phần cứng');
+  await page.click('#lvSeg [data-k="ls"]');
+  assert.ok(await page.isVisible('#ov .mitls'), 'thẻ Lịch sử');
+  await shot('21-may-in-chuyen');
+  await page.click('#lvSeg [data-k="sp"]');
+  await page.click('#ov [data-act="close"]'); await wait(300);
+  // Tự cập nhật: ghi thẳng một dòng vào Google Sheet (không qua app) → đến 5 phút app tự tải và hiện ra
+  await tab('gc'); await wait();
+  const ghiThang = (id, td) => page.evaluate(([i, t]) => DemoBackend.bang('GhiChu').appendRow([i, t, '', 'TEST nội dung ghi thẳng', '', '', '', '', '2026-12-11 22:10:00', '2026-12-11 22:10:00', '', '', '', '', '']), [id, td]);
+  await ghiThang('GCTEST991', 'TEST ghi thẳng vào sheet 1');
+  assert.ok(!(await text('#main')).includes('TEST ghi thẳng vào sheet 1'), 'chưa tải thì chưa thấy');
+  await page.evaluate(() => { S.lanCuoi = Date.now() - 5 * 60000 - 1000; S.thuCN = 0; tuCapNhatTick(); });
+  await page.waitForFunction(() => document.querySelector('#main').textContent.includes('TEST ghi thẳng vào sheet 1'), null, { timeout: 10000 });
+  // Đang mở một hộp: chỉ tải ngầm, đóng hộp mới vẽ lại (không mất việc đang làm)
+  await ghiThang('GCTEST992', 'TEST ghi thẳng vào sheet 2');
+  await page.evaluate(() => chuongMo()); await wait();
+  await page.evaluate(() => { S.lanCuoi = Date.now() - 5 * 60000 - 1000; S.thuCN = 0; tuCapNhatTick(); });
+  await page.waitForFunction(() => S.choVe === true, null, { timeout: 10000 });
+  assert.equal(await page.locator('#ov').count(), 1, 'hộp vẫn mở');
+  assert.ok(!(await text('#main')).includes('TEST ghi thẳng vào sheet 2'), 'chưa vẽ lại màn dưới');
+  await page.click('#ov [data-act="close"]'); await wait(400);
+  assert.ok((await text('#main')).includes('TEST ghi thẳng vào sheet 2'), 'đóng hộp thì thấy dữ liệu mới');
+  ok('v1.34: chuông nhắc thiếu, Máy in chia mục, màn chuyền có chuỗi sản phẩm và 3 thẻ, tự cập nhật 5 phút không làm mất việc đang làm');
 
   assert.deepEqual(errs, [], 'Có lỗi JavaScript:\n' + errs.join('\n'));
   ok('Không có lỗi JavaScript trong console');
