@@ -1,8 +1,30 @@
 # Lịch sử phiên bản · Ghi chú & Tra cứu tài liệu
 
-Điểm mới của các bản v1.0.0 → v1.35.0, bản mới đứng trước. Cách cài, cách dùng và bản mới nhất xem [`README.md`](README.md). File của các bản này nằm trong thư mục `ban-cu/`.
+Điểm mới của các bản v1.0.0 → v1.36.0, bản mới đứng trước. Cách cài, cách dùng và bản mới nhất xem [`README.md`](README.md). File của các bản này nằm trong thư mục `ban-cu/`.
 
 > Tên file, số bước kiểm thử, tên nút ghi trong từng mục là của đúng bản đó; app hiện tại có thể đã đổi.
+
+## Điểm mới của v1.36.0: Tính tốc độ trục
+
+Mục mới **Tốc độ trục · 轴速度** ở màn **Chương trình**, cạnh **Cuộn nguyên liệu**.
+
+- **Tự khai trục theo từng chuyền PLC:** bấm **Thêm trục**, đặt tên, chọn kiểu công thức, nhập số của máy và (nếu muốn) tên thanh ghi lệnh. Có 4 kiểu:
+  - **A · Servo kéo liệu**: L, D lô, răng puly motor Z1, răng lô Z2, L tham chiếu.
+  - **B · Servo dao / cam**: Z1, Z2, số sản phẩm mỗi vòng P.
+  - **C · Cuộn xả**: L, D0, độ dày t, hệ số K, số miếng đã chạy S, vị trí cần, cân bằng, hệ số tăng tốc, mô-men đặt.
+  - **D · Lô kéo lần một**: L, D lô, vị trí cần, cân bằng.
+- **Lưu ở Google Sheet** (trang mới `TocDoTruc`), máy khác mở app cũng thấy. Repo không chứa sẵn tên trục, số hay thanh ghi của máy thật: tất cả do người dùng nhập.
+- **Tốc độ máy N** (miếng/phút) nhập một lần cho cả chuyền. App nhớ số này trên máy và dùng chung với tab Tốc độ của Tỉ lệ truyền động.
+- **Bảng kết quả**: tên trục, v (m/phút), vòng lô, vòng motor, lệnh, cảnh báo. Dưới tên trục có thêm số phụ: tử/mẫu số và % kéo (A); đường kính hiện tại, lệnh cơ bản + bù, mô-men nối cuộn (C). Bấm một dòng để sửa; trong lúc sửa, kết quả tính lại ngay khi gõ.
+- **Cảnh báo** khi:
+  - lệnh bị kẹp (A: 50…10000, D: 10…10000);
+  - vòng motor vượt mức tối đa nhập cho trục (để trống là 3000);
+  - lệnh cuộn xả chạm ±4000;
+  - D = 75 (hết cuộn).
+- **Công thức** (π = 3,1415926) mở ở ô **Công thức** cuối mục. App không tính lực căng ra Newton, vì máy dùng mô-men servo trên cần dao động, không có load cell.
+- Số hiện không có dấu chấm nghìn (1592, không phải 1.592) để gõ thẳng vào màn hình máy.
+
+Nâng cấp: đăng lại `app-v1.36.0.html` (hoặc thư mục `docs/`) **và cập nhật Code.gs lên 1.36.0**. Nếu đã cài script Tự cập nhật máy chủ thì script tự làm trong vòng 1 giờ; nếu chưa thì dán `Code.gs-v1.36.0.txt` như lần cài đặt. Khi máy chủ chưa lên 1.36.0, mục này báo chưa lưu được trục và Trang chủ nhắc cập nhật.
 
 ## Điểm mới của v1.35.0: giao diện máy tính sáng, thoáng
 
