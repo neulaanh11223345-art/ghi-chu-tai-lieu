@@ -810,7 +810,7 @@ table.hdt td.k{font-weight:700;color:var(--ink)}table.hdt td.n{font-variant-nume
 <script>
 const API_URL = "";
 const MODE = "live";
-const APP_VER = "1.38.0";
+const APP_VER = "1.39.0";
 const DemoBackend = null;
 'use strict';
 // ============ Tiện ích chung ============
@@ -2309,6 +2309,14 @@ const dsChuyen = () => (DL().chuyen || []);
 const dsSP = () => (DL().sanPham || []);
 const cvOf = (id) => dsChuyen().find((x) => x.id === id);
 const spOf = (id) => dsSP().find((x) => x.id === id);
+// v1.39: tên sản phẩm là khoá chung. Sản phẩm máy in tạo theo tên sản phẩm (kế hoạch ca / chương trình PLC) có mã = tên,
+// nên chỉ hiện một lần; sản phẩm có mã khác tên thì vẫn hiện "mã tên" như trước.
+const spNhan = (sp) => !sp ? '' : (!sp.ten || sp.ten === sp.ma) ? String(sp.ma || sp.ten || '') : sp.ma + ' ' + sp.ten;
+const mpHtml = (sp) => !sp ? '' : (!sp.ten || sp.ten === sp.ma) ? esc(sp.ma || sp.ten || '') : `<span class="mono">${esc(sp.ma)}</span> ${esc(sp.ten)}`;
+const spZh = (sp) => sp && sp.tenDich && sp.tenDich !== sp.ten && sp.tenDich !== sp.ma ? sp.tenDich : '';
+// So tên: bỏ khoảng trắng thừa, không phân biệt hoa thường, chữ toàn/nửa độ rộng như nhau
+const tenChuan = (t) => String(t || '').normalize('NFKC').toUpperCase().replace(/\s+/g, ' ').trim();
+const cungTen = (sp, ten) => { const k = tenChuan(ten); return !!k && !!sp && (tenChuan(sp.ma) === k || tenChuan(sp.ten) === k); };
 const tenChuyen = (c) => 'Chuyền ' + c.ma;
 const nhanMau = (n) => n === 2 ? '2 màu · 双色' : '1 màu · 单色';
 const tenPB = (c, m) => 'PB' + m + (c && c['mauPB' + m] ? ' · ' + c['mauPB' + m] : '');
@@ -2341,12 +2349,12 @@ const rowLine = (c) => {
   const tt = !sp ? '' : t ? `<span class="mst ok">✓ ${L('Có thông số', '有参数')}</span>` : `<span class="mst warn">! ${L('Chưa có thông số', '无参数')}</span>`;
   return `<button class="row line mlc${sp ? '' : ' mo'}" data-act="lineView" data-id="${esc(c.id)}">
   <div class="mlc-h"><b>${esc(tenChuyen(c))}</b><span class="chip ${c.soMau === 2 ? 'pb2' : 'pb0'}">${nhanMau(c.soMau)}</span>${tt}<span class="chev">›</span></div>
-  ${sp ? `<div class="mlc-sp"><span class="mono">${esc(sp.ma)}</span> ${esc(sp.ten)}</div>` : `<div class="mlc-sp muted">${L('Chưa chọn sản phẩm đang chạy', '未选择运行产品')}</div>`}
+  ${sp ? `<div class="mlc-sp">${mpHtml(sp)}</div>` : `<div class="mlc-sp muted">${L('Chưa chọn sản phẩm đang chạy', '未选择运行产品')}</div>`}
   ${t ? `<div class="mlc-so"><span>Divider <b>${esc(soTs(t.divider) || '—')}</b></span><span><b>${esc(soTs(t.encDPI) || '—')}</b> dpi</span><span><b>${esc(soTs(t.tocDo) || '—')}</b> sp/ph</span>${chipKhz(t)}${t._cho ? ` <span class="chip warn">${T.choGui[0]}</span>` : ''}</div>` : ''}
   ${coPhanCung(c) ? '' : `<div class="enc"><span class="chip warn">${L('Chưa nhập encoder / trục', '未录入编码器/辊径')}</span></div>`}</button>`;
 };
-const rowSP = (sp) => `<button class="row prod" data-act="spView" data-id="${esc(sp.id)}">${IC.tl}<div class="main"><div class="nm"><span class="mono">${esc(sp.ma)}</span> ${esc(sp.ten)}</div>
-  ${sp.tenDich ? `<div class="sub">${esc(sp.tenDich)}</div>` : ''}<div class="sub">${sp.daiSP ? esc(soTs(sp.daiSP)) + ' mm · ' : ''}${chuyenCuaSP(sp.id).map((c) => `<span class="chip">${esc(c.ma)}${dangChay(c.id) === sp.id ? ' ●' : ''}</span>`).join('') || '—'}</div></div></button>`;
+const rowSP = (sp) => `<button class="row prod" data-act="spView" data-id="${esc(sp.id)}">${IC.tl}<div class="main"><div class="nm">${mpHtml(sp)}</div>
+  ${spZh(sp) ? `<div class="sub">${esc(spZh(sp))}</div>` : ''}<div class="sub">${sp.daiSP ? esc(soTs(sp.daiSP)) + ' mm · ' : ''}${chuyenCuaSP(sp.id).map((c) => `<span class="chip">${esc(c.ma)}${dangChay(c.id) === sp.id ? ' ●' : ''}</span>`).join('') || '—'}</div></div></button>`;
 VIEWS.may = {
   html() {
     const loc = S.soMau;
@@ -2370,51 +2378,61 @@ VIEWS.may = {
   },
   after() { setTimeout(() => mayInTuDong(), 0); }
 };
-// v1.20: máy in theo sản phẩm PLC của chuyền cùng mã. Khớp được → dòng "⇄ theo chương trình PLC";
-// chưa khớp (tên hai bên khác) → chọn sản phẩm máy in tương ứng một lần, lần sau đổi sản phẩm PLC thì máy in tự đổi.
+// v1.20: máy in theo sản phẩm PLC của chuyền cùng mã.
+// v1.39: tên sản phẩm là chuẩn. Sản phẩm máy in của chuyền là sản phẩm máy in CÙNG TÊN với sản phẩm PLC đang chạy
+// (so tên đã bỏ khoảng trắng thừa, không phân biệt hoa thường). Chưa có thì app tự tạo sản phẩm máy in đúng tên đó rồi chuyển,
+// không cần chọn tay. Bỏ ô chọn sản phẩm máy in và cách khớp gần đúng (đuôi tên) của bản cũ.
 const maSoCv = (ma) => String(ma || '').toUpperCase().replace(/^VKY/, '').replace(/\s+/g, '');
 function mayInTheoPLC(c, run) {
-  const plc = dsCPLC().find((x) => maSoCv(x.ma) === maSoCv(c.ma)), ch = plc && spChay(plc.id), spP = ch && ch.sp;
-  if (!spP) return '';
-  const runSp = spOf(run), k = spChuan(spP.ten), map = (DL().mayInMa || {})[spP.id];
-  const khop = runSp && (map ? map === runSp.id : [runSp.ma, runSp.ten].some((x) => { const c2 = spChuan(x); return c2 === k || (c2.length >= 4 && k.length >= 4 && (c2.endsWith(k) || k.endsWith(c2))); }));
-  if (khop) return `<div class="mitp ok">⇄ ${L('Theo chương trình PLC', '跟随PLC程序')}: <b>${esc(spP.ten)}</b></div>`;
-  const ds = spCuaChuyen(c.id), khac = dsSP().filter((x) => !ds.some((y) => y.id === x.id));
-  return `<div class="card mitp"><div>${L('Chương trình PLC đang chạy', 'PLC当前产品')} <b>${esc(spP.ten)}</b> — ${L('chọn sản phẩm máy in tương ứng (chỉ chọn một lần, lần sau tự đổi theo):', '请选择对应的喷码产品（只需一次）：')}</div>
-    <div style="display:flex;gap:8px;margin-top:8px"><select class="i" id="mitSp"><option value="">— ${L('Chọn sản phẩm máy in', '选择喷码产品')} —</option>
-      ${ds.map((x) => `<option value="${esc(x.id)}"${map === x.id ? ' selected' : ''}>${esc(x.ma)} · ${esc(x.ten)}</option>`).join('')}${khac.length ? `<optgroup label="${L('Sản phẩm khác', '其他产品').replace(/<[^>]+>/g, ' ')}">${khac.map((x) => `<option value="${esc(x.id)}">${esc(x.ma)} · ${esc(x.ten)}</option>`).join('')}</optgroup>` : ''}</select>
-    <button class="btn sm" data-act="mitLuu" data-cv="${esc(c.id)}" data-plc="${esc(spP.id)}">${L('Lưu & chuyển', '保存并切换')}</button></div></div>`;
+  const m = mitMucTieu(c); if (!m) return '';
+  const runSp = spOf(run);
+  if (runSp && cungTen(runSp, m.spP.ten)) return `<div class="mitp ok">⇄ ${L('Theo chương trình PLC', '跟随PLC程序')}: <b>${esc(m.spP.ten)}</b></div>`;
+  return `<div class="card mitp" id="mitThe"><div>${L('Chương trình PLC đang chạy', 'PLC当前产品')} <b>${esc(m.spP.ten)}</b> — ${m.sp
+    ? L('máy in đang chạy sản phẩm khác. Bấm để chuyển máy in sang đúng tên này.', '喷码机正在运行其他产品，点击切换到同名产品。')
+    : L('máy in chưa có sản phẩm cùng tên. Bấm để tạo sản phẩm máy in đúng tên này và chuyển.', '喷码机尚无同名产品，点击创建并切换。')}</div>
+    <div class="btns" style="margin-top:8px"><button class="btn sm" id="mitLuu" data-act="mitLuu" data-cv="${esc(c.id)}">${m.sp ? L('Chuyển máy in', '切换喷码机') : L('Tạo & chuyển', '创建并切换')}</button></div></div>`;
 }
 // v1.33 Máy in tự đổi theo sản phẩm PLC đang chạy.
-// Sản phẩm máy in tương ứng: đã chọn một lần (mayInMa) → khớp tên trong sản phẩm của chuyền → khớp tên trong mọi sản phẩm.
-// Chỉ tự đổi khi lần đổi mã PLC mới hơn lần chọn máy in gần nhất (chọn tay sau đó thì giữ lựa chọn tay). Sản phẩm cũ và bộ thông số
+// Chỉ tự đổi khi lần đổi mã PLC mới hơn lần đổi máy in gần nhất (đổi tay sau đó thì giữ lựa chọn tay). Sản phẩm cũ và bộ thông số
 // của nó vẫn nằm nguyên trong lịch sử (ChaySP + ThongSo không ghi đè), lần sau chạy lại sản phẩm đó là có sẵn cài đặt.
 function mitMucTieu(c) {
   const plc = dsCPLC().find((x) => maSoCv(x.ma) === maSoCv(c.ma)), ch = plc && spChay(plc.id), spP = ch && ch.sp;
-  if (!spP) return null;
-  const k = spChuan(spP.ten), map = (DL().mayInMa || {})[spP.id];
-  const giong = (x) => [x.ma, x.ten].some((v) => { const c2 = spChuan(v); return c2 === k || (c2.length >= 4 && k.length >= 4 && (c2.endsWith(k) || k.endsWith(c2))); });
-  const sp = (map && spOf(map)) || spCuaChuyen(c.id).find(giong) || dsSP().find(giong) || null;
-  return { spP, lan: ch.lan, sp: sp ? sp.id : '', theo: map ? 'map' : sp ? 'ten' : '' };
+  if (!spP || !tenChuan(spP.ten)) return null;
+  const sp = spCuaChuyen(c.id).find((x) => cungTen(x, spP.ten)) || dsSP().find((x) => cungTen(x, spP.ten)) || null;
+  return { spP, lan: ch.lan, sp: sp ? sp.id : '', theo: sp ? 'ten' : 'tao' };
 }
 function mitCanDoi(c) {
-  const m = mitMucTieu(c); if (!m || !m.sp) return null;
+  const m = mitMucTieu(c); if (!m) return null;
   const cu = lichSuChay(c.id)[0];
-  if (cu && cu.sanPham === m.sp) return null;
-  // PLC đổi mã sau lần chọn máy in gần nhất thì mới tự đổi
+  if (cu && m.sp && cu.sanPham === m.sp) return null;
+  // PLC đổi mã sau lần đổi máy in gần nhất thì mới tự đổi
   if (cu && String(cu.lucTao || cu.tuNgay) >= String(m.lan.lucTao || m.lan.tuNgay || '')) return null;
   return m;
+}
+// Tạo sản phẩm máy in đúng tên sản phẩm PLC (mã = tên; tên dài quá 40 ký tự thì mã cắt bớt, tên giữ đủ). Trả về ID sản phẩm.
+async function mitTaoSP(ten) {
+  const co = dsSP().find((x) => cungTen(x, ten)); if (co) return co.id;
+  const t = String(ten).trim(), p = { id: '', ma: t.slice(0, 40), ten: t.slice(0, 120), tenDich: t.slice(0, 120), daiSP: '', ghiChu: '' };
+  const r = await ghi('productSave', p, 'SP ' + p.ma, (op) => APDUNG.productSave(op, p));
+  if (!r.ok) return '';
+  return r.queued ? maTuOp('SP', r.op) : r.data.sanPham.id;
+}
+// Chuyển máy in của chuyền sang sản phẩm cùng tên với PLC (tạo sản phẩm nếu chưa có)
+async function mitChuyen(c, m) {
+  const sp = m.sp || await mitTaoSP(m.spP.ten); if (!sp) return null;
+  const ngay = String(m.lan.tuNgay || m.lan.lucTao || gioMay()).slice(0, 10);
+  const p = { chuyen: c.id, sanPham: sp, tuNgay: /^\d{4}-\d{2}-\d{2}$/.test(ngay) ? ngay : gioMay().slice(0, 10) };
+  const r = await ghi('runSet', p, 'Máy in theo PLC ' + m.spP.ten, (op) => APDUNG.runSet(op, p));
+  return r.ok ? sp : null;
 }
 S.mitDa = S.mitDa || {};
 async function mayInTuDong(chiCv) {
   const ds = dsChuyen().filter((c) => !chiCv || c.id === chiCv), doi = [];
   for (const c of ds) {
     const m = mitCanDoi(c); if (!m) continue;
-    const khoa = c.id + '>' + m.sp + '@' + (m.lan.lucTao || m.lan.tuNgay); if (S.mitDa[khoa]) continue; S.mitDa[khoa] = 1;
-    const cu = dangChay(c.id), ngay = String(m.lan.tuNgay || gioMay()).slice(0, 10) || gioMay().slice(0, 10);
-    const p = { chuyen: c.id, sanPham: m.sp, tuNgay: /^\d{4}-\d{2}-\d{2}$/.test(ngay) ? ngay : gioMay().slice(0, 10) };
-    const r = await ghi('runSet', p, 'Máy in tự đổi theo PLC ' + (spOf(m.sp) || {}).ma, (op) => APDUNG.runSet(op, p));
-    if (r.ok) doi.push(c.ma + ': ' + ((spOf(cu) || {}).ma || '—') + ' → ' + ((spOf(m.sp) || {}).ma || ''));
+    const khoa = c.id + '>' + tenChuan(m.spP.ten) + '@' + (m.lan.lucTao || m.lan.tuNgay); if (S.mitDa[khoa]) continue; S.mitDa[khoa] = 1;
+    const cu = dangChay(c.id), sp = await mitChuyen(c, m);
+    if (sp) doi.push(c.ma + ': ' + (spNhan(spOf(cu)) || '—') + ' → ' + m.spP.ten);
   }
   if (doi.length) { toast(L('Máy in tự đổi theo PLC · ', '喷码机已跟随PLC切换 · ') + doi.join(' · ')); render(); }
 }
@@ -2457,7 +2475,7 @@ function chuongDS() {
   // Máy in: sản phẩm PLC chưa có sản phẩm máy in tương ứng; sản phẩm máy in đang chạy chưa có thông số
   const { chuaTs, chuaSp } = mitThieu();
   chuaSp.forEach(({ c, spP }) => ds.push({ nhom: 'mi', cv: tenChuyen(c), vi: 'PLC đang chạy ' + spP.ten + ' — chưa có sản phẩm máy in tương ứng', zh: 'PLC运行 ' + spP.ten + ' — 无对应喷码产品', act: 'lineView', data: { id: c.id }, nut: ['Chọn', '选择'] }));
-  chuaTs.forEach(({ c, sp }) => ds.push({ nhom: 'mi', cv: tenChuyen(c), vi: 'Sản phẩm ' + (sp ? sp.ma + ' ' + sp.ten : '') + ' chưa có thông số máy in', zh: '产品 ' + (sp ? sp.ma : '') + ' 尚无喷码参数', act: 'tsNew', data: { cv: c.id, sp: sp ? sp.id : '' }, nut: ['Bổ sung', '补充'] }));
+  chuaTs.forEach(({ c, sp }) => ds.push({ nhom: 'mi', cv: tenChuyen(c), vi: 'Sản phẩm ' + spNhan(sp) + ' chưa có thông số máy in', zh: '产品 ' + spNhan(sp) + ' 尚无喷码参数', act: 'tsNew', data: { cv: c.id, sp: sp ? sp.id : '' }, nut: ['Bổ sung', '补充'] }));
   dsChuyen().filter((c) => !coPhanCung(c)).forEach((c) => ds.push({ nhom: 'pc', cv: tenChuyen(c), vi: 'Chưa nhập đủ encoder / trục (màn Tính toán đang dùng số mặc định)', zh: '编码器/辊未填写完整（计算页使用默认值）', act: 'lineEdit', data: { id: c.id }, nut: ['Nhập', '填写'] }));
   return ds;
 }
@@ -2480,18 +2498,15 @@ function mitLichSu(c) {
   return `<div class="card mitls">${ls.map((x, i) => {
     const sp = spOf(x.sanPham), ts = lichSu(c.id, x.sanPham).filter((t) => String(t.apDung) <= String(i ? ls[i - 1].tuNgay : '9999')).pop() || null;
     return `<div class="mitls-r${i ? '' : ' on'}"><span class="mitls-d">${dm(x.tuNgay)}<small>${i ? '→ ' + dm(ls[i - 1].tuNgay) : L('nay', '至今')}</small></span>
-      <span class="mitls-t"><span class="mono">${esc(sp ? sp.ma : x.sanPham)}</span> ${esc(sp ? sp.ten : '')}<br><small>${ts ? L('Cài đặt áp dụng ' + esc(ts.apDung), '参数 ' + esc(ts.apDung)) : `<span style="color:var(--warn)">${L('Chưa có cài đặt', '无参数')}</span>`}</small></span>
+      <span class="mitls-t">${sp ? mpHtml(sp) : esc(x.sanPham)}<br><small>${ts ? L('Cài đặt áp dụng ' + esc(ts.apDung), '参数 ' + esc(ts.apDung)) : `<span style="color:var(--warn)">${L('Chưa có cài đặt', '无参数')}</span>`}</small></span>
       ${ts ? `<button class="btn sm ghost" data-act="tsView" data-cv="${esc(c.id)}" data-sp="${esc(x.sanPham)}">${L('Xem', '查看')}</button>` : `<button class="btn sm" data-act="tsNew" data-cv="${esc(c.id)}" data-sp="${esc(x.sanPham)}">${L('Bổ sung', '补充')}</button>`}</div>`;
   }).join('')}</div>`;
 }
 async function mitLuu(b) {
-  const v = $('#mitSp') && $('#mitSp').value; if (!v) { toast(L('Chọn sản phẩm máy in', '请选择喷码产品'), true); return; }
-  if (DL().phienBan && soSanhBan(DL().phienBan, '1.20.0') < 0) { toast(L('Máy chủ cũ: dán Code.gs 1.20.0 trước', '服务器版本旧'), true); return; }
-  const p = { plcSp: b.dataset.plc, sanPham: v, chuyen: b.dataset.cv };
-  const r = await ghi('mayInMap', p, 'Máy in theo PLC', (op) => APDUNG.mayInMap(op, p));
-  if (!r.ok) return;
-  toast(L('Đã lưu · máy in chuyển sang ' + ((spOf(v) || {}).ma || ''), '已保存 · 喷码机已切换'));
-  lineView(b.dataset.cv); render();
+  const c = cvOf(b.dataset.cv), m = c && mitMucTieu(c); if (!m) return;
+  const sp = await mitChuyen(c, m); if (!sp) return;
+  toast(L('Máy in chuyển sang ' + m.spP.ten, '喷码机已切换 · ' + m.spP.ten));
+  lineView(c.id, true); render();
 }
 // ----- Màn một chuyền (v1.34 sắp lại) -----
 // Trên cùng: chuỗi sản phẩm xuyên suốt của chuyền (kế hoạch ca → PLC → máy in → thông số), chỗ nào thiếu thì vàng.
@@ -2508,7 +2523,7 @@ function lvChuoi(c) {
     ['Chương trình PLC', 'PLC程序', !plc ? ['na', L('Không có chuyền PLC cùng mã', '无同号PLC产线')] : !tenP ? [x ? 'warn' : 'na', L('Chưa chọn sản phẩm đang chạy', '未选择运行产品')]
       : spKh && spP && spKh.id !== spP.id ? ['warn', esc(tenP) + ' · ' + L('khác kế hoạch', '与计划不同')] : ['ok', esc(tenP)]],
     ['Máy in', '喷码机', !run ? ['warn', L('Chưa chọn sản phẩm đang chạy', '未选择运行产品')]
-      : m && !m.sp ? ['warn', esc(run.ma + ' ' + run.ten) + ' · ' + L('chưa nối với sản phẩm PLC', '未对应PLC产品')] : ['ok', `<span class="mono">${esc(run.ma)}</span> ${esc(run.ten)}`]],
+      : m && !cungTen(run, m.spP.ten) ? ['warn', esc(spNhan(run)) + ' · ' + L('khác tên sản phẩm PLC', '与PLC产品名称不同')] : ['ok', mpHtml(run)]],
     ['Thông số máy in', '喷码参数', !run ? ['na', '—'] : t ? ['ok', L('Áp dụng từ ' + esc(t.apDung), '自 ' + esc(t.apDung) + ' 起')] : ['warn', L('Chưa có thông số', '尚无参数')]]
   ];
   return `<div class="card lvc" id="lvChuoi">${buoc.map(([vi, zh, [tt, v]]) => `<div class="lvc-r ${tt}"><i>${tt === 'ok' ? '✓' : tt === 'warn' ? '!' : '–'}</i><span><small>${L(vi, zh)}</small><b>${v}</b></span></div>`).join('')}</div>`;
@@ -2518,7 +2533,7 @@ function lineView(id, daDoi) {
   if (!daDoi && mitCanDoi(c)) { mayInTuDong(id).then(() => lineView(id, true)); return; }
   const run = dangChay(id), ds = spCuaChuyen(id), khac = ds.filter((sp) => sp.id !== run), ls = lichSuChay(id);
   const the = (sp, on) => { const t = hienTai(id, sp.id); return `<div class="card spl${on ? ' on' : ''}" data-sp="${esc(sp.id)}"><div class="spl-h"><div style="flex:1;min-width:0">
-    <div class="mono muted">${esc(sp.ma)}</div><b>${esc(sp.ten)}</b>${sp.tenDich ? ` <span class="muted">${esc(sp.tenDich)}</span>` : ''}
+    ${sp.ten && sp.ten !== sp.ma ? `<div class="mono muted">${esc(sp.ma)}</div>` : ''}<b>${esc(sp.ten || sp.ma)}</b>${spZh(sp) ? ` <span class="muted">${esc(spZh(sp))}</span>` : ''}
     <div class="muted spl-t">${t ? `${T.apDung[0]} ${esc(t.apDung)} ${chipKhz(t)}` : `<span style="color:var(--warn)">${T.chuaGhi[0]} · ${T.chuaGhi[1]}</span>`}</div></div>
     ${on ? `<span class="chip ok">${T.dangChay[0]}</span>` : ''}</div>
     <div class="btns spl-b"><button class="btn sm${on ? '' : ' ghost'}" data-act="tsView" data-cv="${esc(id)}" data-sp="${esc(sp.id)}">${L('Xem thông số', '查看参数')}</button>
@@ -2556,7 +2571,7 @@ function lvTab(b) {
 }
 function runForm(cv, sp) {
   const c = cvOf(cv), p = spOf(sp);
-  sheet(L('Chuyển sản phẩm đang chạy', '切换运行产品'), `<div class="card">${esc(tenChuyen(c))} → <b class="mono">${esc(p.ma)}</b> ${esc(p.ten)}</div>
+  sheet(L('Chuyển sản phẩm đang chạy', '切换运行产品'), `<div class="card">${esc(tenChuyen(c))} → <b>${mpHtml(p)}</b></div>
     <label class="f"><span class="l">${L('Chạy từ ngày', '开始日期')}</span><input class="i" type="date" id="runNgay" value="${TODAY()}"></label>
     <button class="btn wide" id="runSave" data-act="runSave" data-cv="${esc(cv)}" data-sp="${esc(sp)}">${L(T.luu[0], T.luu[1])}</button>`);
 }
@@ -2569,7 +2584,7 @@ async function runSave(cv, sp) {
 function lineAddSp(cv) {
   const co = spCuaChuyen(cv).map((x) => x.id), con = dsSP().filter((x) => co.indexOf(x.id) < 0);
   sheet(L('Thêm sản phẩm vào chuyền', '添加产品到本线'), `${con.length ? `<label class="f"><span class="l">${L('Chọn sản phẩm đã có', '选择已有产品')}</span>
-    <select class="i" id="addSp">${con.map((x) => `<option value="${esc(x.id)}">${esc(x.ma)} · ${esc(x.ten)}</option>`).join('')}</select></label>
+    <select class="i" id="addSp">${con.map((x) => `<option value="${esc(x.id)}">${esc(spNhan(x))}</option>`).join('')}</select></label>
     <button class="btn wide" id="addSpOk" data-act="lineAddSpOk" data-cv="${esc(cv)}">${L('Thêm', '添加')}</button>
     <div class="sec">${L('Hoặc tạo sản phẩm mới', '或新建产品')}</div>` : ''}
     <button class="btn ghost wide" id="addSpNew" data-act="spEdit" data-id="" data-cv="${esc(cv)}">${IC.plus}${L('Sản phẩm mới', '新产品')}</button>`);
@@ -2589,7 +2604,7 @@ async function lineProdOff(cv, sp) {
 function spView(id) {
   const sp = spOf(id); if (!sp) return;
   const cvs = chuyenCuaSP(id);
-  sheet(`<span class="mono">${esc(sp.ma)}</span> ${esc(sp.ten)}`, `<div class="card">${sp.tenDich ? `<div class="zhbox">${esc(sp.tenDich)}</div>` : ''}
+  sheet(mpHtml(sp), `<div class="card">${spZh(sp) ? `<div class="zhbox">${esc(spZh(sp))}</div>` : ''}
     <table class="t kvt" style="margin-top:8px"><tr><th>${L('Chiều dài SP', '单片长度')}</th><td>${sp.daiSP ? esc(soTs(sp.daiSP)) + ' mm = ' + so(Number(sp.daiSP) / 25.4, 3) + ' in' : '—'}</td></tr>
     ${sp.ghiChu ? `<tr><th>${L('Ghi chú', '备注')}</th><td>${esc(sp.ghiChu)}</td></tr>` : ''}</table>
     <div class="btns"><button class="btn sm ghost" data-act="spEdit" data-id="${esc(id)}">${L(T.sua[0], T.sua[1])}</button></div></div>
@@ -4056,7 +4071,11 @@ async function spChayDat(id) {
   const cm = r.data && r.data.cmms, mi = r.data && r.data.mayIn;
   const vi = [], zh = []; let xau = false;
   if (cm && cm.lienKet) { if (cm.ok) { vi.push('app Bảo dưỡng cũng đổi theo'); zh.push('保养APP已同步'); } else { xau = true; vi.push('chưa đổi được bên app Bảo dưỡng: ' + (cm.loi || '')); zh.push('保养APP未同步'); } }
-  if (mi && !mi.khongCo) { if (mi.ok) { vi.push('máy in đổi theo'); zh.push('喷码机已切换'); } else { xau = true; vi.push('máy in chưa đổi theo — chọn sản phẩm máy in tương ứng ở mục Máy in'); zh.push('喷码机未切换'); } }
+  if (mi && !mi.khongCo) {
+    // v1.39: máy chủ chưa thấy sản phẩm máy in cùng tên → app tạo sản phẩm máy in đúng tên PLC rồi chuyển máy in luôn
+    const cvm = !mi.ok && mi.chuyen ? cvOf(mi.chuyen) : null, mm = cvm ? mitMucTieu(cvm) : null, spm = mm ? await mitChuyen(cvm, mm) : '';
+    if (mi.ok || spm) { vi.push('máy in đổi theo'); zh.push('喷码机已切换'); } else { xau = true; vi.push('máy in chưa đổi theo — mở mục Máy in để đổi'); zh.push('喷码机未切换'); }
+  }
   if (vi.length) toast(L('Đã lưu · ' + vi.join(' · '), '已保存 · ' + zh.join(' · ')), xau);
   closeSheet(); render();
 }

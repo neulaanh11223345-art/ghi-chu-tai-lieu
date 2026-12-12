@@ -1,4 +1,4 @@
-# Ghi chú & Tra cứu tài liệu · 笔记与资料查询 (v1.38.0)
+# Ghi chú & Tra cứu tài liệu · 笔记与资料查询 (v1.39.0)
 
 App riêng cho một người dùng: ghi chú ngay tại máy, tra cứu tài liệu (sổ tay, bản vẽ, quy trình), tra số dây điện theo bản vẽ, lưu thông số máy in theo từng chuyền và sản phẩm, tính DPI, tần số phun, delay, tra bảng chương trình PLC của từng chuyền, và tính tỉ số truyền servo theo biểu của từng chuyền.
 
@@ -13,21 +13,21 @@ App riêng cho một người dùng: ghi chú ngay tại máy, tra cứu tài li
 
 | File | Dùng để |
 |---|---|
-| `Code.gs-v1.38.0.txt` | Mã máy chủ, dán vào Apps Script của Google Sheet |
-| `app-v1.38.0.html` | App thật, gói trong một file (giống `docs/index.html`) |
-| `demo-v1.38.0.html` | Bản xem thử chạy hẳn trong trình duyệt, có máy chủ giả và dữ liệu mẫu `TEST-*` |
+| `Code.gs-v1.39.0.txt` | Mã máy chủ, dán vào Apps Script của Google Sheet |
+| `app-v1.39.0.html` | App thật, gói trong một file (giống `docs/index.html`) |
+| `demo-v1.39.0.html` | Bản xem thử chạy hẳn trong trình duyệt, có máy chủ giả và dữ liệu mẫu `TEST-*` |
 | `docs/` | Bộ PWA để đăng lên GitHub Pages: `index.html` (app thật), `demo.html` (bản xem thử), `sw.js`, `manifest.webmanifest`, `icons/` |
 | `src/` | Mã nguồn: `app.html`, `Code.gs`, `sw.js`, `config.json` (link máy chủ, phiên bản), `demo/`, `icons/` |
 | `tools/build.mjs` | Ghép `src/` thành các file trên: `node tools/build.mjs` (bản cũ ở thư mục gốc tự chuyển vào `ban-cu/`) |
 | `tests/` | `npm test`: kiểm thử máy chủ. `npm run e2e`: bấm thử toàn bộ luồng trên bản xem thử |
-| `ban-cu/` | Các bản trước (v1.0.0 → v1.37.0), giữ lại để đối chiếu hoặc quay lại khi cần |
-| `LICH-SU.md` | Điểm mới của từng bản trước (v1.0.0 → v1.35.0) |
+| `ban-cu/` | Các bản trước (v1.0.0 → v1.38.0), giữ lại để đối chiếu hoặc quay lại khi cần |
+| `LICH-SU.md` | Điểm mới của từng bản trước (v1.0.0 → v1.37.0) |
 
 > Chỉ sửa trong `src/`, rồi chạy `node tools/build.mjs`. Không sửa thẳng các file do lệnh này tạo ra.
 
 ## Xem thử ngay
 
-Mở `docs/demo.html` (hoặc `demo-v1.38.0.html`) bằng trình duyệt và đăng nhập bằng PIN **111111**.
+Mở `docs/demo.html` (hoặc `demo-v1.39.0.html`) bằng trình duyệt và đăng nhập bằng PIN **111111**.
 
 - Muốn thử khi mất mạng: **Thêm → Giả lập mất mạng**.
 - Bản xem thử chỉ dịch được vài câu mẫu, ví dụ "Thay lọc mực", "Kiểm tra áp suất meniscus", "Mass chung", "Nối đất".
@@ -35,7 +35,7 @@ Mở `docs/demo.html` (hoặc `demo-v1.38.0.html`) bằng trình duyệt và đ�
 ## Cài đặt (lần đầu)
 
 1. Tạo **Google Sheet mới** (để trống), rồi vào **Tiện ích mở rộng → Apps Script**.
-2. Xoá mã có sẵn, dán toàn bộ `Code.gs-v1.38.0.txt`, rồi bấm **Lưu**.
+2. Xoá mã có sẵn, dán toàn bộ `Code.gs-v1.39.0.txt`, rồi bấm **Lưu**.
 3. Chọn hàm `caiDatBanDau` → **Chạy** → cấp quyền khi Google hỏi. Hàm này sẽ:
    - tạo các trang;
    - tạo 4 nhóm tài liệu;
@@ -120,6 +120,16 @@ App làm đúng như file để số trùng với Excel. Lưu ý hai điểm c�
 - Số PB2 có thể lẻ vì độ lệch PB2 không được làm tròn. App hiện cả số lẻ ("Tính ra") và số đã làm tròn ("Nhập máy").
 - Số ở DPI mới được nhân tỉ lệ từ số đã làm tròn, nên có thể lệch 1 chấm so với tính thẳng từ khoảng cách.
 
+## Điểm mới của v1.39.0: máy in lấy tên sản phẩm làm chuẩn
+
+- **Bỏ ô chọn sản phẩm máy in.** Sản phẩm máy in của mỗi chuyền là sản phẩm **cùng tên** với sản phẩm PLC đang chạy (so tên không phân biệt hoa thường, bỏ khoảng trắng thừa). PLC đổi mã thì mở phần **Máy in** là app tự chuyển; tên đó chưa có thì app tự tạo sản phẩm máy in đúng tên (mã = tên) rồi chuyển. Đổi PLC ngay trong màn Chương trình cũng chuyển luôn máy in.
+- Bỏ cách khớp gần đúng theo đuôi tên của bản cũ, nên không còn chuyển nhầm sang sản phẩm có tên na ná.
+- Sản phẩm mới tạo chưa có thông số: dòng nhắc **cần bổ sung cài đặt máy in** hiện như trước, bấm vào chuyền để nhập thông số cho mã mới.
+- Chọn tay một sản phẩm khác sau lần đổi PLC thì app giữ lựa chọn đó, không tự đổi đè.
+- Sản phẩm có mã trùng tên chỉ hiện tên một lần.
+
+Nâng cấp: đăng lại `app-v1.39.0.html` (hoặc thư mục `docs/`). Máy chủ chỉ đổi số phiên bản, không bắt buộc dán lại Code.gs.
+
 ## Điểm mới của v1.38.0: đoạn giải thích dài vào nút ?
 
 Giống app Bảo dưỡng 2.91.0: đoạn giải thích dài trên màn ẩn vào dòng nhỏ **? Hướng dẫn 说明**, bấm thì hộp hướng dẫn hiện đủ tiếng Việt và tiếng Trung (đóng bằng ✕, nút Đóng, bấm ra ngoài hoặc Esc). Áp cho 5 chỗ:
@@ -131,21 +141,11 @@ Giống app Bảo dưỡng 2.91.0: đoạn giải thích dài trên màn ẩn v�
 
 Vẫn để nguyên: chú thích màu ô (Ô cam…), cảnh báo, và chữ trong các hộp nhập file / hộp nhắc, vì đó là điều cần đọc trước khi bấm.
 
-Nâng cấp: đăng lại `app-v1.38.0.html` (hoặc thư mục `docs/`). Máy chủ chỉ đổi số phiên bản, không bắt buộc dán lại Code.gs.
-
-## Điểm mới của v1.37.0: Ghi chú xuất ra Excel
-
-- Màn **Ghi chú** có thêm dòng đầu: số ghi chú đang hiện và nút **Xuất Excel · 导出Excel**.
-- Nút xuất **đúng danh sách đang hiện** theo ô lọc: Tất cả, **Sửa PLC/HMI**, hoặc một thẻ. Tên file có tên ô lọc và ngày, ví dụ `Ghi-chu_2026-12-11.xlsx`, `Ghi-chu_Sua-PLC-HMI_2026-12-11.xlsx`, `Ghi-chu_TEST-01_2026-12-11.xlsx`.
-- File có một trang **Ghi chú · 笔记**, tiêu đề cột song ngữ: mã, tiêu đề và nội dung (Việt và Trung), thẻ, mã máy, số ảnh, ngày tạo, ngày cập nhật, loại, chuyền, và cột mới **Link ảnh (Google Drive)**, mỗi ảnh một dòng. Ảnh vẫn để riêng tư: chỉ tài khoản chủ sheet mở được link.
-- Trên điện thoại, file mở bằng bảng chia sẻ (lưu vào Tệp, gửi Zalo…); trên máy tính, file tải thẳng về.
-- Nút **Xuất Excel** trong **Thêm** (xuất toàn bộ dữ liệu) dùng cùng trang ghi chú này, nên cũng có thêm cột link ảnh.
-
-Nâng cấp: đăng lại `app-v1.37.0.html` (hoặc thư mục `docs/`). Máy chủ chỉ đổi số phiên bản, không bắt buộc dán lại Code.gs.
+Nâng cấp: đăng lại `app-v1.39.0.html` (hoặc thư mục `docs/`). Máy chủ chỉ đổi số phiên bản, không bắt buộc dán lại Code.gs.
 
 ## Các bản trước
 
-Điểm mới của các bản v1.0.0 → v1.36.0 (cách dùng chi tiết của từng màn: thông số máy in, tra dây theo mạch, tính toán, Chương trình, tỉ số servo, kế hoạch ca…) nằm ở [`LICH-SU.md`](LICH-SU.md).
+Điểm mới của các bản v1.0.0 → v1.37.0 (cách dùng chi tiết của từng màn: thông số máy in, tra dây theo mạch, tính toán, Chương trình, tỉ số servo, kế hoạch ca…) nằm ở [`LICH-SU.md`](LICH-SU.md).
 
 ## Quy ước dữ liệu
 

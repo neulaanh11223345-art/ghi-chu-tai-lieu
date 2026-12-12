@@ -1,8 +1,18 @@
 # Lịch sử phiên bản · Ghi chú & Tra cứu tài liệu
 
-Điểm mới của các bản v1.0.0 → v1.36.0, bản mới đứng trước. Cách cài, cách dùng và bản mới nhất xem [`README.md`](README.md). File của các bản này nằm trong thư mục `ban-cu/`.
+Điểm mới của các bản v1.0.0 → v1.37.0, bản mới đứng trước. Cách cài, cách dùng và bản mới nhất xem [`README.md`](README.md). File của các bản này nằm trong thư mục `ban-cu/`.
 
 > Tên file, số bước kiểm thử, tên nút ghi trong từng mục là của đúng bản đó; app hiện tại có thể đã đổi.
+
+## Điểm mới của v1.37.0: Ghi chú xuất ra Excel
+
+- Màn **Ghi chú** có thêm dòng đầu: số ghi chú đang hiện và nút **Xuất Excel · 导出Excel**.
+- Nút xuất **đúng danh sách đang hiện** theo ô lọc: Tất cả, **Sửa PLC/HMI**, hoặc một thẻ. Tên file có tên ô lọc và ngày, ví dụ `Ghi-chu_2026-12-11.xlsx`, `Ghi-chu_Sua-PLC-HMI_2026-12-11.xlsx`, `Ghi-chu_TEST-01_2026-12-11.xlsx`.
+- File có một trang **Ghi chú · 笔记**, tiêu đề cột song ngữ: mã, tiêu đề và nội dung (Việt và Trung), thẻ, mã máy, số ảnh, ngày tạo, ngày cập nhật, loại, chuyền, và cột mới **Link ảnh (Google Drive)**, mỗi ảnh một dòng. Ảnh vẫn để riêng tư: chỉ tài khoản chủ sheet mở được link.
+- Trên điện thoại, file mở bằng bảng chia sẻ (lưu vào Tệp, gửi Zalo…); trên máy tính, file tải thẳng về.
+- Nút **Xuất Excel** trong **Thêm** (xuất toàn bộ dữ liệu) dùng cùng trang ghi chú này, nên cũng có thêm cột link ảnh.
+
+Nâng cấp: đăng lại `app-v1.37.0.html` (hoặc thư mục `docs/`). Máy chủ chỉ đổi số phiên bản, không bắt buộc dán lại Code.gs.
 
 ## Điểm mới của v1.36.0: Tính tốc độ trục
 
