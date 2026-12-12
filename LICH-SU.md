@@ -1,8 +1,18 @@
 # Lịch sử phiên bản · Ghi chú & Tra cứu tài liệu
 
-Điểm mới của các bản v1.0.0 → v1.38.0, bản mới đứng trước. Cách cài, cách dùng và bản mới nhất xem [`README.md`](README.md). File của các bản này nằm trong thư mục `ban-cu/`.
+Điểm mới của các bản v1.0.0 → v1.39.0, bản mới đứng trước. Cách cài, cách dùng và bản mới nhất xem [`README.md`](README.md). File của các bản này nằm trong thư mục `ban-cu/`.
 
 > Tên file, số bước kiểm thử, tên nút ghi trong từng mục là của đúng bản đó; app hiện tại có thể đã đổi.
+
+## Điểm mới của v1.39.0: máy in lấy tên sản phẩm làm chuẩn
+
+- **Bỏ ô chọn sản phẩm máy in.** Sản phẩm máy in của mỗi chuyền là sản phẩm **cùng tên** với sản phẩm PLC đang chạy (so tên không phân biệt hoa thường, bỏ khoảng trắng thừa). PLC đổi mã thì mở phần **Máy in** là app tự chuyển; tên đó chưa có thì app tự tạo sản phẩm máy in đúng tên (mã = tên) rồi chuyển. Đổi PLC ngay trong màn Chương trình cũng chuyển luôn máy in.
+- Bỏ cách khớp gần đúng theo đuôi tên của bản cũ, nên không còn chuyển nhầm sang sản phẩm có tên na ná.
+- Sản phẩm mới tạo chưa có thông số: dòng nhắc **cần bổ sung cài đặt máy in** hiện như trước, bấm vào chuyền để nhập thông số cho mã mới.
+- Chọn tay một sản phẩm khác sau lần đổi PLC thì app giữ lựa chọn đó, không tự đổi đè.
+- Sản phẩm có mã trùng tên chỉ hiện tên một lần.
+
+Nâng cấp: đăng lại `app-v1.39.0.html` (hoặc thư mục `docs/`). Máy chủ chỉ đổi số phiên bản, không bắt buộc dán lại Code.gs.
 
 ## Điểm mới của v1.38.0: đoạn giải thích dài vào nút ?
 
