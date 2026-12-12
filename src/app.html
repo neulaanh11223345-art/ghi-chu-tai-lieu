@@ -803,6 +803,134 @@ table.hdt td.k{font-weight:700;color:var(--ink)}table.hdt td.n{font-variant-nume
   .shell header.bar h1 .vi{font-size:21px}
   .shell header.bar h1 .zh{font-size:17px}
 }
+
+/* ===================== v1.41 Bốn khu: Chương trình · Sản xuất · Máy in · Tài liệu =====================
+   Mỗi khu một màu (--ac màu chính, --acd chữ đậm, --ac2 nền nhạt), dùng chung cho ô trang chủ, thanh dưới, hàng nút con, thanh bên máy tính. */
+.k-ct{--ac:#2F6FED;--acd:#1D4FC4;--ac2:#E8F1FF}
+.k-sx{--ac:#4F5FE8;--acd:#3341C4;--ac2:#EEF0FF}
+.k-mi{--ac:#0EA08F;--acd:#0A7A6D;--ac2:#E3F7F3}
+.k-tl{--ac:#EF7B12;--acd:#B55408;--ac2:#FFF1E2}
+/* Thanh dưới: 5 nút ngang nhau, nút đang mở mang màu của khu + gạch màu phía trên */
+.tabs{grid-template-columns:repeat(5,1fr);align-items:stretch}
+.tab{padding:9px 2px 7px}
+.tab .tic{width:44px;height:28px;border-radius:999px;display:grid;place-items:center;margin:0 auto 1px;position:relative}
+.tab .tic svg{width:22px;height:22px}
+.tab.on{color:var(--acd,var(--pri2))}
+.tab.on .tic{background:var(--ac2,#E7EFFE);color:var(--ac,var(--pri2))}
+.tab.on .zh{color:var(--acd,var(--pri2))}
+.tab .bdg{top:-4px;right:-2px}
+/* Thanh trên điện thoại: nút Tìm; chấm xanh "đã đồng bộ" nằm trên hình tròn chữ cái */
+header.bar button.barbtn.timBtn.on{background:#E7EFFE;color:var(--pri2);border-color:#BCD2F7}
+header.bar button.av{position:relative}
+header.bar .avdot{position:absolute;right:-1px;bottom:-1px;width:13px;height:13px;border-radius:50%;background:var(--ok);border:2.5px solid #fff}
+header.bar .avdot[hidden]{display:none}
+@media (max-width:1023px){header.bar #capNhatBtn{display:none}header.bar{gap:8px}}
+/* Ô khu ở trang chủ */
+.khus{display:flex;flex-direction:column;gap:12px;margin:4px 0 8px}
+.khu{background:#fff;border:1px solid var(--line);border-top:4px solid var(--ac);border-radius:18px;padding:12px 12px 12px;box-shadow:0 4px 14px -10px rgba(20,40,90,.35)}
+.khu-h{display:flex;align-items:center;gap:11px;width:100%;border:0;background:none;padding:2px 2px 10px;text-align:left;color:var(--ink);cursor:pointer}
+.khu-ic{width:42px;height:42px;border-radius:13px;background:var(--ac);color:#fff;display:grid;place-items:center;flex:none;box-shadow:0 4px 10px color-mix(in srgb,var(--ac) 32%,transparent)}
+.khu-ic svg{width:23px;height:23px}
+.khu-t{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.25}
+.khu-t>b{font-size:17px;font-weight:800}
+.khu-t>.zh{font-size:12.5px;color:var(--sub)}
+.khu-p{font-size:12px;color:var(--sub);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.khu-p .vi,.khu-p .zh{display:inline}.khu-p .zh{margin-left:5px;font-size:11.5px}
+.khu-so{display:flex;flex-direction:column;align-items:flex-end;text-align:right;line-height:1.1;flex:none;max-width:42%}
+.khu-so>b{font-size:26px;font-weight:800;color:var(--acd);font-variant-numeric:tabular-nums}
+.khu-so>b small{font-size:14px;color:var(--sub);font-weight:600}
+.khu-so>span{font-size:11px;color:var(--sub);margin-top:2px}
+.khu-so>span .zh{font-size:10.5px}
+.khu-v{color:var(--sub);font-size:22px;line-height:1;margin-left:-2px}
+.khu-ds{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+.khu-i{position:relative;display:flex;flex-direction:column;align-items:center;gap:5px;border:0;background:var(--ac2);border-radius:13px;padding:10px 3px 9px;color:var(--ink);cursor:pointer;min-width:0;text-align:center}
+.khu-i:active{background:color-mix(in srgb,var(--ac) 20%,#fff)}
+.khu-ii{width:30px;height:30px;border-radius:9px;background:#fff;color:var(--ac);display:grid;place-items:center}
+.khu-ii svg{width:18px;height:18px}
+.khu-it{font-size:11.5px;font-weight:700;line-height:1.2;color:var(--acd);max-width:100%;overflow-wrap:anywhere}
+.khu-it .zh{font-size:10.5px;font-weight:400;color:var(--sub);margin-top:1px}
+.khu-i em,.khu-i i{position:absolute;top:5px;right:5px;font-style:normal;font-size:10.5px;font-weight:700;border-radius:999px;padding:0 6px;line-height:16px;min-width:16px}
+.khu-i em{background:var(--bad);color:#fff}
+.khu-i i{background:#fff;color:var(--acd)}
+/* Hàng nút con của khu (Máy in, Tài liệu): nút đang mở nền màu khu */
+.seg.khu-seg{background:var(--ac2);gap:3px}
+.seg.khu-seg button{display:flex;flex-direction:column;align-items:center;gap:2px;color:var(--acd);font-weight:600}
+.seg.khu-seg button svg{width:18px;height:18px}
+.seg.khu-seg button.on{background:var(--ac);color:#fff;box-shadow:0 3px 8px color-mix(in srgb,var(--ac) 30%,transparent)}
+.seg.khu-seg button.on .zh{color:rgba(255,255,255,.88)}
+/* Màn Chương trình: ô mục mang màu khu */
+#main.k-ct .ctmo.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+#main.k-ct .ctmo.on .tz{color:rgba(255,255,255,.85)}
+#main.k-ct .ctmo.on .mic{background:rgba(255,255,255,.2);color:#fff}
+@media (min-width:1024px){
+  .khus{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin:0}
+  .khu{padding:16px 18px 18px;box-shadow:none}
+  .khu-ds{grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:10px}
+  .khu-i{padding:12px 6px 11px}
+  .khu-i:hover{background:color-mix(in srgb,var(--ac) 16%,#fff)}
+  .khu-h:hover .khu-v{color:var(--ac)}
+  .gd-nhom[class*="k-"]{display:flex;align-items:center;gap:7px}
+  .gd-nhom[class*="k-"]::before{content:'';width:8px;height:8px;border-radius:3px;background:var(--ac);flex:none}
+  .shell .gd-nav[class*="k-"] svg{color:var(--ac)}
+  .shell .gd-nav.on[class*="k-"]{background:var(--ac2);color:var(--acd)}
+  .shell .gd-nav.on[class*="k-"] svg,.shell .gd-nav.on[class*="k-"] .zh{color:var(--acd)}
+  .shell header.bar #capNhatBtn{display:grid}
+}
+/* v1.41 Thẻ đầu màn Chương trình gọn lại trên điện thoại: chữ nhỏ hơn, 3 thông số một hàng, nút đổi sản phẩm nhỏ */
+@media (max-width:1023px){
+  .cthero{background:linear-gradient(135deg,#1D4FC4 0%,#2F6FED 100%);border-radius:18px;padding:12px 14px 12px;box-shadow:0 6px 18px -8px rgba(29,79,196,.55)}
+  .cth-line{padding:3px 10px;border-radius:11px}.cth-line b{font-size:18px}
+  .cth-k{margin-top:10px;color:#CFE0FF}
+  .cth-ten{font-size:20px;margin-top:2px}
+  .cth-meta{margin-top:4px;font-size:12px;color:#DCE8FF}
+  .cth-facts{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin-top:9px}
+  .cthf{padding:6px 8px;border-radius:10px;background:rgba(255,255,255,.13)}.cthf span{color:#CFE0FF}.cthf span .zh{display:none}.cthf b{font-size:12.5px}
+  .cth-sync{margin-top:6px;font-size:12px}.cth-sync small{display:inline;margin-left:6px}
+  .cth-btns{margin-top:9px}.cth-btn{padding:7px 14px;font-size:14px;min-height:0}
+}
+/* v1.41 Màn Sản xuất: một tông chàm (ô Chọn ca đậm, hai ô dưới nền trắng viền chàm), hàng nút việc ở trên */
+.sxacts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:6px 0 12px}
+.sxact{position:relative;justify-content:center;background:var(--ac2,#EEF0FF);color:var(--acd,#3341C4);border:1px solid color-mix(in srgb,var(--ac,#4F5FE8) 25%,#fff);font-weight:700;padding:10px 8px;min-width:0}
+.sxact{display:flex;align-items:center;justify-content:flex-start;gap:9px;text-align:left;border-radius:14px}.sxact svg{color:var(--ac,#4F5FE8);width:20px;height:20px;flex:none}.sxat{flex:1;min-width:0;line-height:1.2}.sxat .zh{display:block;color:var(--sub);font-size:11px;font-weight:500;margin:1px 0 0}
+.sxact i{font-style:normal;font-size:11px;font-weight:700;background:var(--ac,#4F5FE8);color:#fff;border-radius:999px;padding:0 6px;line-height:17px;margin-left:4px}
+@media (max-width:1023px){
+  .sxo.ca{background:linear-gradient(135deg,#3341C4 0%,#5B6BF0 100%)}
+  .sxo.ln,.sxo.dm,.sxo.dm.co{background:#fff;color:var(--ink);border:1px solid var(--line);border-top:4px solid #4F5FE8;box-shadow:0 4px 14px -10px rgba(20,40,90,.35)}
+  .sxo.ln:after,.sxo.dm:after{display:none}
+  .sxo.ln .sxic,.sxo.dm .sxic{background:#EEF0FF;color:#4F5FE8}
+  .sxo.ln .sxso,.sxo.dm .sxso{color:#3341C4}.sxo.ln .sxso small{color:var(--sub);opacity:1}
+  .sxo.ln b .zh,.sxo.dm b .zh{color:var(--sub);opacity:1}.sxo.ln em,.sxo.dm em{color:var(--sub);opacity:1}
+  .sxo.dm.co{border-top-color:#EF7B12}.sxo.dm.co .sxso{color:#B55408}.sxo.dm.co .sxic{background:#FFF1E2;color:#EF7B12}
+}
+/* v1.41 Tốc độ trục: ô tìm + danh sách chọn trục (cuộn được) + thẻ chi tiết trục đang chọn */
+.vt-chon{padding:10px}
+.vt-tim{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:12px;padding:0 10px;background:#F8FAFC}
+.vt-tim svg{width:18px;height:18px;color:var(--sub);flex:none}.vt-tim input.i{border:0;background:none;padding:10px 0;box-shadow:none;outline:0}
+.vt-dem{font-size:12.5px;margin:9px 2px 6px;color:var(--ink)}
+.vt-list{max-height:312px;overflow-y:auto;border:1px solid var(--line);border-radius:12px;background:#fff;-webkit-overflow-scrolling:touch}
+.vt-it{display:flex;align-items:center;gap:10px;width:100%;border:0;border-bottom:1px solid var(--line);background:none;padding:9px 10px;text-align:left;color:var(--ink);cursor:pointer}
+.vt-it:last-child{border-bottom:0}.vt-it:hover{background:#F5F8FD}
+.vt-it.on{background:var(--ac2,#E8F1FF);box-shadow:inset 3px 0 0 var(--ac,#2F6FED)}
+.vt-it-l{width:26px;height:26px;border-radius:8px;background:var(--ac2,#E8F1FF);color:var(--acd,#1D4FC4);font-weight:800;font-size:13px;display:grid;place-items:center;flex:none}
+.vt-it.on .vt-it-l{background:var(--ac,#2F6FED);color:#fff}
+.vt-it-t{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.25}.vt-it-t b{font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.vt-it-t small{font-size:11.5px;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.vt-it-t small .zh{display:inline;margin-left:3px}
+.vt-it-w svg{width:16px;height:16px;color:var(--warn)}
+.vt-it-s{display:flex;flex-direction:column;align-items:flex-end;font-weight:700;font-size:14px;font-variant-numeric:tabular-nums;line-height:1.1;flex:none}.vt-it-s small{font-size:10.5px;font-weight:500;color:var(--sub)}.vt-it-s small .zh{display:none}
+.vt-trong{padding:14px;font-size:13.5px;color:var(--sub);text-align:center}
+.vt-btns{margin:8px 0 0}.vt-them{width:auto}
+.vt-chi{margin-top:10px;border:1px solid color-mix(in srgb,var(--ac,#2F6FED) 30%,#fff);border-top:4px solid var(--ac,#2F6FED);border-radius:14px;padding:12px;background:#fff}
+.vt-chi-h b{display:block;font-size:17px;overflow-wrap:anywhere}.vt-chi-s{font-size:12px;color:var(--sub);margin-top:2px}.vt-chi-s .zh{display:inline;margin-left:3px}
+.vt-chi-b{margin:10px 0 0}.vt-dem .zh{display:inline;margin-left:4px;font-size:11px}
+.vt-ks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:10px}
+.vt-k{background:var(--ac2,#E8F1FF);border-radius:11px;padding:8px 10px;min-width:0}.vt-k span{display:block;font-size:11.5px;color:var(--sub)}.vt-k span .zh{display:inline;margin-left:3px;font-size:10.5px}
+.vt-k b{font-size:20px;font-weight:800;color:var(--acd,#1D4FC4);font-variant-numeric:tabular-nums}.vt-k small{font-size:11px;color:var(--sub);margin-left:4px}
+.vt-k.x{background:var(--badbg,#FDECEC)}.vt-k.x b{color:var(--bad)}
+.vt-pl{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:9px;font-size:12.5px;color:#475569}.vt-pl b{color:var(--ink)}.vt-pl .zh{display:inline;margin-left:3px;font-size:11px}
+.vt-ts{display:flex;flex-wrap:wrap;gap:5px;margin-top:9px}.vt-ts span{font-size:12px;background:#F1F5F9;border-radius:999px;padding:2px 9px;font-variant-numeric:tabular-nums}.vt-ts i{font-style:normal;color:var(--sub);margin-right:4px}
+.vt-cw{display:flex;gap:6px;margin-top:9px;background:var(--warnbg);color:#92400E;border-radius:10px;padding:8px 10px;font-size:12.5px;line-height:1.4}.vt-cw svg{width:16px;height:16px;flex:none;color:var(--warn)}
+.vt-all{margin-top:10px}.vt-all>summary .zh{display:inline;margin-left:4px;font-size:11px}.vt-all>summary{cursor:pointer;font-size:13.5px;font-weight:600;color:var(--acd,#1D4FC4);padding:6px 2px}
+@media (min-width:1024px){.vt-ks{grid-template-columns:repeat(4,minmax(0,1fr))}.vt-list{max-height:380px}}
 </style>
 </head>
 <body>
@@ -1160,16 +1288,36 @@ function theTu(v) { const o = [], co = {}; (Array.isArray(v) ? v : String(v || '
 
 // ============ Khung giao diện ============
 const VIEWS = {};
-// v1.6: thanh dưới giống app bảo dưỡng — Trang chủ · Ghi chú · [Tìm ở giữa] · Máy in · Thêm. Tài liệu, Chương trình, Cài đặt nằm trong "Thêm"
-// (và có ô riêng ở Trang chủ).
-const TABS = ['home', 'gc', 'tim', 'mayin', 'them'];
+// v1.41: app chia 4 khu theo thứ tự người dùng chọn — Chương trình · Sản xuất · Máy in · Tài liệu.
+// Thanh dưới = Trang chủ + 4 khu (5 nút ngang nhau). Tìm nằm ở thanh trên; Cài đặt mở từ hình tròn chữ cái.
+// Mỗi khu một màu (giống các khối trang chủ app Bảo dưỡng 2.92): k-ct xanh dương, k-sx chàm, k-mi xanh ngọc, k-tl cam.
+const KHU = {
+  ct: { ten: ['Chương trình', 'PLC程序'], ic: 'ct', views: ['ct'] },
+  sx: { ten: ['Sản xuất', '生产'], ic: 'lich', views: ['sx'] },
+  mi: { ten: ['Máy in', '喷码机'], ic: 'may', views: ['may', 'tinh', 'day', 'hd'] },
+  tl: { ten: ['Tài liệu', '资料'], ic: 'tl', views: ['tl', 'gc'] }
+};
+const KHU_THU = ['ct', 'sx', 'mi', 'tl'];
+const TABS = ['home'].concat(KHU_THU.map((k) => 'khu:' + k));
 // Tab "Máy in" gom bốn màn của máy in phun: Thông số, Tính toán, Tra dây (bản vẽ máy in), Hướng dẫn (theo module); nhớ màn con mở lần trước
-const SUB_MAYIN = ['may', 'tinh', 'day', 'hd'];
-const TRONG_THEM = ['tl', 'ct', 'cai', 'them'];
-// Trang con mở từ "Thêm": đầu trang có nút quay lại (giống app Bảo dưỡng)
-const CHA_VIEW = { tl: 'them', ct: 'them', sx: 'home' };
-function go(v) { if (v === 'mayin') v = S.subMay || 'may'; if (v === 'cai') v = 'them'; if (SUB_MAYIN.indexOf(v) >= 0) S.subMay = v; S.view = v; render(); window.scrollTo(0, 0); }
-const tabCua = (v) => SUB_MAYIN.indexOf(v) >= 0 ? 'mayin' : TRONG_THEM.indexOf(v) >= 0 ? 'them' : TABS.indexOf(v) >= 0 ? v : 'home';
+const SUB_MAYIN = KHU.mi.views;
+const khuCua = (v) => KHU_THU.find((k) => KHU[k].views.indexOf(v) >= 0) || '';
+// Tìm và Cài đặt không thuộc khu nào: đầu trang có nút quay lại màn trước
+const KHONG_KHU = ['tim', 'them'];
+function go(v) {
+  if (v === 'mayin') v = 'khu:mi'; if (v === 'cai') v = 'them';
+  if (/^khu:/.test(v)) { const k = v.slice(4); S.khuSub = S.khuSub || {}; v = S.khuSub[k] || (k === 'mi' && S.subMay) || KHU[k].views[0]; }
+  const k = khuCua(v); if (k) { S.khuSub = S.khuSub || {}; S.khuSub[k] = v; }
+  if (SUB_MAYIN.indexOf(v) >= 0) S.subMay = v;
+  if (KHONG_KHU.indexOf(v) >= 0 && KHONG_KHU.indexOf(S.view) < 0) S.truoc = S.view;
+  S.view = v; render(); window.scrollTo(0, 0);
+}
+const tabCua = (v) => v === 'home' || !VIEWS[v] ? 'home' : khuCua(v) ? 'khu:' + khuCua(v) : '';
+const chaCua = (v) => KHONG_KHU.indexOf(v) >= 0 ? (S.truoc && S.truoc !== v ? S.truoc : 'home') : '';
+// Hàng nút con của một khu (Máy in: Thông số · Tính toán · Tra dây · Hướng dẫn; Tài liệu: Tài liệu · Ghi chú), tô màu của khu
+function khuSeg(k) {
+  return `<div class="seg khu-seg k-${k}">${KHU[k].views.map((v) => `<button class="${S.view === v ? 'on' : ''}" data-act="sub" data-v="${v}">${IC[v] || ''}${L(T[v][0], T[v][1])}</button>`).join('')}</div>`;
+}
 // Chữ trên hình tròn: tên người Việt lấy chữ đầu của tên (từ cuối, "Bùi Văn Chung" → C); từ cuối viết thường (tên mặc định "Chủ app") thì lấy từ đầu
 const chuDau = () => { const w = String((S.data && S.data.toi && S.data.toi.ten) || 'C').trim().split(/\s+/), c = w[w.length - 1] || 'C'; return (c.charAt(0) === c.charAt(0).toUpperCase() ? c : w[0]).charAt(0).toUpperCase(); };
 function renderBar() {
@@ -1178,7 +1326,9 @@ function renderBar() {
   // Hàng chờ còn việc → nút "n chờ gửi" (bấm mở hàng chờ); mất mạng → "Mất mạng"; còn lại "Đã đồng bộ"
   $('#netInfo').innerHTML = (S.offline ? `<span class="pill off"><i></i>${L(T.matMang[0], T.matMang[1])}</span>` : '') +
     (n ? `<button id="qBtn" class="pill ${loi ? 'loi' : 'cho'}" data-act="qOpen"><i></i>${S.sending ? L(T.dangGui[0], T.dangGui[1]) : L(n + ' ' + (loi ? T.loiGui[0] : T.choGui[0]), loi ? T.loiGui[1] : T.choGui[1])}</button>`
-      : !S.offline ? `<span class="pill" id="syncOk"><i></i>${laMT() ? L('Trực tuyến', '在线') : L(T.daDongBo[0], T.daDongBo[1])}</span>` : '');
+      : !S.offline && laMT() ? `<span class="pill" id="syncOk"><i></i>${L('Trực tuyến', '在线')}</span>` : '');
+  // Điện thoại: đã đồng bộ thì chỉ là chấm xanh trên hình tròn chữ cái (thanh trên đủ chỗ cho tên màn)
+  const ad = $('#caiBtn .avdot'); if (ad) ad.hidden = !!(n || S.offline);
   const gl = $('#gdLuc'); if (gl) gl.innerHTML = S.lanCuoi ? L(T.lanCuoi[0] + ' ' + gioPhut(S.lanCuoi), T.lanCuoi[1] + ' ' + gioPhut(S.lanCuoi)) : '';
   const bd = $('.tabs .tab[data-v="home"] .bdg'); if (bd) { bd.textContent = n; bd.hidden = !n; }
   const cb = $('#chuongBtn');
@@ -1190,15 +1340,16 @@ function render() {
   app.classList.toggle('shell', !!(S.tk && S.data));
   if (!S.tk) { renderLogin(); return; }
   if (!S.data) { app.innerHTML = `<div class="empty" style="padding-top:40vh">${TT('dangTai')}</div>`; return; }
-  const v = VIEWS[S.view] || VIEWS.home, laMay = SUB_MAYIN.indexOf(S.view) >= 0, tab = tabCua(S.view), mt = laMT();
-  // Máy tính: thanh bên đã có đủ bốn màn Máy in nên bỏ hàng nút con, tiêu đề là tên màn; "Thêm" thành "Cài đặt"
-  const tieuDe = mt && S.view === 'them' ? 'cai' : laMay && !mt ? 'mayin' : T[S.view] ? S.view : tab;
-  const seg = laMay && !mt ? `<div class="seg">${SUB_MAYIN.map((k) => `<button class="${S.view === k ? 'on' : ''}" data-act="sub" data-v="${k}">${L(T[k][0], T[k][1])}</button>`).join('')}</div>` : '';
-  const cha = CHA_VIEW[S.view];
-  app.innerHTML = `<header class="bar">${cha ? `<button class="back" data-act="goBack" aria-label="Quay lại · 返回">${IC.back}</button>` : `<span class="lgo">${IC.logo}</span>`}<h1>${IS_DEMO ? `<span class="demo">${T.demo[0]} · ${T.demo[1]}</span>` : ''}${L(T[tieuDe][0], T[tieuDe][1])}</h1>
-    <span id="netInfo"></span><span class="gd-luc" id="gdLuc"></span><button class="barbtn chuong" id="chuongBtn" data-act="chuong" aria-label="Cần bổ sung · 需补充" title="Cần bổ sung · 需补充">${IC.bell}<span class="cbdg" hidden></span></button><button class="barbtn${S.dangCN ? ' quay' : ''}" id="capNhatBtn" data-act="capNhat" aria-label="Cập nhật · 更新" title="Cập nhật · 更新">${IC.cn}</button><button class="av" data-act="goCai" aria-label="Cài đặt · 设置" id="caiBtn">${esc(chuDau())}</button>${mt ? gdMe() : ''}</header>
-    <main id="main"${mt && S.view === 'home' ? ' class="gd-rong"' : ''}>${seg}${v.html()}</main>
-    <nav class="tabs">${TABS.map((k) => `<button class="tab${k === 'tim' ? ' sc' : ''}${tab === k ? ' on' : ''}" data-v="${k}" aria-label="${T[k][0]} · ${T[k][1]}"><span class="tic">${IC[k]}${k === 'home' ? '<span class="bdg" hidden></span>' : ''}</span>${L(T[k][0], T[k][1])}</button>`).join('')}</nav>${mt ? gdSide() : ''}`;
+  const v = VIEWS[S.view] || VIEWS.home, khu = khuCua(S.view), tab = tabCua(S.view), mt = laMT();
+  // Điện thoại: tiêu đề là tên khu, hàng nút con của khu (Máy in, Tài liệu) ngay dưới. Máy tính: thanh bên đã có đủ các màn nên bỏ hàng nút con, tiêu đề là tên màn
+  const tieuDe = S.view === 'them' ? ['Cài đặt', '设置'] : khu && !mt ? KHU[khu].ten : T[S.view] || T.home;
+  const seg = !mt && (khu === 'mi' || khu === 'tl') ? khuSeg(khu) : '';
+  const cha = chaCua(S.view);
+  app.innerHTML = `<header class="bar">${cha ? `<button class="back" data-act="goBack" aria-label="Quay lại · 返回">${IC.back}</button>` : `<span class="lgo">${IC.logo}</span>`}<h1>${IS_DEMO ? `<span class="demo">${T.demo[0]} · ${T.demo[1]}</span>` : ''}${L(tieuDe[0], tieuDe[1])}</h1>
+    <span id="netInfo"></span><span class="gd-luc" id="gdLuc"></span><button class="barbtn timBtn${S.view === 'tim' ? ' on' : ''}" id="timBtn" data-act="goV" data-v="tim" aria-label="Tìm · 搜索" title="Tìm · 搜索">${IC.tim}</button><button class="barbtn chuong" id="chuongBtn" data-act="chuong" aria-label="Cần bổ sung · 需补充" title="Cần bổ sung · 需补充">${IC.bell}<span class="cbdg" hidden></span></button><button class="barbtn${S.dangCN ? ' quay' : ''}" id="capNhatBtn" data-act="capNhat" aria-label="Cập nhật · 更新" title="Cập nhật · 更新">${IC.cn}</button><button class="av" data-act="goCai" aria-label="Cài đặt · 设置" id="caiBtn">${esc(chuDau())}<i class="avdot" hidden></i></button>${mt ? gdMe() : ''}</header>
+    <main id="main" class="${khu ? 'k-' + khu : ''}${mt && S.view === 'home' ? ' gd-rong' : ''}">${seg}${v.html()}</main>
+    <nav class="tabs">${TABS.map((k) => { const kk = k.slice(4), t = kk ? KHU[kk].ten : T.home, ic = kk ? KHU[kk].ic : 'home';
+      return `<button class="tab${kk ? ' k-' + kk : ''}${tab === k ? ' on' : ''}" data-v="${k}" aria-label="${t[0]} · ${t[1]}"><span class="tic">${IC[ic]}${k === 'home' ? '<span class="bdg" hidden></span>' : ''}</span>${L(t[0], t[1])}</button>`; }).join('')}</nav>${mt ? gdSide() : ''}`;
   renderBar();
   if (v.after) v.after();
 }
@@ -2130,7 +2281,8 @@ const VT_CT = `<details class="card vt-ct"><summary><b>${L('Công thức', '公�
   <p><b>C · Cuộn xả</b>: v = N × L (mm/ph) · D = √(D0² − 4 × S × L × t ÷ π), nhỏ nhất 75 · lệnh cơ bản = làm tròn(v × K ÷ D) · bù = (cần − cân bằng) ÷ D × 185, giữ trong −100…tăng tốc × 10000 ÷ D · lệnh = cơ bản + bù, giữ trong ±4000 · vòng lô = v ÷ (π × D) · mô-men nối cuộn = mô-men × 0,65</p>
   <p><b>D · Lô kéo lần một</b>: lệnh = làm tròn(L ÷ 4 ÷ (π × D) × 10000) + phần nguyên của (cần − cân bằng) ÷ 15, giữ trong 10…10000</p>
   <p class="muted">Cảnh báo khi lệnh bị kẹp, vòng motor vượt mức tối đa nhập cho trục (trống = ${VT_TOI_DA}), lệnh cuộn xả chạm 4000, D = 75 (hết cuộn). Không tính lực căng ra Newton: máy dùng mô-men servo trên cần dao động, không có load cell.</p></details>`;
-// Khung (ô N) chỉ vẽ lại khi đổi chuyền để veCT() gọi lại không làm mất chữ đang gõ; bảng vẽ lại mỗi lần
+// Khung (ô N, ô tìm trục) chỉ vẽ lại khi đổi chuyền để veCT() gọi lại không làm mất chữ đang gõ; danh sách + chi tiết vẽ lại mỗi lần
+// v1.41: chọn trục kiểu danh sách có ô tìm (tên, mã, chế độ, kiểu công thức) → thẻ chi tiết của trục đang chọn; bảng tất cả trục gập lại bên dưới
 function vtVe() {
   const b = $('#vtBox'); if (!b) return;
   const cv = chuyenChon(), c = plcOf(cv);
@@ -2139,28 +2291,72 @@ function vtVe() {
     b.dataset.cv = cv;
     b.innerHTML = `<div class="card vt-n"><label class="f"><span class="l">${L('Tốc độ máy N (miếng/phút) · chuyền ' + esc(c.ma), '机速 N（片/分）· ' + esc(c.ma) + ' 线')}</span>
       <input class="i" id="vtN" inputmode="decimal" autocomplete="off" value="${tdS(cv) || ''}" placeholder="miếng/phút · 片/分"></label></div>
-      <div id="vtBang"></div>${VT_CT}`;
+      <div class="card vt-chon"><div class="vt-tim">${IC.tim}<input class="i" id="vtQ" type="search" autocomplete="off" value="${esc(S.vtQ || '')}" placeholder="Tìm trục: tên, mã, chế độ · 搜索轴"></div>
+        <div id="vtBang"></div></div>${VT_CT}`;
     $('#vtN').addEventListener('input', (e) => { tdDat('gctl_tdS', cv, String(e.target.value).replace(',', '.')); vtBangVe(); });
+    $('#vtQ').addEventListener('input', (e) => { S.vtQ = e.target.value; vtBangVe(); });
   }
   vtBangVe();
 }
+// Mọi trục của chuyền: trục đã lưu (k = 'l:id') trước, rồi trục trong bảng chương trình chưa lưu (k = 'b:i')
+function vtTatCa(cv) {
+  const ds = vtDs(cv), tb = vtTuBang(cv), daLuu = {};
+  ds.forEach((x) => { daLuu[norm(x.ten)] = 1; });
+  const bds = tb.trang === 'co' ? tb.ds.filter((x) => !daLuu[norm(x.ten)]) : [];
+  return { tb, ds: ds.map((x) => Object.assign({ k: 'l:' + x.id }, x)).concat(bds.map((x) => Object.assign({ k: 'b:' + x.bang }, x))) };
+}
+function vtChi(x, N) {
+  const r = vtTinh(x, N), t = VT_LOAI[x.loai] || { vi: x.loai, zh: '' };
+  if (x.uoc) { delete r.lenh; delete r.lenhTho; r.canh = r.canh.filter((c) => !/kẹp/.test(c)); }
+  const d = (v, n) => v === undefined ? '—' : (x.uoc ? '≈ ' : '') + vtSo(v, n);
+  const o = (vi, zh, v, dv, x2) => `<div class="vt-k${x2 ? ' x' : ''}"><span>${L(vi, zh)}</span><b>${v}</b>${dv ? `<small>${dv}</small>` : ''}</div>`;
+  const phu = [];
+  if (r.tu) phu.push([['Tử/mẫu', '分子/分母'], vtSo(r.tu, 3) + '/' + vtSo(r.mau, 3)]);
+  if (r.keo !== undefined) phu.push([['Kéo', '牵引'], (r.keo > 0 ? '+' : '') + vtSo(r.keo, 2) + ' %']);
+  if (r.dk !== undefined) phu.push([['Đường kính D', '直径 D'], vtSo(r.dk, 1) + ' mm']);
+  if (r.coBan !== undefined) phu.push([['Lệnh cơ bản · bù', '基本 · 补偿'], vtSo(r.coBan, 0) + ' · ' + (r.bu < 0 ? '−' : '+') + vtSo(Math.abs(r.bu), 1)]);
+  if (r.moMenNoi !== undefined) phu.push([['Mô-men nối cuộn', '接料转矩'], vtSo(r.moMenNoi, 2)]);
+  const ts = (VT_LOAI[x.loai] || { o: [] }).o.filter(([k]) => x.thongSo && x.thongSo[k] !== undefined && x.thongSo[k] !== '' && !(x.uoc && k === 'l'))
+    .map(([k, ten, dv]) => `<span><i>${esc(ten.split(' · ')[0])}</i>${esc(vtSo(cuonN(x.thongSo[k]) === null ? 0 : cuonN(x.thongSo[k]), 2))}${dv ? ' ' + dv : ''}</span>`);
+  const nut = x.bang !== undefined ? `<button class="btn sm" data-act="vtLay" data-i="${x.bang}">${IC.plus}${x.uoc ? L('Nhập L thật và lưu', '输入实际 L 并保存') : L('Lưu thành trục riêng', '保存为轴')}</button>`
+    : `<button class="btn sm" data-act="vtSua" data-id="${esc(x.id)}">${IC.edit || IC.plus}${L('Sửa số', '修改参数')}</button>`;
+  return `<div class="vt-chi${r.canh.length ? ' co' : ''}">
+    <div class="vt-chi-h"><b>${esc(x.ten || '—')}</b><div class="vt-chi-s">${esc(x.loai)} · ${L(t.vi, t.zh)}${x.mode ? ' · ' + esc(x.mode) : ''} · ${x.bang !== undefined ? L('từ bảng chương trình', '来自程序表') : L('đã lưu', '已保存')}</div></div>
+    <div class="vt-ks">${o('Lệnh', '指令', r.lenh === undefined ? '—' : vtSo(r.lenh, 1), x.nhan && x.loai !== 'B' ? esc(x.nhan) : '', r.lenh !== undefined && r.lenh !== r.lenhTho)}
+      ${o('Vòng motor', '电机转速', d(r.vongMotor, 1), 'v/ph', r.vuot)}${o('Vòng lô', '辊转速', d(r.vongLo, 1), 'v/ph')}${o('Tốc độ v', '线速度', d(r.v, 1), 'm/ph')}</div>
+    ${phu.length ? `<div class="vt-pl">${phu.map(([n, v]) => `<span>${L(n[0], n[1])} <b>${v}</b></span>`).join('')}</div>` : ''}
+    ${ts.length ? `<div class="vt-ts">${ts.join('')}</div>` : ''}
+    ${r.canh.length ? `<div class="vt-cw">${IC.canh}<span>${r.canh.join('<br>')}</span></div>` : ''}
+    ${N === null ? `<div class="muted vt-gy">${L('Nhập tốc độ máy N ở trên để tính v và vòng quay.', '在上方输入机速 N 以计算线速度和转速。')}</div>` : ''}
+    ${x.uoc ? `<div class="muted vt-gy">${L('Dấu ≈: bảng không có chiều dài mỗi miếng L, app ước tính L = π × D ÷ số sp mỗi vòng.', '≈：表中无每片长度 L，按 π×D÷每转片数 估算。')}</div>` : ''}
+    <div class="btns vt-chi-b">${nut}</div></div>`;
+}
 function vtBangVe() {
   const box = $('#vtBang'); if (!box) return;
-  const cv = chuyenChon(), c = plcOf(cv) || {}, ds = vtDs(cv), N = vtNDang(), tb = vtTuBang(cv), ma = esc(c.ma || '');
-  const daLuu = {}; ds.forEach((x) => { daLuu[norm(x.ten)] = 1; });
-  const bds = tb.trang === 'co' ? tb.ds.filter((x) => !daLuu[norm(x.ten)]) : [];
-  const bangHtml = tb.trang === 'co' ? (bds.length ? `<div class="card vt-bk"><div class="sec" style="margin-top:0">${L('Trục trong bảng chương trình', '程序表中的轴')}<span>${bds.length}</span></div>
-      <div class="muted vt-gy" style="margin:-2px 0 6px">${L('Đọc từ bảng đã tải (sheet ' + esc(tb.d.sheet) + (tb.d.specs.length > 1 ? ', quy cách ' + esc(tb.d.specs[tb.sp].ten) : '') + '), không phải nhập lại.', '取自已上传的程序表（' + esc(tb.d.sheet) + '），无需重新输入。')}</div>
-      ${vtBang(bds, N, true)}<div class="muted vt-gy">${N === null ? L('Nhập tốc độ máy N để tính v và vòng quay.', '输入机速 N 以计算线速度和转速。') + ' ' : ''}${bds.some((x) => x.uoc) ? L('Dấu ≈: bảng không có chiều dài mỗi miếng L, app ước tính L = π × D ÷ số sp mỗi vòng. ', '≈：表中无每片长度 L，按 π×D÷每转片数 估算。') : ''}${L('Bấm một dòng để nhập L thật hoặc sửa số, rồi lưu riêng cho trục đó.', '点击一行输入实际 L 或修改参数并单独保存。')}</div></div>` : '')
-    : tb.trang === 'doc' ? `<div class="card empty">${L('Đang đọc bảng chương trình chuyền ' + ma + '…', '正在读取程序表…')}</div>`
-    : tb.trang === 'loi' ? `<div class="card empty">${errMsg(PLC.loi[cv])}</div>` : '';
-  const trong = tb.trang === 'thieu' ? L('Bảng chương trình chuyền ' + ma + ' không có sheet cấu hình servo (J4伺服配置 hoặc 伺服配置) nên chưa lấy được trục. Bấm Thêm trục để tự khai.', ma + ' 线程序表中没有伺服配置表，无法取轴。点“添加轴”手动添加。')
+  const cv = chuyenChon(), c = plcOf(cv) || {}, N = vtNDang(), ma = esc(c.ma || ''), { tb, ds } = vtTatCa(cv);
+  const q = norm(S.vtQ || ''), loc = q ? ds.filter((x) => norm([x.ten, x.mode, x.loai, (VT_LOAI[x.loai] || {}).vi, (VT_LOAI[x.loai] || {}).zh].join(' ')).indexOf(q) >= 0) : ds;
+  S.vtSel = S.vtSel || {};
+  let sel = loc.find((x) => x.k === S.vtSel[cv]) || loc[0];
+  const canhCu = vtCu() ? `<div class="alert">${IC.canh}<span class="main">${L('Máy chủ đang chạy bản ' + esc(DL().phienBan) + ': cần Code.gs 1.36.0 mới lưu được trục. Script Tự cập nhật sẽ tự nâng, hoặc dán Code.gs mới.', '服务器版本 ' + esc(DL().phienBan) + '：需 Code.gs 1.36.0 才能保存轴')}</span></div>` : '';
+  const tt = tb.trang === 'doc' ? L('Đang đọc bảng chương trình chuyền ' + ma + '…', '正在读取程序表…') : tb.trang === 'loi' ? errMsg(PLC.loi[cv])
+    : tb.trang === 'thieu' ? L('Bảng chương trình chuyền ' + ma + ' không có sheet cấu hình servo (J4伺服配置 hoặc 伺服配置) nên chưa lấy được trục. Bấm Thêm trục để tự khai.', ma + ' 线程序表中没有伺服配置表，无法取轴。点“添加轴”手动添加。')
     : tb.trang === 'khong' ? L('Chuyền ' + ma + ' chưa có bảng chương trình. Tải bảng có sheet J4伺服配置 thì app tự lấy trục, hoặc bấm Thêm trục để tự khai.', ma + ' 线尚无程序表。上传含 J4伺服配置 的程序表即可自动取轴，或点“添加轴”手动添加。') : '';
-  box.innerHTML = `${vtCu() ? `<div class="alert">${IC.canh}<span class="main">${L('Máy chủ đang chạy bản ' + esc(DL().phienBan) + ': cần Code.gs 1.36.0 mới lưu được trục. Script Tự cập nhật sẽ tự nâng, hoặc dán Code.gs mới.', '服务器版本 ' + esc(DL().phienBan) + '：需 Code.gs 1.36.0 才能保存轴')}</span></div>` : ''}
-    ${ds.length ? `<div class="card vt-bk">${vtBang(ds, N, true)}${N === null ? `<div class="muted vt-gy">${L('Nhập tốc độ máy N để tính v và vòng quay. Lệnh của kiểu A, D không phụ thuộc N.', '输入机速 N 以计算线速度和转速。A、D 型指令与 N 无关。')}</div>` : `<div class="muted vt-gy">${L('Bấm một dòng để sửa số của trục.', '点击一行修改该轴参数。')}</div>`}</div>`
-    : trong ? `<div class="card empty">${trong}</div>` : ''}
-    ${bangHtml}
-    <div class="btns vt-btns"><button class="btn" data-act="vtThem">${IC.plus}${L('Thêm trục', '添加轴')}</button></div>`;
+  const them = `<button class="btn ghost sm vt-them" data-act="vtThem">${IC.plus}${L('Thêm trục', '添加轴')}</button>`;
+  if (!ds.length) { box.innerHTML = `${canhCu}<div class="vt-trong">${tt || L('Chưa có trục nào.', '暂无轴。')}</div><div class="btns vt-btns">${them}</div>`; return; }
+  const it = (x) => {
+    const r = vtTinh(x, N); if (x.uoc) { delete r.lenh; r.canh = r.canh.filter((cc) => !/kẹp/.test(cc)); }
+    const so = r.lenh !== undefined ? vtSo(r.lenh, 0) : r.vongMotor !== undefined ? (x.uoc ? '≈' : '') + vtSo(r.vongMotor, 0) : '';
+    return `<button class="vt-it${sel && x.k === sel.k ? ' on' : ''}${r.canh.length ? ' co' : ''}" data-act="vtChon" data-k="${esc(x.k)}">
+      <span class="vt-it-l">${esc(x.loai)}</span><span class="vt-it-t"><b>${esc(x.ten || '—')}</b><small>${esc((VT_LOAI[x.loai] || {}).vi || '')}${x.mode ? ' · ' + esc(x.mode) : ''}${x.bang === undefined ? ' · ' + L('đã lưu', '已保存') : ''}</small></span>
+      ${r.canh.length ? `<span class="vt-it-w">${IC.canh}</span>` : ''}${so ? `<span class="vt-it-s">${so}<small>${r.lenh !== undefined ? L('lệnh', '指令') : 'v/ph'}</small></span>` : ''}</button>`;
+  };
+  box.innerHTML = `${canhCu}
+    <div class="vt-dem">${q ? L(loc.length + ' / ' + ds.length + ' trục khớp', loc.length + '/' + ds.length + '个轴') : L(ds.length + ' trục', ds.length + '个轴')}${tb.trang === 'co' ? ` · <span class="muted">${L('sheet ' + esc(tb.d.sheet) + (tb.d.specs.length > 1 ? ', quy cách ' + esc(tb.d.specs[tb.sp].ten) : ''), esc(tb.d.sheet))}</span>` : tt ? ` · <span class="muted">${tt}</span>` : ''}</div>
+    <div class="vt-list">${loc.length ? loc.map(it).join('') : `<div class="vt-trong">${L('Không có trục khớp “' + esc(S.vtQ) + '”.', '没有匹配的轴。')}</div>`}</div>
+    <div class="btns vt-btns">${them}</div>
+    ${sel ? vtChi(sel, N) : ''}
+    <details class="vt-all"${S.vtAll ? ' open' : ''}><summary>${L('Xem bảng tất cả trục', '查看全部轴表格')} (${ds.length})</summary>${vtBang(ds, N, true)}</details>`;
+  const dt = $('#vtBang .vt-all'); if (dt) dt.addEventListener('toggle', () => { S.vtAll = dt.open; });
 }
 // Form thêm / sửa trục (bảng trượt): đổi kiểu không mất số đã gõ ở kiểu khác cho tới khi đóng
 function vtForm(id, mau) {
@@ -3184,8 +3380,7 @@ VIEWS.ct = {
       <div id="ctDesc">${ctMucMoTa()}</div>
       ${ctMucDang().html(c)}
       ${c && cmmsUrl() ? `<div class="btns" style="margin:8px 0 0">${nutCmms(c.ma)}</div>` : ''}
-      <div id="plcKq"></div><div id="plcTT">${ttPLC()}</div>
-      <button class="btn fab" id="fabPLC" data-act="plcForm" data-cv="${esc(cv)}">${IC.up}${L('Tải bảng', '上传')}</button>`;
+      <div id="plcKq"></div><div id="plcTT">${ttPLC()}</div>`;
   },
   after() {
     const m = ctMucDang(); m.sau(); m.ve();
@@ -5006,16 +5201,18 @@ async function hdXoa(id) {
 // Trang chủ: ảnh nền nhà máy, ô số liệu trắng số lớn (đỏ khi cần chú ý), Sản xuất theo ca, ghi chú trong tuần, cần bổ sung, lối tắt.
 const laMT = () => !!(window.matchMedia && window.matchMedia('(min-width:1024px)').matches);
 const GD_MENU = [
-  [null, [['home', 'home', T.home], ['tim', 'tim', ['Tìm kiếm', '搜索']], ['gc', 'gc', T.gc]]],
-  [T.sx, [['sx', 'lich', T.sx], ['ct', 'ct', T.ct]]],
-  [['Máy in', '喷码机'], [['may', 'may', T.may], ['tinh', 'tinh', T.tinh], ['day', 'day', T.day], ['hd', 'hd', T.hd]]],
-  [['Khác', '其他'], [['tl', 'tl', T.tl], ['them', 'cai', T.cai]]]
+  [null, '', [['home', 'home', T.home], ['tim', 'tim', ['Tìm kiếm', '搜索']]]],
+  [KHU.ct.ten, 'ct', [['ct', 'ct', T.ct]]],
+  [KHU.sx.ten, 'sx', [['sx', 'lich', T.sx]]],
+  [KHU.mi.ten, 'mi', [['may', 'may', T.may], ['tinh', 'tinh', T.tinh], ['day', 'day', T.day], ['hd', 'hd', T.hd]]],
+  [KHU.tl.ten, 'tl', [['tl', 'tl', T.tl], ['gc', 'gc', T.gc]]],
+  [null, '', [['them', 'cai', ['Cài đặt', '设置']]]]
 ];
 function gdSide() {
   const v = S.view === 'cai' ? 'them' : S.view, nQ = S.Q.length;
   return `<nav class="gd-side" aria-label="Menu · 菜单"><div class="gd-brand">${IC.logo.replace(/lg1/g, 'lg1gd')}<span><b>${T.app[0]}</b><small>${T.app[1]}</small></span></div>
-    ${GD_MENU.map(([nh, ds]) => (nh ? `<div class="gd-nhom">${L(nh[0], nh[1])}</div>` : '') + ds.map(([k, ic, ten]) =>
-      `<button class="gd-nav${v === k ? ' on' : ''}" data-act="goV" data-v="${k}">${IC[ic]}<span>${L(ten[0], ten[1])}</span>${k === 'home' && nQ ? `<em>${nQ}</em>` : ''}</button>`).join('')).join('')}
+    ${GD_MENU.map(([nh, k2, ds]) => (nh ? `<div class="gd-nhom k-${k2}">${L(nh[0], nh[1])}</div>` : (k2 === '' && ds[0][0] === 'them' ? '<div class="gd-nhom"></div>' : '')) + ds.map(([k, ic, ten]) =>
+      `<button class="gd-nav${k2 ? ' k-' + k2 : ''}${v === k ? ' on' : ''}" data-act="goV" data-v="${k}">${IC[ic]}<span>${L(ten[0], ten[1])}</span>${k === 'home' && nQ ? `<em>${nQ}</em>` : ''}</button>`).join('')).join('')}
     <div class="gd-grow"></div><div class="gd-ver">v${esc(APP_VER)}</div></nav>`;
 }
 function gdMe() {
@@ -5050,9 +5247,6 @@ function gdHome() {
   const n7 = sua.filter((x) => String(x.lucTao).slice(0, 10) >= tu7).length, gc = D.ghiChu.filter((x) => !x.loai), gc7 = gc.filter((x) => String(x.capNhat).slice(0, 10) >= tu7).length;
   const lech = D.phienBan && soSanhBan(D.phienBan, MAY_CHU_CAN) < 0;
   const caTx = caD && kh ? L('Ca: ' + esc(khNhanCa(caD, true)), '班次：' + esc(khNhanZh(caD))) : kh ? L('Chưa chọn ca', '未选班次') : L('Chưa nhập kế hoạch', '尚未导入计划');
-  const kpi = (id, act, v, so, t, sub, dO) => `<button class="gd-kpi${dO ? ' gd-do' : ''}" id="${id}" data-act="${act}"${v ? ` data-v="${v}"` : ''}>
-    <span class="gd-kn">${so}</span><span class="gd-kl">${L(t[0], t[1])}</span>${sub ? `<span class="gd-ks">${sub}</span>` : ''}</button>`;
-  const tile = (act, v, ic, t, em, chinh, data) => `<button class="gd-tile${chinh ? ' chinh' : ''}" data-act="${act}"${v ? ` data-v="${v}"` : ''}${data || ''}>${ic}<b>${t[0]}</b><span class="zh">${t[1]}</span>${em ? `<em>${em}</em>` : ''}</button>`;
   return `<div class="gd-home">
     <section class="gd-ban" id="gdBan">${GD_ART}
       <div class="gd-bantx"><b>${L('Xin chào, ' + esc(ten), '你好，' + esc(ten))}</b>
@@ -5060,14 +5254,7 @@ function gdHome() {
         <span>${homeDongBo()}</span></div></section>
     ${S.Q.length ? `<button class="alert${S.Q.some((q) => q.err) ? ' bad' : ''}" data-act="qOpen">${IC.canh}<span class="main">${L(S.Q.length + ' việc đang chờ gửi lên máy chủ', S.Q.length + '项待发送到服务器')}</span></button>` : ''}
     ${lech ? `<div class="alert bad" id="lechBan">${IC.canh}<span class="main">${L('Máy chủ đang chạy bản ' + esc(D.phienBan) + ', app cần từ bản ' + MAY_CHU_CAN + ' — dán Code.gs mới nhất rồi bấm ↻ Cập nhật', '服务器版本 ' + esc(D.phienBan) + '，应用需要 ' + MAY_CHU_CAN + ' 以上 — 请粘贴最新 Code.gs 后点 ↻ 更新')}</span></div>` : ''}
-    <div class="gd-kpis">
-      ${kpi('gdKpiChay', 'goV', 'sx', `${nChay}<small>/${plc.length}</small>`, ['Chuyền đang chạy', '在产产线'], caTx)}
-      ${kpi('gdKpiDoi', 'sxDoi', '', kh ? nDoi : '–', ['Đổi mã ca này', '本班换料'], kh ? (nDoi ? L('chuyền đổi sản phẩm', '条线换料') : L('Không có đổi mã', '无换料')) : L('Chưa nhập kế hoạch', '尚未导入计划'))}
-      ${kpi('gdKpiBs', 'chuong', '', bs.length, ['Cần bổ sung', '需补充'], bs.length ? gdBsTom(bs) : L('Đã đủ', '已齐全'), bs.length > 0)}
-      ${kpi('gdKpiTs', 'goV', 'may', `${daGhi}<small>/${cvs.length}</small>`, ['Chuyền có thông số', '有参数产线'], thieuPc ? `<b>${L(thieuPc + ' thiếu encoder', thieuPc + '条缺编码器')}</b>` : L('máy in phun', '喷码机'))}
-      ${kpi('gdKpiSua', 'homeSua', '', n7, ['Sửa PLC/HMI 7 ngày', '7天PLC/HMI修改'], L('tổng ' + sua.length + ' lần', '共' + sua.length + '次'))}
-      ${kpi('gdKpiGc', 'goV', 'gc', gc7, ['Ghi chú 7 ngày', '7天笔记'], L('tổng ' + gc.length + ' ghi chú', '共' + gc.length + '条'))}
-    </div>
+    ${khuBon()}
     <div class="gd-cols">
       <div class="gd-col">
         <section class="gd-card" id="gdSx"><div class="gd-h"><h3>${L('Sản xuất theo ca', '班次生产')}</h3>
@@ -5081,17 +5268,6 @@ function gdHome() {
           ${bs.length ? bs.slice(0, 5).map((x) => `<div class="gd-bs"><span>${x.cv ? `<b>${esc(x.cv)}</b> · ` : ''}${esc(x.vi)}<small>${esc(x.zh)}</small></span>
             <button class="btn${x.nhom === 'pc' || x.nhom === 'kn' ? ' ghost' : ''}" data-act="${x.act}"${Object.keys(x.data || {}).map((d) => ` data-${d}="${esc(x.data[d])}"`).join('')}>${L(x.nut[0], x.nut[1])}</button></div>`).join('')
             : `<div class="gd-wempty">${L('Không còn gì cần bổ sung', '没有需要补充的内容')}</div>`}</section>
-        <section class="gd-card" id="gdTat"><div class="gd-h"><h3>${L('Lối tắt', '快捷入口')}</h3></div><div class="gd-tiles">
-          ${tile('noteNew', '', IC.plus, ['Ghi chú mới', '新建笔记'], '', true)}
-          ${tile('noteSuaPLC', '', IC.gc, ['Ghi sửa PLC', '记录PLC修改'], '', false, ' data-loai="PLC"')}
-          ${tile('goV', 'tim', IC.tim, ['Tìm kiếm', '搜索'])}
-          ${tile('goV', 'tl', IC.tl, T.tl)}
-          ${tile('goV', 'ct', IC.ct, T.ct)}
-          ${tile('goV', 'may', IC.may, T.may, thieuPc)}
-          ${tile('goV', 'tinh', IC.tinh, T.tinh, lechDau)}
-          ${tile('goV', 'day', IC.day, T.day, canKT)}
-          ${tile('goV', 'hd', IC.hd, T.hd)}
-        </div></section>
       </div>
     </div></div>`;
 }
@@ -5126,37 +5302,67 @@ function gdTuanHtml() {
 }
 // Đổi cỡ cửa sổ qua mốc 1024px thì vẽ lại theo bố cục mới
 if (window.matchMedia) { const mq = window.matchMedia('(min-width:1024px)'), ve = () => { if (S.tk && S.data) render(); }; if (mq.addEventListener) mq.addEventListener('change', ve); else if (mq.addListener) mq.addListener(ve); }
+// ============ v1.41 Bốn khu ở trang chủ: Chương trình · Sản xuất · Máy in · Tài liệu ============
+// Mỗi khu một ô: đầu ô (biểu tượng màu, tên, số chính) bấm vào mở khu; dưới là các nút mở thẳng từng phần của khu.
+// Điện thoại và máy tính dùng chung, chỉ khác số cột.
+function khuSo(k) {
+  const D = S.data, plc = dsCPLC(), cvs = dsChuyen();
+  if (k === 'ct') { const coBang = plc.filter((c) => bangCua(c.id)).length, c = plcOf(chuyenChon());
+    return { so: coBang, sau: '/' + plc.length, nhan: ['chuyền có bảng PLC', '条产线有PLC表'], phu: c ? L('Đang chọn chuyền ' + esc(c.ma), '当前 ' + esc(c.ma) + ' 线') : '' }; }
+  if (k === 'sx') { khDoiLenMayChu(); const kh = khNap(), caD = khBaCa().find((o) => khKhoa(o) === khCaDang()), nChay = plc.filter((c) => spChay(c.id)).length;
+    return { so: nChay, sau: '/' + plc.length, nhan: ['chuyền đang chạy', '条在产'], phu: caD && kh ? L('Ca: ' + esc(khNhanCa(caD, true)), '班次：' + esc(khNhanZh(caD))) : kh ? L('Chưa chọn ca', '未选班次') : L('Chưa nhập kế hoạch', '尚未导入计划') }; }
+  if (k === 'mi') { const daGhi = cvs.filter((c) => (D.thongSo || []).some((t) => t.chuyen === c.id)).length;
+    return { so: daGhi, sau: '/' + cvs.length, nhan: ['chuyền có thông số', '有参数产线'], phu: L(cvs.length + ' chuyền máy in', cvs.length + '条喷码线') }; }
+  const n = tlNhom().length, gc = (D.ghiChu || []).filter((x) => !x.loai).length;
+  return { so: n, sau: '', nhan: ['tài liệu đang hiệu lực', '份现行资料'], phu: L(gc + ' ghi chú', gc + '条笔记') };
+}
+function khuMuc(k) {
+  const D = S.data, cvs = dsChuyen();
+  if (k === 'ct') {
+    const cv = chuyenChon(), nSua = (D.ghiChu || []).filter((x) => x.loai && x.chuyen === cv).length;
+    return CT_MUC.map((m) => ({ act: 'khuCt', data: { m: m.id }, ic: m.ic, t: [m.vi, m.zh], so: m.id === 'sua' && nSua ? String(nSua) : '' }));
+  }
+  if (k === 'sx') {
+    const kh = khNap(), nDoi = kh ? sxDoiDs().length : 0;
+    return [{ act: 'sxCa', ic: 'lich', t: ['Chọn ca', '选班次'] }, { act: 'sxLines', ic: 'ct', t: ['Chuyền sản xuất', '生产线'] },
+      { act: 'sxDoi', ic: 'cn', t: ['Đổi mã', '换料'], em: nDoi ? String(nDoi) : '' }, { act: 'khForm', ic: 'up', t: ['Nhập kế hoạch', '导入计划'] },
+      { act: 'spDanhMuc', ic: 'xls', t: ['Danh mục sản phẩm', '产品目录'], so: String(spDs().length) }];
+  }
+  if (k === 'mi') {
+    const thieu = cvs.filter((c) => !coPhanCung(c)).length, lech = cvs.filter((c) => lechTinh(tinhMoiNhat(c.id)).length).length;
+    const canKT = (D.machDien || []).filter((x) => x.canKiemTra).length + (D.dayDien || []).filter((x) => x.canKiemTra).length;
+    return [{ act: 'goV', v: 'may', ic: 'may', t: T.may, em: thieu ? String(thieu) : '' }, { act: 'goV', v: 'tinh', ic: 'tinh', t: T.tinh, em: lech ? String(lech) : '' },
+      { act: 'goV', v: 'day', ic: 'day', t: T.day, em: canKT ? String(canKT) : '' }, { act: 'goV', v: 'hd', ic: 'hd', t: T.hd, so: String(hdDs().filter((m) => !m.tongQuan).length) },
+      { act: 'lines', ic: 'set', t: ['Chuyền máy in', '喷码机产线'], so: String(cvs.length) }];
+  }
+  return [{ act: 'goV', v: 'tl', ic: 'tl', t: T.tl }, { act: 'goV', v: 'gc', ic: 'gc', t: T.gc }, { act: 'noteNew', ic: 'plus', t: ['Ghi chú mới', '新建笔记'] },
+    { act: 'homeSua', ic: 'gc', t: ['Sửa PLC/HMI', 'PLC/HMI修改'], so: String((D.ghiChu || []).filter((x) => x.loai).length) },
+    { act: 'groups', ic: 'tl', t: ['Nhóm tài liệu', '资料分组'] }, { act: 'export', ic: 'xls', t: ['Xuất Excel', '导出Excel'] }];
+}
+function khuO(k) {
+  const o = khuSo(k), ds = khuMuc(k), t = KHU[k].ten;
+  return `<section class="khu k-${k}" id="khu_${k}">
+    <button class="khu-h" data-act="goV" data-v="khu:${k}"><span class="khu-ic">${IC[KHU[k].ic]}</span>
+      <span class="khu-t"><b>${t[0]}</b><span class="zh">${t[1]}</span>${o.phu ? `<span class="khu-p">${o.phu}</span>` : ''}</span>
+      <span class="khu-so"><b>${o.so}${o.sau ? `<small>${o.sau}</small>` : ''}</b><span>${L(o.nhan[0], o.nhan[1])}</span></span><span class="khu-v">›</span></button>
+    <div class="khu-ds">${ds.map((x) => `<button class="khu-i" data-act="${x.act}"${x.v ? ` data-v="${x.v}"` : ''}${Object.keys(x.data || {}).map((d) => ` data-${d}="${esc(x.data[d])}"`).join('')}>
+      <span class="khu-ii">${IC[x.ic] || ''}</span><span class="khu-it">${L(x.t[0], x.t[1])}</span>${x.em ? `<em>${x.em}</em>` : x.so && x.so !== "0" ? `<i>${x.so}</i>` : ''}</button>`).join('')}</div></section>`;
+}
+const khuBon = () => `<div class="khus">${KHU_THU.map(khuO).join('')}</div>`;
 const oTong = (mau, v, ic, ten, so, them) => `<button class="mtile ${mau}" data-act="goV" data-v="${v}"><span class="mic">${ic}</span><span class="mtx"><span>${L(ten[0], ten[1])}</span>${so}${them || ''}</span></button>`;
 VIEWS.home = {
   html() {
     if (laMT()) return gdHome();
     const D = S.data, homNay = TODAY(), thu = THU[new Date(homNay + 'T00:00:00Z').getUTCDay()], ten = (D.toi && D.toi.ten) || 'Chủ app';
-    const tuan = D.ghiChu.filter((x) => String(x.capNhat).slice(0, 10) >= new Date(Date.now() + 7 * 3600000 - 6 * 86400000).toISOString().slice(0, 10)).length;
-    const cvs = dsChuyen(), daGhi = cvs.filter((c) => (D.thongSo || []).some((t) => t.chuyen === c.id)).length;
-    const daTinh = cvs.filter((c) => tinhMoiNhat(c.id)).length, lechDau = cvs.filter((c) => lechTinh(tinhMoiNhat(c.id)).length).length;
-    const mach = D.machDien || [], canKT = mach.filter((x) => x.canKiemTra).length + D.dayDien.filter((x) => x.canKiemTra).length;
-    const plc = dsCPLC(), coBang = plc.filter((c) => bangCua(c.id)).length, nOff = Object.keys(S.offDocs || {}).length;
-    const soLon = (n, sau) => `<b class="so">${n}${sau ? `<small>${sau}</small>` : ''}</b>`, em = (vi, zh) => `<em>${L(vi, zh)}</em>`;
-    const lech = D.phienBan && soSanhBan(D.phienBan, MAY_CHU_CAN) < 0;
-    const sua = D.ghiChu.filter((x) => x.loai).sort((a, b) => String(b.lucTao).localeCompare(String(a.lucTao)));
-    const nChay = plc.filter((c) => spChay(c.id)).length;
+    const lech = D.phienBan && soSanhBan(D.phienBan, MAY_CHU_CAN) < 0, khLoi = khLoiHtml();
     // v1.31 Trang chủ gọn: thẻ chào gồm luôn đồng bộ + giờ cập nhật; lịch sử sửa PLC/HMI gom một ô; ghi chú gần đây 2 dòng
     return `<div class="card hello gon"><span class="avt">${esc(chuDau())}</span><div class="hm"><b>${esc(ten)}</b>
         <div class="lnhd">${homeDongBo()}</div></div>
       <div class="hd"><b>${homNay.slice(8, 10)}/${homNay.slice(5, 7)}/${homNay.slice(0, 4)}</b><div class="muted">${thu[0]} · ${thu[1]}</div>${S.lanCuoi ? `<div class="muted lc" id="lanCuoi">${T.lanCuoi[0]} ${gioPhut(S.lanCuoi)}</div>` : ''}</div></div>
       ${S.Q.length ? `<button class="alert${S.Q.some((q) => q.err) ? ' bad' : ''}" data-act="qOpen">${IC.canh}<span class="main">${L(S.Q.length + ' việc đang chờ gửi lên máy chủ', S.Q.length + '项待发送到服务器')}</span></button>` : ''}
       ${lech ? `<div class="alert bad" id="lechBan">${IC.canh}<span class="main">${L('Máy chủ đang chạy bản ' + esc(D.phienBan) + ', app cần từ bản ' + MAY_CHU_CAN + ' — dán Code.gs mới nhất rồi bấm ↻ Cập nhật', '服务器版本 ' + esc(D.phienBan) + '，应用需要 ' + MAY_CHU_CAN + ' 以上 — 请粘贴最新 Code.gs 后点 ↻ 更新')}</span></div>` : ''}
-      ${homeSxO(plc, nChay)}
-      ${homeSua(sua)}
-      <div class="sec">${L('Lối tắt', '快捷入口')}</div>
-      <div class="mtiles gon">
-                ${oTong('mt-orange', 'tl', IC.tl, T.tl, soLon(tlNhom().length), em('đang hiệu lực' + (nOff ? ' · ' + nOff + ' xem offline' : ''), '现行' + (nOff ? ' · 离线' + nOff : '')))}
-        ${oTong('mt-cyan', 'ct', IC.ct, T.ct, soLon(coBang, '/' + plc.length), em('chuyền có bảng PLC · ' + (D.ghiChuPLC || []).length + ' ghi chú', '条产线有PLC表 · 备注' + (D.ghiChuPLC || []).length))}
-        ${oTong('mt-teal', 'may', IC.may, ['Thông số', '喷码参数'], soLon(daGhi, '/' + cvs.length), (cvs.some((c) => !coPhanCung(c)) ? `<span class="warnx">${L(cvs.filter((c) => !coPhanCung(c)).length + ' thiếu encoder', cvs.filter((c) => !coPhanCung(c)).length + '条缺编码器')}</span>` : ''))}
-        ${oTong('mt-sky', 'tinh', IC.tinh, T.tinh, soLon(daTinh, '/' + cvs.length), lechDau ? `<span class="warnx">${L(lechDau + ' đầu in JA lệch', lechDau + '个喷头JA偏差')}</span>` : em('đầu in đã lưu bảng tính', '个喷头已保存'))}
-        ${oTong('mt-purple', 'day', IC.day, T.day, soLon(mach.length, ' mạch'), (canKT ? `<span class="warnx">${L(canKT + ' cần kiểm tra', canKT + '处待核实')}</span>` : '') + em(D.dayDien.length + ' đoạn dây', D.dayDien.length + '段线'))}
-        ${oTong('mt-indigo', 'hd', IC.hd, ['Hướng dẫn máy in', '喷码机说明'], soLon(hdDs().filter((m) => !m.tongQuan).length, ' module'), hdDs().length ? em(hdDs().filter((m) => !m.tongQuan).slice(0, 3).map((m) => esc(m.ten[0])).join(' · ') + ' …', '') : em('chưa nhập', '未导入'))}
-      </div>
+      ${khLoi ? `<button class="alert bad" data-act="goV" data-v="sx">${IC.canh}<span class="main">${L('Kế hoạch ca có lỗi — mở Sản xuất để xem', '班次计划有错误')}</span></button>` : ''}
+      ${khuBon()}
       <div class="sec">${L(T.ganDay[0], T.ganDay[1])}<button class="btn cn" data-act="goV" data-v="gc">${L('Tất cả', '全部')}</button></div>
       ${D.ghiChu.filter((x) => !x.loai).sort((a, b) => String(b.capNhat).localeCompare(String(a.capNhat))).slice(0, 2).map((x) => rowGC(x)).join('') || `<div class="card empty">—</div>`}`;
   }
@@ -5178,7 +5384,10 @@ function homeSxO(plc, nChay) {
 VIEWS.sx = {
   html() {
     const plc = dsCPLC(), nChay = plc.filter((c) => spChay(c.id)).length;
-    return `<div class="sec" style="margin-top:6px">${L('Theo ca', '班次')}<button class="btn cn" data-act="khForm" id="khBtn">${IC.up}${L('Nhập kế hoạch', '导入计划')}</button></div>
+    // v1.41: hai nút việc hay làm nằm trên cùng (Nhập kế hoạch · Danh mục sản phẩm), ba ô cùng một tông màu chàm của khu Sản xuất
+    const nSp = spDs().length;
+    return `<div class="sxacts"><button class="btn sxact" data-act="khForm" id="khBtn">${IC.up}<span class="sxat">${L('Nhập kế hoạch', '导入计划')}</span></button>
+        <button class="btn sxact" data-act="spDanhMuc" id="sxDmBtn">${IC.xls}<span class="sxat">${L('Danh mục sản phẩm', '产品目录')}</span>${nSp ? `<i>${nSp}</i>` : ''}</button></div>
       ${khLoiHtml()}${homeSX(plc, nChay)}`;
   }
 };
@@ -5230,15 +5439,9 @@ function homeDongBo() {
 }
 VIEWS.them = {
   html() {
-    const D = S.data, r = (v, ic, ten, sub) => `<button class="row" data-act="goV" data-v="${v}">${ic}<div class="main"><div class="nm">${L(ten[0], ten[1])}</div><div class="sub">${sub}</div></div></button>`;
-    // Máy tính: bỏ danh sách "Các mục" (thanh bên đã có)
-    const muc = laMT() ? '' : `<div class="sec">${L(T.mucKhac[0], T.mucKhac[1])}</div>
-      ${r('tl', IC.tl, T.tl, tlNhom().length + ' đang hiệu lực · 现行 ' + tlNhom().length)}
-      ${r('ct', IC.ct, T.ct, dsCPLC().length + ' chuyền · ' + dsCPLC().length + '条产线')}
-      ${r('day', IC.day, T.day, (D.machDien || []).length + ' mạch · ' + D.dayDien.length + ' dây · ' + (D.machDien || []).length + '个回路 · ' + D.dayDien.length + '段线')}
-      ${r('tinh', IC.tinh, T.tinh, 'Encoder / Delay / Alignment')}`;
-    return `${muc}
-      <div class="sec">${L(T.ungDung[0], T.ungDung[1])}</div>
+    // v1.41: bỏ danh sách "Các mục" — mọi màn đã nằm trong 4 khu ở trang chủ và thanh dưới
+    const D = S.data;
+    return `      <div class="sec">${L(T.ungDung[0], T.ungDung[1])}</div>
       <div class="card" id="banApp"><div style="display:flex;align-items:center;gap:10px"><div style="flex:1">
         <div><b>${L('Phiên bản app', '应用版本')}</b> <span class="mono">${APP_VER}</span></div>
         <div class="muted">Máy chủ · 服务器 <span class="mono">${esc(D.phienBan || '—')}</span>${S.lanCuoi ? ' · ' + T.lanCuoi[0] + ' · ' + T.lanCuoi[1] + ' ' + gioPhut(S.lanCuoi) : ''}</div></div>
@@ -5479,11 +5682,12 @@ function fileMauDay() {
 const ACT = {
   moHoi: (el) => moHoi(el.dataset.h),
   tatHoi: () => tatHoi(),
-  close: closeSheet, goBack: () => go(CHA_VIEW[S.view] || 'home'), homeLine: (b) => { closeSheet(); try { localStorage.setItem('gctl_pcv', b.dataset.cv); } catch (e) { /* bỏ qua */ } S.pcv = b.dataset.cv; go('ct'); },
+  close: closeSheet, goBack: () => go(chaCua(S.view) || 'home'), homeLine: (b) => { closeSheet(); try { localStorage.setItem('gctl_pcv', b.dataset.cv); } catch (e) { /* bỏ qua */ } S.pcv = b.dataset.cv; go('ct'); },
   goCai: () => go('them'), qOpen: () => go('them'), goV: (b) => go(b.dataset.v), capNhat,
   gdTuan: (b) => { const d = +b.dataset.d; S.gdTuan = d ? Math.max(-52, Math.min(0, (S.gdTuan || 0) + d)) : 0; const el = $('#gdTuan'); if (el) el.outerHTML = gdTuanHtml(); },
   theChon: (b) => { S.the = b.dataset.t; render(); },
-  homeSua: () => { S.the = '§sua'; go('gc'); }, nhomChon: (b) => { S.nhom = b.dataset.n; render(); },
+  homeSua: () => { S.the = '§sua'; go('gc'); },
+  khuCt: (b) => { S.ctm = b.dataset.m; try { localStorage.setItem('gctl_ctm', S.ctm); } catch (e) { /* bỏ qua */ } go('ct'); }, nhomChon: (b) => { S.nhom = b.dataset.n; render(); },
   noteNew: () => noteEdit(''),
   khForm: () => khForm(), khDoi: (b) => khDoi(Number(b.dataset.k)), mitLuu: (b) => mitLuu(b),
   hdNhap: () => { const f = $('#hdFile'); if (f) { f.value = ''; f.click(); } }, hdXoa: (b) => hdXoa(b.dataset.m),
@@ -5558,6 +5762,7 @@ const ACT = {
   goTinh: (b) => { S.tcv = b.dataset.cv; try { localStorage.setItem('gctl_tcv', S.tcv); } catch (e) { /* bỏ qua */ } go('tinh'); },
   goPLC: (b) => { if ($('#ov')) closeSheet(); S.pcv = b.dataset.cv; S.pq = b.dataset.dc; S.ctm = 'io'; try { localStorage.setItem('gctl_ctm', 'io'); } catch (e) { /* bỏ qua */ } try { localStorage.setItem('gctl_pcv', S.pcv); } catch (e) { /* bỏ qua */ } go('ct'); },
   vtThem: () => vtForm(''),
+  vtChon: (b) => { S.vtSel = S.vtSel || {}; S.vtSel[chuyenChon()] = b.dataset.k; vtBangVe(); const c = $('#vtBang .vt-chi'); if (c && !laMT()) c.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); },
   vtSua: (b) => vtForm(b.dataset.id),
   vtLay: (b) => { const tb = vtTuBang(chuyenChon()), x = tb.ds && tb.ds[Number(b.dataset.i)]; if (x) vtForm('', x); },
   vtLoai: (b) => { if (S.vtF) { S.vtF.loai = b.dataset.v; vtFormVe(); } },
