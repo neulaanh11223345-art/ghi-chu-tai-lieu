@@ -2080,7 +2080,10 @@ const vtDs = (cv) => (DL().tocDoTruc || []).filter((x) => x.chuyen === cv).sort(
 const vtNDang = () => { const e = $('#vtN'); return e ? cuonN(e.value) : null; };
 // Một trục = một dòng bảng; cảnh báo nằm ở cột cuối (màn rộng) hoặc dòng dưới (điện thoại)
 function vtHang(x, N, bam) {
-  const r = vtTinh(x, N), t = VT_LOAI[x.loai] || { vi: x.loai }, d = (v, n) => v === undefined ? '<span class="muted">—</span>' : vtSo(v, n), phu = [];
+  const r = vtTinh(x, N), t = VT_LOAI[x.loai] || { vi: x.loai }, phu = [];
+  // v1.40: trục lấy từ bảng chương trình mà chưa có L thật → v, vòng là ước tính (≈); lệnh tính từ L ước tính không có nghĩa nên bỏ
+  if (x.uoc) { delete r.lenh; delete r.lenhTho; r.canh = r.canh.filter((c) => !/kẹp/.test(c)); }
+  const d = (v, n) => v === undefined ? '<span class="muted">—</span>' : (x.uoc ? '≈ ' : '') + vtSo(v, n);
   const P = (vi, zh, v) => `${vi}${zh ? `<span class="zh">${zh}</span>` : ''} <b>${v}</b>`;
   if (r.tu) phu.push(P('Tử/mẫu', '分子/分母', vtSo(r.tu, 3) + '/' + vtSo(r.mau, 3)));
   if (r.keo !== undefined) phu.push(P('Kéo', '牵引', (r.keo > 0 ? '+' : '') + vtSo(r.keo, 2) + ' %'));
@@ -2088,11 +2091,33 @@ function vtHang(x, N, bam) {
   if (r.coBan !== undefined) phu.push(P('Cơ bản', '基本', vtSo(r.coBan, 0)) + ' · ' + P('bù', '补偿', (r.bu < 0 ? '−' : '+') + vtSo(Math.abs(r.bu), 1)));
   if (r.moMenNoi !== undefined) phu.push(P('Mô-men nối cuộn', '接料转矩', vtSo(r.moMenNoi, 2)));
   const cb = r.canh.length ? `${IC.canh}<span>${r.canh.join('<br>')}</span>` : '';
-  return `<tr class="vt-r${r.canh.length ? ' co' : ''}"${bam ? ` data-act="vtSua" data-id="${esc(x.id)}"` : ''}>
-      <td class="vt-ten"><b>${esc(x.ten || '—')}</b><span class="vt-loai">${esc(x.loai)} · ${esc(t.vi)}</span>${phu.map((p) => `<span class="vt-phu">${p}</span>`).join('')}</td>
+  const act = !bam ? '' : x.bang !== undefined ? ` data-act="vtLay" data-i="${x.bang}"` : ` data-act="vtSua" data-id="${esc(x.id)}"`;
+  return `<tr class="vt-r${r.canh.length ? ' co' : ''}"${act}>
+      <td class="vt-ten"><b>${esc(x.ten || '—')}</b><span class="vt-loai">${esc(x.loai)} · ${esc(t.vi)}${x.mode ? ' · ' + esc(x.mode) : ''}${x.uoc ? ' · ' + L('L ước tính', 'L为估算') : ''}</span>${phu.map((p) => `<span class="vt-phu">${p}</span>`).join('')}</td>
       <td>${d(r.v, 1)}</td><td>${d(r.vongLo, 1)}</td><td${r.vuot ? ' class="vt-x"' : ''}>${d(r.vongMotor, 1)}</td>
       <td class="vt-l${r.lenh !== undefined && r.lenh !== r.lenhTho ? ' vt-x' : ''}">${r.lenh === undefined ? d() : `<b>${vtSo(r.lenh, 1)}</b>`}${x.nhan && x.loai !== 'B' ? `<small>${esc(x.nhan)}</small>` : ''}</td>
       <td class="vt-c6">${cb}</td></tr>${cb ? `<tr class="vt-cb"><td colspan="5">${cb}</td></tr>` : ''}`;
+}
+// v1.40: trục lấy thẳng từ bảng chương trình đã tải của chuyền (sheet J4伺服配置 hoặc 伺服配置 kiểu cũ), cùng nguồn với Tỉ lệ truyền động:
+// không phải khai lại. Trục đồng bộ (位置 / 凸轮… ) → kiểu B (Z1, Z2, số sp mỗi vòng theo quy cách sản phẩm đang chạy);
+// trục tốc độ (速度 / 张力 / 定位 / 输送) → kiểu A (D lô, Z1, Z2; L lấy ở tab Tốc độ của Tỉ lệ truyền động nếu đã nhập, không thì ước tính π·D ÷ sp mỗi vòng).
+// Trục đã lưu tay cùng tên thì chỉ hiện bản đã lưu.
+const VT_DONG = ['位置', '凸轮1', '凸轮2', '相位', '凸轮', '基准'];
+function vtTuBang(cv) {
+  if (!bangCua(cv)) return { trang: 'khong' };
+  if (!PLC.nap[cv]) return { trang: PLC.loi[cv] ? 'loi' : 'doc' };
+  const d = svCua(cv);
+  if (!d || !d.truc.length) return { trang: 'thieu' };
+  const sp = svSpec(d), ds = d.truc.map((a, i) => {
+    let z1 = '', z2 = '';
+    try { const o = svTinh(a, sp); z1 = String(o.Z1); z2 = String(o.Z2); } catch (e) { /* bánh răng lỗi: để trống */ }
+    const pcs = a.pcs[sp] > 0 ? a.pcs[sp] : 1, ten = [a.code, a.name].filter((v) => v).join(' ');
+    if (VT_DONG.indexOf(a.mode) >= 0) return { bang: i, ten, loai: 'B', mode: a.mode, thongSo: { z1, z2, p: String(pcs) } };
+    const Lt = tdL(cv, a.code), uoc = !(Lt > 0) && a.dia > 0;
+    return { bang: i, ten, loai: 'A', mode: a.mode, uoc, Lt: Lt > 0 ? Lt : 0,
+      thongSo: { l: Lt > 0 ? String(Lt) : a.dia > 0 ? String(VT_PI * a.dia / pcs) : '', d: a.dia > 0 ? String(a.dia) : '', z1, z2 } };
+  });
+  return { trang: 'co', d, sp, ds };
 }
 function vtBang(ds, N, bam) {
   return `<div class="vt-wrap"><table class="vt-t"><thead><tr><th>${L('Trục', '轴')}</th><th>v <small>m/ph</small></th><th>${L('Vòng lô', '辊转速')} <small>v/ph</small></th>
@@ -2121,20 +2146,32 @@ function vtVe() {
 }
 function vtBangVe() {
   const box = $('#vtBang'); if (!box) return;
-  const cv = chuyenChon(), c = plcOf(cv) || {}, ds = vtDs(cv), N = vtNDang();
+  const cv = chuyenChon(), c = plcOf(cv) || {}, ds = vtDs(cv), N = vtNDang(), tb = vtTuBang(cv), ma = esc(c.ma || '');
+  const daLuu = {}; ds.forEach((x) => { daLuu[norm(x.ten)] = 1; });
+  const bds = tb.trang === 'co' ? tb.ds.filter((x) => !daLuu[norm(x.ten)]) : [];
+  const bangHtml = tb.trang === 'co' ? (bds.length ? `<div class="card vt-bk"><div class="sec" style="margin-top:0">${L('Trục trong bảng chương trình', '程序表中的轴')}<span>${bds.length}</span></div>
+      <div class="muted vt-gy" style="margin:-2px 0 6px">${L('Đọc từ bảng đã tải (sheet ' + esc(tb.d.sheet) + (tb.d.specs.length > 1 ? ', quy cách ' + esc(tb.d.specs[tb.sp].ten) : '') + '), không phải nhập lại.', '取自已上传的程序表（' + esc(tb.d.sheet) + '），无需重新输入。')}</div>
+      ${vtBang(bds, N, true)}<div class="muted vt-gy">${N === null ? L('Nhập tốc độ máy N để tính v và vòng quay.', '输入机速 N 以计算线速度和转速。') + ' ' : ''}${bds.some((x) => x.uoc) ? L('Dấu ≈: bảng không có chiều dài mỗi miếng L, app ước tính L = π × D ÷ số sp mỗi vòng. ', '≈：表中无每片长度 L，按 π×D÷每转片数 估算。') : ''}${L('Bấm một dòng để nhập L thật hoặc sửa số, rồi lưu riêng cho trục đó.', '点击一行输入实际 L 或修改参数并单独保存。')}</div></div>` : '')
+    : tb.trang === 'doc' ? `<div class="card empty">${L('Đang đọc bảng chương trình chuyền ' + ma + '…', '正在读取程序表…')}</div>`
+    : tb.trang === 'loi' ? `<div class="card empty">${errMsg(PLC.loi[cv])}</div>` : '';
+  const trong = tb.trang === 'thieu' ? L('Bảng chương trình chuyền ' + ma + ' không có sheet cấu hình servo (J4伺服配置 hoặc 伺服配置) nên chưa lấy được trục. Bấm Thêm trục để tự khai.', ma + ' 线程序表中没有伺服配置表，无法取轴。点“添加轴”手动添加。')
+    : tb.trang === 'khong' ? L('Chuyền ' + ma + ' chưa có bảng chương trình. Tải bảng có sheet J4伺服配置 thì app tự lấy trục, hoặc bấm Thêm trục để tự khai.', ma + ' 线尚无程序表。上传含 J4伺服配置 的程序表即可自动取轴，或点“添加轴”手动添加。') : '';
   box.innerHTML = `${vtCu() ? `<div class="alert">${IC.canh}<span class="main">${L('Máy chủ đang chạy bản ' + esc(DL().phienBan) + ': cần Code.gs 1.36.0 mới lưu được trục. Script Tự cập nhật sẽ tự nâng, hoặc dán Code.gs mới.', '服务器版本 ' + esc(DL().phienBan) + '：需 Code.gs 1.36.0 才能保存轴')}</span></div>` : ''}
     ${ds.length ? `<div class="card vt-bk">${vtBang(ds, N, true)}${N === null ? `<div class="muted vt-gy">${L('Nhập tốc độ máy N để tính v và vòng quay. Lệnh của kiểu A, D không phụ thuộc N.', '输入机速 N 以计算线速度和转速。A、D 型指令与 N 无关。')}</div>` : `<div class="muted vt-gy">${L('Bấm một dòng để sửa số của trục.', '点击一行修改该轴参数。')}</div>`}</div>`
-    : `<div class="card empty">${L('Chuyền ' + esc(c.ma || '') + ' chưa có trục nào. Bấm Thêm trục: đặt tên, chọn kiểu công thức, nhập số của máy — lưu vào Google Sheet, máy khác mở app cũng thấy.', esc(c.ma || '') + ' 线暂无轴。点“添加轴”：命名、选公式类型、输入机器参数——保存到 Google 表格。')}</div>`}
+    : trong ? `<div class="card empty">${trong}</div>` : ''}
+    ${bangHtml}
     <div class="btns vt-btns"><button class="btn" data-act="vtThem">${IC.plus}${L('Thêm trục', '添加轴')}</button></div>`;
 }
 // Form thêm / sửa trục (bảng trượt): đổi kiểu không mất số đã gõ ở kiểu khác cho tới khi đóng
-function vtForm(id) {
+function vtForm(id, mau) {
   const cv = chuyenChon(), x = id ? (DL().tocDoTruc || []).find((t) => t.id === id) : null;
   if (id && !x) return;
   const ds = vtDs(cv);
-  S.vtF = { id: x ? x.id : '', chuyen: x ? x.chuyen : cv, ten: x ? x.ten : '', loai: x && VT_LOAI[x.loai] ? x.loai : 'A', nhan: x ? x.nhan || '' : '',
-    thongSo: Object.assign({}, x ? x.thongSo : {}), thuTu: x ? Number(x.thuTu) || 0 : ds.reduce((m, t) => Math.max(m, Number(t.thuTu) || 0), 0) + 1 };
-  sheet(x ? L('Sửa trục', '编辑轴') : L('Thêm trục', '添加轴'), '<div id="vtFm"></div>', () => vtFormVe());
+  // mau: trục lấy từ bảng chương trình (v1.40); L ước tính không điền sẵn để không lưu nhầm thành số thật
+  const tsMau = mau ? Object.assign({}, mau.thongSo, mau.uoc ? { l: '' } : {}) : null;
+  S.vtF = { id: x ? x.id : '', chuyen: x ? x.chuyen : cv, ten: x ? x.ten : mau ? mau.ten : '', loai: x && VT_LOAI[x.loai] ? x.loai : mau ? mau.loai : 'A', nhan: x ? x.nhan || '' : '',
+    mauUoc: !!(mau && mau.uoc), thongSo: Object.assign({}, x ? x.thongSo : tsMau || {}), thuTu: x ? Number(x.thuTu) || 0 : ds.reduce((m, t) => Math.max(m, Number(t.thuTu) || 0), 0) + 1 };
+  sheet(x ? L('Sửa trục', '编辑轴') : mau ? L('Lưu trục từ bảng chương trình', '保存程序表中的轴') : L('Thêm trục', '添加轴'), '<div id="vtFm"></div>', () => vtFormVe());
 }
 function vtFormVe() {
   const f = S.vtF, box = $('#vtFm'); if (!f || !box) return;
@@ -2144,6 +2181,7 @@ function vtFormVe() {
     <div class="seg vt-seg">${Object.keys(VT_LOAI).map((k) => `<button class="${k === f.loai ? 'on' : ''}" data-act="vtLoai" data-v="${k}"><b>${k}</b> ${VT_LOAI[k].vi}<span class="zh">${VT_LOAI[k].zh}</span></button>`).join('')}</div>
     <div class="grid2">${t.o.map(([k, ten, dv]) => `<label class="f"><span class="l">${esc(ten)}${dv ? ` <span class="muted">(${dv})</span>` : ''}</span><input class="i vt-o" data-o="${k}" inputmode="decimal" autocomplete="off" value="${esc(f.thongSo[k] === undefined ? '' : f.thongSo[k])}"></label>`).join('')}</div>
     ${f.loai === 'B' ? '' : `<label class="f"><span class="l">${L('Tên thanh ghi lệnh (tự ghi, không bắt buộc)', '指令寄存器名称（选填）')}</span><input class="i" id="vtNhan" maxlength="20" autocomplete="off" value="${esc(f.nhan)}"></label>`}
+    ${f.mauUoc && f.loai === 'A' ? `<div class="muted vt-gy">${L('Bảng chương trình không có L: nhập chiều dài mỗi miếng thật (mm) để tính v và lệnh.', '程序表中无 L：请输入实际每片长度 (mm)。')}</div>` : ''}
     ${f.loai === 'C' || f.loai === 'D' ? `<div class="muted vt-gy">${L('Ô trống tính là 0: ' + (f.loai === 'C' ? 'S, vị trí cần, cân bằng, tăng tốc.' : 'vị trí cần, cân bằng.'), '空格按 0 计算。')}</div>` : ''}
     <div id="vtXem"></div>
     <div class="btns"><button class="btn" data-act="vtLuu">${L('Lưu', '保存')}</button>${f.id ? `<button class="btn ghost" data-act="vtXoa">${L('Xoá trục', '删除轴')}</button>` : ''}</div>`;
@@ -3024,8 +3062,8 @@ const CT_MUC = [
   { id: 'cuon', vi: 'Cuộn nguyên liệu', zh: '原料卷', mo: 'Đường kính màn hình lệch đo thật → độ dày cần cài, hệ số tốc độ, còn lại tới lõi', ic: 'tinh',
     html: () => '<div id="cuBox"></div>', sau: () => {},
     ve: () => { const b = $('#cuBox'); if (!b) return; if (!b.firstChild) { b.innerHTML = cuonHtml(); $$('#cuBox [id^="cu_"]').forEach((e) => e.addEventListener('input', veCuon)); } veCuon(); } },
-  // v1.36 Tính tốc độ: trục do người dùng tự khai, lưu Google Sheet; không cần bảng chương trình
-  { id: 'tocdo', vi: 'Tốc độ trục', zh: '轴速度', mo: 'Tự khai trục (servo kéo liệu, dao/cam, cuộn xả, lô kéo) → v, vòng lô, vòng motor, lệnh, cảnh báo', ic: 'toc',
+  // v1.36 Tính tốc độ: trục tự khai, lưu Google Sheet. v1.40: thêm trục lấy thẳng từ bảng chương trình đã tải (J4伺服配置 / 伺服配置)
+  { id: 'tocdo', vi: 'Tốc độ trục', zh: '轴速度', mo: 'Trục lấy từ bảng chương trình đã tải, hoặc tự khai (kéo liệu, dao/cam, cuộn xả, lô kéo) → v, vòng lô, vòng motor, lệnh, cảnh báo', ic: 'toc',
     html: () => '<div id="vtBox"></div>', sau: () => {}, ve: () => vtVe() },
   { id: 'sua', vi: 'Lịch sử sửa', zh: '修改记录', mo: 'Mỗi lần sửa chương trình PLC / HMI: đã sửa gì, ngày sửa lấy theo lúc nhập', ic: 'gc',
     html: () => '<div id="suaBox"></div>', sau: () => {}, ve: () => veSua() }
@@ -5521,6 +5559,7 @@ const ACT = {
   goPLC: (b) => { if ($('#ov')) closeSheet(); S.pcv = b.dataset.cv; S.pq = b.dataset.dc; S.ctm = 'io'; try { localStorage.setItem('gctl_ctm', 'io'); } catch (e) { /* bỏ qua */ } try { localStorage.setItem('gctl_pcv', S.pcv); } catch (e) { /* bỏ qua */ } go('ct'); },
   vtThem: () => vtForm(''),
   vtSua: (b) => vtForm(b.dataset.id),
+  vtLay: (b) => { const tb = vtTuBang(chuyenChon()), x = tb.ds && tb.ds[Number(b.dataset.i)]; if (x) vtForm('', x); },
   vtLoai: (b) => { if (S.vtF) { S.vtF.loai = b.dataset.v; vtFormVe(); } },
   vtLuu: () => vtLuu(),
   vtXoa: () => vtXoa(),

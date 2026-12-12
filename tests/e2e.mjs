@@ -1571,8 +1571,22 @@ try {
   // v1.36 Tính tốc độ (màn Chương trình, cạnh Cuộn nguyên liệu): trục do người dùng tự khai, lưu Google Sheet. Số giả.
   await page.evaluate(() => go('ct')); await wait();
   await page.click('.ctmo[data-m="tocdo"]'); await wait();
-  assert.match(await text('#vtBox'), /chưa có trục nào/);
-  await page.fill('#vtN', '600');
+  // v1.40: chuyền có bảng chương trình → trục lấy thẳng từ sheet J4伺服配置 (6 trục TEST), không phải khai lại
+  await chonCv('PL06'); await wait();
+  assert.match(await text('#vtBang'), /Trục trong bảng chương trình/);
+  assert.equal(await page.locator('#vtBang tr[data-act="vtLay"]').count(), 6, 'đủ 6 trục của sheet J4伺服配置');
+  await page.fill('#vtN', '600'); await wait(200);
+  const vtB = (ten) => page.evaluate((ten) => { const r = [...document.querySelectorAll('#vtBang tr[data-act="vtLay"]')].find((x) => x.querySelector('.vt-ten>b').textContent === ten);
+    return r ? [...r.querySelectorAll('td')].map((t) => t.innerText.replace(/\s+/g, ' ').trim()) : null; }, ten);
+  assert.deepEqual((await vtB('T-2 TEST-轴2')).slice(1, 4), ['—', '150', '1200'], 'trục 位置: vòng lô = N ÷ sp mỗi vòng, motor = × Z2/Z1');
+  assert.match((await vtB('T-4 TEST-轴4'))[0], /L ước tính/); assert.match((await vtB('T-4 TEST-轴4'))[1], /^≈ /, 'trục 速度 chưa có L: ước tính, có dấu ≈');
+  await page.click('#vtBang tr[data-act="vtLay"] >> text=T-4 TEST-轴4'); await page.waitForSelector('#vtFm');
+  assert.equal(await page.inputValue('#vtTen'), 'T-4 TEST-轴4'); assert.equal(await page.inputValue('#vtFm .vt-o[data-o="l"]'), '', 'L ước tính không điền sẵn');
+  assert.equal(await page.inputValue('#vtFm .vt-o[data-o="d"]'), '120');
+  await page.click('#ov [data-act="close"]'); await wait();
+  await page.fill('#vtN', '');
+  await chonCv('PL01'); await wait();
+  assert.match(await text('#vtBox'), /chưa có bảng chương trình/, 'chuyền không có bảng: báo rõ, mời Tải bảng hoặc Thêm trục');
   const vtThem = async (ten, loai, o, nhan) => {
     await page.click('[data-act="vtThem"]'); await page.waitForSelector('#vtFm');
     await page.fill('#vtTen', ten);
