@@ -1,8 +1,21 @@
 # Lịch sử phiên bản · Ghi chú & Tra cứu tài liệu
 
-Điểm mới của các bản v1.0.0 → v1.37.0, bản mới đứng trước. Cách cài, cách dùng và bản mới nhất xem [`README.md`](README.md). File của các bản này nằm trong thư mục `ban-cu/`.
+Điểm mới của các bản v1.0.0 → v1.38.0, bản mới đứng trước. Cách cài, cách dùng và bản mới nhất xem [`README.md`](README.md). File của các bản này nằm trong thư mục `ban-cu/`.
 
 > Tên file, số bước kiểm thử, tên nút ghi trong từng mục là của đúng bản đó; app hiện tại có thể đã đổi.
+
+## Điểm mới của v1.38.0: đoạn giải thích dài vào nút ?
+
+Giống app Bảo dưỡng 2.91.0: đoạn giải thích dài trên màn ẩn vào dòng nhỏ **? Hướng dẫn 说明**, bấm thì hộp hướng dẫn hiện đủ tiếng Việt và tiếng Trung (đóng bằng ✕, nút Đóng, bấm ra ngoài hoặc Esc). Áp cho 5 chỗ:
+- **Tính toán → Ô xanh — được chỉnh** (Encoder resolution, Roller Encoder mm, Edges là phần cứng của chuyền…);
+- **Chương trình → Tỉ lệ truyền động → Xác nhận & lưu** (lần lưu mới thành số đang dùng…);
+- **Danh mục sản phẩm → Nhập từ file Excel** (các cột cần có);
+- **Hướng dẫn → Nhập file hướng dẫn** (nhập lại module trùng mã…);
+- **Thêm → Cập nhật** (bấm khi nào, nút làm gì).
+
+Vẫn để nguyên: chú thích màu ô (Ô cam…), cảnh báo, và chữ trong các hộp nhập file / hộp nhắc, vì đó là điều cần đọc trước khi bấm.
+
+Nâng cấp: đăng lại `app-v1.38.0.html` (hoặc thư mục `docs/`). Máy chủ chỉ đổi số phiên bản, không bắt buộc dán lại Code.gs.
 
 ## Điểm mới của v1.37.0: Ghi chú xuất ra Excel
 
