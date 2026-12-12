@@ -138,6 +138,13 @@ input.i:focus,select.i:focus,textarea.i:focus{outline:0;border-color:var(--pri2)
 .fab{position:fixed;right:18px;bottom:calc(var(--tab) + 18px + env(safe-area-inset-bottom));z-index:15;border-radius:999px;box-shadow:0 6px 18px rgba(30,58,95,.28);padding:14px 18px}
 .empty{text-align:center;color:var(--sub);padding:28px 10px}
 .muted{color:var(--sub);font-size:13px}
+.dongHoi{display:flex;margin-top:6px}
+.nutHoi{display:inline-flex;align-items:center;gap:6px;min-height:30px;padding:3px 12px 3px 4px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--sub);font-size:12.5px;font-weight:500;text-align:left}
+.nutHoi .hq{display:inline-flex;align-items:center;justify-content:center;flex:none;width:22px;height:22px;border-radius:50%;background:#E7EFFE;color:var(--pri2);font-weight:700;font-size:13px}
+.nutHoi .zh{display:inline;margin-left:4px;font-size:12px}
+.ov.hoiOv{z-index:45}
+.hoiTxt{font-size:15px;line-height:1.55;margin:0 0 16px}
+.hoiTxt .zh{margin-top:10px;font-size:14px}
 .mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
 .pre{white-space:pre-wrap;word-break:break-word}
 .zhbox{background:#F6F8FC;border-left:3px solid #9DB4D8;padding:8px 10px;border-radius:6px;margin-top:8px;color:#33475F}
@@ -803,7 +810,7 @@ table.hdt td.k{font-weight:700;color:var(--ink)}table.hdt td.n{font-variant-nume
 <script>
 const API_URL = "";
 const MODE = "demo";
-const APP_VER = "1.37.0";
+const APP_VER = "1.38.0";
 const DemoBackend = (function () {
 // ===== Giả lập dịch vụ Google Apps Script (dùng cho bản xem thử và kiểm tra) =====
 // SpreadsheetApp, CacheService, LockService, PropertiesService, Utilities,
@@ -1200,7 +1207,7 @@ var DriveApp = (function () {
  * App chỉ có MỘT người dùng (chủ app), nên không chia vai trò. Mọi thao tác trừ ping/đăng nhập vẫn phải có
  * token hợp lệ: link /exec là công khai, không kiểm token thì ai biết link cũng đọc được tài liệu.
  */
-var PHIEN_BAN = '1.37.0';
+var PHIEN_BAN = '1.38.0';
 var TZ = 'Asia/Ho_Chi_Minh';
 var HAN_PHIEN_NGAY = 30;            // đăng nhập giữ 30 ngày
 var TEP_TOI_DA = 25 * 1024 * 1024;  // 25 MB/tệp: Apps Script nhận tối đa ~50 MB mỗi lần gửi, base64 làm to thêm 1/3
@@ -3700,6 +3707,22 @@ function sheet(title, body, after) {
   return o;
 }
 function closeSheet() { const o = $('#ov'); if (o) { o.remove(); if (S.choVe) veLaiEm(); } }
+// Nút ? (v1.38.0): đoạn giải thích dài ẩn vào nút, bấm mới hiện. Hộp mở đè lên trên, không đóng hộp bên dưới.
+const HOI_DS = [];
+function dongHoi(vi, zh, st) {
+  const h = L(vi, zh); let i = HOI_DS.indexOf(h); if (i < 0) { HOI_DS.push(h); i = HOI_DS.length - 1; }
+  return `<div class="dongHoi"${st ? ` style="${st}"` : ''}><button type="button" class="nutHoi" data-act="moHoi" data-h="${i}"><span class="hq" aria-hidden="true">?</span>Hướng dẫn<span class="zh">说明</span></button></div>`;
+}
+function tatHoi() { const o = $('#hoiOv'); if (o) o.remove(); }
+function moHoi(i) {
+  tatHoi(); const h = HOI_DS[+i]; if (!h) return;
+  const o = document.createElement('div'); o.className = 'ov hoiOv'; o.id = 'hoiOv';
+  o.innerHTML = `<div class="sheet" role="dialog" aria-modal="true"><div class="hd"><h2>${L('Hướng dẫn', '说明')}</h2><button data-act="tatHoi" aria-label="Đóng">✕</button></div>
+    <div class="card hoiTxt">${h}</div><button type="button" class="btn wide ghost" data-act="tatHoi">${L('Đóng', '关闭')}</button></div>`;
+  o.addEventListener('click', (e) => { if (e.target === o) tatHoi(); });
+  document.body.appendChild(o);
+}
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') tatHoi(); });
 const confirmXoa = () => window.confirm(T.xacXoa[0] + '\n' + T.xacXoa[1]);
 
 // ============ Đăng nhập ============
@@ -4661,7 +4684,7 @@ VIEWS.tinh = {
         <div class="muted">${sp ? `${T.dangChay[0]}: <b class="mono">${esc(sp.ma)}</b> ${esc(sp.ten)}` : ''}${ds.length ? ` · ${L('Lưu lần cuối', '最后保存')} ${esc(String(ds[ds.length - 1].lucTao).slice(0, 16))}` : ` · ${L('Chưa lưu lần nào', '尚未保存')}`}</div>
         <div id="tPhanCung" style="margin-top:6px">${moTaPhanCung(c)}</div></div>
       <div class="card xanh"><div class="sec" style="margin-top:0">${L('Ô xanh — được chỉnh', '绿色单元格 — 可修改')}</div>
-        <div class="muted" style="margin:-4px 0 8px">${L('Encoder resolution, Roller Encoder mm, Edges là phần cứng của chuyền: lưu bảng tính với số khác thì chuyền được cập nhật theo.', '编码器、辊径、解码边沿属于产线硬件：保存不同数值时会同步更新产线。')}</div>
+        ${dongHoi('Encoder resolution, Roller Encoder mm, Edges là phần cứng của chuyền: lưu bảng tính với số khác thì chuyền được cập nhật theo.', '编码器、辊径、解码边沿属于产线硬件：保存不同数值时会同步更新产线。', 'margin:-4px 0 8px')}
         <div class="grid2">${O_XANH.map((k) => k[0] === 'soCanh' ? `<label class="f"><span class="l"><span class="en">${k[1]}</span> <span class="zh" style="display:inline">${k[2]} · ${k[3]}</span></span><select class="i" id="t_soCanh">${[4, 2, 1].map((n) => `<option ${Number(o.soCanh) === n ? 'selected' : ''}>${n}</option>`).join('')}</select></label>`
           : `<label class="f"><span class="l"><span class="en">${k[1]}</span> <span class="zh" style="display:inline">${k[2]} · ${k[3]}</span></span><input class="i" id="t_${k[0]}" inputmode="decimal" autocomplete="off" value="${esc(o[k[0]] === undefined ? '' : o[k[0]])}"></label>`).join('')}</div></div>
       <div id="tKq"></div>
@@ -6226,7 +6249,7 @@ function svVeLuu(i) {
       ${x.ghiChu ? `<div class="pre">${esc(x.ghiChu)}</div>${x.ghiChuDich ? `<div class="muted pre">${esc(x.ghiChuDich)}</div>` : ''}` : ''}
       <div class="btns"><button class="btn sm ghost" data-act="svDung" data-i="${i}" data-id="${esc(x.id)}">${L('Dùng số này', '使用此数值')}</button>${x._cho ? '' : `<button class="btn sm bad" data-act="svXoa" data-i="${i}" data-id="${esc(x.id)}">${L(T.xoaNham[0], T.xoaNham[1])}</button>`}</div></div>`; };
   box.innerHTML = `<div class="card xanh svxn"><b>${L('Xác nhận & lưu', '确认并保存')}</b>
-      <div class="muted" style="margin:2px 0 8px">${L('Tính ra đúng rồi thì lưu lại. Lần lưu mới thành số đang dùng; lần trước vẫn giữ trong "Số trước đây".', '计算无误后保存。新记录为当前数值，以前的记录仍保留。')}</div>
+      ${dongHoi('Tính ra đúng rồi thì lưu lại. Lần lưu mới thành số đang dùng; lần trước vẫn giữ trong "Số trước đây".', '计算无误后保存。新记录为当前数值，以前的记录仍保留。', 'margin:2px 0 8px')}
       <label class="f"><span class="l">${L('Ghi chú (đổi gì, vì sao) · không bắt buộc', '备注（改了什么、原因）· 选填')}</span><textarea class="i" id="svGhi" style="min-height:60px"></textarea></label>
       <div class="btns"><button class="btn wide" id="svLuuBtn" data-act="svLuu" data-i="${i}">${L('Xác nhận & lưu', '确认并保存')}</button></div></div>
     <div class="sec">${L('Số trước đây', '以前的数值')}<span>${ds.length + 1}</span></div>
@@ -6988,7 +7011,7 @@ function spDanhMuc() {
   const ds = spDs(), ma = Array.from(new Set(ds.flatMap((x) => String(x.chuyen || '').split(',')).filter(Boolean)));
   sheet(L('Danh mục sản phẩm', '产品目录'), `${ctKpi([{ so: ds.length, nhan: ctNhan('Sản phẩm', '产品') }, { so: ma.length, nhan: ctNhan('Chuyền', '产线') }])}
     <div class="card xanh"><b>${L('Nhập từ file Excel', '从Excel导入')}</b>
-      <div class="muted" style="margin:4px 0 8px">${L('Dòng tiêu đề cần có cột Chuyền, Sản phẩm; thêm các cột Nhóm, 胶, 导流, 压花, 周封, 成型, 棉芯, O切, 其他, Quy cách J4 nếu có. Cùng tên + chuyền thì cập nhật, chưa có thì thêm. Danh mục chỉ lưu trong Google Sheet của bạn.', '标题行需有：产线、品项；可选：分组、胶、导流、压花、周封、成型、棉芯、O切、其他、规格。资料只保存在您的Google表格。')}</div>
+      ${dongHoi('Dòng tiêu đề cần có cột Chuyền, Sản phẩm; thêm các cột Nhóm, 胶, 导流, 压花, 周封, 成型, 棉芯, O切, 其他, Quy cách J4 nếu có. Cùng tên + chuyền thì cập nhật, chưa có thì thêm. Danh mục chỉ lưu trong Google Sheet của bạn.', '标题行需有：产线、品项；可选：分组、胶、导流、压花、周封、成型、棉芯、O切、其他、规格。资料只保存在您的Google表格。', 'margin:4px 0 8px')}
       <label class="f"><span class="l">${L('File .xlsx', 'Excel文件')}</span><input class="i" type="file" id="spFile" accept=".xlsx"></label>
       <div id="spXem"></div></div>
     ${ds.length ? `<div class="sec">${L('Theo chuyền', '按产线')}</div>${ma.sort().map((m) => `<div class="spg">${esc(m)}</div>${ds.filter((x) => String(x.chuyen).split(',').indexOf(m) >= 0).map((x) => `<button class="row spc" data-act="spSua" data-id="${esc(x.id)}"><div class="main"><div class="nm">${esc(x.ten)}</div><div class="tags">${x.nhom ? ctTag(esc(x.nhom), 'md') : ''}${x.quyCach ? ctTag('J4 ' + esc(x.quyCach)) : ''}</div></div><span class="chev">›</span></button>`).join('')}`).join('')}` : ''}
@@ -7375,7 +7398,7 @@ VIEWS.hd = {
         <span class="nm">${x.muc.length} mục · ${x.muc.length} 节</span></button>`).join('')}</div>`
         : `<div class="card empty" id="hdTrong">${L('Chưa có module nào. Bấm “Nhập file hướng dẫn” và chọn file .json đã nhận riêng.', '暂无模块。请点“导入说明文件”并选择单独收到的 .json 文件。')}</div>`}
       <button class="btn wide ghost" data-act="hdNhap" id="hdNhapBtn" style="margin-top:12px">${IC.up}${L('Nhập file hướng dẫn (.json)', '导入说明文件（.json）')}</button>${nhap}
-      <div class="muted" style="margin-top:6px">${L('Nhập lại module trùng mã thì nội dung được thay mới. Nội dung chỉ lưu trong Google Sheet riêng của bạn.', '重新导入相同编号的模块会更新内容。内容仅保存在您自己的 Google 表格中。')}</div>`;
+      ${dongHoi('Nhập lại module trùng mã thì nội dung được thay mới. Nội dung chỉ lưu trong Google Sheet riêng của bạn.', '重新导入相同编号的模块会更新内容。内容仅保存在您自己的 Google 表格中。', 'margin-top:6px')}`;
     const nut = Array.isArray(m.nut) && SUB_MAYIN.concat(['tl', 'ct']).indexOf(m.nut[0]) >= 0 ? m.nut : null;
     return `<button class="hdback" data-act="hdMo" data-m="">${IC.back}${L('Các module', '所有模块')}</button>
       <div class="card hdtop"><span class="mic">${hdIc(m)}</span><div><b>${hdL(m.ten)}</b>${m.tom ? `<div class="muted">${hdL(m.tom)}</div>` : ''}</div></div>
@@ -7658,7 +7681,7 @@ VIEWS.them = {
         <div><b>${L('Phiên bản app', '应用版本')}</b> <span class="mono">${APP_VER}</span></div>
         <div class="muted">Máy chủ · 服务器 <span class="mono">${esc(D.phienBan || '—')}</span>${S.lanCuoi ? ' · ' + T.lanCuoi[0] + ' · ' + T.lanCuoi[1] + ' ' + gioPhut(S.lanCuoi) : ''}</div></div>
         <button class="btn sm" id="capNhatBtn2" data-act="capNhat">${IC.cn}${L(T.capNhat[0], T.capNhat[1])}</button></div>
-        <div class="muted" style="margin-top:6px">${L('Bấm sau khi sửa trên Google Sheet, dán lại Code.gs hoặc có bản app mới: gửi việc còn chờ, tải lại dữ liệu và lấy bản app mới nhất.', '在Google表格修改、重新粘贴Code.gs或有新版本后点击：发送待发项、重新加载数据并获取最新版本。')}</div></div>
+        ${dongHoi('Bấm sau khi sửa trên Google Sheet, dán lại Code.gs hoặc có bản app mới: gửi việc còn chờ, tải lại dữ liệu và lấy bản app mới nhất.', '在Google表格修改、重新粘贴Code.gs或有新版本后点击：发送待发项、重新加载数据并获取最新版本。', 'margin-top:6px')}</div>
       ${VIEWS.cai.html()}`;
   }
 };
@@ -7892,6 +7915,8 @@ function fileMauDay() {
 
 // ============ Bấm nút: một trình xử lý cho cả app ============
 const ACT = {
+  moHoi: (el) => moHoi(el.dataset.h),
+  tatHoi: () => tatHoi(),
   close: closeSheet, goBack: () => go(CHA_VIEW[S.view] || 'home'), homeLine: (b) => { closeSheet(); try { localStorage.setItem('gctl_pcv', b.dataset.cv); } catch (e) { /* bỏ qua */ } S.pcv = b.dataset.cv; go('ct'); },
   goCai: () => go('them'), qOpen: () => go('them'), goV: (b) => go(b.dataset.v), capNhat,
   gdTuan: (b) => { const d = +b.dataset.d; S.gdTuan = d ? Math.max(-52, Math.min(0, (S.gdTuan || 0) + d)) : 0; const el = $('#gdTuan'); if (el) el.outerHTML = gdTuanHtml(); },
