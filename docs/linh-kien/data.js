@@ -602,6 +602,7 @@ export const BOARDS = [
 ];
 
 export const SIMS = [
+  { id: 'plc-chiet-rot', vi: 'PLC: dây chuyền chiết rót chai', zh: 'PLC灌装线', group: 'plc', sub: 'Sơ đồ thang chạy trực tiếp, đồng bộ với máy: TON, CTU, sườn lên' },
   { id: 'led', vi: 'LED và điện trở', zh: 'LED与限流电阻' },
   { id: 'mau', vi: 'Mã màu điện trở', zh: '电阻色环' },
   { id: 'phan-ap', vi: 'Cầu phân áp', zh: '分压电路' },

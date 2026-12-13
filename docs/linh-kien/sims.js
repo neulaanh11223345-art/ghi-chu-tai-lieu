@@ -2,6 +2,7 @@
 // LED hào quang, ampli LM386, còi hú 2 IC 555, đa hài 2 transistor.
 import { BAND_COLORS, MULT, TOL, E12, fmt, fmtOhm, ohmToBands4 } from './util.js';
 import { siren, tone } from './audio.js';
+import { simPLCBottle } from './plc.js';
 
 const E12_RANGE = (lo, hi) => {
   const out = [];
@@ -531,5 +532,5 @@ function simAstable(el) {
 }
 
 export function mountSim(id, el) {
-  return ({ led: simLED, mau: simColor, 'phan-ap': simDivider, relay: simRelay, 'hao-quang': simChase, ampli: simAmp, 'coi-hu': simSiren, 'da-hai': simAstable }[id] || simLED)(el);
+  return ({ led: simLED, mau: simColor, 'phan-ap': simDivider, relay: simRelay, 'hao-quang': simChase, ampli: simAmp, 'coi-hu': simSiren, 'da-hai': simAstable, 'plc-chiet-rot': simPLCBottle }[id] || simLED)(el);
 }
