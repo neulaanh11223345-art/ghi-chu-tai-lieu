@@ -3,7 +3,7 @@ import { symbol, pinout } from './draw.js';
 import { mountSim } from './sims.js';
 import { esc, deaccent } from './util.js';
 
-const VERSION = '1.0.0';
+const VERSION = '1.0.1';
 const main = document.getElementById('main');
 const byId = Object.fromEntries(PARTS.map((p) => [p.id, p]));
 let cleanup = null;
@@ -181,7 +181,9 @@ async function view3D(id) {
     document.getElementById('hint').onclick = () => toast('Kéo 1 ngón để xoay, 2 ngón để phóng to/di chuyển. Linh kiện có cực phải lắp đúng chiều theo dấu trên mạch in; chạm vào linh kiện đã lắp để xoay chiều.');
   } catch (err) {
     console.error(err);
-    document.getElementById('stage').innerHTML = `<div class="loading">Không tải được 3D trên máy này (${esc(err.message)}).</div>`;
+    document.getElementById('stage').innerHTML = `<div class="loading">Không tải được 3D trên máy này (${esc(err.message)}). Phần Tra cứu, Bảng mạch và Mô phỏng vẫn dùng bình thường.</div>`;
+    const tr = document.querySelector('.v3d .tray'); if (tr) tr.style.display = 'none';
+    const hb = document.getElementById('hint'); if (hb) hb.style.display = 'none';
   }
 }
 
