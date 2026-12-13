@@ -248,7 +248,9 @@ try {
   await page.click('.tabs .tab[data-v="home"]');
   await wait();
   assert.match(await text('#main .alert'), /2 việc đang chờ gửi/);
-  await page.locator('#capNhatBtn').dispatchEvent('click');
+  // v1.43.1: nút Cập nhật hiện trên thanh trên điện thoại, bấm thật được
+  assert.ok(await page.locator('#capNhatBtn').isVisible(), 'điện thoại có nút Cập nhật ở thanh trên');
+  await page.click('#capNhatBtn');
   await page.waitForSelector('.toast.bad', { timeout: 5000 });
   assert.match(await text('.toast.bad'), /Không kết nối được máy chủ/);
   assert.match(await text('#qBtn'), /2 chờ gửi/);
