@@ -2,8 +2,9 @@ import { CATS, PARTS, BOARDS, SIMS } from './data.js';
 import { symbol, pinout } from './draw.js';
 import { mountSim } from './sims.js';
 import { esc, deaccent } from './util.js';
+import { siren, music } from './audio.js';
 
-const VERSION = '1.0.1';
+const VERSION = '1.1.0';
 const main = document.getElementById('main');
 const byId = Object.fromEntries(PARTS.map((p) => [p.id, p]));
 let cleanup = null;
@@ -128,8 +129,12 @@ async function view3D(id) {
         ? left.map((c) => `<button data-k="${c.k}" class="${sel === c ? 'on' : ''}"><span>${esc(byId[c.part].vi)}</span><small>${esc(c.val)}${c.polar ? ' · có cực' : ''}</small></button>`).join('')
         : '<div class="done">Đã lắp hết linh kiện.</div>';
     };
+    let snd = null;
+    const stopSnd = () => { if (snd) { snd.stop(); snd = null; } };
     const onChange = (s) => {
+      if (!s.powered) stopSnd();
       const pw = document.getElementById('pwr');
+      if (!pw) return;
       document.getElementById('prog').textContent = ` · Đúng ${s.ok}/${s.total}${s.reversed.length ? ` · Ngược: ${s.reversed.join(', ')}` : ''}`;
       pw.textContent = s.powered ? 'Ngắt nguồn' : 'Cấp nguồn';
       pw.classList.toggle('ready', s.ok === s.total && !s.powered);
@@ -152,7 +157,7 @@ async function view3D(id) {
         toast(`${ref(slot)}: ${esc(need(slot))}`, removeAct(slot));
       },
     });
-    cleanup = () => A.dispose();
+    cleanup = () => { stopSnd(); A.dispose(); };
     drawTray(); onChange(A.state());
     document.getElementById('tray').onclick = (e) => {
       const bt = e.target.closest('button'); if (!bt) return;
@@ -176,7 +181,15 @@ async function view3D(id) {
       if (s.powered) return A.power(false);
       if (s.ok < s.total) return toast(s.reversed.length ? `Chưa cấp nguồn được: ${s.reversed.join(', ')} đang lắp ngược.` : `Còn ${s.total - s.placed} linh kiện chưa lắp.`);
       A.power(true);
-      toast(`${esc(b.power.label)}: mạch chạy.${b.power.relay ? ' Relay K1 đóng, COM nối NO.' : ''}${b.power.blink ? ' LED nháy theo xung chân 3 của 555.' : ''}`);
+      const P = b.power;
+      if (P.sound === 'siren') snd = siren({ fLow: 650, fHigh: 1300, rate: 1 });
+      else if (P.sound === 'music') snd = music();
+      const extra = P.relay ? ' Relay K1 đóng, COM nối NO.'
+        : P.chase ? ' 555 phát xung, CD4017 bật lần lượt 10 LED thành vòng chạy.'
+        : P.alt ? ' Q1 và Q2 thay nhau dẫn, hai LED nháy luân phiên.'
+        : P.sound === 'siren' ? ' Loa hú lên xuống theo nhịp U1, LED1 nháy theo U1.'
+        : P.blink ? ' LED nháy theo xung chân 3 của 555.' : '';
+      toast(`${esc(P.label)}: mạch chạy.${extra}${P.sound ? ' Bật tiếng điện thoại để nghe loa.' : ''}`);
     };
     document.getElementById('hint').onclick = () => toast('Kéo 1 ngón để xoay, 2 ngón để phóng to/di chuyển. Linh kiện có cực phải lắp đúng chiều theo dấu trên mạch in; chạm vào linh kiện đã lắp để xoay chiều.');
   } catch (err) {

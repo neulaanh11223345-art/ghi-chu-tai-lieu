@@ -102,6 +102,9 @@ export function symbol(type) {
       return S('0 0 140 70', '<line x1="10" y1="50" x2="40" y2="50"/><line x1="100" y1="50" x2="130" y2="50"/><circle cx="42" cy="50" r="3" fill="currentColor"/><circle cx="98" cy="50" r="3" fill="currentColor"/><line x1="38" y1="36" x2="102" y2="36"/><line x1="70" y1="36" x2="70" y2="10"/><line x1="58" y1="10" x2="82" y2="10"/>');
     case 'buzzer':
       return S('0 0 140 80', '<path d="M40,60 L40,40 a30,30 0 0 1 60,0 L100,60 Z"/><line x1="55" y1="60" x2="55" y2="76"/><line x1="85" y1="60" x2="85" y2="76"/><line x1="20" y1="76" x2="55" y2="76"/><line x1="85" y1="76" x2="120" y2="76"/>' + T(30, 70, '+', 14));
+    case 'speaker':
+      return S('0 0 140 90', '<rect x="40" y="30" width="18" height="30"/><path d="M58,30 L86,10 L86,80 L58,60"/><line x1="10" y1="38" x2="40" y2="38"/><line x1="10" y1="52" x2="40" y2="52"/>' +
+        '<path d="M96,32 q8,13 0,26" stroke-width="2"/><path d="M106,24 q14,21 0,42" stroke-width="2"/>' + T(20, 32, '+', 14));
     case 'transformer':
       return S('0 0 140 110', '<path d="M10,15 L40,15 a10,10 0 0 1 0,20 a10,10 0 0 1 0,20 a10,10 0 0 1 0,20 a10,10 0 0 1 0,20 L10,95"/>' +
         '<path d="M130,15 L100,15 a10,10 0 0 0 0,20 a10,10 0 0 0 0,20 a10,10 0 0 0 0,20 a10,10 0 0 0 0,20 L130,95"/><line x1="64" y1="10" x2="64" y2="100"/><line x1="76" y1="10" x2="76" y2="100"/>');
@@ -205,6 +208,12 @@ export function pinout(pin) {
       let s = '<rect x="90" y="30" width="120" height="110" class="body"/><line x1="150" y1="30" x2="150" y2="140" stroke-dasharray="5 5"/>';
       [[90, 60, 0], [90, 110, 1], [210, 60, 2], [210, 110, 3]].forEach(([x, y, i]) => (s += `<line x1="${x}" y1="${y}" x2="${x < 150 ? x - 30 : x + 30}" y2="${y}" stroke-width="4" stroke="#999"/>` + lbl(x < 150 ? 56 : 244, y + 5, p[i], x < 150 ? 'end' : 'start', 12)));
       return P('0 0 300 170', s);
+    }
+    case 'spk': {
+      let s = '<circle cx="150" cy="75" r="62" class="body"/><circle cx="150" cy="75" r="44" fill="#999" stroke="#777"/><circle cx="150" cy="75" r="14" fill="#555" stroke="none"/>';
+      s += '<rect x="112" y="128" width="16" height="20" fill="#d7b35a" stroke="#a88a3a"/><rect x="172" y="128" width="16" height="20" fill="#d7b35a" stroke="#a88a3a"/><circle cx="120" cy="122" r="4" fill="#e33" stroke="none"/>';
+      s += lbl(120, 168, p[0]) + lbl(180, 168, p[1]) + T(150, 10, 'nhìn từ sau lưng loa', 11, 'middle', 'class="pl" opacity=".6"');
+      return P('0 0 300 180', s);
     }
     case 'inline': {
       const n = pin.n || 2;

@@ -149,3 +149,4 @@ svg.circ #fb, svg.circ #fc { transition: opacity .2s; }
 .inv { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
 .chip-c { display: inline-flex; align-items: center; gap: 5px; background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 4px 8px; font-size: .9rem; }
 .chip-c i { width: 14px; height: 14px; border-radius: 4px; border: 1px solid #0003; display: inline-block; }
+svg.circ .on > .tbody, svg.circ g.on .tbody { fill: #cdf3dc; }
