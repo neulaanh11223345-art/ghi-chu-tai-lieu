@@ -4,7 +4,7 @@ import { mountSim } from './sims.js';
 import { esc, deaccent } from './util.js';
 import { siren, music } from './audio.js';
 
-const VERSION = '1.1.0';
+const VERSION = '1.2.0';
 const main = document.getElementById('main');
 const byId = Object.fromEntries(PARTS.map((p) => [p.id, p]));
 let cleanup = null;
@@ -204,7 +204,11 @@ async function view3D(id) {
 function viewSims() {
   setTab('sim');
   main.innerHTML = header('Mô phỏng', '电路仿真 · Chỉnh thông số và xem mạch phản ứng') +
-    `<div class="list">${SIMS.map((s) => `<a class="card board" href="#/sim/${s.id}"><div class="ct"><div class="nm">${esc(s.vi)} <span class="zh">${esc(s.zh)}</span></div></div><span class="go">›</span></a>`).join('')}</div>`;
+    group('Tự động hóa PLC', SIMS.filter((s) => s.group === 'plc'), true) +
+    group('Mạch điện tử', SIMS.filter((s) => s.group !== 'plc'));
+  function group(title, list, isNew) {
+    return `<h2 class="sec-h">${title}</h2><div class="list">${list.map((s) => `<a class="card board" href="#/sim/${s.id}"><div class="ct"><div class="nm">${esc(s.vi)} <span class="zh">${esc(s.zh)}</span>${isNew ? '<span class="new">MỚI</span>' : ''}</div>${s.sub ? `<div class="en">${esc(s.sub)}</div>` : ''}</div><span class="go">›</span></a>`).join('')}</div>`;
+  }
 }
 function viewSim(id) {
   setTab('sim');
