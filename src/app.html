@@ -967,6 +967,10 @@ header.bar .avdot[hidden]{display:none}
   .khuo{min-height:190px;padding:20px 18px 18px}.khuo:hover{filter:brightness(1.05)}
   .khm-ds{grid-template-columns:repeat(4,minmax(0,1fr))}.khm-i:hover{border-color:var(--ac);background:var(--ac2)}
 }
+.vt-mat{margin-top:10px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:#fff}.vt-mat .f{margin:0}
+.vt-mat-t .zh{display:inline;margin-left:4px;font-size:11px}.vt-mat-t small .zh{display:none}
+.vt-mat-r{display:flex;align-items:center;flex-wrap:wrap;gap:8px 14px;margin-top:8px}.vt-mat-t{font-size:12.5px;color:var(--sub);flex:1 0 100%}.vt-mat-t small{margin-left:6px;font-size:11px}
+.vt-mat-so{display:inline-flex;align-items:baseline;gap:4px;background:var(--ac2,#E8F1FF);border-radius:10px;padding:6px 12px}.vt-mat-so b{font-size:20px;font-variant-numeric:tabular-nums;color:var(--acd,#1D4FC4)}.vt-mat-so small{font-size:12px;color:var(--sub)}
 </style>
 </head>
 <body>
@@ -2315,6 +2319,7 @@ const VT_CT = `<details class="card vt-ct"><summary><b>${L('Công thức', '公�
   <p><b>A · Servo kéo liệu</b>: v = N × L ÷ 1000 (m/ph) · vòng lô = N × L ÷ (π × D) · vòng motor = vòng lô × Z2 ÷ Z1 · lệnh = làm tròn(L × 2500 ÷ (D × π)), giữ trong 50…10000 · tử số = Z2 × 4, mẫu số = Z1 · kéo % = (L ÷ L tham chiếu − 1) × 100</p>
   <p><b>B · Servo dao / cam</b>: vòng lô = N ÷ P · vòng motor = N ÷ P × Z2 ÷ Z1</p>
   <p><b>C · Cuộn xả</b>: v = N × L (mm/ph) · D = √(D0² − 4 × S × L × t ÷ π), nhỏ nhất 75 · lệnh cơ bản = làm tròn(v × K ÷ D) · bù = (cần − cân bằng) ÷ D × 185, giữ trong −100…tăng tốc × 10000 ÷ D · lệnh = cơ bản + bù, giữ trong ±4000 · vòng lô = v ÷ (π × D) · mô-men nối cuộn = mô-men × 0,65</p>
+  <p><b>Tốc độ mặt lô</b> (so với đồng hồ tì lên mặt lô): π × D × vòng lô (mm/ph) · ÷ 60 = mm/s · ÷ 1000 = m/ph. D là đường kính ngoài thật, tính cả lớp bọc.</p>
   <p><b>D · Lô kéo lần một</b>: lệnh = làm tròn(L ÷ 4 ÷ (π × D) × 10000) + phần nguyên của (cần − cân bằng) ÷ 15, giữ trong 10…10000</p>
   <p class="muted">Cảnh báo khi lệnh bị kẹp, vòng motor vượt mức tối đa nhập cho trục (trống = ${VT_TOI_DA}), lệnh cuộn xả chạm 4000, D = 75 (hết cuộn). Không tính lực căng ra Newton: máy dùng mô-men servo trên cần dao động, không có load cell.</p></details>`;
 // Khung (ô N, ô tìm trục) chỉ vẽ lại khi đổi chuyền để veCT() gọi lại không làm mất chữ đang gõ; danh sách + chi tiết vẽ lại mỗi lần
@@ -2341,6 +2346,15 @@ function vtTatCa(cv) {
   const bds = tb.trang === 'co' ? tb.ds.filter((x) => !daLuu[norm(x.ten)]) : [];
   return { tb, ds: ds.map((x) => Object.assign({ k: 'l:' + x.id }, x)).concat(bds.map((x) => Object.assign({ k: 'b:' + x.bang }, x))) };
 }
+// v1.43: đo tốc độ mặt lô bằng đồng hồ tì lên lô → so với π × D × vòng lô. D (đường kính ngoài thật, tính cả lớp bọc) lưu trên máy này theo chuyền + tên trục
+const vtDoK = (cv, x) => cv + '|' + norm(x.ten || '');
+const vtDoD = (cv, x) => { const v = Number(tdDoc('gctl_vtD')[vtDoK(cv, x)]); if (v > 0) return v; const d = cuonN(x.thongSo && x.thongSo.d !== undefined ? x.thongSo.d : ''); return x.loai === 'A' && d > 0 ? d : 0; };
+function vtMat(D, vongLo, uoc) {
+  if (!(D > 0)) return `<span class="muted">${L('Nhập đường kính lô để tính tốc độ mặt lô.', '输入辊直径以计算辊面速度。')}</span>`;
+  if (vongLo === undefined) return `<span class="muted">${L('Cần vòng lô: nhập tốc độ máy N ở trên.', '需要辊转速：请在上方输入机速 N。')}</span>`;
+  const mmph = VT_PI * D * vongLo, p = uoc ? '≈ ' : '';
+  return `<span class="vt-mat-so"><b>${p}${vtSo(mmph / 60, 1)}</b><small>mm/s</small></span><span class="vt-mat-so"><b>${p}${vtSo(mmph / 1000, 2)}</b><small>m/ph</small></span>`;
+}
 function vtChi(x, N) {
   const r = vtTinh(x, N), t = VT_LOAI[x.loai] || { vi: x.loai, zh: '' };
   if (x.uoc) { delete r.lenh; delete r.lenhTho; r.canh = r.canh.filter((c) => !/kẹp/.test(c)); }
@@ -2363,6 +2377,10 @@ function vtChi(x, N) {
     ${phu.length ? `<div class="vt-pl">${phu.map(([n, v]) => `<span>${L(n[0], n[1])} <b>${v}</b></span>`).join('')}</div>` : ''}
     ${ts.length ? `<div class="vt-ts">${ts.join('')}</div>` : ''}
     ${r.canh.length ? `<div class="vt-cw">${IC.canh}<span>${r.canh.join('<br>')}</span></div>` : ''}
+    <div class="vt-mat" data-vl="${r.vongLo === undefined ? '' : r.vongLo}" data-uoc="${x.uoc ? 1 : ''}" data-k="${esc(vtDoK(chuyenChon(), x))}">
+      <label class="f"><span class="l">${L('Đường kính lô D (mm) · đo thật, tính cả lớp bọc', '辊直径 D (mm) · 实测外径，含包胶')}</span>
+        <input class="i" id="vtDo" inputmode="decimal" autocomplete="off" value="${vtDoD(chuyenChon(), x) || ''}" placeholder="mm"></label>
+      <div class="vt-mat-r"><span class="vt-mat-t">${L('Tốc độ mặt lô', '辊面速度')}<small>= π × D × ${L('vòng lô', '辊转速')}</small></span><span id="vtMatKq">${vtMat(vtDoD(chuyenChon(), x), r.vongLo, x.uoc)}</span></div></div>
     ${N === null ? `<div class="muted vt-gy">${L('Nhập tốc độ máy N ở trên để tính v và vòng quay.', '在上方输入机速 N 以计算线速度和转速。')}</div>` : ''}
     ${x.uoc ? `<div class="muted vt-gy">${L('Dấu ≈: bảng không có chiều dài mỗi miếng L, app ước tính L = π × D ÷ số sp mỗi vòng.', '≈：表中无每片长度 L，按 π×D÷每转片数 估算。')}</div>` : ''}
     <div class="btns vt-chi-b">${nut}</div></div>`;
@@ -2393,6 +2411,10 @@ function vtBangVe() {
     ${sel ? vtChi(sel, N) : ''}
     <details class="vt-all"${S.vtAll ? ' open' : ''}><summary>${L('Xem bảng tất cả trục', '查看全部轴表格')} (${ds.length})</summary>${vtBang(ds, N, true)}</details>`;
   const dt = $('#vtBang .vt-all'); if (dt) dt.addEventListener('toggle', () => { S.vtAll = dt.open; });
+  const di = $('#vtDo'); if (di) di.addEventListener('input', () => {
+    const m = di.closest('.vt-mat'), D = cuonN(String(di.value).replace(',', '.')), vl = m.dataset.vl === '' ? undefined : Number(m.dataset.vl);
+    tdDat('gctl_vtD', m.dataset.k, D > 0 ? D : ''); $('#vtMatKq').innerHTML = vtMat(D, vl, !!m.dataset.uoc);
+  });
 }
 // Form thêm / sửa trục (bảng trượt): đổi kiểu không mất số đã gõ ở kiểu khác cho tới khi đóng
 function vtForm(id, mau) {
