@@ -159,7 +159,7 @@ function plantSVG() {
     <!-- bồn -->
     <rect x="132" y="6" width="96" height="50" rx="8" fill="url(#pgTank)" stroke="#2d3a44"/>
     <rect x="138" y="22" width="84" height="30" rx="4" fill="url(#pgWater)" opacity=".9" id="pTankW"/>
-    <text x="180" y="17" text-anchor="middle" class="pl" fill="#1d2a33">BỒN NƯỚC</text>
+    <text x="180" y="17" text-anchor="middle" class="pl" style="fill:#1d2a33">BỒN NƯỚC</text>
     <rect x="176" y="56" width="8" height="10" fill="#8796a2"/>
     <!-- van -->
     <g data-tag="8" class="pi"><path d="M166,64 L180,72 L166,80 Z M194,64 L180,72 L194,80 Z" id="pValve" fill="#7c8a95" stroke="#2d3a44"/>
@@ -174,7 +174,7 @@ function plantSVG() {
       <rect x="206" y="132" width="18" height="12" rx="2" fill="#e07b16" stroke="#7a3d00"/><circle cx="207" cy="138" r="2.5" fill="#222"/>
       <circle id="pSensL" cx="220" cy="135" r="2" fill="#3b2a12"/>
       <line id="pBeam" x1="204" y1="138" x2="166" y2="138" stroke="#ff3b3b" stroke-width="1.5" stroke-dasharray="3 3" opacity=".25"/></g>
-    ${badge(232, 132, 3)}<text x="242" y="136" class="pl">CB_Chai</text>
+    ${badge(226, 108, 3)}<text x="235" y="111.5" class="pl">CB_Chai</text>
     <!-- băng tải -->
     <rect x="0" y="${BELT}" width="360" height="12" fill="#2b3640"/>
     <line id="pBeltTop" x1="0" y1="${BELT + 1}" x2="360" y2="${BELT + 1}" stroke="#7d8b96" stroke-width="2" stroke-dasharray="10 8"/>
@@ -185,8 +185,8 @@ function plantSVG() {
       <g id="pFan"><line x1="-7" y1="0" x2="7" y2="0" stroke="#dfe9f3" stroke-width="2"/><line x1="0" y1="-7" x2="0" y2="7" stroke="#dfe9f3" stroke-width="2"/></g></g>
     ${badge(58, BELT + 30, 7)}<text x="68" y="${BELT + 34}" class="pl">Bang_tai</text>
     <!-- tháp đèn -->
-    <rect x="331" y="70" width="4" height="${BELT - 70}" fill="#55636e"/>
-    ${[['pLRun', 5, 'He_thong_chay', 76], ['pLFill', 6, 'Dang_rot', 98], ['pLDone', 9, 'Den_xong', 120]].map(([id, n, nm, y]) => `<g data-tag="${n}" class="pi"><rect x="323" y="${y - 10}" width="20" height="20" rx="4" fill="#26323b" stroke="#111a20"/><circle id="${id}" cx="333" cy="${y}" r="6.5" fill="#333"/></g>${badge(312, y, n)}<text x="302" y="${y + 4}" text-anchor="end" class="pl">${nm}</text>`).join('')}
+    <rect x="331" y="60" width="4" height="${BELT - 60}" fill="#55636e"/>
+    ${[['pLRun', 5, 'He_thong_chay', 62], ['pLFill', 6, 'Dang_rot', 82], ['pLDone', 9, 'Den_xong', 102]].map(([id, n, nm, y]) => `<g data-tag="${n}" class="pi"><rect x="323" y="${y - 10}" width="20" height="20" rx="4" fill="#26323b" stroke="#111a20"/><circle id="${id}" cx="333" cy="${y}" r="6.5" fill="#333"/></g>${badge(312, y, n)}<text x="302" y="${y + 4}" text-anchor="end" class="pl">${nm}</text>`).join('')}
     <!-- hiển thị bộ đếm và định thời -->
     <g data-tag="11" class="pi"><rect x="252" y="6" width="100" height="40" rx="6" fill="#0b1116" stroke="#3a4a56"/>
       <text x="302" y="19" text-anchor="middle" class="pl" fill="#9fb3c2">SỐ CHAI C1</text>
