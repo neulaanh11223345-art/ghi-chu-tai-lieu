@@ -1618,6 +1618,14 @@ try {
   await page.fill('#vtQ', ''); await wait(200);
   await page.click('#vtBang .vt-it >> text=T-2 TEST-轴2'); await wait(200);
   assert.match(await text('#vtBang .vt-chi'), /T-2 TEST-轴2[\s\S]*Vòng motor[\s\S]*1200[\s\S]*Vòng lô[\s\S]*150/, 'thẻ chi tiết tính đúng ở N = 600');
+  // v1.43: nhập đường kính lô D → tốc độ mặt lô = π × D × vòng lô, ra mm/s và m/ph; D nhớ theo trục
+  assert.match(await text('#vtMatKq'), /Nhập đường kính lô/);
+  await page.fill('#vtDo', '100'); await wait(150);
+  assert.match(await text('#vtMatKq'), /785,4[\s\S]*mm\/s[\s\S]*47,12[\s\S]*m\/ph/, 'π × 100 × 150 v/ph = 785,4 mm/s = 47,12 m/ph');
+  await page.click('#vtBang .vt-it >> text=T-3 TEST-轴3'); await wait(200);
+  assert.equal(await page.inputValue('#vtDo'), '', 'trục khác chưa có D');
+  await page.click('#vtBang .vt-it >> text=T-2 TEST-轴2'); await wait(200);
+  assert.equal(await page.inputValue('#vtDo'), '100', 'D nhớ theo trục');
   await page.click('#vtBang .vt-it >> text=T-4 TEST-轴4'); await wait(200);
   assert.match(await text('#vtBang .vt-chi'), /≈/);
   await page.click('#vtBang .vt-chi [data-act="vtLay"]'); await page.waitForSelector('#vtFm');

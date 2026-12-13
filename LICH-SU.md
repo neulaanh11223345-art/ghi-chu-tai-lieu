@@ -1,8 +1,22 @@
 # Lịch sử phiên bản · Ghi chú & Tra cứu tài liệu
 
-Điểm mới của các bản v1.0.0 → v1.40.0, bản mới đứng trước. Cách cài, cách dùng và bản mới nhất xem [`README.md`](README.md). File của các bản này nằm trong thư mục `ban-cu/`.
+Điểm mới của các bản v1.0.0 → v1.41.0, bản mới đứng trước. Cách cài, cách dùng và bản mới nhất xem [`README.md`](README.md). File của các bản này nằm trong thư mục `ban-cu/`.
 
 > Tên file, số bước kiểm thử, tên nút ghi trong từng mục là của đúng bản đó; app hiện tại có thể đã đổi.
+
+## Điểm mới của v1.41.0: app chia thành 4 khu, thanh dưới theo khu
+
+- **Trang chủ** có 4 khu, mỗi khu một màu (theo màu trang chủ app Bảo dưỡng 2.92.0), có số chính và các nút mở thẳng từng phần:
+  - **Chương trình · PLC程序** (xanh dương): 7 mục Sản phẩm, Kiểm tra I/O, Tỉ lệ truyền động, Tham số driver, Cuộn nguyên liệu, Tốc độ trục, Lịch sử sửa.
+  - **Sản xuất · 生产** (chàm): Chọn ca, Chuyền sản xuất, Đổi mã, Nhập kế hoạch, Danh mục sản phẩm.
+  - **Máy in · 喷码机** (xanh ngọc): Thông số, Tính toán, Tra dây, Hướng dẫn, Chuyền máy in (số đỏ khi có việc cần làm).
+  - **Tài liệu · 资料** (cam): Tài liệu, Ghi chú, Ghi chú mới, Sửa PLC/HMI, Nhóm tài liệu, Xuất Excel.
+- **Thanh dưới** 5 nút ngang nhau: Trang chủ · Chương trình · Sản xuất · Máy in · Tài liệu; nút đang mở mang màu của khu. Máy in có hàng nút con Thông số / Tính toán / Tra dây / Hướng dẫn; Tài liệu có Tài liệu / Ghi chú. Bấm lại nút khu thì về đúng màn con mở lần trước.
+- **Tìm** chuyển lên thanh trên (có nút quay lại màn trước). **Cài đặt** mở từ hình tròn chữ cái; bỏ danh sách "Các mục" vì 4 khu đã có. Trên điện thoại, chấm xanh trên hình tròn chữ cái thay cho chữ "Đã đồng bộ", nút Cập nhật nằm trong Cài đặt (app vẫn tự tải lại 5 phút một lần) để tiêu đề không bị cắt.
+- **Tốc độ trục**: chọn trục bằng **danh sách có ô tìm** (tìm theo tên, mã, chế độ, kiểu công thức, cả chữ Trung). Trục đang chọn hiện thẻ chi tiết: lệnh, vòng motor, vòng lô, tốc độ v, các số đã nhập, cảnh báo, nút Sửa số / Lưu thành trục riêng. Bảng tất cả trục vẫn còn, gập lại dưới cùng.
+- **Rà lại bố cục**: thẻ đầu màn Chương trình gọn hơn, bỏ nút Tải bảng nổi che chữ (nút tải vẫn ở thẻ bảng chương trình); màn Sản xuất một tông màu, có hai nút Nhập kế hoạch và Danh mục sản phẩm ở trên; thanh bên máy tính chia theo 4 khu.
+
+Nâng cấp: đăng lại `app-v1.41.0.html` (hoặc thư mục `docs/`). Máy chủ chỉ đổi số phiên bản, không bắt buộc dán lại Code.gs.
 
 ## Điểm mới của v1.40.0: Tốc độ trục lấy trục từ bảng chương trình đã tải
 

@@ -1,4 +1,4 @@
-# Ghi chú & Tra cứu tài liệu · 笔记与资料查询 (v1.42.0)
+# Ghi chú & Tra cứu tài liệu · 笔记与资料查询 (v1.43.0)
 
 App riêng cho một người dùng: ghi chú ngay tại máy, tra cứu tài liệu (sổ tay, bản vẽ, quy trình), tra số dây điện theo bản vẽ, lưu thông số máy in theo từng chuyền và sản phẩm, tính DPI, tần số phun, delay, tra bảng chương trình PLC của từng chuyền, và tính tỉ số truyền servo theo biểu của từng chuyền.
 
@@ -13,21 +13,21 @@ App riêng cho một người dùng: ghi chú ngay tại máy, tra cứu tài li
 
 | File | Dùng để |
 |---|---|
-| `Code.gs-v1.42.0.txt` | Mã máy chủ, dán vào Apps Script của Google Sheet |
-| `app-v1.42.0.html` | App thật, gói trong một file (giống `docs/index.html`) |
-| `demo-v1.42.0.html` | Bản xem thử chạy hẳn trong trình duyệt, có máy chủ giả và dữ liệu mẫu `TEST-*` |
+| `Code.gs-v1.43.0.txt` | Mã máy chủ, dán vào Apps Script của Google Sheet |
+| `app-v1.43.0.html` | App thật, gói trong một file (giống `docs/index.html`) |
+| `demo-v1.43.0.html` | Bản xem thử chạy hẳn trong trình duyệt, có máy chủ giả và dữ liệu mẫu `TEST-*` |
 | `docs/` | Bộ PWA để đăng lên GitHub Pages: `index.html` (app thật), `demo.html` (bản xem thử), `sw.js`, `manifest.webmanifest`, `icons/` |
 | `src/` | Mã nguồn: `app.html`, `Code.gs`, `sw.js`, `config.json` (link máy chủ, phiên bản), `demo/`, `icons/` |
 | `tools/build.mjs` | Ghép `src/` thành các file trên: `node tools/build.mjs` (bản cũ ở thư mục gốc tự chuyển vào `ban-cu/`) |
 | `tests/` | `npm test`: kiểm thử máy chủ. `npm run e2e`: bấm thử toàn bộ luồng trên bản xem thử |
-| `ban-cu/` | Các bản trước (v1.0.0 → v1.40.0), giữ lại để đối chiếu hoặc quay lại khi cần |
-| `LICH-SU.md` | Điểm mới của từng bản trước (v1.0.0 → v1.40.0) |
+| `ban-cu/` | Các bản trước (v1.0.0 → v1.41.0), giữ lại để đối chiếu hoặc quay lại khi cần |
+| `LICH-SU.md` | Điểm mới của từng bản trước (v1.0.0 → v1.41.0) |
 
 > Chỉ sửa trong `src/`, rồi chạy `node tools/build.mjs`. Không sửa thẳng các file do lệnh này tạo ra.
 
 ## Xem thử ngay
 
-Mở `docs/demo.html` (hoặc `demo-v1.42.0.html`) bằng trình duyệt và đăng nhập bằng PIN **111111**.
+Mở `docs/demo.html` (hoặc `demo-v1.43.0.html`) bằng trình duyệt và đăng nhập bằng PIN **111111**.
 
 - Muốn thử khi mất mạng: **Cài đặt → Giả lập mất mạng**.
 - Bản xem thử chỉ dịch được vài câu mẫu, ví dụ "Thay lọc mực", "Kiểm tra áp suất meniscus", "Mass chung", "Nối đất".
@@ -35,7 +35,7 @@ Mở `docs/demo.html` (hoặc `demo-v1.42.0.html`) bằng trình duyệt và đ�
 ## Cài đặt (lần đầu)
 
 1. Tạo **Google Sheet mới** (để trống), rồi vào **Tiện ích mở rộng → Apps Script**.
-2. Xoá mã có sẵn, dán toàn bộ `Code.gs-v1.42.0.txt`, rồi bấm **Lưu**.
+2. Xoá mã có sẵn, dán toàn bộ `Code.gs-v1.43.0.txt`, rồi bấm **Lưu**.
 3. Chọn hàm `caiDatBanDau` → **Chạy** → cấp quyền khi Google hỏi. Hàm này sẽ:
    - tạo các trang;
    - tạo 4 nhóm tài liệu;
@@ -81,7 +81,7 @@ App chia thành 4 khu: **Chương trình · Sản xuất · Máy in · Tài li�
 | **Tài liệu · 资料** (khu) | Hai màn con chọn ở thanh trên: **Tài liệu** và **Ghi chú** |
 | ↳ **Ghi chú · 笔记** | Tiêu đề, nội dung, thẻ, mã máy và tối đa 6 ảnh chụp tại chỗ (ảnh tự thu nhỏ). Lọc theo thẻ, nút **Xuất Excel** xuất đúng danh sách đang lọc (v1.37). Lúc mất mạng vẫn ghi và sửa được |
 | ↳ **Tài liệu · 资料** | Tải lên PDF, Word, Excel hoặc ảnh (tối đa 25 MB), hoặc dán link Google Drive cho tệp lớn hơn. Một tài liệu có nhiều phiên bản, và đúng một bản **Đang hiệu lực**. Bấm **Lưu xem khi mất mạng** để mở được cả khi không có sóng |
-| **Chương trình · PLC程序** | Chọn chuyền sản xuất (16 chuyền, danh sách riêng với máy in). Chia thành các **ô mục**: **Kiểm tra I/O** (gõ đúng địa chỉ như `M570` là ra ngay địa chỉ đó ứng với gì, kèm ghi chú và lịch sử), **Tỉ lệ truyền động** (v1.9–1.10), **Tham số driver** (v1.10), **Cuộn nguyên liệu** (v1.29) và **Tốc độ trục** (v1.36) |
+| **Chương trình · PLC程序** | Chọn chuyền sản xuất (16 chuyền, danh sách riêng với máy in). Chia thành các **ô mục**: **Kiểm tra I/O** (gõ đúng địa chỉ như `M570` là ra ngay địa chỉ đó ứng với gì, kèm ghi chú và lịch sử), **Tỉ lệ truyền động** (v1.9–1.10), **Tham số driver** (v1.10), **Cuộn nguyên liệu** (v1.29) và **Tốc độ trục** (v1.36; v1.43 thêm ô đường kính lô ra tốc độ mặt lô mm/s, m/ph) |
 | **Máy in · 喷码机** | Gom bốn màn của máy in phun, chọn ở thanh trên: **Thông số**, **Tính toán**, **Tra dây**, **Hướng dẫn** |
 | ↳ **Thông số** | Thông số máy in theo chuyền → sản phẩm, chia đúng các màn hình bộ điều khiển Merlin D CE. Mỗi lần đổi là một lần ghi mới có ngày và lý do (chi tiết: `LICH-SU.md`, v1.1.0) |
 | ↳ **Tra dây** | Tra theo **mạch**: gõ hàng kẹp, cầu chì, mã cáp hoặc điện áp là ra cả đường đi và dây về; gõ số dòng là ra tờ nào. Vẫn tìm theo số dây, điểm đầu/cuối, tín hiệu như cũ. Nút **Mở bản vẽ** mở thẳng PDF ở đúng trang (chi tiết: `LICH-SU.md`, v1.6.0) |
@@ -122,6 +122,14 @@ App làm đúng như file để số trùng với Excel. Lưu ý hai điểm c�
 - Số PB2 có thể lẻ vì độ lệch PB2 không được làm tròn. App hiện cả số lẻ ("Tính ra") và số đã làm tròn ("Nhập máy").
 - Số ở DPI mới được nhân tỉ lệ từ số đã làm tròn, nên có thể lệch 1 chấm so với tính thẳng từ khoảng cách.
 
+## Điểm mới của v1.43.0: tốc độ mặt lô theo đường kính lô
+
+- Trong **Chương trình → Tốc độ trục**, thẻ của trục đang chọn có thêm ô **Đường kính lô D (mm)**. Nhập D (đường kính ngoài thật, tính cả lớp bọc) thì app tính **tốc độ mặt lô = π × D × vòng lô**, hiện cả **mm/s** và **m/ph**, để so với đồng hồ đo tốc độ tì lên mặt lô.
+- Dùng được cho mọi kiểu trục có vòng lô, kể cả trục dao / cam (kiểu B) vốn không có ô Tốc độ v. Trục kéo liệu (kiểu A) tự điền sẵn D của bảng chương trình, sửa được.
+- D nhớ theo chuyền và tên trục **trên máy đang dùng**, lần sau mở lại không phải nhập lại. Cần nhập tốc độ máy N ở trên để có vòng lô.
+
+Nâng cấp: đăng lại `app-v1.43.0.html` (hoặc thư mục `docs/`). Máy chủ chỉ đổi số phiên bản, không bắt buộc dán lại Code.gs.
+
 ## Điểm mới của v1.42.0: trang chủ chỉ còn 4 ô biểu tượng, bấm mới mở danh mục
 
 - **Trang chủ** chỉ hiện lời chào, cảnh báo và **4 ô biểu tượng lớn**: Chương trình · Sản xuất · Máy in · Tài liệu. Mỗi ô một màu, có số chính; ô có việc cần xem thì hiện **số đỏ** ở góc (ví dụ Máy in: chuyền thiếu encoder, dây cần kiểm tra).
@@ -131,23 +139,9 @@ App làm đúng như file để số trùng với Excel. Lưu ý hai điểm c�
 
 Nâng cấp: đăng lại `app-v1.42.0.html` (hoặc thư mục `docs/`). Máy chủ chỉ đổi số phiên bản, không bắt buộc dán lại Code.gs.
 
-## Điểm mới của v1.41.0: app chia thành 4 khu, thanh dưới theo khu
-
-- **Trang chủ** có 4 khu, mỗi khu một màu (theo màu trang chủ app Bảo dưỡng 2.92.0), có số chính và các nút mở thẳng từng phần:
-  - **Chương trình · PLC程序** (xanh dương): 7 mục Sản phẩm, Kiểm tra I/O, Tỉ lệ truyền động, Tham số driver, Cuộn nguyên liệu, Tốc độ trục, Lịch sử sửa.
-  - **Sản xuất · 生产** (chàm): Chọn ca, Chuyền sản xuất, Đổi mã, Nhập kế hoạch, Danh mục sản phẩm.
-  - **Máy in · 喷码机** (xanh ngọc): Thông số, Tính toán, Tra dây, Hướng dẫn, Chuyền máy in (số đỏ khi có việc cần làm).
-  - **Tài liệu · 资料** (cam): Tài liệu, Ghi chú, Ghi chú mới, Sửa PLC/HMI, Nhóm tài liệu, Xuất Excel.
-- **Thanh dưới** 5 nút ngang nhau: Trang chủ · Chương trình · Sản xuất · Máy in · Tài liệu; nút đang mở mang màu của khu. Máy in có hàng nút con Thông số / Tính toán / Tra dây / Hướng dẫn; Tài liệu có Tài liệu / Ghi chú. Bấm lại nút khu thì về đúng màn con mở lần trước.
-- **Tìm** chuyển lên thanh trên (có nút quay lại màn trước). **Cài đặt** mở từ hình tròn chữ cái; bỏ danh sách "Các mục" vì 4 khu đã có. Trên điện thoại, chấm xanh trên hình tròn chữ cái thay cho chữ "Đã đồng bộ", nút Cập nhật nằm trong Cài đặt (app vẫn tự tải lại 5 phút một lần) để tiêu đề không bị cắt.
-- **Tốc độ trục**: chọn trục bằng **danh sách có ô tìm** (tìm theo tên, mã, chế độ, kiểu công thức, cả chữ Trung). Trục đang chọn hiện thẻ chi tiết: lệnh, vòng motor, vòng lô, tốc độ v, các số đã nhập, cảnh báo, nút Sửa số / Lưu thành trục riêng. Bảng tất cả trục vẫn còn, gập lại dưới cùng.
-- **Rà lại bố cục**: thẻ đầu màn Chương trình gọn hơn, bỏ nút Tải bảng nổi che chữ (nút tải vẫn ở thẻ bảng chương trình); màn Sản xuất một tông màu, có hai nút Nhập kế hoạch và Danh mục sản phẩm ở trên; thanh bên máy tính chia theo 4 khu.
-
-Nâng cấp: đăng lại `app-v1.41.0.html` (hoặc thư mục `docs/`). Máy chủ chỉ đổi số phiên bản, không bắt buộc dán lại Code.gs.
-
 ## Các bản trước
 
-Điểm mới của các bản v1.0.0 → v1.40.0 (cách dùng chi tiết của từng màn: thông số máy in, tra dây theo mạch, tính toán, Chương trình, tỉ số servo, kế hoạch ca…) nằm ở [`LICH-SU.md`](LICH-SU.md).
+Điểm mới của các bản v1.0.0 → v1.41.0 (cách dùng chi tiết của từng màn: thông số máy in, tra dây theo mạch, tính toán, Chương trình, tỉ số servo, kế hoạch ca…) nằm ở [`LICH-SU.md`](LICH-SU.md).
 
 ## Quy ước dữ liệu
 
