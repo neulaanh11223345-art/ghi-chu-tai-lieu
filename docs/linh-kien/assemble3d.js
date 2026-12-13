@@ -22,6 +22,10 @@ const FP = {
   terminal3: { w: 15.2, d: 8, pads: [[-5.08, 0], [0, 0], [5.08, 0]] },
   button: { w: 6, d: 6, pads: [[-3.25, -2.25], [3.25, -2.25], [-3.25, 2.25], [3.25, 2.25]] },
   bridge: { w: 18, d: 4, pads: [[-6, 0], [-2, 0], [2, 0], [6, 0]], plus: -1 },
+  dip16: { w: 20.3, d: 7.6, pads: [...[0, 1, 2, 3, 4, 5, 6, 7].map((i) => [-8.89 + i * 2.54, 3.8]), ...[0, 1, 2, 3, 4, 5, 6, 7].map((i) => [8.89 - i * 2.54, -3.8])], notch: -1 },
+  pot: { w: 9.5, d: 10, pads: [[-2.54, 2.5], [0, -2.5], [2.54, 2.5]] },
+  speaker: { w: 24, d: 24, pads: [[-5, 10], [5, 10]], round: 12 },
+  buzzer: { w: 12, d: 12, pads: [[-3.8, 0], [3.8, 0]], round: 6, plus: -1 },
 };
 const fpOf = (s) => (s.model === 'ecap' && s.big ? FP.ecapBig : FP[s.model]);
 
@@ -134,6 +138,29 @@ function buildModel(slot, onLed) {
     const body = box(18, 15, 3.8, textMat('KBP307', '#202020', '#ccc', 320, 120)); body.position.y = 9.5; g.add(body);
     const ch = box(3, 3, 3.9, mat(0x050505)); ch.position.set(-8.6, 16.6, 0); ch.rotation.z = Math.PI / 4; g.add(ch);
     const plus = box(2.5, 2.5, 0.05, textMat('+', '#202020', '#fff', 64, 64)); plus.position.set(-6, 5, 1.93); g.add(plus);
+  } else if (m === 'pot') {
+    leadsDown(g, FP.pot.pads, 1);
+    const b = box(9.5, 4.8, 10, mat(0x1f4fb4)); b.position.y = 1 + 2.4; g.add(b);
+    const knob = cyl(2.4, 2.4, 0.6, mat(0xd7b35a, { metalness: 0.6, roughness: 0.35 }), 24); knob.position.y = 6.1; g.add(knob);
+    const slotm = box(3.6, 0.3, 0.6, mat(0x3a2a10)); slotm.position.y = 6.45; slotm.rotation.y = 0.6; g.add(slotm);
+    const lab = box(6, 2, 0.05, textMat(slot.val.replace('Ω', ''), '#1f4fb4', '#fff', 192, 64)); lab.position.set(0, 3.4, 5.03); g.add(lab);
+  } else if (m === 'buzzer') {
+    leadsDown(g, FP.buzzer.pads, 1);
+    const b = cyl(6, 6, 9, mat(0x161616), 32); b.position.y = 5.5; g.add(b);
+    const hole = cyl(1, 1, 0.2, mat(0x000000), 16); hole.position.y = 10.05; g.add(hole);
+  } else if (m === 'speaker') {
+    // loa đặt ngửa trên bo: nam châm dưới, màng loa hướng lên
+    const magnet = cyl(5.5, 5.5, 4, mat(0x2b2b2b, { metalness: 0.4 }), 28); magnet.position.y = 2; g.add(magnet);
+    const frame = new THREE.Mesh(new THREE.CylinderGeometry(12, 5.5, 6, 40, 1, true), mat(0x8a8f96, { metalness: 0.5, roughness: 0.4, side: THREE.DoubleSide })); frame.position.y = 7; g.add(frame);
+    const rim = new THREE.Mesh(new THREE.TorusGeometry(11.6, 0.7, 10, 48), mat(0x1a1a1a)); rim.rotation.x = Math.PI / 2; rim.position.y = 10; g.add(rim);
+    const cone = new THREE.Group();
+    const paper = new THREE.Mesh(new THREE.CylinderGeometry(11, 3.2, 3.5, 40, 1, true), mat(0x2a2a2a, { roughness: 0.9, side: THREE.DoubleSide })); paper.position.y = -1.75; cone.add(paper);
+    const cap = new THREE.Mesh(new THREE.SphereGeometry(3.3, 24, 12, 0, Math.PI * 2, 0, Math.PI / 2), mat(0x111111, { roughness: 0.6 })); cap.position.y = -3.5; cone.add(cap);
+    cone.position.y = 10.2; g.add(cone);
+    // hai cọc hàn phía sau
+    [-5, 5].forEach((x, i) => { const t = box(2.2, 3, 0.4, mat(0xd7b35a, { metalness: 0.6 })); t.position.set(x, 1.5, 10); g.add(t); if (!i) { const d = cyl(0.6, 0.6, 0.2, mat(0xdd2222), 12); d.position.set(x, 3.2, 10); g.add(d); } });
+    const lab = box(8, 2.6, 0.05, textMat(slot.val.split(' ')[0], '#2b2b2b', '#eee', 192, 64)); lab.position.set(0, 2, 5.55); g.add(lab);
+    onLed && onLed({ speaker: cone, base: cone.position.y });
   } else {
     const b = box(6, 4, 6, mat(0x888888)); b.position.y = 2; g.add(b);
   }
@@ -216,7 +243,7 @@ export function mount3D(el, board, hooks) {
     const hit = new THREE.Mesh(new THREE.BoxGeometry(Math.max(f.w, 6) + 2, 2, Math.max(f.d, 6) + 2), new THREE.MeshBasicMaterial({ color: 0xffdd33, transparent: true, opacity: 0, depthWrite: false }));
     hit.position.set(s.x + ox, 1, s.y + oz); hit.rotation.y = -rot;
     scene.add(hit);
-    return { spec: s, hit, rot, placed: null, flip: false, leds: [], relay: null };
+    return { spec: s, hit, rot, placed: null, flip: false, leds: [], relay: null, speaker: null };
   });
 
   const tweens = [];
@@ -224,20 +251,21 @@ export function mount3D(el, board, hooks) {
 
   function place(slot, chip, animate = true) {
     const leds = []; let relay = null;
-    const obj = buildModel(slot.spec, (x) => (x.relay ? (relay = x.relay) : leds.push(x)));
+    let speaker = null;
+    const obj = buildModel(slot.spec, (x) => (x.relay ? (relay = x.relay) : x.speaker ? (speaker = x) : leds.push(x)));
     slot.flip = slot.spec.polar ? !!chip.flip : false;
     const ry = -slot.rot + (slot.flip ? Math.PI : 0);
     obj.rotation.y = ry;
     obj.position.set(slot.spec.x + ox, animate ? 40 : 0, slot.spec.y + oz);
     scene.add(obj);
-    slot.placed = obj; slot.leds = leds; slot.relay = relay; slot.chip = chip;
+    slot.placed = obj; slot.leds = leds; slot.relay = relay; slot.speaker = speaker; slot.chip = chip;
     obj.userData.slot = slot;
     if (animate) tween(450, (k) => (obj.position.y = 40 * (1 - k) * (1 - k)), () => (obj.position.y = 0));
     refreshMarks();
   }
   function unplace(slot) {
     if (!slot.placed) return;
-    scene.remove(slot.placed); slot.placed = null; slot.leds = []; slot.relay = null;
+    scene.remove(slot.placed); slot.placed = null; slot.leds = []; slot.relay = null; slot.speaker = null;
     refreshMarks();
   }
   function flip(slot) {
@@ -296,13 +324,48 @@ export function mount3D(el, board, hooks) {
   function setPower(on) {
     powered = on;
     slots.forEach((s) => s.leds.forEach((l) => { l.mat.emissiveIntensity = on ? 2.2 : 0.05; l.light.intensity = on ? 60 : 0; }));
-    slots.forEach((s) => { if (s.relay) s.relay.scale.set(1, 1, 1); });
+    slots.forEach((s) => { if (s.relay) s.relay.scale.set(1, 1, 1); if (s.speaker) s.speaker.speaker.position.y = s.speaker.base; });
+    if (!on) clearWaves();
+    blinkT = 0;
     if (on && board.power && board.power.relay) {
       const r = slots.find((s) => s.spec.ref === board.power.relay);
       if (r && r.relay) tween(160, (k) => r.relay.scale.set(1 - 0.03 * Math.sin(k * Math.PI), 1, 1));
     }
     hooks.onChange && hooks.onChange(state());
   }
+
+  const ledSet = (l, on) => { l.mat.emissiveIntensity = on ? 2.2 : 0.05; l.light.intensity = on ? 60 : 0; };
+  const byRef = Object.fromEntries(slots.map((s) => [s.spec.ref, s]));
+  const waves = [];
+  function animatePower(dt) {
+    const P = board.power;
+    blinkT += dt;
+    if (P.chase) {
+      // vòng LED chạy: mỗi bước sáng một LED theo thứ tự Q0 → Q9
+      const k = Math.floor(blinkT / (hooks.chaseMs ? hooks.chaseMs() : 140)) % P.leds.length;
+      P.leds.forEach((r, i) => byRef[r] && byRef[r].leds.forEach((l) => ledSet(l, i === k)));
+    } else if (P.alt) {
+      const k = Math.floor(blinkT / 420) % 2;
+      P.leds.forEach((r, i) => byRef[r] && byRef[r].leds.forEach((l) => ledSet(l, i % 2 === k)));
+    } else if (P.blink) {
+      const on = Math.floor(blinkT / 450) % 2 === 0;
+      P.leds.forEach((r) => byRef[r] && byRef[r].leds.forEach((l) => ledSet(l, on)));
+    }
+    if (P.audio && byRef[P.audio] && byRef[P.audio].speaker) {
+      const sp = byRef[P.audio].speaker, s = byRef[P.audio];
+      sp.speaker.position.y = sp.base + Math.sin(blinkT * 0.09) * 0.45;
+      if ((blinkT % 380) < dt) {
+        const ring = new THREE.Mesh(new THREE.TorusGeometry(10, 0.35, 6, 40), new THREE.MeshBasicMaterial({ color: 0x7fd4ff, transparent: true, opacity: 0.7 }));
+        ring.rotation.x = Math.PI / 2; ring.position.set(s.spec.x + ox, 12, s.spec.y + oz); scene.add(ring); waves.push({ m: ring, t: 0 });
+      }
+    }
+    for (let i = waves.length - 1; i >= 0; i--) {
+      const w = waves[i]; w.t += dt; const k = w.t / 1100;
+      w.m.scale.setScalar(1 + k * 1.6); w.m.position.y = 12 + k * 14; w.m.material.opacity = 0.7 * (1 - k);
+      if (k >= 1) { scene.remove(w.m); waves.splice(i, 1); }
+    }
+  }
+  function clearWaves() { waves.forEach((w) => scene.remove(w.m)); waves.length = 0; }
 
   function resize() {
     const w = el.clientWidth, h = el.clientHeight;
@@ -318,10 +381,7 @@ export function mount3D(el, board, hooks) {
       const tw = tweens[i]; tw.t += dt; const k = Math.min(1, tw.t / tw.dur);
       tw.fn(k); if (k >= 1) { tweens.splice(i, 1); tw.done && tw.done(); }
     }
-    if (powered && board.power && board.power.blink) {
-      blinkT += dt; const on = Math.floor(blinkT / 450) % 2 === 0;
-      slots.forEach((s) => s.leds.forEach((l) => { l.mat.emissiveIntensity = on ? 2.2 : 0.05; l.light.intensity = on ? 60 : 0; }));
-    }
+    if (powered && board.power) animatePower(dt);
     controls.update();
     renderer.render(scene, camera);
     requestAnimationFrame(loop);

@@ -1,5 +1,7 @@
-// Mô phỏng trực quan: LED + điện trở, mã màu, phân áp, transistor lái relay.
+// Mô phỏng trực quan: LED + điện trở, mã màu, phân áp, transistor lái relay,
+// LED hào quang, ampli LM386, còi hú 2 IC 555, đa hài 2 transistor.
 import { BAND_COLORS, MULT, TOL, E12, fmt, fmtOhm, ohmToBands4 } from './util.js';
+import { siren, tone } from './audio.js';
 
 const E12_RANGE = (lo, hi) => {
   const out = [];
@@ -254,6 +256,280 @@ function simRelay(el) {
   return flowLoop(() => (st.in ? 60 : 0), () => [$('#fb'), $('#fc')]);
 }
 
+const num = (v, d = 2) => Number(v.toFixed(d)).toString().replace('.', ',');
+// chạy hàm mỗi khung hình với dt (giây); trả hàm dừng
+function frameLoop(fn) {
+  let alive = true, last = performance.now();
+  const tick = (now) => { if (!alive) return; const dt = Math.min(0.1, (now - last) / 1000); last = now; fn(dt); requestAnimationFrame(tick); };
+  requestAnimationFrame(tick);
+  return () => (alive = false);
+}
+const fmtF = (f) => (f >= 1000 ? `${num(f / 1000, 2)} kHz` : f >= 10 ? `${num(f, 0)} Hz` : `${num(f, 2)} Hz`);
+const fmtT = (t) => (t >= 1 ? `${num(t, 2)} giây` : `${num(t * 1000, 0)} ms`);
+const capLabel = (c) => (c >= 1e-6 ? `${String(+(c * 1e6).toFixed(1)).replace('.', ',')}µF` : `${Math.round(c * 1e9)}nF`);
+
+// ===================== 5. LED hào quang (555 + CD4017) =====================
+function simChase(el) {
+  const st = { vr: 47000, c: 2.2e-6, rst: true, k: 0, acc: 0, clk: 0 };
+  const cx = 265, cy = 125, R = 80;
+  const ledXY = (i) => [cx + R * Math.sin((i * Math.PI) / 5), cy - R * Math.cos((i * Math.PI) / 5)];
+  el.innerHTML = `
+  <div class="sim-svg"><svg viewBox="0 0 360 250" class="circ">
+    <rect x="14" y="92" width="62" height="56" rx="6" class="tbody"/><text x="45" y="118" text-anchor="middle">555</text><text x="45" y="136" text-anchor="middle" class="lab">U1</text>
+    <rect x="104" y="84" width="64" height="72" rx="6" class="tbody"/><text x="136" y="114" text-anchor="middle">4017</text><text x="136" y="132" text-anchor="middle" class="lab">U2</text>
+    <line x1="76" y1="120" x2="104" y2="120" class="wire"/><circle id="clk" cx="90" cy="120" r="6" fill="#f2b705" opacity="0"/>
+    <text x="90" y="110" text-anchor="middle" class="lab">CLK</text>
+    <text x="45" y="84" text-anchor="middle" class="lab">VR1 + C1</text>
+    <g id="rstg"><line x1="136" y1="156" x2="136" y2="186" class="wire"/><text x="142" y="176" class="lab">RST</text><text id="rstt" x="136" y="204" text-anchor="middle" class="lab"></text></g>
+    <circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="var(--line)" stroke-dasharray="3 6"/>
+    ${Array.from({ length: 10 }, (_, i) => { const [x, y] = ledXY(i); return `<g><circle id="g${i}" cx="${x}" cy="${y}" r="20" fill="#3f7bff" opacity="0" style="filter:blur(6px)"/><circle id="l${i}" cx="${x}" cy="${y}" r="11" fill="#1c2b4d" stroke="#6b8fd6" stroke-width="2"/><text x="${x}" y="${y + 4}" text-anchor="middle" style="font-size:10px;fill:#cfe0ff">Q${i}</text></g>`; }).join('')}
+    <text x="${cx}" y="${cy + 4}" text-anchor="middle" class="val" id="lap"></text>
+  </svg></div>
+  <div class="readout" id="out"></div>
+  <div class="ctrl">
+    <label>Biến trở VR1 (tốc độ) <b id="vrv"></b><input type="range" id="vr" min="0" max="100" step="1" value="47"></label>
+    <label>Tụ C1<select id="c">${opts([1e-6, 2.2e-6, 4.7e-6, 10e-6], st.c, capLabel)}</select></label>
+    <div class="row"><button class="btn ghost" id="trst">Tháo dây RST khỏi GND</button></div>
+  </div>
+  <p class="hint">555 phát xung vuông ra chân 3. Mỗi xung vào CLK (chân 14), CD4017 chuyển mức cao sang ngõ kế tiếp Q0 → Q9 rồi quay lại Q0, nên 10 LED xếp vòng sáng nối đuôi nhau. f ≈ 1,44 ÷ ((R1 + 2·VR1) × C1), với R1 = 1kΩ.</p>`;
+  const $ = (q) => el.querySelector(q);
+  const vrOf = (pos) => Math.max(1000, pos * 1000);
+  const freq = () => 1.44 / ((1000 + 2 * st.vr) * st.c);
+  const render = () => {
+    const f = freq();
+    $('#vrv').textContent = fmtOhm(st.vr);
+    $('#rstt').textContent = st.rst ? 'nối GND' : 'để hở!';
+    $('#trst').textContent = st.rst ? 'Tháo dây RST khỏi GND' : 'Nối lại RST về GND';
+    $('#lap').textContent = st.rst ? `${fmtT(10 / f)}/vòng` : 'đứng yên';
+    let msg = `<div>Xung 555: <b>${fmtF(f)}</b> → mỗi LED sáng ${fmtT(1 / f)}, quay hết vòng 10 LED mất <b>${fmtT(10 / f)}</b>.</div>`;
+    if (!st.rst) msg += '<div class="bad">RST (chân 15) để hở thì bị nhiễu kéo lên mức cao: CD4017 bị xóa liên tục, chỉ Q0 sáng. Lỗi hay gặp khi hàn sót chân 15.</div>';
+    else if (f > 25) msg += '<div class="bad">Nhanh quá (trên 25 lần/giây): mắt không kịp thấy chạy, cả vòng sáng mờ. Vặn VR1 lớn lên hoặc dùng tụ C1 lớn hơn.</div>';
+    else if (f < 1) msg += '<div>Chậm: mỗi giây chưa tới 1 bước. Vặn VR1 nhỏ lại để quay nhanh hơn.</div>';
+    else msg += '<div class="ok">Vòng LED chạy rõ. Vặn VR1 để chỉnh tốc độ.</div>';
+    $('#out').innerHTML = msg;
+  };
+  $('#vr').oninput = (e) => { st.vr = vrOf(+e.target.value); render(); };
+  $('#c').onchange = (e) => { st.c = +e.target.value; render(); };
+  $('#trst').onclick = () => { st.rst = !st.rst; render(); };
+  render();
+  return frameLoop((dt) => {
+    const f = freq();
+    st.acc += dt * f;
+    const steps = Math.floor(st.acc); st.acc -= steps;
+    if (steps) { st.k = (st.k + steps) % 10; st.clk = 0.12; }
+    st.clk = Math.max(0, st.clk - dt);
+    $('#clk').setAttribute('opacity', st.clk > 0 ? 1 : 0.15);
+    const blur = st.rst && f > 25;
+    for (let i = 0; i < 10; i++) {
+      const on = !st.rst ? i === 0 : blur ? true : i === st.k;
+      const lvl = blur ? 0.35 : on ? 1 : 0;
+      $('#l' + i).setAttribute('fill', lvl ? `rgba(90,150,255,${0.35 + 0.65 * lvl})` : '#1c2b4d');
+      $('#g' + i).setAttribute('opacity', lvl * 0.9);
+    }
+  });
+}
+
+// ===================== 6. Khuếch đại âm thanh LM386 =====================
+function simAmp(el) {
+  const st = { vs: 9, vin: 0.05, vol: 0.5, c2: false, snd: null };
+  el.innerHTML = `
+  <div class="sim-svg"><svg viewBox="0 0 360 250" class="circ">
+    <text x="10" y="18" class="lab">Vào</text>
+    <path d="M10,40 q8,-14 16,0 t16,0" class="wire" stroke="#38c7ff"/>
+    <line x1="46" y1="40" x2="70" y2="40" class="wire"/><rect x="70" y="30" width="40" height="20" class="rbody"/><text x="90" y="24" text-anchor="middle" class="lab">VR1</text>
+    <line x1="110" y1="40" x2="150" y2="40" class="wire"/>
+    <path d="M150,14 L150,66 L206,40 Z" class="tbody"/><text x="168" y="44" class="lab">LM386</text>
+    <text id="gtxt" x="176" y="82" text-anchor="middle" class="val"></text>
+    <line x1="206" y1="40" x2="240" y2="40" class="wire"/><text x="232" y="30" class="lab">C4</text>
+    <g transform="translate(262,40)"><rect x="-12" y="-10" width="10" height="20" class="tbody"/><path d="M-2,-10 L14,-24 L14,24 L-2,10" class="tbody"/>
+      <g id="sw"><path d="M22,-10 q6,10 0,20" class="wire" stroke-width="2"/><path d="M30,-18 q11,18 0,36" class="wire" stroke-width="2"/></g></g>
+    <text x="300" y="44" class="lab">8Ω</text>
+    <rect x="10" y="96" width="340" height="140" rx="8" class="meter"/>
+    ${[126, 166, 206].map((y) => `<line x1="10" y1="${y}" x2="350" y2="${y}" stroke="#2c3a33" stroke-width="1"/>`).join('')}
+    <line x1="10" y1="${166 - 55}" x2="350" y2="${166 - 55}" stroke="#ff5b5b" stroke-width="1" stroke-dasharray="4 4"/>
+    <line x1="10" y1="${166 + 55}" x2="350" y2="${166 + 55}" stroke="#ff5b5b" stroke-width="1" stroke-dasharray="4 4"/>
+    <text x="346" y="${166 - 59}" text-anchor="end" style="font-size:10px;fill:#ff8a8a">ngưỡng méo</text>
+    <path id="win" d="" fill="none" stroke="#38c7ff" stroke-width="2"/>
+    <path id="wout" d="" fill="none" stroke="#f2b705" stroke-width="2.5"/>
+    <text x="16" y="112" style="font-size:10px;fill:#38c7ff">xanh: tín hiệu vào</text><text x="16" y="230" style="font-size:10px;fill:#f2b705">vàng: ra loa</text>
+  </svg></div>
+  <div class="readout" id="out"></div>
+  <div class="ctrl">
+    <label>Tín hiệu vào<select id="vin">${opts([0.01, 0.05, 0.1, 0.3], st.vin, (v) => `${v * 1000} mV ${v === 0.01 ? '(micro)' : v === 0.3 ? '(điện thoại)' : ''}`)}</select></label>
+    <label>Âm lượng VR1 <b id="volv"></b><input type="range" id="vol" min="0" max="100" value="50"></label>
+    <label>Nguồn<select id="vs">${opts([6, 9, 12], st.vs, (v) => `${v}V`)}</select></label>
+    <div class="row"><button class="btn ghost" id="tc2">Lắp tụ C2 (chân 1–8)</button><button class="btn" id="play">Nghe thử</button></div>
+  </div>
+  <p class="hint">LM386 để hở chân 1 và 8 thì khuếch đại 20 lần; lắp tụ 10µF giữa hai chân này thì lên 200 lần. Tín hiệu ra không thể vượt quá khoảng một nửa điện áp nguồn; vượt là bị xén đỉnh, loa nghe rè.</p>`;
+  const $ = (q) => el.querySelector(q);
+  const calc = () => {
+    const G = st.c2 ? 200 : 20;
+    const vmax = st.vs / 2 - 1.2;
+    const vout = st.vin * st.vol * G;
+    const vo = Math.min(vout, vmax);
+    const p = ((vo / Math.SQRT2) ** 2) / 8;
+    return { G, vmax, vout, vo, p, clip: vout > vmax };
+  };
+  const render = () => {
+    const r = calc();
+    $('#volv').textContent = `${Math.round(st.vol * 100)}%`;
+    $('#gtxt').textContent = `× ${r.G}`;
+    $('#tc2').textContent = st.c2 ? 'Bỏ tụ C2 (về ×20)' : 'Lắp tụ C2 (chân 1–8)';
+    $('#play').textContent = st.snd ? 'Tắt tiếng' : 'Nghe thử';
+    // vẽ sóng: 2 chu kỳ trên 340px; 55px = ngưỡng méo
+    let di = '', dout = '';
+    const ain = Math.min(55, (st.vin / 0.3) * 40 + 4);
+    const aout = (r.vout / r.vmax) * 55;
+    for (let x = 0; x <= 340; x += 4) {
+      const ph = (x / 170) * Math.PI * 2;
+      const yi = 166 - ain * Math.sin(ph);
+      const yo = 166 - Math.max(-55, Math.min(55, aout * Math.sin(ph)));
+      di += `${x ? 'L' : 'M'}${10 + x},${yi.toFixed(1)}`; dout += `${x ? 'L' : 'M'}${10 + x},${yo.toFixed(1)}`;
+    }
+    $('#win').setAttribute('d', di); $('#wout').setAttribute('d', dout);
+    $('#wout').setAttribute('stroke', r.clip ? '#ff5b5b' : '#f2b705');
+    $('#sw').style.opacity = Math.min(1, 0.15 + r.vo / r.vmax);
+    let msg = `<div>Hệ số khuếch đại <b>${r.G}</b> × âm lượng ${Math.round(st.vol * 100)}% → ra loa đỉnh <b>${num(r.vo, 2)} V</b>, công suất khoảng <b>${r.p >= 1 ? num(r.p, 2) + ' W' : num(r.p * 1000, 0) + ' mW'}</b>.</div>`;
+    msg += r.clip
+      ? `<div class="bad">Méo: cần ${num(r.vout, 1)} V nhưng nguồn ${st.vs}V chỉ cho tối đa khoảng ${num(r.vmax, 1)} V. Đỉnh sóng bị xén, loa rè. Giảm âm lượng${st.c2 ? ', bỏ tụ C2' : ''} hoặc tăng nguồn.</div>`
+      : r.vo < 0.05 ? '<div>Tiếng rất nhỏ. Tăng âm lượng hoặc lắp tụ C2 để khuếch đại 200 lần (hợp với micro).</div>'
+      : '<div class="ok">Tiếng sạch, chưa méo.</div>';
+    $('#out').innerHTML = msg;
+    if (st.snd) st.snd.set(r.vout / r.vmax);
+  };
+  $('#vin').onchange = (e) => { st.vin = +e.target.value; render(); };
+  $('#vol').oninput = (e) => { st.vol = +e.target.value / 100; render(); };
+  $('#vs').onchange = (e) => { st.vs = +e.target.value; render(); };
+  $('#tc2').onclick = () => { st.c2 = !st.c2; render(); };
+  $('#play').onclick = () => { if (st.snd) { st.snd.stop(); st.snd = null; } else st.snd = tone(); render(); };
+  render();
+  return () => { if (st.snd) st.snd.stop(); };
+}
+
+// ===================== 7. Còi hú 2 IC 555 =====================
+function simSiren(el) {
+  const st = { r2: 68000, r4: 68000, snd: null, t: 0 };
+  const f1 = () => 1.44 / ((10000 + 2 * st.r2) * 10e-6);
+  const f2 = () => 1.44 / ((1000 + 2 * st.r4) * 10e-9);
+  el.innerHTML = `
+  <div class="sim-svg"><svg viewBox="0 0 360 240" class="circ">
+    <rect x="14" y="14" width="70" height="44" rx="6" class="tbody"/><text x="49" y="34" text-anchor="middle">U1 555</text><text x="49" y="50" text-anchor="middle" class="lab">chậm</text>
+    <line x1="84" y1="36" x2="140" y2="36" class="wire"/><text x="112" y="28" text-anchor="middle" class="lab">R5 → chân 5</text>
+    <rect x="140" y="14" width="70" height="44" rx="6" class="tbody"/><text x="175" y="34" text-anchor="middle">U2 555</text><text x="175" y="50" text-anchor="middle" class="lab">tạo tiếng</text>
+    <line x1="210" y1="36" x2="262" y2="36" class="wire"/>
+    <g transform="translate(276,36)"><rect x="-12" y="-10" width="10" height="20" class="tbody"/><path d="M-2,-10 L14,-24 L14,24 L-2,10" class="tbody"/>
+      <g id="sw"><path d="M22,-10 q6,10 0,20" class="wire" stroke-width="2"/><path d="M30,-18 q11,18 0,36" class="wire" stroke-width="2"/></g></g>
+    <circle id="led" cx="49" cy="74" r="6" fill="#401010" stroke="#a33"/>
+    <rect x="10" y="92" width="340" height="140" rx="8" class="meter"/>
+    <text x="16" y="108" style="font-size:10px;fill:#9fb">Tần số tiếng theo thời gian (4 giây)</text>
+    <path id="curve" d="" fill="none" stroke="#f2b705" stroke-width="2.5"/>
+    <line id="cur" x1="10" y1="96" x2="10" y2="228" stroke="#38c7ff" stroke-width="2"/>
+    <text id="hi" x="346" y="122" text-anchor="end" style="font-size:10px;fill:#f2b705"></text>
+    <text id="lo" x="346" y="226" text-anchor="end" style="font-size:10px;fill:#f2b705"></text>
+  </svg></div>
+  <div class="readout" id="out"></div>
+  <div class="ctrl">
+    <label>R2 của U1 (nhịp hú)<select id="r2">${opts([22000, 47000, 68000, 100000, 150000], st.r2, fmtOhm)}</select></label>
+    <label>R4 của U2 (độ cao tiếng)<select id="r4">${opts([22000, 33000, 47000, 68000, 100000, 150000], st.r4, fmtOhm)}</select></label>
+    <div class="row"><button class="btn" id="play">Nghe thử</button></div>
+  </div>
+  <p class="hint">U1 chạy chậm (C1 = 10µF), U2 chạy nhanh (C2 = 10nF) nên phát ra tiếng. Điện áp ra của U1 đưa vào chân 5 (CTRL) của U2 làm đổi ngưỡng so sánh, nên tần số tiếng của U2 bị kéo lên rồi hạ xuống theo nhịp U1.</p>`;
+  const $ = (q) => el.querySelector(q);
+  const band = () => { const f = f2(); return [f * 0.7, f * 1.35]; };
+  const render = () => {
+    const a = f1(), [lo, hi] = band();
+    let d = '';
+    for (let x = 0; x <= 340; x += 2) {
+      const t = (x / 340) * 4; const ph = (t * a) % 1; const tri = ph < 0.5 ? ph * 2 : 2 - ph * 2;
+      d += `${x ? 'L' : 'M'}${10 + x},${(220 - tri * 96).toFixed(1)}`;
+    }
+    $('#curve').setAttribute('d', d);
+    $('#hi').textContent = fmtF(hi); $('#lo').textContent = fmtF(lo);
+    $('#play').textContent = st.snd ? 'Tắt tiếng' : 'Nghe thử';
+    let msg = `<div>U1: <b>${fmtF(a)}</b> → mỗi lần hú lên xuống mất <b>${fmtT(1 / a)}</b>.</div><div>U2: tiếng quanh <b>${fmtF(f2())}</b>, quét từ ${fmtF(lo)} đến ${fmtF(hi)}.</div>`;
+    if (f2() > 4000) msg += '<div class="bad">Tiếng quá cao, chói tai. Tăng R4.</div>';
+    else if (f2() < 400) msg += '<div>Tiếng trầm, giống còi tàu. Giảm R4 để tiếng cao hơn.</div>';
+    $('#out').innerHTML = msg;
+    if (st.snd) st.snd.set({ fLow: lo, fHigh: hi, rate: a });
+  };
+  $('#r2').onchange = (e) => { st.r2 = +e.target.value; render(); };
+  $('#r4').onchange = (e) => { st.r4 = +e.target.value; render(); };
+  $('#play').onclick = () => { if (st.snd) { st.snd.stop(); st.snd = null; } else { const [lo, hi] = band(); st.snd = siren({ fLow: lo, fHigh: hi, rate: f1() }); } render(); };
+  render();
+  const stop = frameLoop((dt) => {
+    st.t = (st.t + dt) % 4;
+    const x = 10 + (st.t / 4) * 340;
+    $('#cur').setAttribute('x1', x); $('#cur').setAttribute('x2', x);
+    const on = ((st.t * f1()) % 1) < 0.5;
+    $('#led').setAttribute('fill', on ? '#ff3030' : '#401010');
+    $('#sw').style.opacity = st.snd ? 0.4 + 0.6 * Math.abs(Math.sin(st.t * 20)) : 0.25;
+  });
+  return () => { stop(); if (st.snd) st.snd.stop(); };
+}
+
+// ===================== 8. Đa hài 2 transistor =====================
+function simAstable(el) {
+  const st = { r: 47000, c: 10e-6, vs: 9, acc: 0, side: 0 };
+  const tr = (x, id, lab) => `<g transform="translate(${x},178)" id="${id}"><circle r="22" class="tbody"/><line x1="-8" y1="-12" x2="-8" y2="12" stroke-width="4" class="wire"/>
+      <path d="M-8,-6 L6,-22" class="wire"/><path d="M-8,6 L6,22" class="wire"/><text x="${x < 180 ? -46 : 28}" y="4" class="lab">${lab}</text></g>`;
+  const led = (x, id, lab) => `<g transform="translate(${x},88)"><circle id="${id}g" r="22" fill="${id === 'a' ? '#ff3030' : '#22dd55'}" opacity="0" style="filter:blur(6px)"/>
+      <path d="M-11,-10 L11,-10 L0,8 Z" id="${id}b" fill="var(--card)" stroke="var(--tx)" stroke-width="2"/><line x1="-11" y1="8" x2="11" y2="8" class="wire"/><text x="${x < 180 ? -44 : 18}" y="4" class="lab">${lab}</text></g>`;
+  el.innerHTML = `
+  <div class="sim-svg"><svg viewBox="0 0 360 240" class="circ">
+    <line x1="40" y1="18" x2="330" y2="18" class="wire"/><text x="40" y="12" class="lab">+9V</text>
+    <line x1="80" y1="18" x2="80" y2="40" class="wire"/><rect x="72" y="40" width="16" height="26" class="rbody"/><text x="58" y="58" class="lab" text-anchor="end">R1</text>
+    <line x1="80" y1="66" x2="80" y2="78" class="wire"/>${led(80, 'a', 'LED1')}<line x1="80" y1="96" x2="80" y2="132" class="wire"/>
+    <line x1="280" y1="18" x2="280" y2="40" class="wire"/><rect x="272" y="40" width="16" height="26" class="rbody"/><text x="296" y="58" class="lab">R4</text>
+    <line x1="280" y1="66" x2="280" y2="78" class="wire"/>${led(280, 'b', 'LED2')}<line x1="280" y1="96" x2="280" y2="132" class="wire"/>
+    <line x1="80" y1="132" x2="86" y2="156" class="wire"/><line x1="280" y1="132" x2="274" y2="156" class="wire"/>
+    <line x1="160" y1="18" x2="160" y2="44" class="wire"/><rect x="152" y="44" width="16" height="26" class="rbody"/><text x="146" y="62" class="lab" text-anchor="end">R3</text>
+    <line x1="200" y1="18" x2="200" y2="44" class="wire"/><rect x="192" y="44" width="16" height="26" class="rbody"/><text x="214" y="62" class="lab">R2</text>
+    <line x1="160" y1="70" x2="160" y2="178" class="wire"/><line x1="160" y1="178" x2="72" y2="178" class="wire"/>
+    <line x1="200" y1="70" x2="200" y2="178" class="wire"/><line x1="200" y1="178" x2="288" y2="178" class="wire"/>
+    <line x1="80" y1="120" x2="120" y2="120" class="wire"/><line x1="120" y1="110" x2="120" y2="130" class="wire"/><line x1="128" y1="110" x2="128" y2="130" class="wire"/><text x="124" y="104" text-anchor="middle" class="lab">C1</text>
+    <path d="M128,120 L230,120 L230,150 L200,150" class="wire"/>
+    <line x1="280" y1="120" x2="240" y2="120" class="wire" style="display:none"/>
+    <line x1="280" y1="108" x2="246" y2="108" class="wire"/><line x1="246" y1="98" x2="246" y2="118" class="wire"/><line x1="238" y1="98" x2="238" y2="118" class="wire"/><text x="242" y="92" text-anchor="middle" class="lab">C2</text>
+    <path d="M238,108 L140,108 L140,160 L160,160" class="wire"/>
+    ${tr(80, 'q1', 'Q1')}${tr(280, 'q2', 'Q2')}
+    <line x1="86" y1="200" x2="86" y2="226" class="wire"/><line x1="274" y1="200" x2="274" y2="226" class="wire"/><line x1="40" y1="226" x2="330" y2="226" class="wire"/><text x="300" y="238" class="lab">GND</text>
+    <rect x="150" y="196" width="60" height="10" fill="none" stroke="var(--line)"/><rect id="bar" x="150" y="196" width="0" height="10" fill="#38c7ff"/><text x="180" y="220" text-anchor="middle" class="lab" id="bart">tụ nạp</text>
+  </svg></div>
+  <div class="readout" id="out"></div>
+  <div class="ctrl">
+    <label>R2 = R3<select id="r">${opts(E12_RANGE(10000, 220000), st.r, fmtOhm)}</select></label>
+    <label>C1 = C2<select id="c">${opts([1e-6, 4.7e-6, 10e-6, 22e-6, 47e-6, 100e-6], st.c, capLabel)}</select></label>
+  </div>
+  <p class="hint">Transistor nào đang dẫn thì LED của nó sáng. Tụ nối chéo giữ transistor bên kia tắt cho tới khi tụ nạp đủ qua điện trở cực B (R2 hoặc R3), lúc đó hai bên đổi vai. Mỗi LED sáng khoảng 0,7 × R × C.</p>`;
+  const $ = (q) => el.querySelector(q);
+  const half = () => 0.693 * st.r * st.c;
+  const render = () => {
+    const h = half();
+    let msg = `<div>Mỗi LED sáng khoảng <b>${fmtT(h)}</b>, một chu kỳ ${fmtT(2 * h)} (${fmtF(1 / (2 * h))}).</div>`;
+    msg += h < 0.03 ? '<div class="bad">Nháy nhanh quá: mắt thấy hai LED cùng sáng mờ. Tăng R hoặc C.</div>'
+      : h > 3 ? '<div>Nháy rất chậm. Giảm R hoặc C để nháy nhanh hơn.</div>'
+      : '<div class="ok">Hai LED nháy luân phiên rõ ràng.</div>';
+    $('#out').innerHTML = msg;
+  };
+  $('#r').onchange = (e) => { st.r = +e.target.value; render(); };
+  $('#c').onchange = (e) => { st.c = +e.target.value; render(); };
+  render();
+  return frameLoop((dt) => {
+    const h = half();
+    st.acc += dt;
+    if (st.acc >= h) { st.side = 1 - st.side; st.acc = h < 0.03 ? 0 : st.acc - h; }
+    const fast = h < 0.03;
+    const A = fast ? 0.5 : st.side === 0 ? 1 : 0, B = fast ? 0.5 : 1 - A;
+    $('#ag').setAttribute('opacity', A * 0.9); $('#bg').setAttribute('opacity', B * 0.9);
+    $('#ab').setAttribute('fill', A > 0.6 ? '#ff3030' : A ? '#a33' : 'var(--card)');
+    $('#bb').setAttribute('fill', B > 0.6 ? '#22dd55' : B ? '#2a8' : 'var(--card)');
+    $('#q1').classList.toggle('on', A > 0.6); $('#q2').classList.toggle('on', B > 0.6);
+    const k = fast ? 0.5 : Math.min(1, st.acc / h);
+    $('#bar').setAttribute('width', (60 * k).toFixed(1));
+    $('#bart').textContent = fast ? 'tụ nạp' : `${st.side === 0 ? 'C1 nạp qua R2' : 'C2 nạp qua R3'}`;
+  });
+}
+
 export function mountSim(id, el) {
-  return ({ led: simLED, mau: simColor, 'phan-ap': simDivider, relay: simRelay }[id] || simLED)(el);
+  return ({ led: simLED, mau: simColor, 'phan-ap': simDivider, relay: simRelay, 'hao-quang': simChase, ampli: simAmp, 'coi-hu': simSiren, 'da-hai': simAstable }[id] || simLED)(el);
 }
