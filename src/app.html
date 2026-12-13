@@ -931,6 +931,42 @@ header.bar .avdot[hidden]{display:none}
 .vt-cw{display:flex;gap:6px;margin-top:9px;background:var(--warnbg);color:#92400E;border-radius:10px;padding:8px 10px;font-size:12.5px;line-height:1.4}.vt-cw svg{width:16px;height:16px;flex:none;color:var(--warn)}
 .vt-all{margin-top:10px}.vt-all>summary .zh{display:inline;margin-left:4px;font-size:11px}.vt-all>summary{cursor:pointer;font-size:13.5px;font-weight:600;color:var(--acd,#1D4FC4);padding:6px 2px}
 @media (min-width:1024px){.vt-ks{grid-template-columns:repeat(4,minmax(0,1fr))}.vt-list{max-height:380px}}
+/* v1.42 Trang chủ: 4 ô biểu tượng lớn (2×2 trên điện thoại, 4 cột trên máy tính); bấm mở danh mục của khu */
+.khuos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:6px 0 10px}
+.khuo{position:relative;overflow:hidden;border:0;border-radius:24px;padding:16px 14px 14px;min-height:172px;display:flex;flex-direction:column;align-items:flex-start;gap:10px;text-align:left;color:#fff;cursor:pointer;
+  background:linear-gradient(150deg,var(--acd) 0%,var(--ac) 55%,color-mix(in srgb,var(--ac) 70%,#fff) 100%);box-shadow:0 10px 22px -12px color-mix(in srgb,var(--ac) 80%,#000)}
+.khuo::before{content:'';position:absolute;right:-34px;top:-34px;width:120px;height:120px;border-radius:50%;background:rgba(255,255,255,.12)}
+.khuo::after{content:'';position:absolute;right:18px;bottom:-46px;width:96px;height:96px;border-radius:50%;background:rgba(255,255,255,.08)}
+.khuo:active{transform:scale(.97)}
+.khuo-ic{position:relative;z-index:1;width:54px;height:54px;border-radius:17px;background:rgba(255,255,255,.22);display:grid;place-items:center;box-shadow:inset 0 0 0 1px rgba(255,255,255,.28)}
+.khuo-ic svg{width:30px;height:30px;stroke-width:1.9}
+.khuo-can{position:absolute;z-index:2;top:12px;right:12px;font-style:normal;background:#fff;color:var(--bad);font-weight:800;font-size:12.5px;border-radius:999px;min-width:24px;line-height:24px;padding:0 7px;text-align:center;box-shadow:0 2px 6px rgba(0,0,0,.18)}
+.khuo-t{position:relative;z-index:1;display:flex;flex-direction:column;line-height:1.2;margin-top:2px}
+.khuo-t b{font-size:18px;font-weight:800;letter-spacing:.01em}.khuo-t .zh{font-size:12.5px;color:rgba(255,255,255,.85);margin-top:1px}
+.khuo-so{position:relative;z-index:1;margin-top:auto;display:flex;flex-direction:column;line-height:1.1}
+.khuo-so>b{font-size:24px;font-weight:800;font-variant-numeric:tabular-nums}.khuo-so>b small{font-size:13px;font-weight:600;opacity:.8}
+.khuo-so>span{font-size:11px;color:rgba(255,255,255,.88);margin-top:2px}.khuo-so .zh{display:inline;margin-left:4px;color:inherit;font-size:10.5px}
+/* Danh mục của khu (bảng trượt) */
+.khm-tt{display:inline-flex;align-items:center;gap:10px}.khm-tt .zh{display:inline;margin-left:6px;font-size:13px;color:var(--sub);font-weight:500}
+.khm-ti{width:34px;height:34px;border-radius:11px;background:var(--ac);color:#fff;display:grid;place-items:center;flex:none}.sheet .hd .khm-ti svg{width:20px;height:20px;color:#fff;stroke:#fff}
+.khm-top{display:flex;align-items:center;gap:12px;width:100%;border:0;border-radius:16px;background:var(--ac2);padding:12px 14px;margin:2px 0 14px;text-align:left;cursor:pointer;color:var(--ink);flex-wrap:wrap}
+.khm-so{display:flex;flex-direction:column;line-height:1.1}.khm-so>b{font-size:26px;font-weight:800;color:var(--acd);font-variant-numeric:tabular-nums}.khm-so>b small{font-size:14px;color:var(--sub)}
+.khm-so>span{font-size:11.5px;color:var(--sub)}.khm-so .zh{display:inline;margin-left:4px;font-size:10.5px}
+.khm-phu{order:3;flex:1 0 100%;min-width:0;font-size:12.5px;color:var(--sub);margin-top:-4px}.khm-phu .zh{display:inline;margin-left:4px}
+.khm-mo{margin-left:auto;font-weight:700;font-size:13.5px;color:var(--acd);white-space:nowrap}.khm-mo .zh{display:inline;margin-left:4px;font-weight:500;font-size:11.5px}
+.khm-ds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.khm-i{position:relative;display:flex;flex-direction:column;align-items:center;gap:7px;border:1px solid var(--line);background:#fff;border-radius:18px;padding:14px 6px 12px;color:var(--ink);cursor:pointer;min-width:0;text-align:center}
+.khm-i:active{background:var(--ac2)}
+.khm-ii{width:50px;height:50px;border-radius:16px;background:linear-gradient(145deg,var(--ac2),color-mix(in srgb,var(--ac) 22%,#fff));color:var(--ac);display:grid;place-items:center}
+.khm-ii svg{width:26px;height:26px}
+.khm-it{font-size:12.5px;font-weight:700;line-height:1.25;max-width:100%;overflow-wrap:anywhere}.khm-it .zh{display:block;font-size:11px;font-weight:400;color:var(--sub);margin-top:1px}
+.khm-i em,.khm-i i{position:absolute;top:7px;right:7px;font-style:normal;font-size:11px;font-weight:700;border-radius:999px;padding:0 6px;line-height:18px;min-width:18px}
+.khm-i em{background:var(--bad);color:#fff}.khm-i i{background:var(--ac2);color:var(--acd)}
+@media (min-width:1024px){
+  .khuos{grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin:0}
+  .khuo{min-height:190px;padding:20px 18px 18px}.khuo:hover{filter:brightness(1.05)}
+  .khm-ds{grid-template-columns:repeat(4,minmax(0,1fr))}.khm-i:hover{border-color:var(--ac);background:var(--ac2)}
+}
 </style>
 </head>
 <body>
@@ -5339,16 +5375,25 @@ function khuMuc(k) {
     { act: 'homeSua', ic: 'gc', t: ['Sửa PLC/HMI', 'PLC/HMI修改'], so: String((D.ghiChu || []).filter((x) => x.loai).length) },
     { act: 'groups', ic: 'tl', t: ['Nhóm tài liệu', '资料分组'] }, { act: 'export', ic: 'xls', t: ['Xuất Excel', '导出Excel'] }];
 }
+// v1.42: trang chủ chỉ hiện 4 ô biểu tượng lớn (màu của khu, số chính, chấm đỏ khi có việc cần làm);
+// bấm ô mới mở danh mục các mục bên trong khu (bảng trượt), bấm mục thì đi thẳng tới đó.
 function khuO(k) {
-  const o = khuSo(k), ds = khuMuc(k), t = KHU[k].ten;
-  return `<section class="khu k-${k}" id="khu_${k}">
-    <button class="khu-h" data-act="goV" data-v="khu:${k}"><span class="khu-ic">${IC[KHU[k].ic]}</span>
-      <span class="khu-t"><b>${t[0]}</b><span class="zh">${t[1]}</span>${o.phu ? `<span class="khu-p">${o.phu}</span>` : ''}</span>
-      <span class="khu-so"><b>${o.so}${o.sau ? `<small>${o.sau}</small>` : ''}</b><span>${L(o.nhan[0], o.nhan[1])}</span></span><span class="khu-v">›</span></button>
-    <div class="khu-ds">${ds.map((x) => `<button class="khu-i" data-act="${x.act}"${x.v ? ` data-v="${x.v}"` : ''}${Object.keys(x.data || {}).map((d) => ` data-${d}="${esc(x.data[d])}"`).join('')}>
-      <span class="khu-ii">${IC[x.ic] || ''}</span><span class="khu-it">${L(x.t[0], x.t[1])}</span>${x.em ? `<em>${x.em}</em>` : x.so && x.so !== "0" ? `<i>${x.so}</i>` : ''}</button>`).join('')}</div></section>`;
+  const o = khuSo(k), t = KHU[k].ten, can = khuMuc(k).reduce((n, x) => n + (Number(x.em) || 0), 0);
+  return `<button class="khuo k-${k}" id="khu_${k}" data-act="khuMo" data-k="${k}" aria-label="${t[0]} · ${t[1]}">
+    <span class="khuo-ic">${IC[KHU[k].ic]}</span>${can ? `<em class="khuo-can">${can}</em>` : ''}
+    <span class="khuo-t"><b>${t[0]}</b><span class="zh">${t[1]}</span></span>
+    <span class="khuo-so"><b>${o.so}${o.sau ? `<small>${o.sau}</small>` : ''}</b><span>${L(o.nhan[0], o.nhan[1])}</span></span></button>`;
 }
-const khuBon = () => `<div class="khus">${KHU_THU.map(khuO).join('')}</div>`;
+const khuBon = () => `<div class="khuos">${KHU_THU.map(khuO).join('')}</div>`;
+function khuMo(k) {
+  if (!KHU[k]) return;
+  const o = khuSo(k), t = KHU[k].ten, ds = khuMuc(k);
+  sheet(`<span class="khm-tt k-${k}"><span class="khm-ti">${IC[KHU[k].ic]}</span>${L(t[0], t[1])}</span>`, `<div class="khm k-${k}">
+    <button class="khm-top" data-act="khuDi" data-a="goV" data-v="khu:${k}"><span class="khm-so"><b>${o.so}${o.sau ? `<small>${o.sau}</small>` : ''}</b><span>${L(o.nhan[0], o.nhan[1])}</span></span>
+      ${o.phu ? `<span class="khm-phu">${o.phu}</span>` : ''}<span class="khm-mo">${L('Mở ' + t[0], '打开')} ›</span></button>
+    <div class="khm-ds">${ds.map((x) => `<button class="khm-i" data-act="khuDi" data-a="${x.act}"${x.v ? ` data-v="${x.v}"` : ''}${Object.keys(x.data || {}).map((d) => ` data-${d}="${esc(x.data[d])}"`).join('')}>
+      <span class="khm-ii">${IC[x.ic] || ''}</span><span class="khm-it">${L(x.t[0], x.t[1])}</span>${x.em ? `<em>${x.em}</em>` : x.so && x.so !== '0' ? `<i>${x.so}</i>` : ''}</button>`).join('')}</div></div>`);
+}
 const oTong = (mau, v, ic, ten, so, them) => `<button class="mtile ${mau}" data-act="goV" data-v="${v}"><span class="mic">${ic}</span><span class="mtx"><span>${L(ten[0], ten[1])}</span>${so}${them || ''}</span></button>`;
 VIEWS.home = {
   html() {
@@ -5362,9 +5407,7 @@ VIEWS.home = {
       ${S.Q.length ? `<button class="alert${S.Q.some((q) => q.err) ? ' bad' : ''}" data-act="qOpen">${IC.canh}<span class="main">${L(S.Q.length + ' việc đang chờ gửi lên máy chủ', S.Q.length + '项待发送到服务器')}</span></button>` : ''}
       ${lech ? `<div class="alert bad" id="lechBan">${IC.canh}<span class="main">${L('Máy chủ đang chạy bản ' + esc(D.phienBan) + ', app cần từ bản ' + MAY_CHU_CAN + ' — dán Code.gs mới nhất rồi bấm ↻ Cập nhật', '服务器版本 ' + esc(D.phienBan) + '，应用需要 ' + MAY_CHU_CAN + ' 以上 — 请粘贴最新 Code.gs 后点 ↻ 更新')}</span></div>` : ''}
       ${khLoi ? `<button class="alert bad" data-act="goV" data-v="sx">${IC.canh}<span class="main">${L('Kế hoạch ca có lỗi — mở Sản xuất để xem', '班次计划有错误')}</span></button>` : ''}
-      ${khuBon()}
-      <div class="sec">${L(T.ganDay[0], T.ganDay[1])}<button class="btn cn" data-act="goV" data-v="gc">${L('Tất cả', '全部')}</button></div>
-      ${D.ghiChu.filter((x) => !x.loai).sort((a, b) => String(b.capNhat).localeCompare(String(a.capNhat))).slice(0, 2).map((x) => rowGC(x)).join('') || `<div class="card empty">—</div>`}`;
+      ${khuBon()}`;
   }
 };
 // v1.32 Ô "Sản xuất" ở trang chủ: ca đang chạy + 3 số (chuyền chạy, đổi mã, ca có kế hoạch); bấm → trang Sản xuất (chọn ca · chuyền · đổi mã · nhập kế hoạch)
@@ -5687,6 +5730,8 @@ const ACT = {
   gdTuan: (b) => { const d = +b.dataset.d; S.gdTuan = d ? Math.max(-52, Math.min(0, (S.gdTuan || 0) + d)) : 0; const el = $('#gdTuan'); if (el) el.outerHTML = gdTuanHtml(); },
   theChon: (b) => { S.the = b.dataset.t; render(); },
   homeSua: () => { S.the = '§sua'; go('gc'); },
+  khuMo: (b) => khuMo(b.dataset.k),
+  khuDi: (b) => { closeSheet(); const f = ACT[b.dataset.a]; if (f) f(b); },
   khuCt: (b) => { S.ctm = b.dataset.m; try { localStorage.setItem('gctl_ctm', S.ctm); } catch (e) { /* bỏ qua */ } go('ct'); }, nhomChon: (b) => { S.nhom = b.dataset.n; render(); },
   noteNew: () => noteEdit(''),
   khForm: () => khForm(), khDoi: (b) => khDoi(Number(b.dataset.k)), mitLuu: (b) => mitLuu(b),

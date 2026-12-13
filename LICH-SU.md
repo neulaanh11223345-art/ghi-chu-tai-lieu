@@ -1,8 +1,18 @@
 # Lịch sử phiên bản · Ghi chú & Tra cứu tài liệu
 
-Điểm mới của các bản v1.0.0 → v1.39.0, bản mới đứng trước. Cách cài, cách dùng và bản mới nhất xem [`README.md`](README.md). File của các bản này nằm trong thư mục `ban-cu/`.
+Điểm mới của các bản v1.0.0 → v1.40.0, bản mới đứng trước. Cách cài, cách dùng và bản mới nhất xem [`README.md`](README.md). File của các bản này nằm trong thư mục `ban-cu/`.
 
 > Tên file, số bước kiểm thử, tên nút ghi trong từng mục là của đúng bản đó; app hiện tại có thể đã đổi.
+
+## Điểm mới của v1.40.0: Tốc độ trục lấy trục từ bảng chương trình đã tải
+
+- Mục **Chương trình → Tốc độ trục · 轴速度** giờ tự lấy trục từ **bảng chương trình đã tải** của chuyền (sheet `J4伺服配置`, hoặc `伺服配置` kiểu cũ), cùng nguồn với **Tỉ lệ truyền động**. Không phải khai lại từng trục.
+  - Trục đồng bộ (位置, 凸轮…) tính như **B · Servo dao / cam**: Z1/Z2 từ bánh răng, số sản phẩm mỗi vòng theo quy cách của sản phẩm đang chạy.
+  - Trục tốc độ (速度, 张力, 定位, 输送) tính như **A · Servo kéo liệu**: D lô, Z1/Z2. Bảng không có chiều dài mỗi miếng L, nên app lấy L đã nhập ở tab Tốc độ của Tỉ lệ truyền động; chưa nhập thì **ước tính** L = π × D ÷ số sp mỗi vòng, hiện dấu **≈** và không hiện lệnh.
+- Bấm một dòng để nhập L thật hoặc sửa số rồi **lưu riêng** cho trục đó (trang `TocDoTruc` như v1.36). Trục đã lưu cùng tên thì chỉ hiện bản đã lưu.
+- Chuyền chưa có bảng chương trình, hoặc bảng không có sheet cấu hình servo, thì màn báo rõ lý do; vẫn tự khai được như trước.
+
+Nâng cấp: đăng lại `app-v1.40.0.html` (hoặc thư mục `docs/`). Máy chủ chỉ đổi số phiên bản, không bắt buộc dán lại Code.gs.
 
 ## Điểm mới của v1.39.0: máy in lấy tên sản phẩm làm chuẩn
 
