@@ -62,20 +62,32 @@ try {
   assert.match(await text('.toast'), /默认PIN/);
   ok('Đăng nhập PIN; sai PIN báo lỗi; PIN mặc định được nhắc đổi');
 
-  // 1b. v1.41 Trang chủ: lời chào + 4 khu (Chương trình · Sản xuất · Máy in · Tài liệu), mỗi khu có số chính và các nút mở thẳng từng phần;
+  // 1b. v1.42 Trang chủ: lời chào + chỉ 4 ô biểu tượng (Chương trình · Sản xuất · Máy in · Tài liệu); bấm ô mới mở danh mục các mục bên trong;
   // thanh dưới 5 nút ngang nhau theo 4 khu; Tìm ở thanh trên, Cài đặt mở từ hình tròn chữ cái
   assert.match(await text('header.bar h1'), /Trang chủ/);
   assert.match(await text('header.bar h1'), /首页/);
   assert.equal(await page.locator('#caiBtn .avdot:not([hidden])').count(), 1, 'đã đồng bộ: chấm xanh trên hình tròn chữ cái');
-  assert.deepEqual(await page.locator('#main .khu').evaluateAll((a) => a.map((x) => x.id)), ['khu_ct', 'khu_sx', 'khu_mi', 'khu_tl']);
+  assert.deepEqual(await page.locator('#main .khuo').evaluateAll((a) => a.map((x) => x.id)), ['khu_ct', 'khu_sx', 'khu_mi', 'khu_tl']);
+  assert.equal(await page.locator('#main .khm-i').count(), 0, 'trang chủ chỉ hiện ô biểu tượng, chưa hiện danh mục');
+  assert.equal(await page.locator('#main .row.note').count(), 0, 'trang chủ điện thoại bỏ Ghi chú gần đây');
   assert.equal(await page.locator('#main .mtile').count(), 0, 'bỏ lưới ô lối tắt cũ');
-  assert.match(await text('#khu_ct .khu-so'), /\/16/);
-  assert.equal(await page.locator('#khu_ct .khu-i[data-act="khuCt"]').count(), 7, 'khu Chương trình có đủ 7 mục');
-  assert.match(await text('#khu_sx'), /Sản xuất[\s\S]*Chưa nhập kế hoạch[\s\S]*1\s*\/16/);
-  for (const v of ['may', 'tinh', 'day', 'hd']) assert.equal(await page.locator(`#khu_mi .khu-i[data-v="${v}"]`).count(), 1, 'khu Máy in thiếu ' + v);
-  assert.match(await text('#khu_mi .khu-i[data-v="may"] em'), /2/, '2 chuyền thiếu encoder');
-  assert.match(await text('#khu_mi .khu-i[data-v="day"] em'), /1/, '1 dây cần kiểm tra');
-  for (const v of ['tl', 'gc']) assert.equal(await page.locator(`#khu_tl .khu-i[data-v="${v}"]`).count(), 1, 'khu Tài liệu thiếu ' + v);
+  assert.match(await text('#khu_ct .khuo-so'), /\/16/);
+  assert.match(await text('#khu_sx'), /Sản xuất[\s\S]*1\s*\/16/);
+  assert.equal(await page.locator('#khu_mi .khuo-can').count(), 1, 'ô Máy in có số việc cần xem');
+  await page.click('#khu_ct'); await wait();
+  assert.equal(await page.locator('#ov .khm-i[data-a="khuCt"]').count(), 7, 'danh mục Chương trình có đủ 7 mục');
+  await page.click('#ov [data-act="close"]'); await wait(300);
+  await page.click('#khu_sx'); await wait();
+  assert.match(await text('#ov .khm'), /Chưa nhập kế hoạch/);
+  await page.click('#ov [data-act="close"]'); await wait(300);
+  await page.click('#khu_mi'); await wait();
+  for (const v of ['may', 'tinh', 'day', 'hd']) assert.equal(await page.locator(`#ov .khm-i[data-v="${v}"]`).count(), 1, 'danh mục Máy in thiếu ' + v);
+  assert.match(await text('#ov .khm-i[data-v="may"] em'), /2/, '2 chuyền thiếu encoder');
+  assert.match(await text('#ov .khm-i[data-v="day"] em'), /1/, '1 dây cần kiểm tra');
+  await page.click('#ov [data-act="close"]'); await wait(300);
+  await page.click('#khu_tl'); await wait();
+  for (const v of ['tl', 'gc']) assert.equal(await page.locator(`#ov .khm-i[data-v="${v}"]`).count(), 1, 'danh mục Tài liệu thiếu ' + v);
+  await page.click('#ov [data-act="close"]'); await wait(300);
   assert.match(await text('#main .hello'), /Chủ app/);
   assert.equal(await page.locator('#main .sxo').count(), 0);
   assert.equal(await page.locator('#main .lnc').count(), 0, 'không hiện lưới các chuyền trên màn chính');
@@ -85,8 +97,9 @@ try {
   assert.equal(await page.locator('header.bar #timBtn').count(), 1, 'nút Tìm ở thanh trên');
   assert.equal(await page.locator('.tabs .bdg:visible').count(), 0, 'không có việc chờ thì không hiện số');
   await shot('01b-trang-chu');
-  // Khu Sản xuất: bấm đầu khu → màn Sản xuất (3 ô + Nhập kế hoạch + Danh mục sản phẩm), thanh dưới sáng nút Sản xuất
-  await page.click('#khu_sx .khu-h'); await wait();
+  // Khu Sản xuất: bấm ô → danh mục → "Mở Sản xuất" → màn Sản xuất (3 ô + Nhập kế hoạch + Danh mục sản phẩm), thanh dưới sáng nút Sản xuất
+  await page.click('#khu_sx'); await wait(); await page.click('#ov .khm-top'); await wait();
+  assert.equal(await page.locator('#ov').count(), 0, 'chọn mục thì danh mục đóng lại');
   assert.match(await text('header.bar h1'), /Sản xuất/);
   assert.equal(await page.locator('.tabs .tab.on[data-v="khu:sx"]').count(), 1);
   assert.equal(await page.locator('#main .sxo').count(), 3);
@@ -102,11 +115,11 @@ try {
   assert.equal(await page.locator('#fabPLC').count(), 0, 'bỏ nút Tải bảng nổi che chữ');
   // Khu Chương trình: nút mục ở trang chủ mở thẳng đúng mục
   await tab('home');
-  await page.click('#khu_ct .khu-i[data-m="tocdo"]'); await wait();
+  await page.click('#khu_ct'); await wait(); await page.click('#ov .khm-i[data-m="tocdo"]'); await wait();
   assert.equal(await page.locator('#ctMuc [data-m="tocdo"].on').count(), 1);
   // Khu Máy in: nút Tra dây mở đúng màn con, hàng nút con có Thông số · Tính toán · Tra dây · Hướng dẫn
   await tab('home');
-  await page.click('#khu_mi .khu-i[data-v="day"]'); await wait();
+  await page.click('#khu_mi'); await wait(); await page.click('#ov .khm-i[data-v="day"]'); await wait();
   assert.equal(await page.locator('.seg.khu-seg button.on[data-v="day"]').count(), 1);
   assert.deepEqual(await page.locator('.seg.khu-seg button').evaluateAll((a) => a.map((x) => x.dataset.v)), ['may', 'tinh', 'day', 'hd']);
   await tab('tl');
@@ -588,7 +601,9 @@ try {
   await page.click('#ov [data-act="close"]'); await wait(300);
   await page.click('.tabs .tab[data-v="home"]');
   await wait();
-  assert.match(await text('#khu_mi .khu-i[data-v="may"] em'), /^1$/, 'trang chủ: còn 1 chuyền thiếu encoder');
+  await page.click('#khu_mi'); await wait();
+  assert.match(await text('#ov .khm-i[data-v="may"] em'), /^1$/, 'trang chủ: còn 1 chuyền thiếu encoder');
+  await page.click('#ov [data-act="close"]'); await wait(300);
   ok('Encoder và trục lưu theo từng chuyền; Tính toán dùng số của chuyền và cập nhật ngược khi đổi');
 
   // 16a. Thông số máy: danh sách chuyền có sản phẩm đang chạy
@@ -1029,8 +1044,9 @@ try {
   await page.click('.chips [data-act="theChon"][data-t=""]'); await wait();
   // v1.41 Trang chủ: khu Tài liệu có nút Sửa PLC/HMI kèm số lần sửa; bấm → Ghi chú lọc Sửa PLC/HMI
   await tab('home');
-  assert.match(await text('#khu_tl .khu-i[data-act="homeSua"] i'), /^2$/);
-  await page.click('#khu_tl .khu-i[data-act="homeSua"]'); await wait();
+  await page.click('#khu_tl'); await wait();
+  assert.match(await text('#ov .khm-i[data-a="homeSua"] i'), /^2$/);
+  await page.click('#ov .khm-i[data-a="homeSua"]'); await wait();
   assert.equal(await page.locator('#main .row.note').count(), 2, 'ô lịch sử sửa mở Ghi chú lọc sẵn Sửa PLC/HMI');
   await page.click('.chips [data-act="theChon"][data-t=""]'); await wait();
   await tab('ct'); await wait(600);
@@ -1268,7 +1284,7 @@ try {
   // Máy chủ bỏ kế hoạch quá 7 ngày theo giờ thật của nó; file mẫu có ngày cố định 02–03/12 nên trong test cho máy chủ giả giữ lâu hơn, để test không phụ thuộc ngày chạy
   await page.evaluate(() => { window.__gioThu = '2026-12-02 20:00:00'; DemoBackend.giuKH(3650); });   // giữ đến hết test
   await page.click('.tabs .tab[data-v="home"]'); await wait();
-  await page.click('#khu_sx .khu-h'); await wait();
+  await page.click('#khu_sx'); await wait(); await page.click('#ov .khm-top'); await wait();
   await page.click('#khBtn'); await wait();
   assert.deepEqual(await page.evaluate(() => [khNgay('26/12/03'), khNgay('03/12/26'), khNgay('02/12/2026'), khNgay('2026/12/02'), khNgay('2026-12-2')]),
     ['2026-12-03', '2026-12-03', '2026-12-02', '2026-12-02', '2026-12-02'], 'đọc ngày trên file: yy/mm/dd, dd/mm/yy (chọn cách gần hôm nay), dd/mm/yyyy, yyyy/mm/dd');
@@ -1529,7 +1545,7 @@ try {
     h1: getComputedStyle(document.querySelector('header.bar h1 .vi')).fontSize,
     av: getComputedStyle(document.querySelector('#caiBtn')).display,
     kpi: document.querySelectorAll('.gd-kpis .gd-kpi').length,
-    khus: getComputedStyle(document.querySelector('#main .khus')).display,
+    khus: getComputedStyle(document.querySelector('#main .khuos')).display,
     mtiles: document.querySelectorAll('#main .mtiles').length,
     ban: !!document.querySelector('#gdBan svg'),
     bs: chuongDS().length,
@@ -1542,7 +1558,7 @@ try {
   assert.equal(mt.nav, 11); assert.equal(mt.on, 'home');
   assert.equal(mt.h1, '24px', 'tiêu đề lớn');
   assert.equal(mt.av, 'none', 'hình tròn chữ cái thay bằng ô tên + vai trò');
-  assert.equal(mt.kpi, 0, 'v1.41: 4 khu thay hàng ô số liệu'); assert.equal(mt.khus, 'grid', '4 khu xếp lưới 2×2'); assert.equal(mt.mtiles, 0, 'trang chủ máy tính không dùng ô màu của điện thoại');
+  assert.equal(mt.kpi, 0, 'v1.41: 4 khu thay hàng ô số liệu'); assert.equal(mt.khus, 'grid', '4 ô biểu tượng xếp một hàng'); assert.equal(mt.mtiles, 0, 'trang chủ máy tính không dùng ô màu của điện thoại');
   assert.ok(mt.ban, 'có ảnh nền'); assert.equal(mt.tile, 0, 'bỏ thẻ Lối tắt (4 khu đã có)');
   assert.deepEqual(mt.nhom.filter((c) => /k-/.test(c)), ['gd-nhom k-ct', 'gd-nhom k-sx', 'gd-nhom k-mi', 'gd-nhom k-tl'], 'thanh bên chia theo 4 khu');
   assert.match(await text('#syncOk'), /Trực tuyến/); assert.match(await text('#syncOk'), /在线/);
@@ -1582,7 +1598,7 @@ try {
   await page.setViewportSize({ width: 390, height: 844 }); await wait(600);
   assert.equal(await page.locator('.gd-side').count(), 0);
   assert.equal(await page.evaluate(() => getComputedStyle(document.querySelector('.tabs')).display), 'grid');
-  assert.equal(await page.locator('#main .khus').count(), 1);
+  assert.equal(await page.locator('#main .khuos').count(), 1);
   assert.notEqual(await page.evaluate(() => getComputedStyle(document.querySelector('#caiBtn')).display), 'none');
   ok('v1.35–1.41: giao diện máy tính — thanh bên trắng chia 4 khu, tiêu đề lớn, Trực tuyến, 4 khu xếp lưới 2×2, ghi chú trong tuần, cần bổ sung; điện thoại giữ thanh dưới');
 
