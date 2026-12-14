@@ -4,7 +4,7 @@ import { mountSim } from './sims.js';
 import { esc, deaccent } from './util.js';
 import { siren, music } from './audio.js';
 
-const VERSION = '1.3.0';
+const VERSION = '1.3.1';
 const main = document.getElementById('main');
 const byId = Object.fromEntries(PARTS.map((p) => [p.id, p]));
 let cleanup = null;

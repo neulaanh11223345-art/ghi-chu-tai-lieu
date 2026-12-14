@@ -72,13 +72,16 @@ function normalize(prog) {
 }
 
 // ---------- bộ chạy chương trình (dùng chung cho chạy trực tiếp và chấm bài) ----------
-export function makeRuntime(prog) {
-  const V = {};
-  [...INS, ...OUTS, ...MS].forEach((a) => (V[a] = 0));
-  const T = {}, C = {};
-  TS.forEach((a) => (T[a] = { et: 0, q: 0, pt: 0, type: '' }));
-  CS.forEach((a) => (C[a] = { cv: 0, q: 0, pv: 0, prev: 0 }));
-  const mem = {};
+// keep: bộ chạy cũ, để sửa chương trình lúc đang RUN mà không mất trạng thái (sửa trực tuyến)
+export function makeRuntime(prog, keep) {
+  const V = keep ? keep.V : {};
+  const T = keep ? keep.T : {}, C = keep ? keep.C : {};
+  const mem = keep ? keep.mem : {};
+  if (!keep) {
+    [...INS, ...OUTS, ...MS].forEach((a) => (V[a] = 0));
+    TS.forEach((a) => (T[a] = { et: 0, q: 0, pt: 0, type: '' }));
+    CS.forEach((a) => (C[a] = { cv: 0, q: 0, pv: 0, prev: 0 }));
+  }
   const get = (a) => (T[a] ? T[a].q : C[a] ? C[a].q : V[a]) ? 1 : 0;
   // trạng thái để tô màu: vào/ra từng ô, giá trị nút ở từng ranh giới
   const live = prog.nets.map((n) => ({ pin: n.rows.map(() => Array(COLS).fill(false)), pout: n.rows.map(() => Array(COLS).fill(false)), node: n.rows.map(() => Array(COLS).fill(false)) }));
@@ -151,7 +154,7 @@ export function makeRuntime(prog) {
       }
     });
   }
-  return { V, T, C, get, scan, live };
+  return { V, T, C, mem, get, scan, live };
 }
 
 // ---------- máy chiết rót ----------
@@ -287,7 +290,7 @@ export function simPLCEditor(el) {
     <div class="ple-tools"><button class="btn ghost" id="sample">Nạp bài mẫu</button><button class="btn ghost" id="clear">Xóa hết</button></div>
     <div class="box" id="gradebox" hidden><h2>Kết quả chấm bài</h2><ul class="grade" id="gradel"></ul></div>
     <div class="box"><h2>Bảng theo dõi</h2><table class="watch" id="watch"></table></div>
-    <p class="hint">Cách dùng: ở chế độ STOP, chạm vào một ô trên lưới để đặt tiếp điểm, hộp định thời, bộ đếm hoặc cuộn dây. Cột cuối là cột cuộn dây. Muốn mắc song song thì thêm hàng rồi bật đường nối dọc ở ô đó. Xong bấm RUN và dùng các nút START, STOP, RESET để thử với máy. Chương trình tự lưu trên máy này.</p>
+    <p class="hint">Cách dùng: chạm vào một ô trên lưới để đặt tiếp điểm, hộp định thời, bộ đếm hoặc cuộn dây. Cột cuối là cột cuộn dây. Muốn mắc song song thì thêm hàng rồi bật đường nối dọc ở ô đó. Xong bấm RUN và dùng các nút START, STOP, RESET để thử với máy. Đang RUN vẫn sửa được: sửa xong là CPU chạy theo ngay, không cần dừng. Chương trình tự lưu trên máy này.</p>
   </div>
   <div class="sheet" id="sheet" hidden></div>`;
   const $ = (q) => el.querySelector(q);
@@ -300,16 +303,16 @@ export function simPLCEditor(el) {
   // ----- vẽ lưới -----
   function renderLad() {
     $('#lad').innerHTML = prog.nets.map((n, ni) => `<section class="net" id="net${ni}"><div class="nh ple-nh"><b>Network ${ni + 1}</b>` +
-      (st.running ? '' : `<span class="ple-nb"><button data-act="addrow" data-n="${ni}" ${n.rows.length >= MAXR ? 'disabled' : ''}>+ hàng</button><button data-act="delrow" data-n="${ni}" ${n.rows.length <= 1 ? 'disabled' : ''}>− hàng</button><button data-act="up" data-n="${ni}" ${ni === 0 ? 'disabled' : ''}>↑</button><button data-act="delnet" data-n="${ni}">Xóa</button></span>`) +
-      `</div>${netSVG(n, ni, !st.running)}</section>`).join('');
+      (`<span class="ple-nb"><button data-act="addrow" data-n="${ni}" ${n.rows.length >= MAXR ? 'disabled' : ''}>+ hàng</button><button data-act="delrow" data-n="${ni}" ${n.rows.length <= 1 ? 'disabled' : ''}>− hàng</button><button data-act="up" data-n="${ni}" ${ni === 0 ? 'disabled' : ''}>↑</button><button data-act="delnet" data-n="${ni}">Xóa</button></span>`) +
+      `</div>${netSVG(n, ni, true)}</section>`).join('');
     st.cache.clear();
-    $('#addnet').disabled = st.running;
+    
     $('#sample').disabled = st.running;
     $('#clear').disabled = st.running;
   }
   const say = (html, t = 4) => { $('#msg').innerHTML = html; st.msgT = t; };
   const idleMsg = () => (st.running
-    ? '<span class="sn">RUN</span> Chương trình đang chạy. Bấm START, STOP, RESET để thử. Màu xanh là có dòng chảy qua.'
+    ? '<span class="sn">RUN</span> Chương trình đang chạy. Bấm START, STOP, RESET để thử. Màu xanh là có dòng chảy qua. Sửa ô nào thì CPU chạy theo ngay.'
     : '<span class="sn">STOP</span> Chạm vào ô trên lưới để đặt phần tử. Cột cuối cùng là cột cuộn dây.');
 
   // ----- kiểm tra trước khi chạy -----
@@ -386,7 +389,17 @@ export function simPLCEditor(el) {
     else if (R === 1) h += `<div class="sh-d">Muốn mắc song song: bấm "+ hàng" ở đầu network rồi bật đường nối dọc ở đây.</div>`;
     $('#sheet').innerHTML = h;
   }
-  function changed() { save(); renderLad(); if (st.sel) { const g = $(`#c${st.sel.ni}_${st.sel.r}_${st.sel.ci}`); if (g) g.classList.add('sel'); drawSheet(); } }
+  // Sửa lúc đang RUN: nạp ngay chương trình mới vào CPU, giữ nguyên trạng thái bit, bộ định thời, bộ đếm
+  function online() {
+    if (!st.running) return;
+    rt = makeRuntime(prog, rt);
+    // ngõ ra hoặc bit nhớ không còn cuộn nào ghi vào thì tắt, để thấy ngay kết quả của việc xóa cuộn
+    const written = new Set();
+    prog.nets.forEach((n) => n.rows.forEach((row) => { const c = row[LAST]; if (c && ['coil', 'S', 'R'].includes(c.t)) written.add(c.a); }));
+    [...OUTS, ...MS].forEach((x) => { if (!written.has(x)) rt.V[x] = 0; });
+    say('<span class="sn">RUN</span> Đã nạp thay đổi vào CPU, máy chạy theo chương trình mới.', 2.5);
+  }
+  function changed() { save(); online(); renderLad(); if (st.sel) { const g = $(`#c${st.sel.ni}_${st.sel.r}_${st.sel.ci}`); if (g) g.classList.add('sel'); drawSheet(); } }
   $('#sheet').addEventListener('click', (ev) => {
     const b = ev.target.closest('button');
     if (!b || !st.sel) return;
@@ -428,15 +441,14 @@ export function simPLCEditor(el) {
         if (n.rows.some((rw) => rw.some(Boolean)) && !confirm(`Xóa Network ${ni + 1}?`)) return;
         prog.nets.splice(ni, 1); if (!prog.nets.length) prog.nets.push(blankNet());
       }
-      closeSheet(); save(); renderLad(); return;
+      closeSheet(); save(); online(); renderLad(); return;
     }
     const h = ev.target.closest('[data-cell]');
     if (!h) return;
-    if (st.running) { say('<span class="sn">RUN</span> Bấm "Dừng (STOP)" để sửa chương trình.', 3); return; }
     const [ni, r, ci] = h.dataset.cell.split(',').map(Number);
     openSheet(ni, r, ci);
   });
-  $('#addnet').onclick = () => { prog.nets.push(blankNet()); save(); renderLad(); const w = $('#lad'); w.scrollTop = w.scrollHeight; };
+  $('#addnet').onclick = () => { prog.nets.push(blankNet()); save(); online(); renderLad(); const w = $('#lad'); w.scrollTop = w.scrollHeight; };
   $('#sample').onclick = () => {
     if (prog.nets.some((n) => n.rows.some((rw) => rw.some(Boolean))) && !confirm('Thay chương trình đang soạn bằng bài mẫu?')) return;
     prog = normalize(sampleProgram()); closeSheet(); save(); renderLad(); say('<span class="sn">Bài mẫu</span> Đã nạp lời giải 7 network. Bấm RUN rồi START để xem chạy.', 6);
