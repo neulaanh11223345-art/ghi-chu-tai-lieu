@@ -9,7 +9,7 @@ const app = readFileSync(new URL('../src/app.html', import.meta.url), 'utf8');
 const src = app.slice(app.indexOf('// ============ v1.44: Resolution Aid'), app.indexOf('function histTinh('));
 const ctx = { so: (v, n) => Number(v).toFixed(n ?? 2), esc: String, L: (v) => v, Math, JSON, Number, String, isFinite };
 vm.createContext(ctx);
-vm.runInContext(src + ';globalThis.raTinh=raTinh;globalThis.raDocSheets=raDocSheets;globalThis.raTxtSheets=raTxtSheets;globalThis.raBieuDo=raBieuDo;', ctx);
+vm.runInContext(src + ';globalThis.raTinh=raTinh;globalThis.raDocSheets=raDocSheets;globalThis.raTxtSheets=raTxtSheets;globalThis.raBieuDoGiot=raBieuDoGiot;', ctx);
 const gan = (a, b) => assert.ok(Math.abs(a - b) < 1e-9, `${a} ≠ ${b}`);
 const VD = { dpi: 93.6, enc: 5000, d: 4, donVi: 'in', ppm: 1000, pitch: 374, may: 'D2' };   // ví dụ trong file Resolution Aid V3.3
 
@@ -32,14 +32,20 @@ test('Resolution Aid: đường kính mm cho cùng kết quả như inch; DPI qu
 test('Resolution Aid: tra khối lượng giọt ở tần số làm tròn lên 0,25 kHz; đọc bảng từ bản .txt', () => {
   const txt = ['## Sheet: Drop Mass Model', '\tD (ng)\t\tD2 (ng)\t\tD (pL)\t\tD2 (pL)\t', 'Frequency (kHz)\t2-8-2\t2-10-2\t2-8-2\t2-10-2\t2-8-2\t2-10-2\t2-8-2\t2-10-2',
     ...Array.from({ length: 12 }, (_, i) => { const f = 21 + i * 0.25; return [f, 10 + i, 20 + i, 30 + i, 40 + i, 11 + i, 21 + i, 31 + i, 41 + i].join('\t'); }),
-    '## Sheet: Velocity', 'Freq. (kHz)\tVelocity (m/s)', '1\t8.9', '2\t8.8'].join('\n');
+    '## Sheet: New Data', '', '\tDrop Mass (ng)', '\tTEST-D2\t\tTEST-D', 'Frequency (kHz)\t2-8-2\t2-10-2\t2-8-2\t2-10-2',
+    '2\t45\t53\t50\t58', '4\t46\t54\t52\t60', '6\t47\t55\t55\t65', '', 'GHI CHÚ', 'Frequency (kHz)\t2 8 2\t2 10 2', '4\t1\t2'].join('\n');
   const bang = ctx.raDocSheets(ctx.raTxtSheets(txt));
-  assert.equal(bang.dm.length, 12); assert.equal(bang.vt.length, 2); assert.equal(bang.coPL, true);
+  assert.equal(bang.dm.length, 12);
+  assert.deepEqual(JSON.parse(JSON.stringify(bang.nd)), [[2, 50, 58, 45, 53], [4, 52, 60, 46, 54], [6, 55, 65, 47, 55]]);   // cột D trước, D2 sau như bảng mô hình assert.equal(bang.coPL, true);
   const k = ctx.raTinh(VD, bang);
   assert.equal(k.thap.g.f, 21.75); assert.equal(k.thap.g.m8, 33); assert.equal(k.thap.g.m10, 43);   // D2 ở dòng 21,75
   assert.equal(k.cao.g.f, 23); assert.equal(k.cao.g.m8, 38);
   const d = ctx.raTinh(Object.assign({}, VD, { may: 'D' }), bang); assert.equal(d.thap.g.m8, 13);
   gan(k.thap.pm8, 34 * k.thap.dpi / 25.4);
-  const svg = ctx.raBieuDo({ id: 'x', tieuDe: 't', x: [21, 24], xNhan: 'kHz', yNhan: 'ng', series: [{ ten: 'a', mau: '#000', pts: bang.dm.map((r) => [r[0], r[3]]) }], vach: [{ x: 22, mau: '#f00', nhan: 'v' }], vungDo: 23 });
+  const svg = ctx.raBieuDoGiot(bang, ctx.raTinh(Object.assign({}, VD, { ppm: 200 }), bang));
+  assert.equal((svg.match(/<path d="[^"]*" fill="none"/g) || []).length, 4, 'đủ 4 đường như Excel');
+  assert.ok(/class="ra-lo"/.test(svg) && /class="ra-hi"/.test(svg), 'có vạch HI và LO');
+  const cu = ctx.raBieuDoGiot({ dm: [2, 3, 4, 6].map((f) => [f, 50 + f, 58 + f, 45 + f, 53 + f, 0, 0, 0, 0]) }, null);   // bảng nhập từ bản cũ: vẽ theo mô hình ở mức chẵn, có lời nhắc
+  assert.ok(/<svg/.test(cu) && !/NaN/.test(cu) && /New Data/.test(cu));
   assert.ok(svg.startsWith('<svg') && !/NaN/.test(svg));
 });
