@@ -174,6 +174,12 @@ table.t td.n b{font-size:17px}
 #rDelay th{text-align:center}
 .big{font-size:28px;font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums}
 .kpis{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ra summary{cursor:pointer}.ra-dv{display:grid;grid-template-columns:1fr 76px;gap:6px}.ra-top{display:flex;flex-wrap:wrap;gap:4px 14px;margin:8px 2px;font-size:13px;color:var(--sub)}.ra-top b{color:var(--ink);font-size:15px}
+.ra .kpi .ra-l{font-size:13px;margin-top:3px}.ra .kpi .ra-l b{font-variant-numeric:tabular-nums}.ra .kpi.bad .ra-khz{color:var(--bad)}.ra-note{margin:8px 2px;font-size:12.5px;color:var(--sub)}.ra-note.bad{color:var(--bad);font-weight:600}
+.ra-chua{background:#F7F9FD;margin:8px 0}.ra-bg{margin:4px 2px 8px;font-size:12px}.ra-bg .lnk,.ra-bg button.lnk{color:var(--pri2);background:none;border:0;padding:0;font:inherit;cursor:pointer;text-decoration:underline}
+td.ra-qua{background:var(--badbg);color:var(--bad);font-weight:700}.ra-chs{display:grid;gap:10px}@media (min-width:900px){.ra-chs{grid-template-columns:1fr 1fr}}
+.ra-ch{width:100%;height:auto;display:block;background:#fff;border:1px solid var(--line);border-radius:10px}.ra-ch .ra-tt{font-size:11px;font-weight:700;fill:var(--ink)}.ra-ch .ra-ax{font-size:9px;fill:#5B6B82}
+.ra-lg{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12px;color:var(--sub);margin:4px 4px 2px}.ra-lg i{display:inline-block;width:14px;height:3px;border-radius:2px;margin-right:5px;vertical-align:middle}
 .kpi{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px}
 .kpi .k{font-size:12px;color:var(--sub)}
 .kpi.ok{border-color:#9BD3B5;background:var(--okbg)} .kpi.warn{border-color:#F3C37E;background:var(--warnbg)} .kpi.bad{border-color:#F3A29B;background:var(--badbg)}
@@ -2486,6 +2492,7 @@ VIEWS.tinh = {
         <div class="grid2">${O_XANH.map((k) => k[0] === 'soCanh' ? `<label class="f"><span class="l"><span class="en">${k[1]}</span> <span class="zh" style="display:inline">${k[2]} · ${k[3]}</span></span><select class="i" id="t_soCanh">${[4, 2, 1].map((n) => `<option ${Number(o.soCanh) === n ? 'selected' : ''}>${n}</option>`).join('')}</select></label>`
           : `<label class="f"><span class="l"><span class="en">${k[1]}</span> <span class="zh" style="display:inline">${k[2]} · ${k[3]}</span></span><input class="i" id="t_${k[0]}" inputmode="decimal" autocomplete="off" value="${esc(o[k[0]] === undefined ? '' : o[k[0]])}"></label>`).join('')}</div></div>
       <div id="tKq"></div>
+      ${raHtml(cv, o)}
       <div class="card"><div class="sec" style="margin-top:0">${L('JA thực tế đang đặt trên máy', '机器上实际JA')}<span class="muted" style="text-transform:none">${o.nguonThucTe === 'ts' ? L('lấy từ Thông số hiện tại', '取自当前参数') : ''}</span></div>
         <div class="muted" style="margin-bottom:6px">${L('Nhập số đang đặt ở màn Head Alignments (pixel) để so với số tính ra.', '输入Head Alignments当前值（像素）进行比较。')}</div>
         <div class="tt-ja">${Array.from({ length: c.soMau * 4 }, (_, i) => `<label><span class="muted">JA${i + 1}</span><input class="i ja" id="t_tt${i}" inputmode="numeric" value="${esc(dayJA(o.thucTe)[i] || '')}"></label>`).join('')}</div></div>
@@ -2493,12 +2500,12 @@ VIEWS.tinh = {
         <button class="btn wide" id="tSave" data-act="tSave" data-cv="${esc(cv)}">${L('Lưu cho đầu in chuyền ' + esc(c.ma), '保存到' + esc(c.ma) + '号线喷头')}</button></div>
       <div class="sec">${L('Lịch sử', '历史')}<span>${ds.length}</span></div>
       ${ds.slice().reverse().map((x, j) => histTinh(x, c, j === 0)).join('') || `<div class="card empty">—</div>`}
-      <details class="card"><summary><b>${L('Bảng tra DPI theo Divider', 'DPI与分频对照表')}</b></summary><div id="tBangDPI"></div></details>`;
+      <details class="card" id="tBangDPIBox"><summary><b>${L('Bảng tra DPI theo Divider', 'DPI与分频对照表')}</b></summary><div id="tBangDPI"></div></details>`;
   },
   after() {
     $$('#main [id^="t_"]').forEach((e) => { e.addEventListener('input', veTinh); e.addEventListener('change', veTinh); });
-    const d = $('#main details'); if (d) d.addEventListener('toggle', veBangDPI);
-    veTinh();
+    const d = $('#tBangDPIBox'); if (d) d.addEventListener('toggle', veBangDPI);
+    veTinh(); raAfter();
   }
 };
 function docO() {
@@ -2530,13 +2537,237 @@ function veTinh() {
       <table class="t tja" id="tMoi"><tr>${Array.from({ length: n }, (_, i) => `<th>JA${i + 1}</th>`).join('')}</tr><tr>${r.moi.ja.slice(0, n).map((v) => `<td class="n"><b>${v}</b></td>`).join('')}</tr></table>
       <div class="muted" style="margin:6px 2px 0">${L('Tần số ở DPI mới', '新DPI频率')} (V10): <b id="tFMoi">${so(r.moi.tanSo, 3)} kHz</b></div>` : ''}
     ${r.xungLapTrinh ? `<div class="muted" style="margin:10px 2px 0">${L('Encoder lập trình cho ' + so(o.dpiLapTrinh) + ' DPI cần', '可编程编码器需要')} (Q14): <b id="tQ14">${so(r.xungLapTrinh, 2)}</b> ${L('xung/vòng', '脉冲/转').replace(/<[^>]+>/g, ' ')}</div>` : ''}`;
-  if ($('#main details') && $('#main details').open) veBangDPI();
+  if ($('#tBangDPIBox') && $('#tBangDPIBox').open) veBangDPI();
 }
 // Bảng tra DPI theo Divider 1–100 cho Edges 4 / 2 / 1 (cột A–K của bảng tính); tô dòng divider đang dùng
 function veBangDPI() {
   const box = $('#tBangDPI'), o = docO(); if (!box || !(o.encoderPPR > 0 && o.duongKinh > 0)) return;
   const d = (e, dv) => o.encoderPPR * e / dv / ((o.duongKinh / 25.4) * PI_BANG);
   box.innerHTML = `<table class="t tja"><tr><th>Divider</th><th>Edges 4</th><th>Edges 2</th><th>Edges 1</th></tr>${Array.from({ length: 100 }, (_, i) => i + 1).map((dv) => `<tr class="${dv === o.divider ? 'on' : ''}"><th>${dv}</th>${[4, 2, 1].map((e) => `<td class="n${dv === o.divider && e === o.soCanh ? ' hl' : ''}">${so(d(e, dv), 2)}</td>`).join('')}</tr>`).join('')}</table>`;
+}
+// ============ v1.44: Resolution Aid V3.3 — chọn divider theo DPI muốn chạy (bảng "Resolution Specification Aid" của nhà cung cấp) ============
+// Làm đúng công thức của bảng (π thật, không phải 3,141516 của bảng Encoder/Delay):
+//   độ phân giải tự nhiên NR = xung encoder ÷ (π × đường kính trục, inch); 4 cạnh = 4·NR
+//   divider thấp = làm tròn LÊN (4·NR ÷ DPI muốn) → DPI thấp hơn; divider cao = làm tròn XUỐNG → DPI cao hơn
+//   2 cạnh = divider 4 cạnh ÷ 2, 1 cạnh = ÷ 4, chỉ khi ra số nguyên (không thì "-")
+//   tốc độ chuyền fpm = miếng/phút × bước (mm) ÷ 304,8; tần số phun kHz = DPI × (miếng/phút × bước ÷ 25,4 ÷ 60) ÷ 1000
+//   khối lượng giọt: tần số làm tròn LÊN tới 0,25 kHz rồi tra bảng "Drop Mass Model" (2–32 kHz) theo đầu in D / D2, xung 2-8-2 / 2-10-2
+//   mực/mm (pL/mm) = thể tích giọt (pL) × DPI ÷ 25,4; DPI khuyên dùng = dòng nhiều mực/mm nhất trong khoảng DPI muốn ±30%, không quá 25 kHz
+//   (trang Calculations của file tính phần ±30% với tốc độ coi như fpm; app dùng đúng tốc độ chuyền như phần OUTPUT)
+// Bảng khối lượng giọt và vận tốc giọt là số đo của nhà cung cấp: KHÔNG để trong mã (repo công khai). Người dùng nhập file
+// Resolution Aid (.xlsx hoặc bản .txt) trong app; bảng chỉ lưu trên máy đang dùng (localStorage 'gctl_raBang').
+const RA_KEY = 'gctl_ra', RA_BANG = 'gctl_raBang', RA_MAX_KHZ = 25;
+const raN = (v) => { const t = String(v === undefined || v === null ? '' : v).trim().replace(',', '.'); const x = Number(t); return t !== '' && isFinite(x) ? x : null; };
+function raBangDoc() { try { const b = JSON.parse(localStorage.getItem(RA_BANG) || 'null'); return b && Array.isArray(b.dm) && b.dm.length ? b : null; } catch (e) { return null; } }
+// Tra khối lượng giọt: tần số làm tròn lên 0,25 kHz (CEILING của bảng) rồi lấy đúng dòng đó
+function raGiot(bang, may, khz) {
+  if (!bang || !(khz > 0)) return null;
+  const f = Math.ceil(khz * 4 - 1e-9) / 4, r = bang.dm.find((x) => Math.abs(x[0] - f) < 1e-6);
+  if (!r) return { f, ngoai: true };
+  const o = may === 'D' ? 0 : 2;
+  return { f, m8: r[1 + o], m10: r[2 + o], pl8: r[5 + o], pl10: r[6 + o] };
+}
+// i: { dpi, enc, d, donVi: 'mm' | 'in', ppm, pitch (mm), may: 'D2' | 'D' }
+function raTinh(i, bang) {
+  const dIn = i.donVi === 'in' ? i.d : i.d / 25.4;
+  if (!(i.dpi > 0 && i.enc > 0 && dIn > 0)) return null;
+  const NR = i.enc / (Math.PI * dIn), R4 = NR * 4, coTD = i.ppm > 0 && i.pitch > 0;
+  const inS = coTD ? i.ppm * i.pitch / 25.4 / 60 : 0;
+  const kq = { NR, R4, coTD, fpm: coTD ? i.ppm * i.pitch / 304.8 : 0, mph: coTD ? i.ppm * i.pitch / 1000 : 0, inS };
+  const x = R4 / i.dpi;
+  if (x < 1) { kq.loi = 'cao'; return kq; }
+  const mot = (dv) => {
+    const dpi = R4 / dv, khz = inS * dpi / 1000, g = raGiot(bang, i.may, khz);
+    const pm = (pl) => g && pl > 0 ? pl * dpi / 25.4 : null;
+    return { dv, dpi, khz, e2: dv % 2 === 0 ? dv / 2 : 0, e1: dv % 4 === 0 ? dv / 4 : 0, g, pm8: g ? pm(g.pl8) : null, pm10: g ? pm(g.pl10) : null };
+  };
+  const tron = Math.abs(x - Math.round(x)) < 1e-9 ? Math.round(x) : 0;
+  kq.thap = mot(tron || Math.ceil(x)); kq.cao = mot(tron || Math.floor(x));
+  // Khoảng DPI muốn ±30% (cột "-30% res / +30% res" của trang Calculations, divider làm tròn như bảng)
+  const a = Math.max(1, Math.round(R4 / (i.dpi * 1.3))), b = Math.max(a, Math.round(R4 / (i.dpi * 0.7)));
+  kq.ds = []; for (let dv = a; dv <= b; dv++) kq.ds.push(mot(dv));
+  ['pm8', 'pm10'].forEach((k) => { let m = null; kq.ds.forEach((r) => { if (r[k] !== null && (!coTD || r.khz <= RA_MAX_KHZ) && (!m || r[k] > m[k])) m = r; }); kq['khuyen' + k.slice(2)] = m; });
+  return kq;
+}
+// Đọc file Resolution Aid: trang "Drop Mass Model" (bắt buộc) và "Velocity" (nếu có). sheets = [{ name, rows }]
+function raDocSheets(sheets) {
+  const coO = (r, re) => r.some((c) => re.test(String(c).trim()));
+  const sDM = sheets.find((x) => /drop\s*mass\s*model/i.test(x.name || '')) || sheets.find((x) => x.rows.some((r) => coO(r, /^D2 \(ng\)$/i) && coO(r, /^D \(ng\)$/i)));
+  if (!sDM) throw new Error('Không thấy trang Drop Mass Model · 未找到Drop Mass Model页');
+  const h = sDM.rows.findIndex((r) => coO(r, /^D2 \(ng\)$/i)), hr = sDM.rows[h] || [];
+  const cot = (re) => hr.findIndex((c) => re.test(String(c).trim()));
+  const cD = cot(/^D \(ng\)$/i), cD2 = cot(/^D2 \(ng\)$/i), pD = cot(/^D \(pL\)$/i), pD2 = cot(/^D2 \(pL\)$/i);
+  if (cD < 0 || cD2 < 0) throw new Error('Trang Drop Mass Model thiếu cột D (ng) / D2 (ng) · 缺少列');
+  const h2 = sDM.rows[h + 1] || [], cf = Math.max(0, h2.findIndex((c) => /freq/i.test(String(c))));
+  const dm = [];
+  sDM.rows.slice(h + 1).forEach((r) => {
+    const f = raN(r[cf]), v = [r[cD], r[cD + 1], r[cD2], r[cD2 + 1]].map(raN);
+    if (f === null || f <= 0 || v.some((x) => x === null)) return;
+    const p = pD >= 0 && pD2 >= 0 ? [r[pD], r[pD + 1], r[pD2], r[pD2 + 1]].map(raN) : [null, null, null, null];
+    dm.push([f].concat(v, p));
+  });
+  if (dm.length < 10) throw new Error('Trang Drop Mass Model không đủ số liệu · 数据不足');
+  dm.sort((a, b) => a[0] - b[0]);
+  const vt = [], sV = sheets.find((x) => /velocity/i.test(x.name || ''));
+  if (sV) sV.rows.forEach((r) => { const f = raN(r[0]), v = raN(r[1]); if (f !== null && v !== null && f > 0) vt.push([f, v]); });
+  vt.sort((a, b) => a[0] - b[0]);
+  return { dm, vt, coPL: pD >= 0 && pD2 >= 0 };
+}
+// Bản .txt / .tsv (mỗi trang mở đầu bằng "## Sheet: tên", cột cách nhau bằng tab)
+function raTxtSheets(t) {
+  const out = []; let cur = null;
+  String(t).replace(/\r/g, '').split('\n').forEach((ln) => {
+    const m = /^##\s*Sheet:\s*(.*)$/.exec(ln);
+    if (m) { cur = { name: m[1].trim(), rows: [] }; out.push(cur); return; }
+    if (!cur) { cur = { name: '', rows: [] }; out.push(cur); }
+    cur.rows.push(ln.split('\t').map((c) => c.trim()));
+  });
+  return out;
+}
+async function raNhapFile(f) {
+  try {
+    const sheets = /\.(txt|tsv|csv)$/i.test(f.name) ? raTxtSheets(await f.text()) : await docXlsxAll(await f.arrayBuffer());
+    const k = raDocSheets(sheets);
+    localStorage.setItem(RA_BANG, JSON.stringify({ ten: f.name, luc: new Date().toISOString().slice(0, 16).replace('T', ' '), dm: k.dm, vt: k.vt, coPL: k.coPL }));
+    toast(L('Đã nhập bảng khối lượng giọt: ' + k.dm.length + ' mức tần số' + (k.vt.length ? ', ' + k.vt.length + ' điểm vận tốc' : ''), '已导入滴重表'));
+    raVe(true);
+  } catch (e) { toast(esc(e.message || String(e)), true); }
+}
+function raXoaBang() {
+  if (!confirmXoa()) return;
+  try { localStorage.removeItem(RA_BANG); } catch (e) { /* bỏ qua */ }
+  raVe(true);
+}
+function raLuuTatCa(o) { try { localStorage.setItem(RA_KEY, JSON.stringify(o)); } catch (e) { /* bỏ qua */ } }
+function raTatCa() { try { return JSON.parse(localStorage.getItem(RA_KEY) || '{}') || {}; } catch (e) { return {}; } }
+// Giá trị điền sẵn: lần chỉnh trước của chuyền; chưa có thì lấy encoder / trục / tốc độ / dài miếng ở ô xanh, DPI = Encoder DPI đang chạy
+function raGiaTri(cv, o) {
+  const luu = raTatCa()[cv]; if (luu) return luu;
+  const sp = dangChay(cv), ts = sp ? hienTai(cv, sp) : null;
+  let dpi = ts && Number(ts.encDPI) > 0 ? Number(ts.encDPI) : '';
+  if (!dpi && o.encoderPPR > 0 && o.duongKinh > 0 && o.divider > 0) dpi = Math.round(bangTinh({ encoderPPR: +o.encoderPPR, duongKinh: +o.duongKinh, soCanh: +o.soCanh || 4, divider: +o.divider }).dpi * 10) / 10;
+  return { dpi, enc: o.encoderPPR || '', d: o.duongKinh || '', donVi: 'mm', ppm: o.tocDo || '', pitch: o.daiSP || '', may: 'D2' };
+}
+function raMo() { try { return localStorage.getItem('gctl_raMo') !== '0'; } catch (e) { return true; } }
+const RA_O = [['dpi', 'Target MD Resolution', 'DPI muốn chạy', '目标分辨率', 'dpi'], ['enc', 'Encoder Resolution', 'Xung encoder / vòng', '编码器脉冲/转', 'counts/rev'],
+  ['d', 'Encoder Roll / Wheel OD', 'Đường kính trục encoder', '编码器辊外径', ''], ['ppm', 'Line Speed', 'Tốc độ', '速度', 'ppm'], ['pitch', 'Product Pitch', 'Bước sản phẩm (dài miếng)', '产品节距', 'mm']];
+function raHtml(cv, o) {
+  const v = raGiaTri(cv, o);
+  const o1 = (k) => `<label class="f"><span class="l"><span class="en">${k[1]}</span> <span class="zh" style="display:inline">${k[2]} · ${k[3]}${k[4] ? ' (' + k[4] + ')' : ''}</span></span>${k[0] === 'd'
+    ? `<div class="ra-dv"><input class="i" id="ra_d" inputmode="decimal" autocomplete="off" value="${esc(v.d)}"><select class="i" id="ra_donVi"><option value="mm"${v.donVi === 'in' ? '' : ' selected'}>mm</option><option value="in"${v.donVi === 'in' ? ' selected' : ''}>inch</option></select></div>`
+    : `<input class="i" id="ra_${k[0]}" inputmode="decimal" autocomplete="off" value="${esc(v[k[0]])}">`}</label>`;
+  return `<details class="card ra" id="raBox"${raMo() ? ' open' : ''}><summary><b>${L('Chọn divider theo DPI (Resolution Aid V3.3)', '按目标DPI选分频（Resolution Aid V3.3）')}</b></summary>
+    ${dongHoi('Làm theo bảng Resolution Specification Aid V3.3 của nhà cung cấp. Nhập DPI muốn chạy, app tính divider gần nhất về hai phía (DPI thấp hơn / cao hơn) ở 4 cạnh, và 2 cạnh, 1 cạnh nếu chia hết; tần số phun ở tốc độ đang chạy; khối lượng giọt theo xung 2-8-2 và 2-10-2 (nhà cung cấp chỉ khuyên dùng hai xung này). Trên 25 kHz phun bắt đầu lỗi. Bảng này dùng π thật nên DPI có thể lệch rất nhỏ so với bảng Encoder/Delay ở trên (π = 3,141516). Khối lượng giọt cần nhập file Resolution Aid một lần trên mỗi máy (điện thoại, máy tính); bảng chỉ lưu trên máy đó. Bấm "Dùng divider" để đưa divider (4 cạnh) vào ô xanh ở trên.',
+      '按供应商Resolution Specification Aid V3.3计算。输入目标DPI，得到上下两侧最接近的分频（4边沿，及可整除时的2、1边沿）、当前速度下的喷射频率、2-8-2与2-10-2脉冲的滴重。超过25 kHz喷射开始失效。滴重需在每台设备导入一次Resolution Aid文件。', 'margin:6px 0 8px')}
+    <div class="grid2">${RA_O.map(o1).join('')}
+      <label class="f"><span class="l"><span class="en">Printer</span> <span class="zh" style="display:inline">Đầu in · 喷头</span></span><select class="i" id="ra_may">${['D2', 'D'].map((m) => `<option${v.may === m ? ' selected' : ''}>${m}</option>`).join('')}</select></label></div>
+    <div class="btns" style="margin-top:2px"><button class="btn sm ghost" data-act="raLay">${L('Lấy số từ ô xanh', '取绿色单元格数值')}</button></div>
+    <div id="raKq"></div><div id="raBang"></div></details>`;
+}
+function raDocO() {
+  const g = (k) => { const e = $('#ra_' + k); return e ? e.value : ''; };
+  return { dpi: g('dpi'), enc: g('enc'), d: g('d'), donVi: g('donVi') || 'mm', ppm: g('ppm'), pitch: g('pitch'), may: g('may') || 'D2' };
+}
+function raAfter() {
+  const box = $('#raBox'); if (!box) return;
+  box.addEventListener('toggle', () => { try { localStorage.setItem('gctl_raMo', box.open ? '1' : '0'); } catch (e) { /* bỏ qua */ } });
+  $$('#raBox input, #raBox select').forEach((e) => { const f = () => { const t = raTatCa(); t[chonDauIn()] = raDocO(); raLuuTatCa(t); raVe(); }; e.addEventListener('input', f); e.addEventListener('change', f); });
+  raVe(true);
+}
+function raLay() {
+  const o = docO(), set = (k, x) => { const e = $('#ra_' + k); if (e && x !== '' && x !== undefined) e.value = x; };
+  set('enc', o.encoderPPR); set('d', o.duongKinh); set('ppm', o.tocDo); set('pitch', o.daiSP); const u = $('#ra_donVi'); if (u) u.value = 'mm';
+  const t = raTatCa(); t[chonDauIn()] = raDocO(); raLuuTatCa(t); raVe();
+}
+function raDung(dv) {
+  const e = $('#t_divider'), c = $('#t_soCanh'); if (!e || !(dv > 0)) return;
+  const o = docO(), v = raDocO(), enc = raN(v.enc), dmm = raN(v.d) === null ? null : v.donVi === 'in' ? raN(v.d) * 25.4 : raN(v.d);
+  const khac = enc !== Number(o.encoderPPR) || dmm === null || Math.abs(dmm - Number(o.duongKinh)) > 0.01;
+  e.value = dv; if (c) c.value = '4';
+  veTinh();
+  if (khac) toast(L('Đã đưa divider ' + dv + ' (4 cạnh) vào ô xanh, nhưng encoder / đường kính trục ở ô xanh khác ở Resolution Aid nên DPI ở trên sẽ khác. Kiểm tra lại trước khi lưu.', '已填入分频' + dv + '，但绿色单元格的编码器/辊径与此处不同'), true);
+  else toast(L('Đã đưa divider ' + dv + ' (4 cạnh) vào ô xanh. Bấm Lưu nếu muốn lưu.', '已填入分频' + dv + '（4边沿）'));
+  const k = $('#tKq'); if (k) k.scrollIntoView({ block: 'start', behavior: 'smooth' });
+}
+const raSo = (v, n) => v === null || v === undefined || !isFinite(v) ? '—' : so(v, n);
+function raCot(r, nhan, kq, may) {
+  const qua = r.khz > RA_MAX_KHZ, g = r.g;
+  return `<div class="kpi ${qua ? 'bad' : ''}"><div class="k">${nhan}</div><div class="big" data-ra-dpi>${so(r.dpi, 2)}</div><div class="muted">dpi</div>
+    <div class="ra-l">${L('Phun', '喷射')} <b class="ra-khz">${kq.coTD ? so(r.khz, 2) + ' kHz' : '—'}</b></div>
+    <div class="ra-l">4 ${L('cạnh', '边沿')}: <b>${r.dv}</b> · 2: <b>${r.e2 || '-'}</b> · 1: <b>${r.e1 || '-'}</b></div>
+    ${g && !g.ngoai ? `<div class="ra-l">${may} 2-8-2 <b>${so(g.m8, 2)}</b> ng</div><div class="ra-l">${may} 2-10-2 <b>${so(g.m10, 2)}</b> ng</div>` : g && g.ngoai ? `<div class="ra-l muted">${L('Ngoài bảng giọt (2–32 kHz)', '超出滴重表范围')}</div>` : ''}
+    <button class="btn sm ghost" style="margin-top:6px;width:100%" data-act="raDung" data-dv="${r.dv}">${L('Dùng divider ' + r.dv, '使用分频' + r.dv)}</button></div>`;
+}
+// Biểu đồ đường SVG đơn giản. ch: { id, tieuDe, x: [min,max], xNhan, yNhan, series: [{ ten, mau, pts, dash }], vach: [{ x, mau, nhan, dash }], vungDo: x0, diem: [{ x, y, mau }] }
+function raBieuDo(ch) {
+  const W = 340, H = 200, l = 40, r = 10, t = 22, b = 32, pw = W - l - r, ph = H - t - b;
+  const ys = []; ch.series.forEach((s) => s.pts.forEach((p) => ys.push(p[1]))); (ch.diem || []).forEach((p) => ys.push(p.y));
+  if (!ys.length) return '';
+  let y0 = Math.min.apply(null, ys), y1 = Math.max.apply(null, ys); const pad = (y1 - y0) * 0.08 || 1; y0 -= pad; y1 += pad;
+  const buoc = (lo, hi, n) => { const raw = (hi - lo) / n, m = Math.pow(10, Math.floor(Math.log10(raw))), q = raw / m; return (q <= 1 ? 1 : q <= 2 ? 2 : q <= 5 ? 5 : 10) * m; };
+  const sy = buoc(y0, y1, 4); y0 = Math.floor(y0 / sy) * sy; y1 = Math.ceil(y1 / sy) * sy;
+  const [x0, x1] = ch.x, sx = buoc(x0, x1, 6);
+  const X = (x) => l + (x - x0) / (x1 - x0) * pw, Y = (y) => t + ph - (y - y0) / (y1 - y0) * ph, f1 = (v) => Math.round(v * 10) / 10;
+  let g = `<svg class="ra-ch" id="${ch.id}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(ch.tieuDe)}"><text x="${l}" y="13" class="ra-tt">${esc(ch.tieuDe)}</text>`;
+  if (ch.vungDo !== undefined && ch.vungDo < x1) g += `<rect x="${f1(X(Math.max(ch.vungDo, x0)))}" y="${t}" width="${f1(X(x1) - X(Math.max(ch.vungDo, x0)))}" height="${ph}" fill="#FDE8E7"/>`;
+  for (let y = y0; y <= y1 + 1e-9; y += sy) g += `<line x1="${l}" x2="${l + pw}" y1="${f1(Y(y))}" y2="${f1(Y(y))}" stroke="#E5EAF2"/><text x="${l - 4}" y="${f1(Y(y) + 3)}" text-anchor="end" class="ra-ax">${so(y, sy < 1 ? 1 : 0)}</text>`;
+  for (let x = Math.ceil(x0 / sx) * sx; x <= x1 + 1e-9; x += sx) g += `<line x1="${f1(X(x))}" x2="${f1(X(x))}" y1="${t}" y2="${t + ph}" stroke="#F0F3F8"/><text x="${f1(X(x))}" y="${t + ph + 12}" text-anchor="middle" class="ra-ax">${so(x, sx < 1 ? 1 : 0)}</text>`;
+  g += `<rect x="${l}" y="${t}" width="${pw}" height="${ph}" fill="none" stroke="#C9D3E3"/>`;
+  g += `<text x="${l + pw / 2}" y="${H - 4}" text-anchor="middle" class="ra-ax">${esc(ch.xNhan)}</text><text transform="translate(10 ${t + ph / 2}) rotate(-90)" text-anchor="middle" class="ra-ax">${esc(ch.yNhan)}</text>`;
+  (ch.vach || []).forEach((v) => { if (v.x < x0 || v.x > x1) return; g += `<line x1="${f1(X(v.x))}" x2="${f1(X(v.x))}" y1="${t}" y2="${t + ph}" stroke="${v.mau}" stroke-width="1.3"${v.dash ? ' stroke-dasharray="4 3"' : ''}/><text x="${f1(X(v.x) + (v.trai ? -3 : 3))}" y="${t + 10 + (v.dong || 0) * 11}" text-anchor="${v.trai ? 'end' : 'start'}" class="ra-ax" fill="${v.mau}">${esc(v.nhan)}</text>`; });
+  ch.series.forEach((s) => { const pts = s.pts.filter((p) => p[0] >= x0 && p[0] <= x1); if (pts.length) g += `<polyline fill="none" stroke="${s.mau}" stroke-width="2"${s.dash ? ' stroke-dasharray="5 3"' : ''} points="${pts.map((p) => f1(X(p[0])) + ',' + f1(Y(p[1]))).join(' ')}"/>`; });
+  (ch.diem || []).forEach((p) => { if (p.x >= x0 && p.x <= x1) g += `<circle cx="${f1(X(p.x))}" cy="${f1(Y(p.y))}" r="3.5" fill="#fff" stroke="${p.mau}" stroke-width="2"/>`; });
+  g += '</svg>';
+  return g + `<div class="ra-lg">${ch.series.map((s) => `<span><i style="background:${s.mau}"></i>${esc(s.ten)}</span>`).join('')}</div>`;
+}
+function raVe(veBang) {
+  const box = $('#raKq'); if (!box) return;
+  const v = raDocO(), i = { dpi: raN(v.dpi), enc: raN(v.enc), d: raN(v.d), donVi: v.donVi, ppm: raN(v.ppm), pitch: raN(v.pitch), may: v.may };
+  const bang = raBangDoc(), kq = raTinh(i, bang), may = v.may;
+  const bangHtml = bang ? `<div class="muted ra-bg">${L('Bảng khối lượng giọt', '滴重表')}: ${esc(bang.ten)} · ${esc(bang.luc)} <label class="lnk">${L('Nhập lại', '重新导入')}<input type="file" id="raFile" accept=".xlsx,.txt,.tsv" hidden></label> · <button class="lnk" data-act="raXoaBang">${L('Xoá', '删除')}</button></div>`
+    : `<div class="card ra-chua"><div>${L('Chưa có bảng khối lượng giọt trên máy này. Nhập file Resolution Aid (.xlsx) một lần để có khối lượng giọt và biểu đồ.', '本设备尚无滴重表。导入一次Resolution Aid文件即可显示滴重与图表。')}</div>
+      <label class="btn sm" style="margin-top:8px">${IC.xls || ''}${L('Nhập file Resolution Aid', '导入Resolution Aid文件')}<input type="file" id="raFile" accept=".xlsx,.txt,.tsv" hidden></label></div>`;
+  if (!kq) { box.innerHTML = `<div class="card" style="color:var(--bad)">${L('Nhập DPI muốn chạy, xung encoder và đường kính trục', '请填写目标DPI、编码器与辊径')}</div>` + bangHtml; raGanFile(); $('#raBang').innerHTML = ''; return; }
+  if (kq.loi) { box.innerHTML = `<div class="card" style="color:var(--bad)">${L('DPI muốn chạy cao hơn DPI encoder ở 4 cạnh (' + so(kq.R4, 1) + '): không có divider nào đạt', '目标DPI高于编码器4边沿DPI')}</div>` + bangHtml; raGanFile(); $('#raBang').innerHTML = ''; return; }
+  const qua = [kq.thap, kq.cao].some((r) => r.khz > RA_MAX_KHZ);
+  box.innerHTML = `<div class="ra-top"><span>Line speed <b id="raFpm">${kq.coTD ? so(kq.fpm, 1) : '—'}</b> fpm</span><span><b>${kq.coTD ? so(kq.mph, 1) : '—'}</b> m/phút</span><span>4 ${L('cạnh', '边沿').replace(/<[^>]+>/g, ' ')} · divider 1 = <b>${so(kq.R4, 1)}</b> dpi</span></div>
+    <div class="kpis" id="raMatch">${raCot(kq.thap, L('DPI thấp hơn', '低分辨率匹配') + ' <span class="muted">Low match</span>', kq, may)}${raCot(kq.cao, L('DPI cao hơn', '高分辨率匹配') + ' <span class="muted">High match</span>', kq, may)}</div>
+    <div class="ra-note${qua ? ' bad' : ''}">${L('25 kHz là mức tối đa, cao hơn thì phun bắt đầu lỗi.', '25kHz为上限，超过后喷射开始失效。')}${kq.coTD ? '' : ' ' + L('Nhập tốc độ và bước sản phẩm để tính tần số.', '输入速度和节距以计算频率。')}</div>` + bangHtml;
+  raGanFile();
+  raVeBang(kq, i, bang);
+}
+function raGanFile() { const f = $('#raFile'); if (f) f.addEventListener('change', () => { if (f.files && f.files[0]) raNhapFile(f.files[0]); }); }
+function raVeBang(kq, i, bang) {
+  const box = $('#raBang'); if (!box) return;
+  const may = i.may, coG = !!bang, coPL = coG && bang.coPL;
+  const k8 = kq.khuyen8, k10 = kq.khuyen10;
+  const bangDs = `<div class="sec">${L('Các divider quanh DPI muốn (±30%)', '目标DPI ±30%内的分频')}</div><div style="overflow-x:auto"><table class="t tja" id="raDs"><tr><th>Divider</th><th>dpi</th><th>kHz</th>${coG ? `<th>2-8-2 ng</th><th>2-10-2 ng</th>` : ''}${coPL ? `<th>2-8-2 pL/mm</th><th>2-10-2 pL/mm</th>` : ''}<th></th></tr>
+    ${kq.ds.map((r) => `<tr class="${r.dv === kq.thap.dv || r.dv === kq.cao.dv ? 'on' : ''}"><th>${r.dv}</th><td class="n">${so(r.dpi, 2)}</td><td class="n${r.khz > RA_MAX_KHZ ? ' ra-qua' : ''}">${kq.coTD ? so(r.khz, 2) : '—'}</td>
+      ${coG ? `<td class="n">${r.g && !r.g.ngoai ? so(r.g.m8, 1) : '—'}</td><td class="n">${r.g && !r.g.ngoai ? so(r.g.m10, 1) : '—'}</td>` : ''}
+      ${coPL ? `<td class="n${k8 && k8.dv === r.dv ? ' hl' : ''}">${raSo(r.pm8, 0)}</td><td class="n${k10 && k10.dv === r.dv ? ' hl' : ''}">${raSo(r.pm10, 0)}</td>` : ''}
+      <td><button class="btn sm ghost" data-act="raDung" data-dv="${r.dv}">${L('Dùng', '使用')}</button></td></tr>`).join('')}</table></div>
+    ${coPL && (k8 || k10) ? `<div class="muted" style="margin:6px 2px 0" id="raKhuyen">${L('DPI khuyên dùng (nhiều mực/mm nhất, không quá 25 kHz)', '推荐分辨率（≤25kHz时墨量/mm最大）')}: 2-8-2 <b>${k8 ? so(k8.dpi, 2) + ' (divider ' + k8.dv + ')' : '—'}</b> · 2-10-2 <b>${k10 ? so(k10.dpi, 2) + ' (divider ' + k10.dv + ')' : '—'}</b></div>` : ''}`;
+  let bd = '';
+  if (coG) {
+    const o = may === 'D' ? 0 : 2, x0 = bang.dm[0][0], x1 = bang.dm[bang.dm.length - 1][0];
+    const vach = []; if (kq.coTD) { vach.push({ x: kq.thap.khz, mau: '#2F6FDB', nhan: 'Low ' + so(kq.thap.khz, 1), dash: true, trai: true }); if (kq.cao.dv !== kq.thap.dv) vach.push({ x: kq.cao.khz, mau: '#16794C', nhan: 'High ' + so(kq.cao.khz, 1), dash: true, dong: 1 }); }
+    vach.push({ x: RA_MAX_KHZ, mau: '#B42318', nhan: '25 kHz', dong: 2 });
+    const diem = []; if (kq.coTD) [kq.thap, kq.cao].forEach((r) => { if (r.g && !r.g.ngoai) { diem.push({ x: r.g.f, y: r.g.m8, mau: '#2F6FDB' }); diem.push({ x: r.g.f, y: r.g.m10, mau: '#D97706' }); } });
+    bd += raBieuDo({ id: 'raChGiot', tieuDe: 'Drop Mass ' + may + ' (ng) · ' + L('Khối lượng giọt theo tần số', '滴重-频率').replace(/<[^>]+>/g, ' '), x: [Math.floor(x0), Math.ceil(x1)], xNhan: 'kHz', yNhan: 'ng',
+      series: [{ ten: may + ' 2-8-2', mau: '#2F6FDB', pts: bang.dm.map((r) => [r[0], r[1 + o]]) }, { ten: may + ' 2-10-2', mau: '#D97706', pts: bang.dm.map((r) => [r[0], r[2 + o]]) }], vach, vungDo: RA_MAX_KHZ, diem });
+    if (bang.vt && bang.vt.length > 1) {
+      const vx0 = bang.vt[0][0], vx1 = bang.vt[bang.vt.length - 1][0];
+      bd += raBieuDo({ id: 'raChVt', tieuDe: 'Velocity (m/s) · ' + L('Vận tốc giọt theo tần số', '滴速-频率').replace(/<[^>]+>/g, ' '), x: [Math.floor(vx0), Math.ceil(vx1)], xNhan: 'kHz', yNhan: 'm/s',
+        series: [{ ten: 'Velocity', mau: '#7C3AED', pts: bang.vt }], vach: vach.filter((v) => v.x <= Math.ceil(vx1)), vungDo: RA_MAX_KHZ });
+    }
+    if (coPL && kq.ds.length > 1) {
+      const ds = kq.ds.filter((r) => r.pm8 !== null || r.pm10 !== null);
+      if (ds.length > 1) bd += raBieuDo({ id: 'raChMuc', tieuDe: L('Mực / mm theo DPI (±30%)', '墨量/mm-DPI').replace(/<[^>]+>/g, ' ') + ' · ' + may, x: [Math.floor(Math.min.apply(null, ds.map((r) => r.dpi).concat(i.dpi))), Math.ceil(Math.max.apply(null, ds.map((r) => r.dpi).concat(i.dpi)))], xNhan: 'dpi', yNhan: 'pL/mm',
+        series: [{ ten: '2-8-2', mau: '#2F6FDB', pts: ds.filter((r) => r.pm8 !== null).map((r) => [r.dpi, r.pm8]).sort((a, b) => a[0] - b[0]) }, { ten: '2-10-2', mau: '#D97706', pts: ds.filter((r) => r.pm10 !== null).map((r) => [r.dpi, r.pm10]).sort((a, b) => a[0] - b[0]) }],
+        vach: [{ x: i.dpi, mau: '#14213D', nhan: L('DPI muốn', '目标').replace(/<[^>]+>/g, ' '), dash: true }] });
+    }
+  }
+  box.innerHTML = (bd ? `<div class="sec">${L('Biểu đồ', '图表')}</div><div class="ra-chs">${bd}</div>` : '') + bangDs;
 }
 function histTinh(x, c, moiNhat) {
   const r = bangTinh({ encoderPPR: +x.encoderPPR, duongKinh: +x.duongKinh, soCanh: +x.soCanh, divider: +x.divider, kheHoPB1: +x.kheHoPB1 || 0, lechPB2: +x.lechPB2 || 0, daiSP: +x.daiSP || 0, tocDo: +x.tocDo || 0 });
@@ -5827,6 +6058,7 @@ const ACT = {
   tsCompare, lines: linesForm, lineEdit: (b) => lineEdit(b.dataset.id), lineSave: (b) => lineSave(b.dataset.id), lineOff: (b) => lineSave(b.dataset.id, true),
   timLoai: (b) => { S.timLoai = b.dataset.v; render(); },
   plcDiaChi: (b) => { S.pq = b.dataset.dc; const i = $('#pq'); if (i) i.value = S.pq; veKqPLC(); },
+  raDung: (b) => raDung(Number(b.dataset.dv)), raLay: raLay, raXoaBang: raXoaBang,
   goTinh: (b) => { S.tcv = b.dataset.cv; try { localStorage.setItem('gctl_tcv', S.tcv); } catch (e) { /* bỏ qua */ } go('tinh'); },
   goPLC: (b) => { if ($('#ov')) closeSheet(); S.pcv = b.dataset.cv; S.pq = b.dataset.dc; S.ctm = 'io'; try { localStorage.setItem('gctl_ctm', 'io'); } catch (e) { /* bỏ qua */ } try { localStorage.setItem('gctl_pcv', S.pcv); } catch (e) { /* bỏ qua */ } go('ct'); },
   vtThem: () => vtForm(''),

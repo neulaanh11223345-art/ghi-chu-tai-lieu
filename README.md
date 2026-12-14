@@ -1,4 +1,4 @@
-# Ghi chú & Tra cứu tài liệu · 笔记与资料查询 (v1.43.1)
+# Ghi chú & Tra cứu tài liệu · 笔记与资料查询 (v1.44.0)
 
 App riêng cho một người dùng: ghi chú ngay tại máy, tra cứu tài liệu (sổ tay, bản vẽ, quy trình), tra số dây điện theo bản vẽ, lưu thông số máy in theo từng chuyền và sản phẩm, tính DPI, tần số phun, delay, tra bảng chương trình PLC của từng chuyền, và tính tỉ số truyền servo theo biểu của từng chuyền.
 
@@ -13,22 +13,22 @@ App riêng cho một người dùng: ghi chú ngay tại máy, tra cứu tài li
 
 | File | Dùng để |
 |---|---|
-| `Code.gs-v1.43.1.txt` | Mã máy chủ, dán vào Apps Script của Google Sheet |
-| `app-v1.43.1.html` | App thật, gói trong một file (giống `docs/index.html`) |
-| `demo-v1.43.1.html` | Bản xem thử chạy hẳn trong trình duyệt, có máy chủ giả và dữ liệu mẫu `TEST-*` |
+| `Code.gs-v1.44.0.txt` | Mã máy chủ, dán vào Apps Script của Google Sheet |
+| `app-v1.44.0.html` | App thật, gói trong một file (giống `docs/index.html`) |
+| `demo-v1.44.0.html` | Bản xem thử chạy hẳn trong trình duyệt, có máy chủ giả và dữ liệu mẫu `TEST-*` |
 | `docs/` | Bộ PWA để đăng lên GitHub Pages: `index.html` (app thật), `demo.html` (bản xem thử), `sw.js`, `manifest.webmanifest`, `icons/` |
 | `docs/linh-kien/` | App riêng **Tra linh kiện điện tử** (tra linh kiện, bảng mạch, lắp ráp 3D, mô phỏng). File tĩnh, không dùng máy chủ; sửa trực tiếp trong thư mục này, dữ liệu ở `data.js` |
 | `src/` | Mã nguồn: `app.html`, `Code.gs`, `sw.js`, `config.json` (link máy chủ, phiên bản), `demo/`, `icons/` |
 | `tools/build.mjs` | Ghép `src/` thành các file trên: `node tools/build.mjs` (bản cũ ở thư mục gốc tự chuyển vào `ban-cu/`) |
 | `tests/` | `npm test`: kiểm thử máy chủ. `npm run e2e`: bấm thử toàn bộ luồng trên bản xem thử |
-| `ban-cu/` | Các bản trước (v1.0.0 → v1.41.0), giữ lại để đối chiếu hoặc quay lại khi cần |
-| `LICH-SU.md` | Điểm mới của từng bản trước (v1.0.0 → v1.41.0) |
+| `ban-cu/` | Các bản trước (v1.0.0 → v1.42.0), giữ lại để đối chiếu hoặc quay lại khi cần |
+| `LICH-SU.md` | Điểm mới của từng bản trước (v1.0.0 → v1.42.0) |
 
 > Chỉ sửa trong `src/`, rồi chạy `node tools/build.mjs`. Không sửa thẳng các file do lệnh này tạo ra.
 
 ## Xem thử ngay
 
-Mở `docs/demo.html` (hoặc `demo-v1.43.1.html`) bằng trình duyệt và đăng nhập bằng PIN **111111**.
+Mở `docs/demo.html` (hoặc `demo-v1.44.0.html`) bằng trình duyệt và đăng nhập bằng PIN **111111**.
 
 - Muốn thử khi mất mạng: **Cài đặt → Giả lập mất mạng**.
 - Bản xem thử chỉ dịch được vài câu mẫu, ví dụ "Thay lọc mực", "Kiểm tra áp suất meniscus", "Mass chung", "Nối đất".
@@ -36,7 +36,7 @@ Mở `docs/demo.html` (hoặc `demo-v1.43.1.html`) bằng trình duyệt và đ�
 ## Cài đặt (lần đầu)
 
 1. Tạo **Google Sheet mới** (để trống), rồi vào **Tiện ích mở rộng → Apps Script**.
-2. Xoá mã có sẵn, dán toàn bộ `Code.gs-v1.43.1.txt`, rồi bấm **Lưu**.
+2. Xoá mã có sẵn, dán toàn bộ `Code.gs-v1.44.0.txt`, rồi bấm **Lưu**.
 3. Chọn hàm `caiDatBanDau` → **Chạy** → cấp quyền khi Google hỏi. Hàm này sẽ:
    - tạo các trang;
    - tạo 4 nhóm tài liệu;
@@ -123,6 +123,23 @@ App làm đúng như file để số trùng với Excel. Lưu ý hai điểm c�
 - Số PB2 có thể lẻ vì độ lệch PB2 không được làm tròn. App hiện cả số lẻ ("Tính ra") và số đã làm tròn ("Nhập máy").
 - Số ở DPI mới được nhân tỉ lệ từ số đã làm tròn, nên có thể lệch 1 chấm so với tính thẳng từ khoảng cách.
 
+## Điểm mới của v1.44.0: chọn divider theo DPI (Resolution Aid V3.3)
+
+- Màn **Máy in → Tính toán** có thêm thẻ **Chọn divider theo DPI (Resolution Aid V3.3)**, làm theo bảng "Resolution Specification Aid V3.3" của nhà cung cấp:
+  - Nhập: DPI muốn chạy, xung encoder / vòng, đường kính trục encoder (**mm** hoặc inch), tốc độ (miếng/phút), bước sản phẩm (mm), đầu in **D2** hoặc **D**. Lần đầu tự điền từ ô xanh của chuyền (DPI lấy Encoder DPI đang chạy); app nhớ số đã nhập theo chuyền trên máy đang dùng. Nút **Lấy số từ ô xanh** điền lại.
+  - Ra: tốc độ chuyền (fpm, m/phút); hai phía **DPI thấp hơn / cao hơn** gần nhất, mỗi phía có tần số phun (kHz), divider ở 4 cạnh và ở 2, 1 cạnh nếu chia hết, khối lượng giọt (ng) với xung 2-8-2 và 2-10-2. Trên **25 kHz** tô đỏ (mức tối đa trước khi phun bắt đầu lỗi).
+  - Bảng các divider trong khoảng DPI muốn ±30%: dpi, kHz, khối lượng giọt, mực / mm (pL/mm), tô ô nhiều mực/mm nhất không quá 25 kHz.
+  - **3 biểu đồ:** khối lượng giọt theo tần số (vạch tần số hai phía và vạch 25 kHz), vận tốc giọt theo tần số, mực / mm theo DPI.
+  - Nút **Dùng divider n** đưa divider (4 cạnh) vào ô xanh của bảng tính Encoder / Delay ở trên; báo nếu encoder hoặc đường kính ở hai nơi khác nhau.
+- **Bảng khối lượng giọt và vận tốc giọt** là số đo của nhà cung cấp nên **không nằm trong mã** (repo công khai). Bấm **Nhập file Resolution Aid** và chọn file `.xlsx` (hoặc bản `.txt`) một lần trên mỗi máy; app đọc trang *Drop Mass Model* và *Velocity*, chỉ lưu trên máy đó. Chưa nhập thì vẫn có divider, DPI, kHz, chỉ thiếu khối lượng giọt và biểu đồ.
+- Công thức (đúng như file, dùng π thật nên DPI có thể lệch rất nhỏ so với bảng Encoder / Delay dùng 3,141516):
+  - 4 cạnh, divider 1 = 4 × xung ÷ (π × đường kính inch); divider thấp = làm tròn lên (số đó ÷ DPI muốn), divider cao = làm tròn xuống.
+  - fpm = miếng/phút × bước mm ÷ 304,8; kHz = DPI × miếng/phút × bước mm ÷ 25,4 ÷ 60 ÷ 1000.
+  - Khối lượng giọt: tần số làm tròn lên 0,25 kHz rồi tra bảng (2–32 kHz). pL/mm = thể tích giọt × DPI ÷ 25,4.
+  - Phần ±30% trong trang Calculations của file tính tần số với tốc độ coi như fpm; app dùng đúng tốc độ chuyền như phần OUTPUT.
+
+Nâng cấp: đăng lại `app-v1.44.0.html` (hoặc thư mục `docs/`). Máy chủ chỉ đổi số phiên bản, không bắt buộc dán lại Code.gs.
+
 ## Điểm mới của v1.43.1: nút Cập nhật trở lại thanh trên điện thoại
 
 - Trên điện thoại, nút **Cập nhật** (mũi tên tròn) lại nằm ở thanh trên, cạnh nút Tìm và chuông, như trên máy tính. Nút Cập nhật trong Cài đặt vẫn giữ.
@@ -137,18 +154,9 @@ Nâng cấp: đăng lại `app-v1.43.1.html` (hoặc thư mục `docs/`). Máy c
 
 Nâng cấp: đăng lại `app-v1.43.0.html` (hoặc thư mục `docs/`). Máy chủ chỉ đổi số phiên bản, không bắt buộc dán lại Code.gs.
 
-## Điểm mới của v1.42.0: trang chủ chỉ còn 4 ô biểu tượng, bấm mới mở danh mục
-
-- **Trang chủ** chỉ hiện lời chào, cảnh báo và **4 ô biểu tượng lớn**: Chương trình · Sản xuất · Máy in · Tài liệu. Mỗi ô một màu, có số chính; ô có việc cần xem thì hiện **số đỏ** ở góc (ví dụ Máy in: chuyền thiếu encoder, dây cần kiểm tra).
-- **Bấm một ô** thì mới mở **danh mục** của khu đó: các mục là thẻ có biểu tượng, kèm số; dòng trên cùng là tóm tắt khu và nút **Mở …** để vào màn chính của khu. Chọn mục nào thì danh mục đóng lại và mở thẳng mục đó.
-- Bỏ **Ghi chú gần đây** khỏi trang chủ điện thoại (vẫn xem trong **Tài liệu → Ghi chú**). Trên máy tính, 4 ô xếp một hàng, phía dưới giữ Sản xuất theo ca, Ghi chú trong tuần, Cần bổ sung.
-- Thanh dưới giữ như v1.41.
-
-Nâng cấp: đăng lại `app-v1.42.0.html` (hoặc thư mục `docs/`). Máy chủ chỉ đổi số phiên bản, không bắt buộc dán lại Code.gs.
-
 ## Các bản trước
 
-Điểm mới của các bản v1.0.0 → v1.41.0 (cách dùng chi tiết của từng màn: thông số máy in, tra dây theo mạch, tính toán, Chương trình, tỉ số servo, kế hoạch ca…) nằm ở [`LICH-SU.md`](LICH-SU.md).
+Điểm mới của các bản v1.0.0 → v1.42.0 (cách dùng chi tiết của từng màn: thông số máy in, tra dây theo mạch, tính toán, Chương trình, tỉ số servo, kế hoạch ca…) nằm ở [`LICH-SU.md`](LICH-SU.md).
 
 ## Quy ước dữ liệu
 
@@ -160,6 +168,6 @@ Nâng cấp: đăng lại `app-v1.42.0.html` (hoặc thư mục `docs/`). Máy c
 ## Kiểm thử
 
 ```
-npm test        # 58 bài kiểm thử máy chủ (chạy Code.gs trong máy chủ giả)
+npm test        # 58 bài kiểm thử máy chủ (chạy Code.gs trong máy chủ giả) + 3 bài công thức Resolution Aid
 npm run e2e     # build + Playwright bấm 46 bước trên docs/demo.html, không được có lỗi JavaScript
 ```

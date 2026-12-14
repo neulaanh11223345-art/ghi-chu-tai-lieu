@@ -1,8 +1,17 @@
 # Lịch sử phiên bản · Ghi chú & Tra cứu tài liệu
 
-Điểm mới của các bản v1.0.0 → v1.41.0, bản mới đứng trước. Cách cài, cách dùng và bản mới nhất xem [`README.md`](README.md). File của các bản này nằm trong thư mục `ban-cu/`.
+Điểm mới của các bản v1.0.0 → v1.42.0, bản mới đứng trước. Cách cài, cách dùng và bản mới nhất xem [`README.md`](README.md). File của các bản này nằm trong thư mục `ban-cu/`.
 
 > Tên file, số bước kiểm thử, tên nút ghi trong từng mục là của đúng bản đó; app hiện tại có thể đã đổi.
+
+## Điểm mới của v1.42.0: trang chủ chỉ còn 4 ô biểu tượng, bấm mới mở danh mục
+
+- **Trang chủ** chỉ hiện lời chào, cảnh báo và **4 ô biểu tượng lớn**: Chương trình · Sản xuất · Máy in · Tài liệu. Mỗi ô một màu, có số chính; ô có việc cần xem thì hiện **số đỏ** ở góc (ví dụ Máy in: chuyền thiếu encoder, dây cần kiểm tra).
+- **Bấm một ô** thì mới mở **danh mục** của khu đó: các mục là thẻ có biểu tượng, kèm số; dòng trên cùng là tóm tắt khu và nút **Mở …** để vào màn chính của khu. Chọn mục nào thì danh mục đóng lại và mở thẳng mục đó.
+- Bỏ **Ghi chú gần đây** khỏi trang chủ điện thoại (vẫn xem trong **Tài liệu → Ghi chú**). Trên máy tính, 4 ô xếp một hàng, phía dưới giữ Sản xuất theo ca, Ghi chú trong tuần, Cần bổ sung.
+- Thanh dưới giữ như v1.41.
+
+Nâng cấp: đăng lại `app-v1.42.0.html` (hoặc thư mục `docs/`). Máy chủ chỉ đổi số phiên bản, không bắt buộc dán lại Code.gs.
 
 ## Điểm mới của v1.41.0: app chia thành 4 khu, thanh dưới theo khu
 
