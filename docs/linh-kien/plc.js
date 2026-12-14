@@ -2,10 +2,10 @@
 // Sơ đồ thang (LAD) vẽ ở dưới chính là chương trình được quét: mỗi chu kỳ quét
 // đọc ngõ vào từ máy, chạy 7 network theo thứ tự, rồi máy chạy theo ngõ ra.
 
-const num = (v, d = 1) => Number(v.toFixed(d)).toString().replace('.', ',');
+export const num = (v, d = 1) => Number(v.toFixed(d)).toString().replace('.', ',');
 
 // ---------- Bảng tag: số thẻ nối sơ đồ thang với máy ----------
-const TAGS = {
+export const TAGS = {
   'I0.0': { n: 1, name: 'Nut_Start', vi: 'Nút START (thường hở)' },
   'I0.1': { n: 2, name: 'Nut_Stop', vi: 'Nút STOP (thường hở, dùng tiếp điểm thường đóng trong chương trình)' },
   'I0.2': { n: 3, name: 'CB_Chai', vi: 'Cảm biến quang: có chai dưới vòi rót' },
@@ -145,9 +145,9 @@ function drawNet(n, i) {
 }
 
 // ---------- vẽ máy chiết rót ----------
-const FX = 180; // vị trí vòi rót
-const BELT = 168;
-function plantSVG() {
+export const FX = 180; // vị trí vòi rót
+export const BELT = 168;
+export function plantSVG() {
   return `<svg viewBox="0 0 360 214" class="plant">
     <defs>
       <linearGradient id="pgTank" x1="0" x2="1"><stop offset="0" stop-color="#6f7f8c"/><stop offset=".45" stop-color="#c9d3da"/><stop offset="1" stop-color="#5f6e7a"/></linearGradient>
@@ -198,7 +198,7 @@ function plantSVG() {
     <g id="pCpu"><rect x="8" y="52" width="64" height="18" rx="4" fill="#0b1116" stroke="#3a4a56"/><circle id="pCpuL" cx="18" cy="61" r="4" fill="#2bd46a"/><text x="27" y="65" class="pl" fill="#cfe0ec" id="pCpuT">RUN</text></g>
   </svg>`;
 }
-const bottleSVG = (b) => `<g transform="translate(${b.x.toFixed(1)},${BELT})">
+export const bottleSVG = (b) => `<g transform="translate(${b.x.toFixed(1)},${BELT})">
   <rect x="-11" y="${(-3 - b.fill * 30).toFixed(1)}" width="22" height="${(b.fill * 30).toFixed(1)}" fill="#2f8dea" opacity=".9"/>
   <path d="M-12,-2 Q-12,0 -10,0 L10,0 Q12,0 12,-2 L12,-30 Q12,-34 6,-38 L5,-48 L-5,-48 L-6,-38 Q-12,-34 -12,-30 Z" fill="rgba(220,240,255,.18)" stroke="#cfe6f7" stroke-width="1.4"/>
   <rect x="-6" y="-52" width="12" height="5" rx="1" fill="${b.fill > 0.85 ? '#1b9e4b' : '#9aa7b1'}"/>
@@ -441,4 +441,4 @@ export function simPLCBottle(el) {
   el.__plc = { V, T1, C1, bottles: () => bottles, scan, plant, pass, power };
   return () => (alive = false);
 }
-function badge0(n) { return `<span class="tagn">${n}</span>`; }
+export function badge0(n) { return `<span class="tagn">${n}</span>`; }

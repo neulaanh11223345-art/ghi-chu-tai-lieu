@@ -214,3 +214,53 @@ table.watch td.ad { color: var(--tx2); font-size: .8rem; }
 .bv.on { background: var(--pwbg); color: var(--pw); }
 .sec-h { font-size: .95rem; color: var(--ac); margin: 14px 2px 8px; }
 .card .new { font-size: .7rem; background: var(--ac); color: #fff; border-radius: 6px; padding: 1px 6px; margin-left: 6px; vertical-align: 2px; }
+/* ---- Lập trình PLC (trình soạn LAD) ---- */
+.ple-run { display: flex; gap: 8px; margin: 8px 0; }
+.ple-run #run.stop { background: #c62828; }
+.ple-tools { display: flex; gap: 8px; margin: 8px 0; }
+.ple-tools .btn { padding: 9px 10px; font-size: .92rem; }
+.btn:disabled { opacity: .45; }
+details.task summary { cursor: pointer; color: var(--ac); }
+details.task ol { margin: 8px 0 4px; padding-left: 20px; font-size: .92rem; }
+details.task .hint { margin: 4px 0 0; }
+.ple-lad { max-height: 60vh; }
+.ple-nh { display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap; }
+.ple-nb { display: flex; gap: 4px; }
+.ple-nb button { border: 1px solid var(--line); background: var(--bg); color: var(--tx); border-radius: 8px; padding: 3px 8px; font-size: .78rem; }
+.ple-nb button:disabled { opacity: .4; }
+svg.led .hit { fill: transparent; cursor: pointer; }
+svg.led .ph { fill: none; stroke: var(--line); stroke-width: 1.2; stroke-dasharray: 3 3; }
+svg.led .pls { fill: var(--tx2); font-size: 14px; opacity: .55; pointer-events: none; }
+svg.led .li, svg.led .lo { stroke: var(--tx2); stroke-width: 1.6; }
+svg.led .lk { stroke: var(--tx2); stroke-width: 1.8; }
+svg.led .lk.pw { stroke: var(--pw); stroke-width: 3; }
+svg.led .pin .li, svg.led .pass .lo { stroke: var(--pw); stroke-width: 3; }
+svg.led .sy { fill: var(--tx); font-size: 7.5px; font-weight: 600; }
+svg.led .ad { font-size: 8px; }
+svg.led .bt { fill: var(--tx); font-size: 9px; font-weight: 800; }
+svg.led .val { fill: var(--pw); font-size: 8px; font-weight: 700; }
+svg.led .on .hl { fill: var(--pwbg); stroke: var(--pw); stroke-width: 2; }
+svg.led .on .bar { stroke: var(--pw); }
+svg.led .on .pp { fill: var(--pw); }
+svg.led .k-coil.on .bar, svg.led .k-S.on .bar, svg.led .k-R.on .bar, svg.led .k-RC.on .bar { stroke-width: 3; }
+svg.led .on .box { stroke: var(--pw); stroke-width: 2.4; }
+svg.led .pin .box { fill: var(--pwbg); }
+svg.led .ce.sel .hit { fill: rgba(242,183,5,.18); stroke: #f2b705; stroke-width: 2; }
+.sheet { position: fixed; left: 0; right: 0; bottom: calc(var(--tabh) + var(--safe)); max-width: 760px; margin: 0 auto; max-height: 52vh; overflow-y: auto; background: var(--card); border-top: 2px solid var(--ac); border-radius: 16px 16px 0 0; box-shadow: 0 -6px 24px #0003; padding: 10px 12px 14px; z-index: 25; }
+.sh-h { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; font-size: .9rem; }
+.sh-x { border: 0; background: var(--ac); color: #fff; border-radius: 10px; padding: 7px 14px; font-weight: 700; }
+.sh-k, .sh-o { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+.sh-k button, .sh-o button { border: 1px solid var(--line); background: var(--bg); color: var(--tx); border-radius: 10px; padding: 7px 10px; font-size: .88rem; font-family: ui-monospace, Menlo, monospace; display: flex; flex-direction: column; align-items: center; line-height: 1.15; }
+.sh-o button small { font-family: inherit; font-size: .66rem; color: var(--tx2); }
+.sh-k button.on, .sh-o button.on { background: var(--ac); border-color: var(--ac); color: #fff; }
+.sh-o button.on small { color: #e6fff0; }
+.sh-d { color: var(--tx2); font-size: .85rem; margin-bottom: 8px; }
+.sh-n { display: flex; align-items: center; gap: 8px; font-size: .9rem; margin-bottom: 8px; }
+.sh-n input { width: 90px; padding: 7px 8px; font-size: 16px; border-radius: 8px; border: 1px solid var(--line); background: var(--bg); color: var(--tx); }
+.sh-l { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 10px; font-size: .86rem; }
+ul.grade { list-style: none; padding: 0; margin: 0; }
+ul.grade li { padding: 7px 0; border-top: 1px solid var(--line); font-size: .9rem; }
+ul.grade li:first-child { border-top: 0; }
+ul.grade li span { color: var(--tx2); font-size: .84rem; }
+ul.grade li.yes b { color: var(--ok); } ul.grade li.no b { color: var(--bad); }
+ul.grade li.sum { font-weight: 700; } ul.grade li.sum.yes { color: var(--ok); } ul.grade li.sum.no { color: var(--bad); }

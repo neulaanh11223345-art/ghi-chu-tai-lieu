@@ -602,6 +602,7 @@ export const BOARDS = [
 ];
 
 export const SIMS = [
+  { id: 'plc-lap-trinh', vi: 'Lập trình PLC: tự viết sơ đồ thang', zh: 'PLC编程练习', group: 'plc', sub: 'Tự đặt tiếp điểm, TON, CTU, cuộn dây trên điện thoại, chạy thử với máy chiết rót và chấm bài' },
   { id: 'plc-chiet-rot', vi: 'PLC: dây chuyền chiết rót chai', zh: 'PLC灌装线', group: 'plc', sub: 'Sơ đồ thang chạy trực tiếp, đồng bộ với máy: TON, CTU, sườn lên' },
   { id: 'led', vi: 'LED và điện trở', zh: 'LED与限流电阻' },
   { id: 'mau', vi: 'Mã màu điện trở', zh: '电阻色环' },
