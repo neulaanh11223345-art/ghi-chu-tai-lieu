@@ -555,7 +555,7 @@ try {
   assert.match(await text('#tKq'), /Divider/);
   await page.fill('#t_divider', '3');
   await page.selectOption('#t_soCanh', '2');
-  await page.click('#main details summary');
+  await page.click('#tBangDPIBox summary');
   await wait();
   assert.equal(await text('#tBangDPI td.hl'), '112,3');
   ok('Tính toán theo đúng bảng tính nhà cung cấp; so JA1–8 thực tế với số tính ra; lưu theo đầu in có lịch sử');
