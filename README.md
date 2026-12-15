@@ -1,4 +1,4 @@
-# Ghi chú & Tra cứu tài liệu · 笔记与资料查询 (v1.44.1)
+# Ghi chú & Tra cứu tài liệu · 笔记与资料查询 (v1.45.0)
 
 App riêng cho một người dùng: ghi chú ngay tại máy, tra cứu tài liệu (sổ tay, bản vẽ, quy trình), tra số dây điện theo bản vẽ, lưu thông số máy in theo từng chuyền và sản phẩm, tính DPI, tần số phun, delay, tra bảng chương trình PLC của từng chuyền, và tính tỉ số truyền servo theo biểu của từng chuyền.
 
@@ -13,9 +13,9 @@ App riêng cho một người dùng: ghi chú ngay tại máy, tra cứu tài li
 
 | File | Dùng để |
 |---|---|
-| `Code.gs-v1.44.1.txt` | Mã máy chủ, dán vào Apps Script của Google Sheet |
-| `app-v1.44.1.html` | App thật, gói trong một file (giống `docs/index.html`) |
-| `demo-v1.44.1.html` | Bản xem thử chạy hẳn trong trình duyệt, có máy chủ giả và dữ liệu mẫu `TEST-*` |
+| `Code.gs-v1.45.0.txt` | Mã máy chủ, dán vào Apps Script của Google Sheet |
+| `app-v1.45.0.html` | App thật, gói trong một file (giống `docs/index.html`) |
+| `demo-v1.45.0.html` | Bản xem thử chạy hẳn trong trình duyệt, có máy chủ giả và dữ liệu mẫu `TEST-*` |
 | `docs/` | Bộ PWA để đăng lên GitHub Pages: `index.html` (app thật), `demo.html` (bản xem thử), `sw.js`, `manifest.webmanifest`, `icons/` |
 | `docs/linh-kien/` | App riêng **Tra linh kiện điện tử** (tra linh kiện, bảng mạch, lắp ráp 3D, mô phỏng). File tĩnh, không dùng máy chủ; sửa trực tiếp trong thư mục này, dữ liệu ở `data.js` |
 | `src/` | Mã nguồn: `app.html`, `Code.gs`, `sw.js`, `config.json` (link máy chủ, phiên bản), `demo/`, `icons/` |
@@ -28,7 +28,7 @@ App riêng cho một người dùng: ghi chú ngay tại máy, tra cứu tài li
 
 ## Xem thử ngay
 
-Mở `docs/demo.html` (hoặc `demo-v1.44.1.html`) bằng trình duyệt và đăng nhập bằng PIN **111111**.
+Mở `docs/demo.html` (hoặc `demo-v1.45.0.html`) bằng trình duyệt và đăng nhập bằng PIN **111111**.
 
 - Muốn thử khi mất mạng: **Cài đặt → Giả lập mất mạng**.
 - Bản xem thử chỉ dịch được vài câu mẫu, ví dụ "Thay lọc mực", "Kiểm tra áp suất meniscus", "Mass chung", "Nối đất".
@@ -36,7 +36,7 @@ Mở `docs/demo.html` (hoặc `demo-v1.44.1.html`) bằng trình duyệt và đ�
 ## Cài đặt (lần đầu)
 
 1. Tạo **Google Sheet mới** (để trống), rồi vào **Tiện ích mở rộng → Apps Script**.
-2. Xoá mã có sẵn, dán toàn bộ `Code.gs-v1.44.1.txt`, rồi bấm **Lưu**.
+2. Xoá mã có sẵn, dán toàn bộ `Code.gs-v1.45.0.txt`, rồi bấm **Lưu**.
 3. Chọn hàm `caiDatBanDau` → **Chạy** → cấp quyền khi Google hỏi. Hàm này sẽ:
    - tạo các trang;
    - tạo 4 nhóm tài liệu;
@@ -122,6 +122,16 @@ Ký hiệu trong ngoặc là ô tương ứng trong file Excel.
 App làm đúng như file để số trùng với Excel. Lưu ý hai điểm của file:
 - Số PB2 có thể lẻ vì độ lệch PB2 không được làm tròn. App hiện cả số lẻ ("Tính ra") và số đã làm tròn ("Nhập máy").
 - Số ở DPI mới được nhân tỉ lệ từ số đã làm tròn, nên có thể lệch 1 chấm so với tính thẳng từ khoảng cách.
+
+## Điểm mới của v1.45.0: Resolution Aid V3.6 (Image Size, Laydown, Add-on, Ink Cost)
+
+- Thẻ Resolution Aid nay theo bản V3.6: máy in mặc định là **D** (vẫn chọn được D2), thêm ô **Image Size (pixels)**, **Ink cost ($/L)** và **Ink per litre (g/L)**.
+- Dưới hai mức DPI có bảng mới: **Drop Mass (ng)**, **Laydown (gsm)**, **Add-on (g/sản phẩm)** và **Ink Cost ($/SU)**, mỗi mục cho 2-8-2 và 2-10-2.
+- Công thức giống file: Laydown = DPI × 400 / 0,000645 × khối lượng giọt / 10⁹; Add-on = khối lượng giọt (đúng tần số) × số pixel / 10⁹ × DPI / 400; Ink Cost = Add-on × giá mực / (g mực mỗi lít) × 1000.
+- Giá mực tự lấy từ trang Add-on của file đã nhập (giá $/L và số g mỗi lít); gõ vào ô để dùng giá khác. Bảng khối lượng giọt và giá mực vẫn chỉ lưu trên máy, không có trong mã nguồn.
+- Khác với file Excel: Add-on trong file luôn dùng mô hình máy D, app dùng máy đang chọn; DPI gợi ý trong file lấy ppm làm fpm, app dùng tốc độ thật; mục Grade Cost của trang Calculations chưa đưa vào.
+
+Nâng cấp: đăng lại `app-v1.45.0.html` (hoặc thư mục `docs/`), rồi nhập lại file Resolution Aid V3.6 một lần trên mỗi máy. Máy chủ chỉ đổi số phiên bản, không bắt buộc dán lại Code.gs.
 
 ## Điểm mới của v1.44.1: biểu đồ khối lượng giọt giống file Excel
 

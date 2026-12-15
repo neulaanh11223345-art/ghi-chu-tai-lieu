@@ -176,7 +176,7 @@ table.t td.n b{font-size:17px}
 .kpis{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .ra summary{cursor:pointer}.ra-dv{display:grid;grid-template-columns:1fr 76px;gap:6px}.ra-top{display:flex;flex-wrap:wrap;gap:4px 14px;margin:8px 2px;font-size:13px;color:var(--sub)}.ra-top b{color:var(--ink);font-size:15px}
 .ra .kpi .ra-l{font-size:13px;margin-top:3px}.ra .kpi .ra-l b{font-variant-numeric:tabular-nums}.ra .kpi.bad .ra-khz{color:var(--bad)}.ra-note{margin:8px 2px;font-size:12.5px;color:var(--sub)}.ra-note.bad{color:var(--bad);font-weight:600}
-.ra-chua{background:#F7F9FD;margin:8px 0}.ra-bg{margin:4px 2px 8px;font-size:12px}.ra-bg .lnk,.ra-bg button.lnk{color:var(--pri2);background:none;border:0;padding:0;font:inherit;cursor:pointer;text-decoration:underline}
+.ra-chua{background:#F7F9FD;margin:8px 0}table.ra-muc{margin-top:8px}table.ra-muc td.n{text-align:right;font-variant-numeric:tabular-nums}table.ra-muc tr.ra-nh th{background:#EEF2F8;text-align:left;font-size:12.5px}.ra-bg{margin:4px 2px 8px;font-size:12px}.ra-bg .lnk,.ra-bg button.lnk{color:var(--pri2);background:none;border:0;padding:0;font:inherit;cursor:pointer;text-decoration:underline}
 td.ra-qua{background:var(--badbg);color:var(--bad);font-weight:700}.ra-chs{max-width:760px}
 .ra-ch{width:100%;height:auto;display:block;background:#fff;border:1px solid var(--line);border-radius:10px}.ra-ch .ra-tt{font-size:11px;font-weight:700;fill:var(--ink)}.ra-ch .ra-ax{font-size:11px;fill:#404040}.ra-ch .ra-at{font-size:11.5px;font-weight:700;fill:#262626}
 .ra-lg{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12px;color:var(--sub);margin:4px 4px 2px}.ra-lg svg{margin-right:5px;vertical-align:middle}.ra-hl{font-size:12.5px;color:var(--sub);margin:6px 4px 0;border:1px solid var(--line);border-radius:8px;padding:6px 8px;background:#fff}.ra-25{color:#C00000;font-weight:700;font-size:14px;margin:8px 4px 2px}
@@ -985,7 +985,7 @@ header.bar .avdot[hidden]{display:none}
 <script>
 const API_URL = "";
 const MODE = "demo";
-const APP_VER = "1.44.1";
+const APP_VER = "1.45.0";
 const DemoBackend = (function () {
 // ===== Giả lập dịch vụ Google Apps Script (dùng cho bản xem thử và kiểm tra) =====
 // SpreadsheetApp, CacheService, LockService, PropertiesService, Utilities,
@@ -1382,7 +1382,7 @@ var DriveApp = (function () {
  * App chỉ có MỘT người dùng (chủ app), nên không chia vai trò. Mọi thao tác trừ ping/đăng nhập vẫn phải có
  * token hợp lệ: link /exec là công khai, không kiểm token thì ai biết link cũng đọc được tài liệu.
  */
-var PHIEN_BAN = '1.44.1';
+var PHIEN_BAN = '1.45.0';
 var TZ = 'Asia/Ho_Chi_Minh';
 var HAN_PHIEN_NGAY = 30;            // đăng nhập giữ 30 ngày
 var TEP_TOI_DA = 25 * 1024 * 1024;  // 25 MB/tệp: Apps Script nhận tối đa ~50 MB mỗi lần gửi, base64 làm to thêm 1/3
@@ -5062,7 +5062,21 @@ function raGiot(bang, may, khz) {
   const o = may === 'D' ? 0 : 2;
   return { f, m8: r[1 + o], m10: r[2 + o], pl8: r[5 + o], pl10: r[6 + o] };
 }
-// i: { dpi, enc, d, donVi: 'mm' | 'in', ppm, pitch (mm), may: 'D2' | 'D' }
+// Khối lượng giọt ở đúng tần số (không làm tròn), như trang "Add-on - Ink Cost Calculator" của V3.6:
+// nội suy bậc ba (Catmull-Rom) qua các dòng 0,25 kHz của bảng đã nhập, sai lệch so với công thức của file dưới 0,05%.
+function raGiotX(bang, may, khz) {
+  if (!bang || !(khz > 0)) return null;
+  const dm = bang.dm, n = dm.length; if (n < 4 || khz < dm[0][0] || khz > dm[n - 1][0]) return null;
+  let k = 0; while (k < n - 2 && dm[k + 1][0] <= khz) k++;
+  const o = may === 'D' ? 0 : 2, a = dm[Math.max(k - 1, 0)], b = dm[k], c = dm[k + 1], e = dm[Math.min(k + 2, n - 1)], t = (khz - b[0]) / (c[0] - b[0]);
+  const cr = (j) => { const p0 = a[j], p1 = b[j], p2 = c[j], p3 = e[j]; return 0.5 * (2 * p1 + (p2 - p0) * t + (2 * p0 - 5 * p1 + 4 * p2 - p3) * t * t + (3 * p1 - p0 - 3 * p2 + p3) * t * t * t); };
+  return { m8: cr(1 + o), m10: cr(2 + o) };
+}
+// i: { dpi, enc, d, donVi: 'mm' | 'in', ppm, pitch (mm), may: 'D2' | 'D', px (Image Size, pixels), gia ($/L mực), gl (g mực / L) }
+// V3.6 (và bản trong slide VKY09) thêm:
+//   Laydown (gsm) = DPI × 400 ÷ 0,000645 × khối lượng giọt (ng) ÷ 10^9   (400 = độ phân giải ngang của đầu in, 0,000645 m² = 1 inch²)
+//   Add-on (g/sản phẩm) = khối lượng giọt ở đúng tần số × Image Size ÷ 10^9 × DPI ÷ 400
+//   Ink Cost ($/SU = 1000 sản phẩm) = Add-on × giá mực ($/L) ÷ (g mực / L) × 1000
 function raTinh(i, bang) {
   const dIn = i.donVi === 'in' ? i.d : i.d / 25.4;
   if (!(i.dpi > 0 && i.enc > 0 && dIn > 0)) return null;
@@ -5074,7 +5088,14 @@ function raTinh(i, bang) {
   const mot = (dv) => {
     const dpi = R4 / dv, khz = inS * dpi / 1000, g = raGiot(bang, i.may, khz);
     const pm = (pl) => g && pl > 0 ? pl * dpi / 25.4 : null;
-    return { dv, dpi, khz, e2: dv % 2 === 0 ? dv / 2 : 0, e1: dv % 4 === 0 ? dv / 4 : 0, g, pm8: g ? pm(g.pl8) : null, pm10: g ? pm(g.pl10) : null };
+    const r = { dv, dpi, khz, e2: dv % 2 === 0 ? dv / 2 : 0, e1: dv % 4 === 0 ? dv / 4 : 0, g, pm8: g ? pm(g.pl8) : null, pm10: g ? pm(g.pl10) : null };
+    if (g && !g.ngoai) { r.gsm8 = dpi * 400 / 0.000645 * g.m8 / 1e9; r.gsm10 = dpi * 400 / 0.000645 * g.m10 / 1e9; }
+    const gx = coTD && i.px > 0 ? raGiotX(bang, i.may, khz) : null;
+    if (gx) {
+      r.ad8 = gx.m8 * i.px / 1e9 * dpi / 400; r.ad10 = gx.m10 * i.px / 1e9 * dpi / 400;
+      if (i.gia > 0 && i.gl > 0) { r.tien8 = r.ad8 * i.gia / i.gl * 1000; r.tien10 = r.ad10 * i.gia / i.gl * 1000; }
+    }
+    return r;
   };
   const tron = Math.abs(x - Math.round(x)) < 1e-9 ? Math.round(x) : 0;
   kq.thap = mot(tron || Math.ceil(x)); kq.cao = mot(tron || Math.floor(x));
@@ -5103,7 +5124,14 @@ function raDocSheets(sheets) {
   });
   if (dm.length < 10) throw new Error('Trang Drop Mass Model không đủ số liệu · 数据不足');
   dm.sort((a, b) => a[0] - b[0]);
-  return { dm, nd: raDocNewData(sheets), coPL: pD >= 0 && pD2 >= 0 };
+  return { dm, nd: raDocNewData(sheets), coPL: pD >= 0 && pD2 >= 0, gia: raDocGia(sheets) };
+}
+// Giá mực trong trang "Add-on - Ink Cost Calculator": ink cost/L và ink cost/g (g mực / L = hai số chia nhau)
+function raDocGia(sheets) {
+  const s = sheets.find((x) => /add-?on|ink\s*cost/i.test(x.name || '')); if (!s) return null;
+  let L = null, g = null;
+  s.rows.forEach((r) => { const t = String(r[0] || '').trim(); if (/^ink cost\s*\/\s*L$/i.test(t)) L = raN(r[1]); if (/^ink cost\s*\/\s*g$/i.test(t)) g = raN(r[1]); });
+  return L > 0 && g > 0 ? { L, gl: Math.round(L / g * 1000) / 1000 } : null;
 }
 // Bản .txt / .tsv (mỗi trang mở đầu bằng "## Sheet: tên", cột cách nhau bằng tab)
 function raTxtSheets(t) {
@@ -5120,7 +5148,7 @@ async function raNhapFile(f) {
   try {
     const sheets = /\.(txt|tsv|csv)$/i.test(f.name) ? raTxtSheets(await f.text()) : await docXlsxAll(await f.arrayBuffer());
     const k = raDocSheets(sheets);
-    localStorage.setItem(RA_BANG, JSON.stringify({ ten: f.name, luc: new Date().toISOString().slice(0, 16).replace('T', ' '), dm: k.dm, nd: k.nd, coPL: k.coPL }));
+    localStorage.setItem(RA_BANG, JSON.stringify({ ten: f.name, luc: new Date().toISOString().slice(0, 16).replace('T', ' '), dm: k.dm, nd: k.nd, coPL: k.coPL, gia: k.gia }));
     toast(L('Đã nhập bảng khối lượng giọt: ' + k.dm.length + ' mức tần số' + (k.nd.length ? ', ' + k.nd.length + ' điểm đo cho biểu đồ' : ''), '已导入滴重表'));
     raVe(true);
   } catch (e) { toast(esc(e.message || String(e)), true); }
@@ -5138,27 +5166,29 @@ function raGiaTri(cv, o) {
   const sp = dangChay(cv), ts = sp ? hienTai(cv, sp) : null;
   let dpi = ts && Number(ts.encDPI) > 0 ? Number(ts.encDPI) : '';
   if (!dpi && o.encoderPPR > 0 && o.duongKinh > 0 && o.divider > 0) dpi = Math.round(bangTinh({ encoderPPR: +o.encoderPPR, duongKinh: +o.duongKinh, soCanh: +o.soCanh || 4, divider: +o.divider }).dpi * 10) / 10;
-  return { dpi, enc: o.encoderPPR || '', d: o.duongKinh || '', donVi: 'mm', ppm: o.tocDo || '', pitch: o.daiSP || '', may: 'D2' };
+  return { dpi, enc: o.encoderPPR || '', d: o.duongKinh || '', donVi: 'mm', ppm: o.tocDo || '', pitch: o.daiSP || '', may: 'D', px: '', gia: '', gl: '' };
 }
 function raMo() { try { return localStorage.getItem('gctl_raMo') !== '0'; } catch (e) { return true; } }
 const RA_O = [['dpi', 'Target MD Resolution', 'DPI muốn chạy', '目标分辨率', 'dpi'], ['enc', 'Encoder Resolution', 'Xung encoder / vòng', '编码器脉冲/转', 'counts/rev'],
   ['d', 'Encoder Roll / Wheel OD', 'Đường kính trục encoder', '编码器辊外径', ''], ['ppm', 'Line Speed', 'Tốc độ', '速度', 'ppm'], ['pitch', 'Product Pitch', 'Bước sản phẩm (dài miếng)', '产品节距', 'mm']];
+const RA_O2 = [['px', 'Image Size', 'Số điểm ảnh của hình in', '图像像素数', 'pixels'], ['gia', 'Ink cost', 'Giá mực', '墨水价格', '$/L'], ['gl', 'Ink per litre', 'Gam mực trong 1 lít', '每升墨水克数', 'g/L']];
 function raHtml(cv, o) {
   const v = raGiaTri(cv, o);
   const o1 = (k) => `<label class="f"><span class="l"><span class="en">${k[1]}</span> <span class="zh" style="display:inline">${k[2]} · ${k[3]}${k[4] ? ' (' + k[4] + ')' : ''}</span></span>${k[0] === 'd'
     ? `<div class="ra-dv"><input class="i" id="ra_d" inputmode="decimal" autocomplete="off" value="${esc(v.d)}"><select class="i" id="ra_donVi"><option value="mm"${v.donVi === 'in' ? '' : ' selected'}>mm</option><option value="in"${v.donVi === 'in' ? ' selected' : ''}>inch</option></select></div>`
     : `<input class="i" id="ra_${k[0]}" inputmode="decimal" autocomplete="off" value="${esc(v[k[0]])}">`}</label>`;
-  return `<details class="card ra" id="raBox"${raMo() ? ' open' : ''}><summary><b>${L('Chọn divider theo DPI (Resolution Aid V3.3)', '按目标DPI选分频（Resolution Aid V3.3）')}</b></summary>
-    ${dongHoi('Làm theo bảng Resolution Specification Aid V3.3 của nhà cung cấp. Nhập DPI muốn chạy, app tính divider gần nhất về hai phía (DPI thấp hơn / cao hơn) ở 4 cạnh, và 2 cạnh, 1 cạnh nếu chia hết; tần số phun ở tốc độ đang chạy; khối lượng giọt theo xung 2-8-2 và 2-10-2 (nhà cung cấp chỉ khuyên dùng hai xung này). Trên 25 kHz phun bắt đầu lỗi. Bảng này dùng π thật nên DPI có thể lệch rất nhỏ so với bảng Encoder/Delay ở trên (π = 3,141516). Khối lượng giọt cần nhập file Resolution Aid một lần trên mỗi máy (điện thoại, máy tính); bảng chỉ lưu trên máy đó. Bấm "Dùng divider" để đưa divider (4 cạnh) vào ô xanh ở trên.',
-      '按供应商Resolution Specification Aid V3.3计算。输入目标DPI，得到上下两侧最接近的分频（4边沿，及可整除时的2、1边沿）、当前速度下的喷射频率、2-8-2与2-10-2脉冲的滴重。超过25 kHz喷射开始失效。滴重需在每台设备导入一次Resolution Aid文件。', 'margin:6px 0 8px')}
+  return `<details class="card ra" id="raBox"${raMo() ? ' open' : ''}><summary><b>${L('Chọn divider theo DPI (Resolution Aid V3.6)', '按目标DPI选分频（Resolution Aid V3.6）')}</b></summary>
+    ${dongHoi('Làm theo bảng Resolution Aid V3.6 của nhà cung cấp. Nhập DPI muốn chạy, app tính divider gần nhất về hai phía (DPI thấp hơn / cao hơn) ở 4 cạnh, và 2 cạnh, 1 cạnh nếu chia hết; tần số phun ở tốc độ đang chạy; khối lượng giọt theo xung 2-8-2 và 2-10-2 (nhà cung cấp chỉ khuyên dùng hai xung này). Trên 25 kHz phun bắt đầu lỗi. Bảng này dùng π thật nên DPI có thể lệch rất nhỏ so với bảng Encoder/Delay ở trên (π = 3,141516). Khối lượng giọt cần nhập file Resolution Aid một lần trên mỗi máy (điện thoại, máy tính); bảng chỉ lưu trên máy đó. Có Image Size thì tính thêm lượng mực cho mỗi sản phẩm (Add-on) và tiền mực cho 1000 sản phẩm (Ink Cost); Laydown là gam mực trên 1 m². Giá mực lấy từ file đã nhập, sửa được. Bấm "Dùng divider" để đưa divider (4 cạnh) vào ô xanh ở trên.',
+      '按供应商Resolution Aid V3.6计算。输入目标DPI，得到上下两侧最接近的分频（4边沿，及可整除时的2、1边沿）、当前速度下的喷射频率、2-8-2与2-10-2脉冲的滴重。超过25 kHz喷射开始失效。滴重需在每台设备导入一次Resolution Aid文件。', 'margin:6px 0 8px')}
     <div class="grid2">${RA_O.map(o1).join('')}
-      <label class="f"><span class="l"><span class="en">Printer</span> <span class="zh" style="display:inline">Đầu in · 喷头</span></span><select class="i" id="ra_may">${['D2', 'D'].map((m) => `<option${v.may === m ? ' selected' : ''}>${m}</option>`).join('')}</select></label></div>
+      <label class="f"><span class="l"><span class="en">Printer</span> <span class="zh" style="display:inline">Đầu in · 喷头</span></span><select class="i" id="ra_may">${['D', 'D2'].map((m) => `<option${v.may === m ? ' selected' : ''}>${m}</option>`).join('')}</select></label>
+      ${RA_O2.map((k) => `<label class="f"><span class="l"><span class="en">${k[1]}</span> <span class="zh" style="display:inline">${k[2]} · ${k[3]} (${k[4]})</span></span><input class="i" id="ra_${k[0]}" inputmode="decimal" autocomplete="off" value="${esc(v[k[0]] === undefined ? '' : v[k[0]])}"${k[0] === 'px' ? '' : ` placeholder="${L('theo file đã nhập', '按导入文件').replace(/<[^>]+>/g, ' ')}"`}></label>`).join('')}</div>
     <div class="btns" style="margin-top:2px"><button class="btn sm ghost" data-act="raLay">${L('Lấy số từ ô xanh', '取绿色单元格数值')}</button></div>
     <div id="raKq"></div><div id="raBang"></div></details>`;
 }
 function raDocO() {
   const g = (k) => { const e = $('#ra_' + k); return e ? e.value : ''; };
-  return { dpi: g('dpi'), enc: g('enc'), d: g('d'), donVi: g('donVi') || 'mm', ppm: g('ppm'), pitch: g('pitch'), may: g('may') || 'D2' };
+  return { dpi: g('dpi'), enc: g('enc'), d: g('d'), donVi: g('donVi') || 'mm', ppm: g('ppm'), pitch: g('pitch'), may: g('may') || 'D', px: g('px'), gia: g('gia'), gl: g('gl') };
 }
 function raAfter() {
   const box = $('#raBox'); if (!box) return;
@@ -5187,7 +5217,7 @@ function raCot(r, nhan, kq, may) {
   return `<div class="kpi ${qua ? 'bad' : ''}"><div class="k">${nhan}</div><div class="big" data-ra-dpi>${so(r.dpi, 2)}</div><div class="muted">dpi</div>
     <div class="ra-l">${L('Phun', '喷射')} <b class="ra-khz">${kq.coTD ? so(r.khz, 2) + ' kHz' : '—'}</b></div>
     <div class="ra-l">4 ${L('cạnh', '边沿')}: <b>${r.dv}</b> · 2: <b>${r.e2 || '-'}</b> · 1: <b>${r.e1 || '-'}</b></div>
-    ${g && !g.ngoai ? `<div class="ra-l">${may} 2-8-2 <b>${so(g.m8, 2)}</b> ng</div><div class="ra-l">${may} 2-10-2 <b>${so(g.m10, 2)}</b> ng</div>` : g && g.ngoai ? `<div class="ra-l muted">${L('Ngoài bảng giọt (2–32 kHz)', '超出滴重表范围')}</div>` : ''}
+    ${g && g.ngoai ? `<div class="ra-l muted">${L('Ngoài bảng giọt (2–32 kHz)', '超出滴重表范围')}</div>` : ''}
     <button class="btn sm ghost" style="margin-top:6px;width:100%" data-act="raDung" data-dv="${r.dv}">${L('Dùng divider ' + r.dv, '使用分频' + r.dv)}</button></div>`;
 }
 // Biểu đồ giống file Excel Resolution Aid: Drop Mass (ng) theo Jetting Frequency (kHz), 4 đường cong có điểm đánh dấu,
@@ -5270,8 +5300,10 @@ function raDocNewData(sheets) {
 }
 function raVe(veBang) {
   const box = $('#raKq'); if (!box) return;
-  const v = raDocO(), i = { dpi: raN(v.dpi), enc: raN(v.enc), d: raN(v.d), donVi: v.donVi, ppm: raN(v.ppm), pitch: raN(v.pitch), may: v.may };
-  const bang = raBangDoc(), kq = raTinh(i, bang), may = v.may;
+  const v = raDocO(), bang = raBangDoc(), gia = bang && bang.gia;
+  const i = { dpi: raN(v.dpi), enc: raN(v.enc), d: raN(v.d), donVi: v.donVi, ppm: raN(v.ppm), pitch: raN(v.pitch), may: v.may,
+    px: raN(v.px), gia: raN(v.gia) !== null ? raN(v.gia) : gia ? gia.L : null, gl: raN(v.gl) !== null ? raN(v.gl) : gia ? gia.gl : null };
+  const kq = raTinh(i, bang), may = v.may;
   const bangHtml = bang ? `<div class="muted ra-bg">${L('Bảng khối lượng giọt', '滴重表')}: ${esc(bang.ten)} · ${esc(bang.luc)} <label class="lnk">${L('Nhập lại', '重新导入')}<input type="file" id="raFile" accept=".xlsx,.txt,.tsv" hidden></label> · <button class="lnk" data-act="raXoaBang">${L('Xoá', '删除')}</button></div>`
     : `<div class="card ra-chua"><div>${L('Chưa có bảng khối lượng giọt trên máy này. Nhập file Resolution Aid (.xlsx) một lần để có khối lượng giọt và biểu đồ.', '本设备尚无滴重表。导入一次Resolution Aid文件即可显示滴重与图表。')}</div>
       <label class="btn sm" style="margin-top:8px">${IC.xls || ''}${L('Nhập file Resolution Aid', '导入Resolution Aid文件')}<input type="file" id="raFile" accept=".xlsx,.txt,.tsv" hidden></label></div>`;
@@ -5280,9 +5312,28 @@ function raVe(veBang) {
   const qua = [kq.thap, kq.cao].some((r) => r.khz > RA_MAX_KHZ);
   box.innerHTML = `<div class="ra-top"><span>Line speed <b id="raFpm">${kq.coTD ? so(kq.fpm, 1) : '—'}</b> fpm</span><span><b>${kq.coTD ? so(kq.mph, 1) : '—'}</b> m/phút</span><span>4 ${L('cạnh', '边沿').replace(/<[^>]+>/g, ' ')} · divider 1 = <b>${so(kq.R4, 1)}</b> dpi</span></div>
     <div class="kpis" id="raMatch">${raCot(kq.thap, L('DPI thấp hơn', '低分辨率匹配') + ' <span class="muted">Low match</span>', kq, may)}${raCot(kq.cao, L('DPI cao hơn', '高分辨率匹配') + ' <span class="muted">High match</span>', kq, may)}</div>
+    ${raBangMuc(kq, i, bang)}
     <div class="ra-note${qua ? ' bad' : ''}">${L('25 kHz là mức tối đa, cao hơn thì phun bắt đầu lỗi.', '25kHz为上限，超过后喷射开始失效。')}${kq.coTD ? '' : ' ' + L('Nhập tốc độ và bước sản phẩm để tính tần số.', '输入速度和节距以计算频率。')}</div>` + bangHtml;
   raGanFile();
   raVeBang(kq, i, bang);
+}
+// Bảng dưới hai ô DPI, giống phần OUTPUT của file V3.6: Drop Mass, Laydown, Add-on, Ink Cost cho 2-8-2 và 2-10-2
+function raBangMuc(kq, i, bang) {
+  if (!bang) return '';
+  const a = kq.thap, b = kq.cao, ds = [];
+  const dong = (nhom, ten, k, n, don) => { const x = a[k + '8'] !== undefined || b[k + '8'] !== undefined; if (!x) return;
+    ds.push(`<tr class="ra-nh"><th colspan="3">${nhom}</th></tr>`);
+    ['8', '10'].forEach((p) => ds.push(`<tr><th>${p === '8' ? '2-8-2' : '2-10-2'}</th><td class="n">${a[k + p] !== undefined ? don(a[k + p], n) : '—'}</td><td class="n">${b[k + p] !== undefined ? don(b[k + p], n) : '—'}</td></tr>`)); };
+  const so1 = (x, n) => so(x, n), usd = (x) => '$ ' + so(x, 2);
+  ['8', '10'].forEach((p) => { [a, b].forEach((r) => { if (r.g && !r.g.ngoai) r['ng' + p] = p === '8' ? r.g.m8 : r.g.m10; }); });
+  dong('Drop Mass (ng) · ' + L('khối lượng giọt', '滴重').replace(/<[^>]+>/g, ' ') + ' · ' + esc(i.may), '', 'ng', 1, so1);
+  dong('Laydown (gsm) · ' + L('gam mực / m²', '克/平方米').replace(/<[^>]+>/g, ' '), '', 'gsm', 1, so1);
+  dong('Add-on (gpp) · ' + L('gam mực / sản phẩm', '克/片').replace(/<[^>]+>/g, ' '), '', 'ad', 4, so1);
+  dong('Ink Cost ($/SU) · ' + L('tiền mực / 1000 sản phẩm', '墨水成本/千片').replace(/<[^>]+>/g, ' '), '', 'tien', 2, usd);
+  if (!ds.length) return '';
+  const thieu = !(i.px > 0) ? L('Nhập Image Size (số điểm ảnh) để tính Add-on và Ink Cost.', '输入图像像素数以计算Add-on与墨水成本。')
+    : !(i.gia > 0 && i.gl > 0) ? L('Nhập giá mực ($/L) và gam mực trong 1 lít để tính Ink Cost.', '输入墨水价格与每升克数以计算墨水成本。') : '';
+  return `<div style="overflow-x:auto"><table class="t ra-muc" id="raMuc"><tr><th></th><th>Low · ${so(a.dpi, 1)} dpi</th><th>High · ${so(b.dpi, 1)} dpi</th></tr>${ds.join('')}</table></div>${thieu ? `<div class="muted ra-bg">${thieu}</div>` : ''}`;
 }
 function raGanFile() { const f = $('#raFile'); if (f) f.addEventListener('change', () => { if (f.files && f.files[0]) raNhapFile(f.files[0]); }); }
 function raVeBang(kq, i, bang) {
