@@ -91,6 +91,34 @@
      ]
     }
    ]
+  },
+  {
+   "id": "test-con",
+   "trong": "test-khi",
+   "bieuTuong": "bo",
+   "ten": [
+    "TEST bo con trong tủ",
+    "TEST 柜内子板"
+   ],
+   "tom": [
+    "TEST nằm trong tủ khí",
+    "TEST 在气柜内"
+   ],
+   "muc": [
+    {
+     "ten": [
+      "TEST mục con",
+      "TEST 子节"
+     ],
+     "loai": "ds",
+     "ds": [
+      [
+       "TEST câu con",
+       "TEST 子句"
+      ]
+     ]
+    }
+   ]
   }
  ],
  "anh": {

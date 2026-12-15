@@ -537,6 +537,7 @@ header.bar button.barbtn.quay svg{animation:quay 1s linear infinite;color:var(--
 .hdmo{display:flex;flex-direction:column;align-items:flex-start;gap:6px;text-align:left;border:1px solid var(--line);background:#fff;border-radius:18px;padding:14px;box-shadow:0 4px 12px rgba(20,33,61,.06)}
 .hdmo .mic,.hdtop .mic{width:42px;height:42px;border-radius:12px;background:#EEF0FF;color:#4338CA;display:grid;place-items:center;flex:none}.hdmo .mic svg,.hdtop .mic svg{width:24px;height:24px}
 .hdmo .t .vi{font-weight:700;font-size:15px;color:var(--ink)}.hdmo small{font-size:12px;color:var(--sub);line-height:1.35}.hdmo small .zh{font-size:11.5px}.hdmo .nm{font-size:11.5px;font-weight:600;color:#4338CA;background:#EEF0FF;border-radius:999px;padding:2px 8px}
+.hdcon{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0 0 12px}.hdcon .hdmo{padding:12px}
 .hdback{display:inline-flex;align-items:center;gap:4px;border:0;background:none;color:var(--pri2);font-weight:600;font-size:14px;padding:2px 0 10px}.hdback svg{width:18px;height:18px}.hdback .zh{display:inline;margin-left:4px;color:var(--pri2)}
 .hdtop{display:flex;gap:12px;align-items:center}.hdtop b .vi{font-size:17px}
 .hdnav{flex-wrap:wrap}.hdnav button{white-space:normal;text-align:left;display:block;max-width:100%;border-radius:12px;padding:6px 10px;font-size:13.5px}.hdnav button .zh{margin-left:4px;font-size:11.5px}.hdc{padding:12px}
@@ -985,7 +986,7 @@ header.bar .avdot[hidden]{display:none}
 <script>
 const API_URL = "";
 const MODE = "demo";
-const APP_VER = "1.44.1";
+const APP_VER = "1.45.0";
 const DemoBackend = (function () {
 // ===== Giả lập dịch vụ Google Apps Script (dùng cho bản xem thử và kiểm tra) =====
 // SpreadsheetApp, CacheService, LockService, PropertiesService, Utilities,
@@ -1382,7 +1383,7 @@ var DriveApp = (function () {
  * App chỉ có MỘT người dùng (chủ app), nên không chia vai trò. Mọi thao tác trừ ping/đăng nhập vẫn phải có
  * token hợp lệ: link /exec là công khai, không kiểm token thì ai biết link cũng đọc được tài liệu.
  */
-var PHIEN_BAN = '1.44.1';
+var PHIEN_BAN = '1.45.0';
 var TZ = 'Asia/Ho_Chi_Minh';
 var HAN_PHIEN_NGAY = 30;            // đăng nhập giữ 30 ngày
 var TEP_TOI_DA = 25 * 1024 * 1024;  // 25 MB/tệp: Apps Script nhận tối đa ~50 MB mỗi lần gửi, base64 làm to thêm 1/3
@@ -7710,6 +7711,9 @@ const HD_IC = {
   dau: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="10" rx="2"/><path d="M7 8h10M7 18v2M10.3 18v2M13.7 18v2M17 18v2"/></svg>'
 };
 const hdDs = () => DL().huongDan || [];
+// v1.45: module con (có "trong": mã module cha, ví dụ bo gSDP, MHEC nằm trong Tủ DCE-4) không đứng riêng trong lưới "Các module", vào từ module cha
+const hdCha = (x, ds) => (x && x.trong && x.trong !== x.id ? (ds || hdDs()).find((y) => y.id === x.trong && !y.tongQuan) : null) || null;
+const hdNgoai = (ds) => ds.filter((x) => !x.tongQuan && !hdCha(x, ds));
 const hdT = (t) => esc(t).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\*(.+?)\*/g, '<i>$1</i>');
 const hdL = (c) => Array.isArray(c) ? L(hdT(c[0]), hdT(c[1] || '')) : hdT(c);
 // Ô bảng là chuỗi: chỉ có số (vd "27,433", "10,7 (35')") → căn phải kiểu số; cột đầu → chữ đậm (tên đèn, cầu chì); còn lại → chữ thường
@@ -7966,7 +7970,7 @@ VIEWS.hd = {
   // Phần Hướng dẫn chỉ hiện tiếng Việt (chữ Trung vẫn nằm trong dữ liệu, chỉ ẩn đi)
   html() { return `<div class="hdvi">${this.noiDung()}</div>`; },
   noiDung() {
-    const tatCa = hdDs(), tq = tatCa.filter((x) => x.tongQuan).pop(), ds = tatCa.filter((x) => !x.tongQuan), m = tatCa.find((x) => x.id === S.hdMod && !x.tongQuan),
+    const tatCa = hdDs(), tq = tatCa.filter((x) => x.tongQuan).pop(), ds = hdNgoai(tatCa), m = tatCa.find((x) => x.id === S.hdMod && !x.tongQuan),
       nhap = `<input type="file" id="hdFile" accept=".json,application/json" hidden>`;
     if (!m) return `${tq ? `<div class="sec"><span>${hdL(tq.ten)}</span></div>${tq.muc.map((x, i) => `<div class="card hdc" id="hdtq${i}">${hdMucTQ(tq, x, i)}</div>`).join('')}` : ''}
       <div class="card muted qtrong">${L('Tài liệu nhà cung cấp tổng hợp theo từng module của máy in phun. Bấm một module để xem.', '按喷码机各模块整理的供应商资料，点击模块查看。')}</div>
@@ -7976,9 +7980,11 @@ VIEWS.hd = {
       <button class="btn wide ghost" data-act="hdNhap" id="hdNhapBtn" style="margin-top:12px">${IC.up}${L('Nhập file hướng dẫn (.json)', '导入说明文件（.json）')}</button>${nhap}
       ${dongHoi('Nhập lại module trùng mã thì nội dung được thay mới. Nội dung chỉ lưu trong Google Sheet riêng của bạn.', '重新导入相同编号的模块会更新内容。内容仅保存在您自己的 Google 表格中。', 'margin-top:6px')}`;
     const nut = Array.isArray(m.nut) && SUB_MAYIN.concat(['tl', 'ct']).indexOf(m.nut[0]) >= 0 ? m.nut : null;
-    return `<button class="hdback" data-act="hdMo" data-m="">${IC.back}${L('Các module', '所有模块')}</button>
+    const cha = hdCha(m, tatCa), con = tatCa.filter((x) => !x.tongQuan && x.id !== m.id && hdCha(x, tatCa) === m);
+    return `<button class="hdback" data-act="hdMo" data-m="${cha ? esc(cha.id) : ''}">${IC.back}${cha ? hdL(cha.ten) : L('Các module', '所有模块')}</button>
       <div class="card hdtop"><span class="mic">${hdIc(m)}</span><div><b>${hdL(m.ten)}</b>${m.tom ? `<div class="muted">${hdL(m.tom)}</div>` : ''}</div></div>
       <div class="chips hdnav">${m.muc.map((x, i) => `<button data-act="hdToi" data-i="${i}">${i + 1}. ${hdL(x.ten || ['Mục ' + (i + 1), '第' + (i + 1) + '节'])}</button>`).join('')}</div>
+      ${con.length ? `<div class="hdcon">${con.map((x) => `<button class="hdmo" data-act="hdMo" data-m="${esc(x.id)}"><span class="mic">${hdIc(x)}</span><span class="t">${hdL(x.ten)}</span>${x.tom ? `<small>${hdL(x.tom)}</small>` : ''}</button>`).join('')}</div>` : ''}
       ${m.muc.map((x, i) => `<div class="sec" id="hdm${i}"><span>${i + 1}. ${hdL(x.ten || ['Mục ' + (i + 1), '第' + (i + 1) + '节'])}</span></div><div class="card hdc">${hdMuc(x, i)}</div>`).join('')}
       ${nut ? `<button class="btn wide" data-act="sub" data-v="${nut[0]}">${L(esc(nut[1]), esc(nut[2] || ''))}</button>` : ''}
       <div class="muted hdsrc">${m.nguon ? `${L('Nguồn', '来源')}: ${esc(m.nguon)} · ` : ''}${L('Nhập lúc', '导入于')} ${esc(String(m.capNhat || '').slice(0, 16))}
@@ -8151,7 +8157,7 @@ function khuMuc(k) {
     const thieu = cvs.filter((c) => !coPhanCung(c)).length, lech = cvs.filter((c) => lechTinh(tinhMoiNhat(c.id)).length).length;
     const canKT = (D.machDien || []).filter((x) => x.canKiemTra).length + (D.dayDien || []).filter((x) => x.canKiemTra).length;
     return [{ act: 'goV', v: 'may', ic: 'may', t: T.may, em: thieu ? String(thieu) : '' }, { act: 'goV', v: 'tinh', ic: 'tinh', t: T.tinh, em: lech ? String(lech) : '' },
-      { act: 'goV', v: 'day', ic: 'day', t: T.day, em: canKT ? String(canKT) : '' }, { act: 'goV', v: 'hd', ic: 'hd', t: T.hd, so: String(hdDs().filter((m) => !m.tongQuan).length) },
+      { act: 'goV', v: 'day', ic: 'day', t: T.day, em: canKT ? String(canKT) : '' }, { act: 'goV', v: 'hd', ic: 'hd', t: T.hd, so: String(hdNgoai(hdDs()).length) },
       { act: 'lines', ic: 'set', t: ['Chuyền máy in', '喷码机产线'], so: String(cvs.length) }];
   }
   return [{ act: 'goV', v: 'tl', ic: 'tl', t: T.tl }, { act: 'goV', v: 'gc', ic: 'gc', t: T.gc }, { act: 'noteNew', ic: 'plus', t: ['Ghi chú mới', '新建笔记'] },

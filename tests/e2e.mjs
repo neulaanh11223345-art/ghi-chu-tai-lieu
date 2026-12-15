@@ -798,11 +798,18 @@ try {
   await wait();
   await page.setInputFiles('#hdFile', fileURLToPath(new URL('./fixtures/TEST-huong-dan.json', import.meta.url)));
   await wait(800);
-  await page.waitForFunction(() => /1 mới, 1 cập nhật/.test((document.querySelector('.toast') || {}).textContent || ''), null, { timeout: 8000 });
+  await page.waitForFunction(() => /2 mới, 1 cập nhật/.test((document.querySelector('.toast') || {}).textContent || ''), null, { timeout: 8000 });
   assert.equal(await page.locator('#main .hdmo').count(), 4);
   // Ảnh trong file .json đã lên máy chủ: xoá bản trên máy rồi mở lại vẫn tải được
   await page.evaluate(() => { Object.keys(localStorage).filter((k) => k.startsWith('hdA:')).forEach((k) => localStorage.removeItem(k)); });
   await page.click('#main .hdmo[data-m="test-khi"]'); await wait(300);
+  // v1.45 Module con ("trong": test-khi) không đứng riêng trong lưới, hiện thành ô trong module cha; nút quay lại về module cha
+  assert.equal(await page.locator('#main .hdcon .hdmo').count(), 1, 'module con hiện trong module cha');
+  await page.click('#main .hdcon .hdmo[data-m="test-con"]'); await wait(300);
+  assert.match(await text('#main .hdtop'), /TEST bo con trong tủ/);
+  assert.equal(await page.locator('#main .hdback[data-m="test-khi"]').count(), 1, 'quay lại về module cha');
+  await page.click('#main .hdback'); await wait(300);
+  assert.equal(await page.locator('#main .hdback[data-m=""]').count(), 1);
   await page.waitForSelector('#main .hdan:not(.cho) img[src^="data:image/png"]', { timeout: 5000 });
   // Ô có thông tin: bấm hiện thông tin tại chỗ, nút "Mở chi tiết" mới chuyển trang
   await page.click('#main .hdhs:has-text("TJ9")'); await wait(200);
