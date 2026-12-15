@@ -9,7 +9,7 @@ const app = readFileSync(new URL('../src/app.html', import.meta.url), 'utf8');
 const src = app.slice(app.indexOf('// ============ v1.44: Resolution Aid'), app.indexOf('function histTinh('));
 const ctx = { so: (v, n) => Number(v).toFixed(n ?? 2), esc: String, L: (v) => v, Math, JSON, Number, String, isFinite };
 vm.createContext(ctx);
-vm.runInContext(src + ';globalThis.raTinh=raTinh;globalThis.raDocSheets=raDocSheets;globalThis.raTxtSheets=raTxtSheets;globalThis.raBieuDoGiot=raBieuDoGiot;', ctx);
+vm.runInContext(src + ';globalThis.raTinh=raTinh;globalThis.raDocSheets=raDocSheets;globalThis.raTxtSheets=raTxtSheets;globalThis.raBieuDoGiot=raBieuDoGiot;globalThis.raBangMuc=raBangMuc;', ctx);
 const gan = (a, b) => assert.ok(Math.abs(a - b) < 1e-9, `${a} ≠ ${b}`);
 const VD = { dpi: 93.6, enc: 5000, d: 4, donVi: 'in', ppm: 1000, pitch: 374, may: 'D2' };   // ví dụ trong file Resolution Aid V3.3
 
@@ -48,4 +48,33 @@ test('Resolution Aid: tra khối lượng giọt ở tần số làm tròn lên 
   const cu = ctx.raBieuDoGiot({ dm: [2, 3, 4, 6].map((f) => [f, 50 + f, 58 + f, 45 + f, 53 + f, 0, 0, 0, 0]) }, null);   // bảng nhập từ bản cũ: vẽ theo mô hình ở mức chẵn, có lời nhắc
   assert.ok(/<svg/.test(cu) && !/NaN/.test(cu) && /New Data/.test(cu));
   assert.ok(svg.startsWith('<svg') && !/NaN/.test(svg));
+});
+test('Resolution Aid V3.6: VKY09 (1700 / 1500 ppm) và trường hợp 1500 ppm, 175 mm, divider 19 ra đúng DPI, kHz, divider', () => {
+  const V = { dpi: 92, enc: 5000, d: 4.921, donVi: 'in', ppm: 1700, pitch: 150, may: 'D' };
+  const a = ctx.raTinh(V, null);
+  assert.equal(Math.round(a.fpm * 10) / 10, 836.6); assert.equal(Math.round(a.mph * 10) / 10, 255);
+  assert.deepEqual([a.thap.dv, a.thap.e2, a.cao.dv, a.cao.e2], [15, 0, 14, 7]);
+  assert.deepEqual([a.thap.dpi, a.cao.dpi, a.thap.khz, a.cao.khz].map((x) => Math.round(x * 10) / 10), [86.2, 92.4, 14.4, 15.5]);
+  const b = ctx.raTinh(Object.assign({}, V, { ppm: 1500 }), null);
+  assert.deepEqual([b.fpm, b.mph, b.thap.khz, b.cao.khz].map((x) => Math.round(x * 10) / 10), [738.2, 225, 12.7, 13.6]);
+  const c = ctx.raTinh({ dpi: 5000 * 4 / (Math.PI * 125 / 25.4) / 19, enc: 5000, d: 4.724, donVi: 'in', ppm: 1500, pitch: 175, may: 'D' }, null);
+  assert.deepEqual([c.thap.dv, c.thap.e2, c.thap.e1, c.cao.dv], [20, 10, 5, 19]);
+  assert.equal(Math.round(c.thap.dpi * 1e6) / 1e6, 67.381432); assert.equal(Math.round(c.cao.khz * 1e6) / 1e6, 12.216899);
+});
+test('Resolution Aid V3.6: Laydown, Add-on, Ink Cost theo công thức của file; đọc giá mực từ trang Add-on', () => {
+  // bảng giả: khối lượng giọt = 40 + f (ng) cho cả D và D2, mỗi 0,25 kHz từ 2 đến 32
+  const dong = Array.from({ length: 121 }, (_, k) => { const f = 2 + k * 0.25; return [f, 40 + f, 50 + f, 40 + f, 50 + f, 1, 1, 1, 1].join('\t'); });
+  const txt = ['## Sheet: Drop Mass Model', '\tD (ng)\t\tD2 (ng)\t\tD (pL)\t\tD2 (pL)\t', 'Frequency (kHz)\t2-8-2\t2-10-2\t2-8-2\t2-10-2\t2-8-2\t2-10-2\t2-8-2\t2-10-2', ...dong,
+    '## Sheet: Add-on - Ink Cost Calculator', 'Product pitch\t150', 'ink cost/L\t50', 'ink cost/g\t0.05'].join('\n');
+  const bang = ctx.raDocSheets(ctx.raTxtSheets(txt));
+  assert.deepEqual(JSON.parse(JSON.stringify(bang.gia)), { L: 50, gl: 1000 });
+  const k = ctx.raTinh({ dpi: 92, enc: 5000, d: 4.921, donVi: 'in', ppm: 1700, pitch: 150, may: 'D', px: 1000000, gia: 50, gl: 1000 }, bang), r = k.thap;
+  const ngTron = 40 + Math.ceil(r.khz * 4) / 4, ngDung = 40 + r.khz;   // Drop Mass làm tròn lên 0,25 kHz; Add-on dùng đúng tần số
+  gan(r.g.m8, ngTron); gan(r.gsm8, r.dpi * 400 / 0.000645 * ngTron / 1e9);
+  assert.ok(Math.abs(r.ad8 - ngDung * 1e6 / 1e9 * r.dpi / 400) < 1e-12);
+  assert.ok(Math.abs(r.tien8 - r.ad8 * 50 / 1000 * 1000) < 1e-12);
+  const html = ctx.raBangMuc(k, { px: 1000000, gia: 50, gl: 1000, may: 'D' }, bang);
+  assert.ok(/Laydown/.test(html) && /Add-on/.test(html) && /Ink Cost/.test(html) && !/NaN/.test(html));
+  const khongPx = ctx.raTinh({ dpi: 92, enc: 5000, d: 4.921, donVi: 'in', ppm: 1700, pitch: 150, may: 'D' }, bang);
+  assert.equal(khongPx.thap.ad8, undefined); assert.ok(khongPx.thap.gsm8 > 0);
 });
