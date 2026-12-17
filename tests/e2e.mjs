@@ -774,6 +774,7 @@ try {
   assert.match(await text('#main .hdb'), /TEST dấu hiệu[\s\S]*TEST xử lý/);
   // v1.46 Cột đèn: 2 cột × 4 ô; chờ in thì tắt hết, đang in thì cột xanh sáng; bấm ô cột đỏ thì ô đó đỏ và hiện lỗi, cách kiểm tra
   assert.equal(await page.locator('#main .hdcd-o').count(), 8, 'cột đèn có 2 × 4 ô');
+  assert.equal(await page.locator('#main .hdcd.ngang .hdcd-r').count(), 3, 'nằm ngang: hàng số + 2 hàng đèn');
   assert.equal(await page.locator('#main .hdcd-o.xanh, #main .hdcd-o.do').count(), 0, 'chờ in: tắt hết');
   await page.click('#main [data-act="hdCDM"][data-v="in"]'); await wait(200);
   assert.equal(await page.locator('#main .hdcd-o.xanh').count(), 4, 'đang in: cột xanh sáng 4 ô');

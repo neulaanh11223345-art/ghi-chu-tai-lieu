@@ -563,6 +563,9 @@ table.hdt td.k{font-weight:700;color:var(--ink)}table.hdt td.n{font-variant-nume
 .hdcd-o{width:44px;height:14px;border-radius:3px;background:#3A3F45;border:1px solid #555B61;padding:0;cursor:pointer}
 .hdcd-o.xanh{background:#4ADE80;border-color:#BBF7D0;box-shadow:0 0 8px #4ADE80}.hdcd-o.do{background:#EF4444;border-color:#FECACA;box-shadow:0 0 8px #EF4444}
 .hdcd-o.chon{outline:2px solid #fff;outline-offset:1px}
+.hdcd.ngang{flex-direction:column;align-items:center;gap:6px}.hdcd-r{display:flex;align-items:center;gap:6px}
+.hdcd.ngang .hdcd-t{writing-mode:horizontal-tb;transform:none;width:118px;text-align:right;margin:0}.hdcd-r .nh{width:118px;text-align:right;color:#D4D4D4;font:600 12px ui-monospace,Menlo,monospace;padding:0 4px}
+.hdcd-r.so span:not(.nh){width:44px;text-align:center;color:#D4D4D4;font:600 12px ui-monospace,Menlo,monospace}.hdcd.ngang .hdcd-o{height:18px}.hdcd.ngang .hdcd-t,.hdcd-r .nh{box-sizing:border-box}
 .hdsrc{margin:10px 2px 4px;font-size:12px}
 .hdsrc .zh{display:inline;margin-left:4px}.hdsrc .lk{border:0;background:none;color:var(--bad);font-size:12px;text-decoration:underline;padding:4px 0 4px 6px}.hdsrc .lk .zh{color:var(--bad)}
 @media (max-width:360px){.hdgrid{grid-template-columns:1fr}}
@@ -5316,10 +5319,14 @@ function hdCotDen(x, mi) {
     ct = `<div class="hdjc-h"><b class="mono">${esc(q.ma)}</b></div>${q.ten ? `<div class="hdjc-b">${hdL(q.ten)}</div>` : ''}
       <div class="hdjc-b muted">${L('Bình thường', '正常')}: ${L('chờ in', '待机')} ${(q.bt || [])[0] === 's' ? L('sáng', '亮') : L('tắt', '灭')} · ${L('đang in', '打印中')} ${(q.bt || [])[1] === 's' ? L('sáng', '亮') : L('tắt', '灭')}</div>`;
   }
-  const hang = Array.from({ length: so }, (_, j) => so - j);
+  const hang = Array.from({ length: so }, (_, j) => so - j), tang = hang.slice().reverse(), dau = (q, ci) => `<button class="hdcd-t${t.g === ci && t.sel === '0' ? ' chon' : ''}" data-act="hdCD" data-k="${esc(k)}" data-c="${ci}" data-i="0"><span>${esc(q.ma)}</span></button>`;
+  // v1.46.1 "ngang": true → mỗi loại báo một hàng, ô 1 bên trái
+  const bang = x.ngang ? `<div class="hdcd ngang"><div class="hdcd-r so"><span class="nh">${esc(x.nhan || '')}</span>${tang.map((i) => `<span>${i}</span>`).join('')}</div>
+      ${dsC.map((q, ci) => `<div class="hdcd-r">${dau(q, ci)}${tang.map((i) => o(q, ci, i)).join('')}</div>`).join('')}</div>`
+    : `<div class="hdcd"><div class="hdcd-so"><span class="nh">${esc(x.nhan || '')}</span>${hang.map((i) => `<span>${i}</span>`).join('')}</div>
+      ${dsC.map((q, ci) => `<div class="hdcd-c">${dau(q, ci)}${hang.map((i) => o(q, ci, i)).join('')}</div>`).join('')}</div>`;
   return `<div class="seg hdseg">${[['cho', 'Bật máy xong, chờ in', '开机就绪'], ['in', 'Đang in', '打印中']].map(([v, a, b]) => `<button class="${(m ? 'in' : 'cho') === v ? 'on' : ''}" data-act="hdCDM" data-k="${esc(k)}" data-v="${v}">${L(a, b)}</button>`).join('')}</div>
-    <div class="hdcd"><div class="hdcd-so"><span class="nh">${esc(x.nhan || '')}</span>${hang.map((i) => `<span>${i}</span>`).join('')}</div>
-      ${dsC.map((q, ci) => `<div class="hdcd-c"><button class="hdcd-t${t.g === ci && t.sel === '0' ? ' chon' : ''}" data-act="hdCD" data-k="${esc(k)}" data-c="${ci}" data-i="0"><span>${esc(q.ma)}</span></button>${hang.map((i) => o(q, ci, i)).join('')}</div>`).join('')}</div>
+    ${bang}
     <div class="hdjc">${ct}</div>
     ${x.ghi ? `<div class="muted" style="margin-top:8px">${hdL(x.ghi)}</div>` : ''}`;
 }
