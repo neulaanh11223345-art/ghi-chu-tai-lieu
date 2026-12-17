@@ -783,6 +783,25 @@ try {
   assert.match(await text('#main .hdcd + .hdjc'), /TEST TEMP[\s\S]*TEST kênh 3[\s\S]*TEST quá nhiệt[\s\S]*TEST kiểm tra quạt/);
   await page.click('#main .hdcd-t >> nth=0'); await wait(200);
   assert.match(await text('#main .hdcd + .hdjc'), /TEST ACT[\s\S]*TEST xanh khi in/);
+  // v1.47 Tra dây theo tín hiệu: chọn chức năng → cluster → vùng, thấy từng dây qua các trạm; tìm theo chân / số dây
+  assert.equal(await page.locator('#main .hdtr-d').count(), 2, 'gia nhiệt A có 2 dây');
+  assert.match(await text('#main .hdtr'), /TEST tủ[\s\S]*TB J3[\s\S]*TM5-3[\s\S]*Đỏ · dây 21[\s\S]*TJ1A-12/);
+  assert.equal(await page.locator('#main .hdtr .hdtc', { hasText: 'TB J3' }).count(), 1, 'hai dây cùng giắc trong tủ thì gộp một ô');
+  assert.equal(await page.locator('#main .hdtr .hdtc.gia').count(), 2, 'trạm giả định viền đứt');
+  assert.match(await text('#main .hdtrh'), /TEST bộ gia nhiệt A[\s\S]*TEST đo 48 V/);
+  await page.click('#main .hdseg button:has-text("Cluster 2")'); await wait(200);
+  assert.match(await text('#main .hdtr'), /TB J7[\s\S]*TM6-1[\s\S]*dây 25/);
+  await page.click('#main .hdtcn button:has-text("TEST gia nhiệt")'); await wait(200);
+  await page.click('#main .hdseg button:has-text("Cluster 1")'); await wait(200);
+  await page.click('#main .hdcg button:has-text("TEST vùng B")'); await wait(200);
+  assert.match(await text('#main .hdtr'), /TM5-1[\s\S]*Xanh dương · dây 33[\s\S]*TJ1-1/);
+  await page.fill('#main .hdtraq', 'tj1a-11'); await wait(400);
+  assert.equal(await page.locator('#main .hdtrr').count(), 1, 'tìm chân TJ1A-11 ra 1 dây');
+  await page.click('#main .hdtrr'); await wait(300);
+  assert.match(await text('#main .hdtrh'), /TEST cảm biến · cluster 1/);
+  assert.equal(await page.locator('#main .hdtr-d.on').count(), 1, 'dây tìm thấy được tô đậm');
+  await page.fill('#main .hdtraq', 'dây 22'); await wait(400);
+  assert.match(await text('#main .hdtrk'), /dây 22[\s\S]*TEST gia nhiệt A · cluster 1[\s\S]*TEST nhiệt −/);
   await page.click('#main .hdback');
   await wait();
   // v1.28 Cáp nhiều đoạn: chọn đoạn → giắc trên ảnh → MOD → chân đặt trên ảnh; nút nối sang đoạn kia; khuôn không có toạ độ thì chọn theo danh sách
