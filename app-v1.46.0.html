@@ -556,6 +556,13 @@ table.hdt td.k{font-weight:700;color:var(--ink)}table.hdt td.n{font-variant-nume
 .hdl .st{font-size:11.5px;color:#A7C4B5;white-space:nowrap}.hdl .st .zh{display:inline;margin-left:4px;color:#86A898;font-size:11px}.hdl.s-kd{opacity:.5}
 .hdl.s-s .st .vi,.hdl.s-n .st .vi{color:#fff;font-weight:600}
 .hdbo .pwr .hdl .nm{width:auto}
+.hdcd{display:flex;gap:10px;justify-content:center;background:#141414;border-radius:12px;padding:12px 14px 14px;margin-top:8px;overflow-x:auto}
+.hdcd-so{display:flex;flex-direction:column;justify-content:flex-end;gap:4px;color:#D4D4D4;font:600 12px ui-monospace,Menlo,monospace;text-align:right}.hdcd-so span{height:14px;line-height:14px}.hdcd-so .nh{height:auto;margin-bottom:6px;font-family:inherit;white-space:nowrap}
+.hdcd-c{display:flex;flex-direction:column;gap:4px;align-items:center;justify-content:flex-end}
+.hdcd-t{writing-mode:vertical-rl;transform:rotate(180deg);background:none;border:0;color:#E5E5E5;font:700 12px ui-monospace,Menlo,monospace;letter-spacing:.5px;padding:2px 4px;margin-bottom:4px;cursor:pointer;border-radius:4px;white-space:nowrap}.hdcd-t.chon{background:#334155;color:#fff}
+.hdcd-o{width:44px;height:14px;border-radius:3px;background:#3A3F45;border:1px solid #555B61;padding:0;cursor:pointer}
+.hdcd-o.xanh{background:#4ADE80;border-color:#BBF7D0;box-shadow:0 0 8px #4ADE80}.hdcd-o.do{background:#EF4444;border-color:#FECACA;box-shadow:0 0 8px #EF4444}
+.hdcd-o.chon{outline:2px solid #fff;outline-offset:1px}
 .hdsrc{margin:10px 2px 4px;font-size:12px}
 .hdsrc .zh{display:inline;margin-left:4px}.hdsrc .lk{border:0;background:none;color:var(--bad);font-size:12px;text-decoration:underline;padding:4px 0 4px 6px}.hdsrc .lk .zh{color:var(--bad)}
 @media (max-width:360px){.hdgrid{grid-template-columns:1fr}}
@@ -5291,6 +5298,34 @@ function hdDen(x) {
     <div class="hdbo" id="hdBo"><div class="cot">${(x.den || []).map((d) => den(d[0], d[1], d[k])).join('')}</div>${x.pwr ? `<div class="pwr">${den(x.pwr, 'x', 's')}</div>` : ''}</div>
     ${x.ghi ? `<div class="muted" style="margin-top:8px">${hdL(x.ghi)}</div>` : ''}`;
 }
+// v1.46 Cột đèn (loai 'cotden'): bảng đèn như card hiển thị MFPG, mỗi cột một loại báo, mỗi ô một kênh (đánh số từ dưới lên).
+//   { loai:'cotden', so:8, nhan:'FP Amps', kenh:[vi,zh] tên một ô, cot:[{ ma:'OVER TEMP', mau:'do'|'xanh', bt:['t','s'] (chờ in, đang in),
+//     ten:[vi,zh] ý nghĩa, loi:[vi,zh] khi ô báo bất thường, xu:[vi,zh] kiểm tra gì }], ghi }
+// Bấm chế độ để xem đèn lúc bình thường; bấm một ô để xem ô đó báo bất thường thì là lỗi gì, kiểm tra gì.
+function hdCotDen(x, mi) {
+  const k = S.hdMod + ':' + mi, t = hdTT(k), dsC = x.cot || [], so = Math.max(1, Math.min(16, Number(x.so) || 8)), m = t.m === 'in' ? 1 : 0;
+  const c = dsC[t.g] && t.sel !== '' ? dsC[t.g] : null, n = Number(t.sel) || 0;
+  const sang = (q, i) => { const bt = (q.bt || [])[m] === 's', chon = c === q && n === i; return chon ? !bt : bt; };
+  const o = (q, ci, i) => { const s = sang(q, i), chon = c === q && n === i;
+    return `<button class="hdcd-o${s ? (q.mau === 'xanh' ? ' xanh' : ' do') : ''}${chon ? ' chon' : ''}" data-act="hdCD" data-k="${esc(k)}" data-c="${ci}" data-i="${i}" aria-label="${esc(q.ma)} ${i}"></button>`; };
+  const kenh = (i) => `${hdT((x.kenh || ['Kênh', '通道'])[0])} ${i}`;
+  let ct = `<span class="muted">${L('Bấm một ô đèn để xem kênh đó báo lỗi gì và kiểm tra gì. Bấm tên cột để xem cột đó báo gì.', '点击灯格查看该通道的故障与检查方法；点击列名查看该列含义。')}</span>`;
+  if (c && n) {
+    const bt = (c.bt || [])[m] === 's';
+    ct = `<div class="hdjc-h"><b class="mono">${esc(c.ma)}</b> · ${kenh(n)} · ${bt ? L('tắt', '灭') : (c.mau === 'xanh' ? L('sáng xanh', '绿灯亮') : L('sáng đỏ', '红灯亮'))}</div>
+      ${c.loi ? `<div class="hdjc-b">${hdL(c.loi)}</div>` : ''}${c.xu ? `<div class="hdjc-b"><b>${L('Kiểm tra', '检查')}:</b> ${hdL(c.xu)}</div>` : ''}`;
+  } else if (dsC[t.g] && t.sel === '0') {
+    const q = dsC[t.g];
+    ct = `<div class="hdjc-h"><b class="mono">${esc(q.ma)}</b></div>${q.ten ? `<div class="hdjc-b">${hdL(q.ten)}</div>` : ''}
+      <div class="hdjc-b muted">${L('Bình thường', '正常')}: ${L('chờ in', '待机')} ${(q.bt || [])[0] === 's' ? L('sáng', '亮') : L('tắt', '灭')} · ${L('đang in', '打印中')} ${(q.bt || [])[1] === 's' ? L('sáng', '亮') : L('tắt', '灭')}</div>`;
+  }
+  const hang = Array.from({ length: so }, (_, j) => so - j);
+  return `<div class="seg hdseg">${[['cho', 'Bật máy xong, chờ in', '开机就绪'], ['in', 'Đang in', '打印中']].map(([v, a, b]) => `<button class="${(m ? 'in' : 'cho') === v ? 'on' : ''}" data-act="hdCDM" data-k="${esc(k)}" data-v="${v}">${L(a, b)}</button>`).join('')}</div>
+    <div class="hdcd"><div class="hdcd-so"><span class="nh">${esc(x.nhan || '')}</span>${hang.map((i) => `<span>${i}</span>`).join('')}</div>
+      ${dsC.map((q, ci) => `<div class="hdcd-c"><button class="hdcd-t${t.g === ci && t.sel === '0' ? ' chon' : ''}" data-act="hdCD" data-k="${esc(k)}" data-c="${ci}" data-i="0"><span>${esc(q.ma)}</span></button>${hang.map((i) => o(q, ci, i)).join('')}</div>`).join('')}</div>
+    <div class="hdjc">${ct}</div>
+    ${x.ghi ? `<div class="muted" style="margin-top:8px">${hdL(x.ghi)}</div>` : ''}`;
+}
 // v1.25 Sơ đồ giắc trên bo: mỗi giắc đặt theo % vị trí trên ảnh bo (x, y, w, h), tô màu theo nhóm (gia nhiệt, cảm biến, nguồn…).
 // Bấm nhóm ở chú thích để làm nổi các giắc cùng nhóm; bấm một giắc để xem nó mang tín hiệu gì.
 // v1.26 Sơ đồ chân (loai 'chan'): mặt giắc, mỗi chân tô theo màu dây hoặc theo chức năng; bấm chân xem dây, đầu kia, tín hiệu, chân đi cặp.
@@ -5520,6 +5555,7 @@ function hdMuc(x, mi) {
   if (x.loai === 'duong') return hdDuong(x, mi);
   if (x.loai === 'cap') return hdCap(x, mi);
   if (x.loai === 'den') return hdDen(x);
+  if (x.loai === 'cotden') return hdCotDen(x, mi);
   if (x.loai === 'bang') return hdBang(x);
   if (x.loai === 'ds') return `<ul class="hdds">${(x.ds || []).map((d) => `<li>${hdL(d)}</li>`).join('')}</ul>`;
   if (x.loai !== 'buoc') return `<div class="card muted">${L('Mục này cần bản app mới hơn để hiện.', '此节需要更新APP版本才能显示。')}</div>`;
@@ -6103,6 +6139,8 @@ const ACT = {
   hdCM: (b) => { const t = hdTT(b.dataset.k); t.m = b.dataset.v; t.loc = ''; render(); },
   hdCL: (b) => { const t = hdTT(b.dataset.k); t.loc = t.loc === b.dataset.v ? '' : b.dataset.v; render(); },
   hdCP: (b) => { const t = hdTT(b.dataset.k); t.sel = t.sel === b.dataset.p ? '' : b.dataset.p; render(); },
+  hdCD: (b) => { const t = hdTT(b.dataset.k), g = Number(b.dataset.c), i = b.dataset.i; if (t.g === g && t.sel === i) t.sel = ''; else { t.g = g; t.sel = i; } render(); },
+  hdCDM: (b) => { const t = hdTT(b.dataset.k); t.m = b.dataset.v; render(); },
   hdDA: (b) => { const t = hdTT(b.dataset.k); t.anh = String(t.anh) === b.dataset.i ? undefined : Number(b.dataset.i); render(); },
   hdDN: (b) => { const t = hdTT(b.dataset.k); t.n = Number(b.dataset.i); t.sel = ''; render(); },
   hdDS: (b) => { const t = hdTT(b.dataset.k); t.sel = t.sel === b.dataset.i ? '' : b.dataset.i; render(); },

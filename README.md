@@ -128,6 +128,7 @@ App làm đúng như file để số trùng với Excel. Lưu ý hai điểm c�
 - Module hướng dẫn có thêm trường `"trong"` (mã module cha). Module có `"trong"` không còn đứng riêng trong lưới **Các module**; nó hiện thành ô bấm ngay dưới hàng mục của module cha, và nút quay lại ở trên đưa về module cha thay vì "Các module".
 - Dùng cho **Bo mạch gSDP** và **MHEC**: cả hai giờ nằm trong **Tủ DCE-4**. Vào từ ô trong tủ hoặc bấm bộ phận trên bản đồ bên trong tủ. Liên kết cũ tới các module này (ví dụ từ sơ đồ tổng quan) vẫn mở được.
 - Số module ở danh mục Máy in chỉ đếm các module đứng riêng.
+- Mục hướng dẫn kiểu mới `"loai": "cotden"`: bảng đèn giống card hiển thị MFPG. Mỗi cột một loại báo, mỗi ô một kênh, đánh số từ dưới lên. Chọn **Bật máy xong, chờ in** hoặc **Đang in** để xem đèn lúc bình thường; bấm một ô để thấy ô đó báo bất thường thì là lỗi gì và kiểm tra gì; bấm tên cột để xem cột đó báo gì. Bản app cũ hiện dòng "cần bản app mới hơn" ở mục này.
 
 Nâng cấp: đăng lại `app-v1.46.0.html` (hoặc thư mục `docs/`). Máy chủ chỉ đổi số phiên bản, không bắt buộc dán lại Code.gs.
 
