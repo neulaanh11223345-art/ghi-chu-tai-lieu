@@ -772,6 +772,16 @@ try {
   await wait();
   assert.match(await denPrint(), /s-s/);
   assert.match(await text('#main .hdb'), /TEST dấu hiệu[\s\S]*TEST xử lý/);
+  // v1.46 Cột đèn: 2 cột × 4 ô; chờ in thì tắt hết, đang in thì cột xanh sáng; bấm ô cột đỏ thì ô đó đỏ và hiện lỗi, cách kiểm tra
+  assert.equal(await page.locator('#main .hdcd-o').count(), 8, 'cột đèn có 2 × 4 ô');
+  assert.equal(await page.locator('#main .hdcd-o.xanh, #main .hdcd-o.do').count(), 0, 'chờ in: tắt hết');
+  await page.click('#main [data-act="hdCDM"][data-v="in"]'); await wait(200);
+  assert.equal(await page.locator('#main .hdcd-o.xanh').count(), 4, 'đang in: cột xanh sáng 4 ô');
+  await page.click('#main .hdcd-o[aria-label="TEST TEMP 3"]'); await wait(200);
+  assert.equal(await page.locator('#main .hdcd-o.do.chon').count(), 1);
+  assert.match(await text('#main .hdcd + .hdjc'), /TEST TEMP[\s\S]*TEST kênh 3[\s\S]*TEST quá nhiệt[\s\S]*TEST kiểm tra quạt/);
+  await page.click('#main .hdcd-t >> nth=0'); await wait(200);
+  assert.match(await text('#main .hdcd + .hdjc'), /TEST ACT[\s\S]*TEST xanh khi in/);
   await page.click('#main .hdback');
   await wait();
   // v1.28 Cáp nhiều đoạn: chọn đoạn → giắc trên ảnh → MOD → chân đặt trên ảnh; nút nối sang đoạn kia; khuôn không có toạ độ thì chọn theo danh sách
@@ -798,11 +808,18 @@ try {
   await wait();
   await page.setInputFiles('#hdFile', fileURLToPath(new URL('./fixtures/TEST-huong-dan.json', import.meta.url)));
   await wait(800);
-  await page.waitForFunction(() => /1 mới, 1 cập nhật/.test((document.querySelector('.toast') || {}).textContent || ''), null, { timeout: 8000 });
+  await page.waitForFunction(() => /2 mới, 1 cập nhật/.test((document.querySelector('.toast') || {}).textContent || ''), null, { timeout: 8000 });
   assert.equal(await page.locator('#main .hdmo').count(), 4);
   // Ảnh trong file .json đã lên máy chủ: xoá bản trên máy rồi mở lại vẫn tải được
   await page.evaluate(() => { Object.keys(localStorage).filter((k) => k.startsWith('hdA:')).forEach((k) => localStorage.removeItem(k)); });
   await page.click('#main .hdmo[data-m="test-khi"]'); await wait(300);
+  // v1.45 Module con ("trong": test-khi) không đứng riêng trong lưới, hiện thành ô trong module cha; nút quay lại về module cha
+  assert.equal(await page.locator('#main .hdcon .hdmo').count(), 1, 'module con hiện trong module cha');
+  await page.click('#main .hdcon .hdmo[data-m="test-con"]'); await wait(300);
+  assert.match(await text('#main .hdtop'), /TEST bo con trong tủ/);
+  assert.equal(await page.locator('#main .hdback[data-m="test-khi"]').count(), 1, 'quay lại về module cha');
+  await page.click('#main .hdback'); await wait(300);
+  assert.equal(await page.locator('#main .hdback[data-m=""]').count(), 1);
   await page.waitForSelector('#main .hdan:not(.cho) img[src^="data:image/png"]', { timeout: 5000 });
   // Ô có thông tin: bấm hiện thông tin tại chỗ, nút "Mở chi tiết" mới chuyển trang
   await page.click('#main .hdhs:has-text("TJ9")'); await wait(200);

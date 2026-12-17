@@ -537,6 +537,7 @@ header.bar button.barbtn.quay svg{animation:quay 1s linear infinite;color:var(--
 .hdmo{display:flex;flex-direction:column;align-items:flex-start;gap:6px;text-align:left;border:1px solid var(--line);background:#fff;border-radius:18px;padding:14px;box-shadow:0 4px 12px rgba(20,33,61,.06)}
 .hdmo .mic,.hdtop .mic{width:42px;height:42px;border-radius:12px;background:#EEF0FF;color:#4338CA;display:grid;place-items:center;flex:none}.hdmo .mic svg,.hdtop .mic svg{width:24px;height:24px}
 .hdmo .t .vi{font-weight:700;font-size:15px;color:var(--ink)}.hdmo small{font-size:12px;color:var(--sub);line-height:1.35}.hdmo small .zh{font-size:11.5px}.hdmo .nm{font-size:11.5px;font-weight:600;color:#4338CA;background:#EEF0FF;border-radius:999px;padding:2px 8px}
+.hdcon{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0 0 12px}.hdcon .hdmo{padding:12px}
 .hdback{display:inline-flex;align-items:center;gap:4px;border:0;background:none;color:var(--pri2);font-weight:600;font-size:14px;padding:2px 0 10px}.hdback svg{width:18px;height:18px}.hdback .zh{display:inline;margin-left:4px;color:var(--pri2)}
 .hdtop{display:flex;gap:12px;align-items:center}.hdtop b .vi{font-size:17px}
 .hdnav{flex-wrap:wrap}.hdnav button{white-space:normal;text-align:left;display:block;max-width:100%;border-radius:12px;padding:6px 10px;font-size:13.5px}.hdnav button .zh{margin-left:4px;font-size:11.5px}.hdc{padding:12px}
@@ -555,6 +556,13 @@ table.hdt td.k{font-weight:700;color:var(--ink)}table.hdt td.n{font-variant-nume
 .hdl .st{font-size:11.5px;color:#A7C4B5;white-space:nowrap}.hdl .st .zh{display:inline;margin-left:4px;color:#86A898;font-size:11px}.hdl.s-kd{opacity:.5}
 .hdl.s-s .st .vi,.hdl.s-n .st .vi{color:#fff;font-weight:600}
 .hdbo .pwr .hdl .nm{width:auto}
+.hdcd{display:flex;gap:10px;justify-content:center;background:#141414;border-radius:12px;padding:12px 14px 14px;margin-top:8px;overflow-x:auto}
+.hdcd-so{display:flex;flex-direction:column;justify-content:flex-end;gap:4px;color:#D4D4D4;font:600 12px ui-monospace,Menlo,monospace;text-align:right}.hdcd-so span{height:14px;line-height:14px}.hdcd-so .nh{height:auto;margin-bottom:6px;font-family:inherit;white-space:nowrap}
+.hdcd-c{display:flex;flex-direction:column;gap:4px;align-items:center;justify-content:flex-end}
+.hdcd-t{writing-mode:vertical-rl;transform:rotate(180deg);background:none;border:0;color:#E5E5E5;font:700 12px ui-monospace,Menlo,monospace;letter-spacing:.5px;padding:2px 4px;margin-bottom:4px;cursor:pointer;border-radius:4px;white-space:nowrap}.hdcd-t.chon{background:#334155;color:#fff}
+.hdcd-o{width:44px;height:14px;border-radius:3px;background:#3A3F45;border:1px solid #555B61;padding:0;cursor:pointer}
+.hdcd-o.xanh{background:#4ADE80;border-color:#BBF7D0;box-shadow:0 0 8px #4ADE80}.hdcd-o.do{background:#EF4444;border-color:#FECACA;box-shadow:0 0 8px #EF4444}
+.hdcd-o.chon{outline:2px solid #fff;outline-offset:1px}
 .hdsrc{margin:10px 2px 4px;font-size:12px}
 .hdsrc .zh{display:inline;margin-left:4px}.hdsrc .lk{border:0;background:none;color:var(--bad);font-size:12px;text-decoration:underline;padding:4px 0 4px 6px}.hdsrc .lk .zh{color:var(--bad)}
 @media (max-width:360px){.hdgrid{grid-template-columns:1fr}}
@@ -985,7 +993,7 @@ header.bar .avdot[hidden]{display:none}
 <script>
 const API_URL = "";
 const MODE = "live";
-const APP_VER = "1.45.0";
+const APP_VER = "1.46.0";
 const DemoBackend = null;
 'use strict';
 // ============ Tiện ích chung ============
@@ -5269,6 +5277,9 @@ const HD_IC = {
   dau: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="10" rx="2"/><path d="M7 8h10M7 18v2M10.3 18v2M13.7 18v2M17 18v2"/></svg>'
 };
 const hdDs = () => DL().huongDan || [];
+// v1.45: module con (có "trong": mã module cha, ví dụ bo gSDP, MHEC nằm trong Tủ DCE-4) không đứng riêng trong lưới "Các module", vào từ module cha
+const hdCha = (x, ds) => (x && x.trong && x.trong !== x.id ? (ds || hdDs()).find((y) => y.id === x.trong && !y.tongQuan) : null) || null;
+const hdNgoai = (ds) => ds.filter((x) => !x.tongQuan && !hdCha(x, ds));
 const hdT = (t) => esc(t).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\*(.+?)\*/g, '<i>$1</i>');
 const hdL = (c) => Array.isArray(c) ? L(hdT(c[0]), hdT(c[1] || '')) : hdT(c);
 // Ô bảng là chuỗi: chỉ có số (vd "27,433", "10,7 (35')") → căn phải kiểu số; cột đầu → chữ đậm (tên đèn, cầu chì); còn lại → chữ thường
@@ -5285,6 +5296,34 @@ function hdDen(x) {
   const den = (ten, mau, s) => { s = TS[s] ? s : '-'; return `<div class="hdl s-${s === '-' ? 'kd' : s}"><span class="nm">${esc(ten)}</span><i class="${mau === 'v' ? 'v' : 'x'}"></i><span class="st">${L(TS[s][0], TS[s][1])}</span></div>`; };
   return `<div class="seg hdseg">${[['cho', 'Bật máy xong, chờ in', '开机就绪'], ['in', 'Đang in', '打印中']].map(([v, a, b]) => `<button class="${(S.hdDen || 'cho') === v ? 'on' : ''}" data-act="hdDen" data-v="${v}">${L(a, b)}</button>`).join('')}</div>
     <div class="hdbo" id="hdBo"><div class="cot">${(x.den || []).map((d) => den(d[0], d[1], d[k])).join('')}</div>${x.pwr ? `<div class="pwr">${den(x.pwr, 'x', 's')}</div>` : ''}</div>
+    ${x.ghi ? `<div class="muted" style="margin-top:8px">${hdL(x.ghi)}</div>` : ''}`;
+}
+// v1.46 Cột đèn (loai 'cotden'): bảng đèn như card hiển thị MFPG, mỗi cột một loại báo, mỗi ô một kênh (đánh số từ dưới lên).
+//   { loai:'cotden', so:8, nhan:'FP Amps', kenh:[vi,zh] tên một ô, cot:[{ ma:'OVER TEMP', mau:'do'|'xanh', bt:['t','s'] (chờ in, đang in),
+//     ten:[vi,zh] ý nghĩa, loi:[vi,zh] khi ô báo bất thường, xu:[vi,zh] kiểm tra gì }], ghi }
+// Bấm chế độ để xem đèn lúc bình thường; bấm một ô để xem ô đó báo bất thường thì là lỗi gì, kiểm tra gì.
+function hdCotDen(x, mi) {
+  const k = S.hdMod + ':' + mi, t = hdTT(k), dsC = x.cot || [], so = Math.max(1, Math.min(16, Number(x.so) || 8)), m = t.m === 'in' ? 1 : 0;
+  const c = dsC[t.g] && t.sel !== '' ? dsC[t.g] : null, n = Number(t.sel) || 0;
+  const sang = (q, i) => { const bt = (q.bt || [])[m] === 's', chon = c === q && n === i; return chon ? !bt : bt; };
+  const o = (q, ci, i) => { const s = sang(q, i), chon = c === q && n === i;
+    return `<button class="hdcd-o${s ? (q.mau === 'xanh' ? ' xanh' : ' do') : ''}${chon ? ' chon' : ''}" data-act="hdCD" data-k="${esc(k)}" data-c="${ci}" data-i="${i}" aria-label="${esc(q.ma)} ${i}"></button>`; };
+  const kenh = (i) => `${hdT((x.kenh || ['Kênh', '通道'])[0])} ${i}`;
+  let ct = `<span class="muted">${L('Bấm một ô đèn để xem kênh đó báo lỗi gì và kiểm tra gì. Bấm tên cột để xem cột đó báo gì.', '点击灯格查看该通道的故障与检查方法；点击列名查看该列含义。')}</span>`;
+  if (c && n) {
+    const bt = (c.bt || [])[m] === 's';
+    ct = `<div class="hdjc-h"><b class="mono">${esc(c.ma)}</b> · ${kenh(n)} · ${bt ? L('tắt', '灭') : (c.mau === 'xanh' ? L('sáng xanh', '绿灯亮') : L('sáng đỏ', '红灯亮'))}</div>
+      ${c.loi ? `<div class="hdjc-b">${hdL(c.loi)}</div>` : ''}${c.xu ? `<div class="hdjc-b"><b>${L('Kiểm tra', '检查')}:</b> ${hdL(c.xu)}</div>` : ''}`;
+  } else if (dsC[t.g] && t.sel === '0') {
+    const q = dsC[t.g];
+    ct = `<div class="hdjc-h"><b class="mono">${esc(q.ma)}</b></div>${q.ten ? `<div class="hdjc-b">${hdL(q.ten)}</div>` : ''}
+      <div class="hdjc-b muted">${L('Bình thường', '正常')}: ${L('chờ in', '待机')} ${(q.bt || [])[0] === 's' ? L('sáng', '亮') : L('tắt', '灭')} · ${L('đang in', '打印中')} ${(q.bt || [])[1] === 's' ? L('sáng', '亮') : L('tắt', '灭')}</div>`;
+  }
+  const hang = Array.from({ length: so }, (_, j) => so - j);
+  return `<div class="seg hdseg">${[['cho', 'Bật máy xong, chờ in', '开机就绪'], ['in', 'Đang in', '打印中']].map(([v, a, b]) => `<button class="${(m ? 'in' : 'cho') === v ? 'on' : ''}" data-act="hdCDM" data-k="${esc(k)}" data-v="${v}">${L(a, b)}</button>`).join('')}</div>
+    <div class="hdcd"><div class="hdcd-so"><span class="nh">${esc(x.nhan || '')}</span>${hang.map((i) => `<span>${i}</span>`).join('')}</div>
+      ${dsC.map((q, ci) => `<div class="hdcd-c"><button class="hdcd-t${t.g === ci && t.sel === '0' ? ' chon' : ''}" data-act="hdCD" data-k="${esc(k)}" data-c="${ci}" data-i="0"><span>${esc(q.ma)}</span></button>${hang.map((i) => o(q, ci, i)).join('')}</div>`).join('')}</div>
+    <div class="hdjc">${ct}</div>
     ${x.ghi ? `<div class="muted" style="margin-top:8px">${hdL(x.ghi)}</div>` : ''}`;
 }
 // v1.25 Sơ đồ giắc trên bo: mỗi giắc đặt theo % vị trí trên ảnh bo (x, y, w, h), tô màu theo nhóm (gia nhiệt, cảm biến, nguồn…).
@@ -5516,6 +5555,7 @@ function hdMuc(x, mi) {
   if (x.loai === 'duong') return hdDuong(x, mi);
   if (x.loai === 'cap') return hdCap(x, mi);
   if (x.loai === 'den') return hdDen(x);
+  if (x.loai === 'cotden') return hdCotDen(x, mi);
   if (x.loai === 'bang') return hdBang(x);
   if (x.loai === 'ds') return `<ul class="hdds">${(x.ds || []).map((d) => `<li>${hdL(d)}</li>`).join('')}</ul>`;
   if (x.loai !== 'buoc') return `<div class="card muted">${L('Mục này cần bản app mới hơn để hiện.', '此节需要更新APP版本才能显示。')}</div>`;
@@ -5525,7 +5565,7 @@ VIEWS.hd = {
   // Phần Hướng dẫn chỉ hiện tiếng Việt (chữ Trung vẫn nằm trong dữ liệu, chỉ ẩn đi)
   html() { return `<div class="hdvi">${this.noiDung()}</div>`; },
   noiDung() {
-    const tatCa = hdDs(), tq = tatCa.filter((x) => x.tongQuan).pop(), ds = tatCa.filter((x) => !x.tongQuan), m = tatCa.find((x) => x.id === S.hdMod && !x.tongQuan),
+    const tatCa = hdDs(), tq = tatCa.filter((x) => x.tongQuan).pop(), ds = hdNgoai(tatCa), m = tatCa.find((x) => x.id === S.hdMod && !x.tongQuan),
       nhap = `<input type="file" id="hdFile" accept=".json,application/json" hidden>`;
     if (!m) return `${tq ? `<div class="sec"><span>${hdL(tq.ten)}</span></div>${tq.muc.map((x, i) => `<div class="card hdc" id="hdtq${i}">${hdMucTQ(tq, x, i)}</div>`).join('')}` : ''}
       <div class="card muted qtrong">${L('Tài liệu nhà cung cấp tổng hợp theo từng module của máy in phun. Bấm một module để xem.', '按喷码机各模块整理的供应商资料，点击模块查看。')}</div>
@@ -5535,9 +5575,11 @@ VIEWS.hd = {
       <button class="btn wide ghost" data-act="hdNhap" id="hdNhapBtn" style="margin-top:12px">${IC.up}${L('Nhập file hướng dẫn (.json)', '导入说明文件（.json）')}</button>${nhap}
       ${dongHoi('Nhập lại module trùng mã thì nội dung được thay mới. Nội dung chỉ lưu trong Google Sheet riêng của bạn.', '重新导入相同编号的模块会更新内容。内容仅保存在您自己的 Google 表格中。', 'margin-top:6px')}`;
     const nut = Array.isArray(m.nut) && SUB_MAYIN.concat(['tl', 'ct']).indexOf(m.nut[0]) >= 0 ? m.nut : null;
-    return `<button class="hdback" data-act="hdMo" data-m="">${IC.back}${L('Các module', '所有模块')}</button>
+    const cha = hdCha(m, tatCa), con = tatCa.filter((x) => !x.tongQuan && x.id !== m.id && hdCha(x, tatCa) === m);
+    return `<button class="hdback" data-act="hdMo" data-m="${cha ? esc(cha.id) : ''}">${IC.back}${cha ? hdL(cha.ten) : L('Các module', '所有模块')}</button>
       <div class="card hdtop"><span class="mic">${hdIc(m)}</span><div><b>${hdL(m.ten)}</b>${m.tom ? `<div class="muted">${hdL(m.tom)}</div>` : ''}</div></div>
       <div class="chips hdnav">${m.muc.map((x, i) => `<button data-act="hdToi" data-i="${i}">${i + 1}. ${hdL(x.ten || ['Mục ' + (i + 1), '第' + (i + 1) + '节'])}</button>`).join('')}</div>
+      ${con.length ? `<div class="hdcon">${con.map((x) => `<button class="hdmo" data-act="hdMo" data-m="${esc(x.id)}"><span class="mic">${hdIc(x)}</span><span class="t">${hdL(x.ten)}</span>${x.tom ? `<small>${hdL(x.tom)}</small>` : ''}</button>`).join('')}</div>` : ''}
       ${m.muc.map((x, i) => `<div class="sec" id="hdm${i}"><span>${i + 1}. ${hdL(x.ten || ['Mục ' + (i + 1), '第' + (i + 1) + '节'])}</span></div><div class="card hdc">${hdMuc(x, i)}</div>`).join('')}
       ${nut ? `<button class="btn wide" data-act="sub" data-v="${nut[0]}">${L(esc(nut[1]), esc(nut[2] || ''))}</button>` : ''}
       <div class="muted hdsrc">${m.nguon ? `${L('Nguồn', '来源')}: ${esc(m.nguon)} · ` : ''}${L('Nhập lúc', '导入于')} ${esc(String(m.capNhat || '').slice(0, 16))}
@@ -5710,7 +5752,7 @@ function khuMuc(k) {
     const thieu = cvs.filter((c) => !coPhanCung(c)).length, lech = cvs.filter((c) => lechTinh(tinhMoiNhat(c.id)).length).length;
     const canKT = (D.machDien || []).filter((x) => x.canKiemTra).length + (D.dayDien || []).filter((x) => x.canKiemTra).length;
     return [{ act: 'goV', v: 'may', ic: 'may', t: T.may, em: thieu ? String(thieu) : '' }, { act: 'goV', v: 'tinh', ic: 'tinh', t: T.tinh, em: lech ? String(lech) : '' },
-      { act: 'goV', v: 'day', ic: 'day', t: T.day, em: canKT ? String(canKT) : '' }, { act: 'goV', v: 'hd', ic: 'hd', t: T.hd, so: String(hdDs().filter((m) => !m.tongQuan).length) },
+      { act: 'goV', v: 'day', ic: 'day', t: T.day, em: canKT ? String(canKT) : '' }, { act: 'goV', v: 'hd', ic: 'hd', t: T.hd, so: String(hdNgoai(hdDs()).length) },
       { act: 'lines', ic: 'set', t: ['Chuyền máy in', '喷码机产线'], so: String(cvs.length) }];
   }
   return [{ act: 'goV', v: 'tl', ic: 'tl', t: T.tl }, { act: 'goV', v: 'gc', ic: 'gc', t: T.gc }, { act: 'noteNew', ic: 'plus', t: ['Ghi chú mới', '新建笔记'] },
@@ -6097,6 +6139,8 @@ const ACT = {
   hdCM: (b) => { const t = hdTT(b.dataset.k); t.m = b.dataset.v; t.loc = ''; render(); },
   hdCL: (b) => { const t = hdTT(b.dataset.k); t.loc = t.loc === b.dataset.v ? '' : b.dataset.v; render(); },
   hdCP: (b) => { const t = hdTT(b.dataset.k); t.sel = t.sel === b.dataset.p ? '' : b.dataset.p; render(); },
+  hdCD: (b) => { const t = hdTT(b.dataset.k), g = Number(b.dataset.c), i = b.dataset.i; if (t.g === g && t.sel === i) t.sel = ''; else { t.g = g; t.sel = i; } render(); },
+  hdCDM: (b) => { const t = hdTT(b.dataset.k); t.m = b.dataset.v; render(); },
   hdDA: (b) => { const t = hdTT(b.dataset.k); t.anh = String(t.anh) === b.dataset.i ? undefined : Number(b.dataset.i); render(); },
   hdDN: (b) => { const t = hdTT(b.dataset.k); t.n = Number(b.dataset.i); t.sel = ''; render(); },
   hdDS: (b) => { const t = hdTT(b.dataset.k); t.sel = t.sel === b.dataset.i ? '' : b.dataset.i; render(); },
