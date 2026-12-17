@@ -601,6 +601,22 @@ table.hdt td.k{font-weight:700;color:var(--ink)}table.hdt td.n{font-variant-nume
 .hdcs{background:#F8FAFC;border:1px solid var(--line);border-radius:12px;padding:4px;margin:8px 0}.hdcs svg{display:block}.hdp{cursor:pointer}
 .hdjc .hdjc-b .zh,.hdjc .hdjc-h .zh{display:inline;margin-left:4px}
 .hdcm{display:inline-block;width:12px;height:12px;border-radius:50%;border:1px solid #64748B;vertical-align:-2px;margin:0 3px 0 6px}
+/* v1.47 Tra dây theo tín hiệu */
+.hdtcn button i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+.hdtrq{margin-bottom:10px}.hdtraq{width:100%;font-size:15px}.hdtrk{display:flex;flex-direction:column;gap:4px;margin-top:6px}.hdtrk:empty{display:none}
+.hdtrr{display:flex;gap:8px;align-items:baseline;text-align:left;border:1px solid var(--line);background:#fff;border-radius:10px;padding:7px 10px;font-size:13.5px}.hdtrr b{font-size:14px;white-space:nowrap}.hdtrr0{font-size:13px}
+.hdtrh{margin:4px 0 8px}
+.hdtr{display:grid;gap:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;font-size:13px}
+.hdtr>*{padding:6px 6px;border-top:1px solid #EEF2F7;min-width:0}.hdtr>:first-child,.hdtr>.hdtr-d{border-top:0}
+.hdtr-l{background:#F6F8FC;color:var(--sub);display:flex;flex-direction:column;gap:2px;justify-content:center}.hdtr-s b{color:var(--ink);font-size:12.5px;line-height:1.25}.hdtr-s small{color:#9A6B12;font-size:11px}.hdtr-s .lk{align-self:flex-start;padding:0;font-size:12px}
+.hdtr-o{font-size:11.5px;line-height:1.25}
+.hdtr-d{border:0;border-top:0;background:#EEF3FB;font-weight:600;font-size:12.5px;line-height:1.25;color:var(--ink);text-align:center;cursor:pointer}.hdtr-d.on{background:#DBEAFE}
+.hdtr-c{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;text-align:center}
+.hdtc{font-family:ui-monospace,Menlo,monospace;font-size:12.5px;background:#F1F5F9;border:1px solid #CBD5E1;border-radius:6px;padding:3px 6px;word-break:break-word}.hdtc.gia{border-style:dashed;background:#fff}
+.hdtr-c.on .hdtc{background:#DBEAFE;border-color:#93C5FD}.hdtr-c.mo,.hdtr-d.mo{opacity:.3}
+.hdtr-oc{padding-top:0;padding-bottom:0}.hdtr-oc small{font-size:11px;color:var(--sub);padding-bottom:4px}
+.hdtb{display:block;width:6px;height:22px;border-radius:3px;border:1px solid #64748B}.hdtb.ko{background:repeating-linear-gradient(180deg,#CBD5E1 0 4px,transparent 4px 7px);border-color:transparent}
+.hdtrt{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:8px}
 /* v1.27 Ảnh có điểm bấm */
 .hdanw{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:10px;border:1px solid var(--line);background:#fff}.hdanw.zoom .hdan{width:220%}
 .hdan{position:relative;width:100%}.hdan img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block}
@@ -996,7 +1012,7 @@ header.bar .avdot[hidden]{display:none}
 <script>
 const API_URL = "";
 const MODE = "demo";
-const APP_VER = "1.46.1";
+const APP_VER = "1.47.0";
 const DemoBackend = (function () {
 // ===== Giả lập dịch vụ Google Apps Script (dùng cho bản xem thử và kiểm tra) =====
 // SpreadsheetApp, CacheService, LockService, PropertiesService, Utilities,
@@ -1393,7 +1409,7 @@ var DriveApp = (function () {
  * App chỉ có MỘT người dùng (chủ app), nên không chia vai trò. Mọi thao tác trừ ping/đăng nhập vẫn phải có
  * token hợp lệ: link /exec là công khai, không kiểm token thì ai biết link cũng đọc được tài liệu.
  */
-var PHIEN_BAN = '1.46.1';
+var PHIEN_BAN = '1.47.0';
 var TZ = 'Asia/Ho_Chi_Minh';
 var HAN_PHIEN_NGAY = 30;            // đăng nhập giữ 30 ngày
 var TEP_TOI_DA = 25 * 1024 * 1024;  // 25 MB/tệp: Apps Script nhận tối đa ~50 MB mỗi lần gửi, base64 làm to thêm 1/3
@@ -3354,7 +3370,7 @@ function pdfMau(dong) {
 (function napMau() {
   caiDatBanDau();
   // Hướng dẫn máy in: chỉ module TEST (nội dung thật là tài liệu nội bộ, chỉ nhập qua app vào Google Sheet riêng)
-  nhapHuongDan({ module: [{"id": "test-bo", "bieuTuong": "bo", "ten": ["TEST bo mạch", "TEST 板"], "tom": ["TEST tóm tắt bo mạch", "TEST 板摘要"], "nguon": "TEST nguồn tài liệu", "muc": [{"ten": ["TEST giới thiệu", "TEST 介绍"], "loai": "ds", "ds": [["TEST câu **đậm** thứ nhất", "TEST 第一句"], ["TEST câu thứ hai", "TEST 第二句"]]}, {"ten": ["TEST sơ đồ đèn", "TEST 指示灯图"], "loai": "den", "den": [["TEST L3", "x", "n", "n"], ["TEST L2", "x", "t", "t"], ["TEST PRINT", "v", "t", "s"], ["TEST TRIG", "x", "t", "n"], ["TEST DONE", "x", "s", "s"]], "pwr": "TEST PWR", "ghi": ["TEST ghi chú đèn", "TEST 指示灯说明"]}, {"ten": ["TEST bảng đèn", "TEST 指示灯表"], "loai": "bang", "cot": [["Đèn", "灯"], ["Bình thường", "正常"], ["Ý nghĩa", "含义"]], "nhom": [[["TEST nhóm A", "TEST A 组"], [["TEST L3", ["Nháy", "闪"], ["TEST nghĩa 16384", "TEST 含义"]]]]]}, {"ten": ["TEST sơ đồ giắc", "TEST 插座图"], "loai": "giac", "ti": 1.6, "nhan": "TEST BO", "nhom": {"nhiet": {"ten": ["Gia nhiệt", "加热"], "mau": "#DC2626"}, "cb": {"ten": ["Cảm biến", "传感器"], "mau": "#2563EB"}}, "giac": [{"ma": "TJ1", "x": 4, "y": 70, "w": 8, "h": 12, "nhom": "nhiet", "ten": ["TEST ra gia nhiệt", "TEST 加热输出"], "ct": ["TEST mang 3 vùng nhiệt", "TEST 3个加热区"]}, {"ma": "TJ2", "x": 4, "y": 50, "w": 8, "h": 12, "nhom": "nhiet", "ten": ["TEST vào gia nhiệt", "TEST 加热输入"]}, {"ma": "TJ5", "x": 45, "y": 70, "w": 6, "h": 18, "nhom": "cb", "ten": ["TEST nhiệt độ / mức mực", "TEST 温度/墨位"]}], "ghi": ["TEST ghi chú giắc", "TEST 插座说明"]}, {"ten": ["TEST sơ đồ chân", "TEST 针脚图"], "loai": "chan", "nhom": {"nhiet": {"ten": ["Gia nhiệt", "加热"], "mau": "#E2662B"}, "cb": {"ten": ["Cảm biến", "传感器"], "mau": "#378ADD"}}, "giac": [{"ma": "TJ1", "anh": "test-tq", "ti": 1.5, "ten": ["TEST giắc 1", "TEST 插座 1"], "so": 6, "cot": 3, "chan": {"1": {"d": "RED", "tu": "TP-A", "tin": ["TEST gia nhiệt +", "TEST 加热 +"], "n": "nhiet", "cap": 1}, "4": {"d": "BLK", "tu": "TP-B", "tin": ["TEST gia nhiệt −", "TEST 加热 −"], "n": "nhiet", "cap": 1}, "2": {"d": "WHT", "tu": "TP-C", "tin": ["TEST cảm biến A", "TEST 传感器 A"], "n": "cb"}}}, {"ma": "TJ2", "so": 4, "cot": 2, "chan": {"1": {"d": "GRN", "tin": ["TEST tín hiệu", "TEST 信号"], "n": "cb"}}}], "ghi": ["TEST ghi chú chân", "TEST 针脚说明"]}, {"ten": ["TEST đường dây", "TEST 走线"], "loai": "duong", "anh": [{"anh": "test-tq", "ti": 1.5, "ten": ["TEST ảnh đầu giắc", ""]}], "cot": [["Tủ", "柜"], ["Giữa", "中间"], ["Cuối", "末端"]], "bo": [{"ten": ["TEST nhóm 1", "TEST 组 1"], "day": [{"diem": ["TA-1", "TB-1", "TC-7"], "mau": ["RED", "BLK"]}, {"diem": ["TA-2", "TB-2", "TC-5"], "mau": ["BLK", "BLK"]}]}, {"ten": ["TEST nhóm 2", "TEST 组 2"], "day": [{"diem": ["TA-9", "TB-9", "TC-3"], "mau": ["BLU", "WHT"]}]}]}, {"ten": ["TEST kiểm tra", "TEST 检查"], "loai": "buoc", "ghi": ["TEST gợi ý", "TEST 建议"], "ds": [["TEST dấu hiệu", "TEST 现象", "TEST xử lý", "TEST 处理"]]}, {"ten": ["TEST cột đèn", "TEST 灯列"], "loai": "cotden", "ngang": true, "so": 4, "nhan": "TEST Amps", "kenh": ["TEST kênh", "TEST 通道"], "cot": [{"ma": "TEST ACT", "mau": "xanh", "bt": ["t", "s"], "ten": ["TEST xanh khi in", "TEST 打印时绿"], "loi": ["TEST không ra xung", "TEST 无脉冲"], "xu": ["TEST kiểm tra nguồn", "TEST 查电源"]}, {"ma": "TEST TEMP", "mau": "do", "bt": ["t", "t"], "ten": ["TEST đỏ khi quá nhiệt", "TEST 过温红"], "loi": ["TEST quá nhiệt", "TEST 过温"], "xu": ["TEST kiểm tra quạt", "TEST 查风扇"]}], "ghi": ["TEST ghi chú cột đèn", "TEST 灯列说明"]}]}, {"id": "test-dau", "bieuTuong": "dau", "ten": ["TEST đầu in", "TEST 喷头"], "tom": ["TEST khoảng cách", "TEST 间距"], "nguon": "TEST bản vẽ", "nut": ["tinh", "Mở Tính toán JA", "打开 JA 计算"], "muc": [{"ten": ["TEST chiều chạy", "TEST 走纸方向"], "loai": "bang", "cot": [["Khoảng cách", "间距"], "mm", "inch"], "hang": [[["TEST hai đầu", "TEST 两喷头"], "11,111", "0,44"]]}]}] });
+  nhapHuongDan({ module: [{"id": "test-bo", "bieuTuong": "bo", "ten": ["TEST bo mạch", "TEST 板"], "tom": ["TEST tóm tắt bo mạch", "TEST 板摘要"], "nguon": "TEST nguồn tài liệu", "muc": [{"ten": ["TEST giới thiệu", "TEST 介绍"], "loai": "ds", "ds": [["TEST câu **đậm** thứ nhất", "TEST 第一句"], ["TEST câu thứ hai", "TEST 第二句"]]}, {"ten": ["TEST sơ đồ đèn", "TEST 指示灯图"], "loai": "den", "den": [["TEST L3", "x", "n", "n"], ["TEST L2", "x", "t", "t"], ["TEST PRINT", "v", "t", "s"], ["TEST TRIG", "x", "t", "n"], ["TEST DONE", "x", "s", "s"]], "pwr": "TEST PWR", "ghi": ["TEST ghi chú đèn", "TEST 指示灯说明"]}, {"ten": ["TEST bảng đèn", "TEST 指示灯表"], "loai": "bang", "cot": [["Đèn", "灯"], ["Bình thường", "正常"], ["Ý nghĩa", "含义"]], "nhom": [[["TEST nhóm A", "TEST A 组"], [["TEST L3", ["Nháy", "闪"], ["TEST nghĩa 16384", "TEST 含义"]]]]]}, {"ten": ["TEST sơ đồ giắc", "TEST 插座图"], "loai": "giac", "ti": 1.6, "nhan": "TEST BO", "nhom": {"nhiet": {"ten": ["Gia nhiệt", "加热"], "mau": "#DC2626"}, "cb": {"ten": ["Cảm biến", "传感器"], "mau": "#2563EB"}}, "giac": [{"ma": "TJ1", "x": 4, "y": 70, "w": 8, "h": 12, "nhom": "nhiet", "ten": ["TEST ra gia nhiệt", "TEST 加热输出"], "ct": ["TEST mang 3 vùng nhiệt", "TEST 3个加热区"]}, {"ma": "TJ2", "x": 4, "y": 50, "w": 8, "h": 12, "nhom": "nhiet", "ten": ["TEST vào gia nhiệt", "TEST 加热输入"]}, {"ma": "TJ5", "x": 45, "y": 70, "w": 6, "h": 18, "nhom": "cb", "ten": ["TEST nhiệt độ / mức mực", "TEST 温度/墨位"]}], "ghi": ["TEST ghi chú giắc", "TEST 插座说明"]}, {"ten": ["TEST sơ đồ chân", "TEST 针脚图"], "loai": "chan", "nhom": {"nhiet": {"ten": ["Gia nhiệt", "加热"], "mau": "#E2662B"}, "cb": {"ten": ["Cảm biến", "传感器"], "mau": "#378ADD"}}, "giac": [{"ma": "TJ1", "anh": "test-tq", "ti": 1.5, "ten": ["TEST giắc 1", "TEST 插座 1"], "so": 6, "cot": 3, "chan": {"1": {"d": "RED", "tu": "TP-A", "tin": ["TEST gia nhiệt +", "TEST 加热 +"], "n": "nhiet", "cap": 1}, "4": {"d": "BLK", "tu": "TP-B", "tin": ["TEST gia nhiệt −", "TEST 加热 −"], "n": "nhiet", "cap": 1}, "2": {"d": "WHT", "tu": "TP-C", "tin": ["TEST cảm biến A", "TEST 传感器 A"], "n": "cb"}}}, {"ma": "TJ2", "so": 4, "cot": 2, "chan": {"1": {"d": "GRN", "tin": ["TEST tín hiệu", "TEST 信号"], "n": "cb"}}}], "ghi": ["TEST ghi chú chân", "TEST 针脚说明"]}, {"ten": ["TEST đường dây", "TEST 走线"], "loai": "duong", "anh": [{"anh": "test-tq", "ti": 1.5, "ten": ["TEST ảnh đầu giắc", ""]}], "cot": [["Tủ", "柜"], ["Giữa", "中间"], ["Cuối", "末端"]], "bo": [{"ten": ["TEST nhóm 1", "TEST 组 1"], "day": [{"diem": ["TA-1", "TB-1", "TC-7"], "mau": ["RED", "BLK"]}, {"diem": ["TA-2", "TB-2", "TC-5"], "mau": ["BLK", "BLK"]}]}, {"ten": ["TEST nhóm 2", "TEST 组 2"], "day": [{"diem": ["TA-9", "TB-9", "TC-3"], "mau": ["BLU", "WHT"]}]}]}, {"ten": ["TEST kiểm tra", "TEST 检查"], "loai": "buoc", "ghi": ["TEST gợi ý", "TEST 建议"], "ds": [["TEST dấu hiệu", "TEST 现象", "TEST xử lý", "TEST 处理"]]}, {"ten": ["TEST cột đèn", "TEST 灯列"], "loai": "cotden", "ngang": true, "so": 4, "nhan": "TEST Amps", "kenh": ["TEST kênh", "TEST 通道"], "cot": [{"ma": "TEST ACT", "mau": "xanh", "bt": ["t", "s"], "ten": ["TEST xanh khi in", "TEST 打印时绿"], "loi": ["TEST không ra xung", "TEST 无脉冲"], "xu": ["TEST kiểm tra nguồn", "TEST 查电源"]}, {"ma": "TEST TEMP", "mau": "do", "bt": ["t", "t"], "ten": ["TEST đỏ khi quá nhiệt", "TEST 过温红"], "loi": ["TEST quá nhiệt", "TEST 过温"], "xu": ["TEST kiểm tra quạt", "TEST 查风扇"]}], "ghi": ["TEST ghi chú cột đèn", "TEST 灯列说明"]}, {"ten": ["TEST tra dây", "TEST 查线"], "loai": "duong", "kieu": "tra", "cot": [["Tủ", "柜"], ["Giữa", "中"], ["Cuối", "末"]], "tram": [{"ten": ["TEST tủ", ""], "i": 0}, {"ten": ["TEST giữa", ""], "i": 1, "gia": 1, "toi": "test-bo#4@0"}, {"ten": ["TEST cuối", ""], "i": 2}], "doan": [{"ten": ["TEST cáp 1", ""], "m": 0, "so": 1}, {"ten": ["TEST cáp 2", ""], "m": 1}], "cn": [{"ma": "n", "ten": ["TEST gia nhiệt", ""], "mau": "#DC2626"}, {"ma": "c", "ten": ["TEST cảm biến", ""], "mau": "#2563EB"}], "bo": [{"ten": ["TEST gia nhiệt A · cluster 1", ""], "cn": "n", "cl": "1", "v": ["TEST vùng A", ""], "dich": ["TEST bộ gia nhiệt A", ""], "do": ["TEST đo 48 V", ""], "canh": ["TEST cảnh báo cao áp", ""], "toi": [["test-bo#3", "TEST mở giắc"]], "day": [{"tin": ["TEST nhiệt +", ""], "diem": ["TB J3", "TM5-3", "TJ1A-12"], "mau": ["RED", "RED"], "so": "21"}, {"tin": ["TEST nhiệt −", ""], "diem": ["TB J3", "TM5-4", "TJ1A-24"], "mau": ["BLK", "BLK"], "so": "22"}]}, {"ten": ["TEST gia nhiệt B · cluster 1", ""], "cn": "n", "cl": "1", "v": ["TEST vùng B", ""], "day": [{"tin": ["TEST nhiệt +", ""], "diem": ["TB J3", "TM5-1", "TJ1-1"], "mau": ["BLU", "BLU"], "so": "33"}, {"tin": ["TEST nhiệt −", ""], "diem": ["TB J3", "TM5-2", "TJ1-6"], "mau": ["BLK", "BLK"], "so": "34"}]}, {"ten": ["TEST gia nhiệt A · cluster 2", ""], "cn": "n", "cl": "2", "v": ["TEST vùng A", ""], "day": [{"tin": ["TEST nhiệt +", ""], "diem": ["TB J7", "TM6-1", "TJ1A-12"], "mau": ["RED", "RED"], "so": "25"}, {"tin": ["TEST nhiệt −", ""], "diem": ["TB J7", "TM6-2", "TJ1A-24"], "mau": ["BLK", "BLK"], "so": "26"}]}, {"ten": ["TEST cảm biến · cluster 1", ""], "cn": "c", "cl": "1", "day": [{"tin": ["TEST nhiệt điện trở A", ""], "diem": ["TB J5", "TM3-11", "TJ1A-11"], "mau": ["WHT", "WHT"], "so": "19"}]}]}]}, {"id": "test-dau", "bieuTuong": "dau", "ten": ["TEST đầu in", "TEST 喷头"], "tom": ["TEST khoảng cách", "TEST 间距"], "nguon": "TEST bản vẽ", "nut": ["tinh", "Mở Tính toán JA", "打开 JA 计算"], "muc": [{"ten": ["TEST chiều chạy", "TEST 走纸方向"], "loai": "bang", "cot": [["Khoảng cách", "间距"], "mm", "inch"], "hang": [[["TEST hai đầu", "TEST 两喷头"], "11,111", "0,44"]]}]}] });
   nhapHuongDan({ module: [{"id": "test-tq", "tongQuan": true, "ten": ["TEST sơ đồ tổng quan", "TEST 总览图"], "muc": [{"ten": ["TEST tổng quan", "TEST 总览"], "loai": "anh", "anh": "test-tq", "ti": 1.5, "diem": [{"x": 2, "y": 10, "w": 44, "h": 80, "ten": ["TEST bo", "TEST 板"], "toi": "test-bo#4@1"}, {"x": 54, "y": 10, "w": 44, "h": 80, "ten": ["TEST đầu in", "TEST 喷头"], "toi": "test-dau"}], "ghi": ["TEST ghi chú ảnh", "TEST 图片说明"]}]}] });
   nhapHuongDan({ module: [{"id": "test-cap", "bieuTuong": "he", "ten": ["TEST cáp 2 đoạn", "TEST 两段电缆"], "tom": ["TEST cáp nối tủ với đầu in", "TEST 电缆"], "nguon": "TEST bản vẽ cáp", "muc": [{"ten": ["TEST cáp", "TEST 电缆"], "loai": "cap", "tom": ["TEST tủ → đoạn 1 → đoạn 2 → đầu in", ""], "canh": ["TEST số chân mờ, chọn theo danh sách", ""], "khuon": {"k3": {"anh": "test-tq", "vb": [150, 100], "r": 9, "N": 6, "xy": {"1": [30, 30], "2": [75, 30], "3": [120, 30], "4": [30, 70], "5": [75, 70], "6": [120, 70]}, "ghi": ["TEST số chân đọc trên ảnh", ""]}, "kl": {"N": 4}}, "doan": [{"id": "d1", "ten": ["TEST đoạn 1", "TEST 第1段"], "ma": "TEST-111", "bv": "TEST-BV1", "dai": "1 m", "anh": "test-tq", "ti": 1.5, "tom": ["TEST ảnh đoạn 1", ""], "giac": [{"id": "TA", "mo": ["TEST cổng tủ", ""], "o": [2, 10, 30, 30], "anh": "test-tq", "ti": 1.5, "dat": ["TEST dây đất", ""], "mod": [{"so": 1, "o": [10, 20, 30, 60], "k": "k3"}]}, {"id": "TJ", "mo": ["TEST nối đoạn 2", ""], "o": [60, 50, 30, 30], "anh": "test-tq", "ti": 1.5, "mod": [{"so": 1, "o": [10, 20, 30, 60], "k": "kl"}]}], "day": ["TA.1.1|RED|TEST tín hiệu A+|TJ.1.1|1", "TA.1.2|BLK|TEST tín hiệu A−|TJ.1.2|1", "TA.1.4|BLU|TEST cảm biến|TJ.1.3|2"], "run": {"1": "TEST 24 AWG"}, "noi": {"TJ": "d2.TP"}}, {"id": "d2", "ten": ["TEST đoạn 2", "TEST 第2段"], "ma": "TEST-222", "bv": "TEST-BV2", "anh": "test-tq", "ti": 1.5, "giac": [{"id": "TP", "mo": ["TEST nối đoạn 1", ""], "o": [2, 10, 30, 30], "anh": "test-tq", "ti": 1.5, "mod": [{"so": 1, "q": [[10, 20], [40, 15], [45, 75], [15, 80]], "k": "kl"}]}, {"id": "TK", "mo": ["TEST về đầu in", ""], "o": [60, 50, 30, 30], "anh": "test-tq", "ti": 1.5, "mod": [{"so": 1, "o": [10, 20, 30, 60], "k": "kl"}]}], "day": ["TP.1.1|WHI|TEST tín hiệu A+|TK.1.1|5", "TP.1.3|GRN|TEST cảm biến|TK.1.3|6"], "noi": {"TP": "d1.TJ"}}]}]}] });
   luuAnhHD({ id: 'test-tq', du: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAJYAAABkCAIAAADrOV6nAAABN0lEQVR4Xu3UwQnCQBRFUSMpwRpSWcqyMmtIDyMuBCUS3B69p4J5XP5MY4xTZGf58XkoIa+EvPl1wbJu/KCn2/Wy3/KTA7tCXgl5bx/p8S9E+PKr/PjNEvYDu0JeCXkl5JWQV0JeCXkl5JWQV0JeCXkl5JWQV0JeCXkl5JWQV0JeCXkl5JWQV0JeCXkl5JWQV0JeCXkl5JWQV0JeCXkl5JWQV0JeCXkl5JWQV0JeCXkl5JWQV0JeCXkl5JWQV0JeCXkl5JWQV0JeCXkl5JWQV0JeCXkl5JWQV0JeCXkl5JWQV0JeCXkl5JWQV0JeCXkl5JWQV0JeCXkl5JWQV0JeCXkl5JWQV0JeCXkl5JWQV0JeCXkl5JWQV0JeCXnzxwXLuvHLDv3SwK6QV0LeNMbgR/y3rpBXQt4dX7UVs3kikkQAAAAASUVORK5CYII=" });
@@ -7870,6 +7886,7 @@ function hdChan(x, mi) {
     <div class="hdjc">${ct}</div>${x.ghi ? `<div class="muted" style="margin-top:8px">${hdL(x.ghi)}</div>` : ''}`;
 }
 function hdDuong(x, mi) {
+  if (x.kieu === 'tra') return hdTra(x, mi);
   const k = S.hdMod + ':' + mi, t = hdTT(k), bo = x.bo || [], b = bo[t.n] || bo[0];
   if (!b) return '';
   const cot = x.cot || [], nc = Math.max(2, cot.length), W = 360, bx = Math.min(92, (W - 20) / nc - 14), gap = (W - nc * bx) / (nc + 1);
@@ -7890,6 +7907,83 @@ function hdDuong(x, mi) {
       ${t.anh !== undefined && x.anh[t.anh] ? hdKhungAnh(x.anh[t.anh].anh, x.anh[t.anh].ti, x.anh[t.anh].ten && x.anh[t.anh].ten[0]) : ''}` : ''}
     <div class="hdcs"><svg viewBox="0 0 ${W} ${cao + 14}" width="100%" role="img" aria-label="${esc(b.ten ? b.ten[0] : '')}">${svg}</svg></div>
     <div class="hdjc">${ct}</div>${x.ghi ? `<div class="muted" style="margin-top:8px">${hdL(x.ghi)}</div>` : ''}`;
+}
+// v1.47 Tra dây theo tín hiệu (loai 'duong' + kieu 'tra'): chọn chức năng → cluster → vùng / cặp, thấy từng dây đi qua các trạm, chân nào, màu gì, dây số mấy.
+//   { loai:'duong', kieu:'tra', cot (bản app cũ hiện như đường dây thường),
+//     tram:[{ ten, i: chỉ số trong diem, gia: giả định, toi }], doan:[{ ten, m: chỉ số trong mau, so: hiện số dây, gia }],
+//     cn:[{ ma, ten, mau:'#hex' }], bo:[{ ten, cn, cl, v, dich, do, canh, ghi, toi:[['module#mục@giắc', ten]], day:[{ tin, diem:[…], mau:[…], so }] }] }
+function hdTraMuc(k) {
+  const i = String(k).lastIndexOf(':'), m = hdDs().find((x) => x.id === String(k).slice(0, i));
+  const x = m && (m.muc || [])[Number(String(k).slice(i + 1))];
+  return x && x.kieu === 'tra' ? x : null;
+}
+const hdTraC = (c) => Array.isArray(c) ? String(c[0] || '') : String(c || '');
+const hdTraN = (s) => String(s || '').toUpperCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/Đ/g, 'D').replace(/\s+/g, '');
+// Tìm theo chân (J1A-12, MOD5-3, P17-C), số dây (21, dây 21) hoặc chữ tín hiệu (LOIS, clock)
+function hdTraKq(x, k) {
+  const t = hdTT(k), q = hdTraN(t.q), kq = [];
+  if (q.length < 2 && !/^\d+$/.test(q)) return '';
+  const so = (/^(?:DAY|WIRE)?#?(\d+)$/.exec(q) || [])[1], bo = q.replace(/-/g, '');
+  (x.bo || []).forEach((b, bi) => (b.day || []).forEach((w, wi) => {
+    let ra = '';
+    if (so) { if (String(w.so || '') === so) ra = L('dây', '线') + ' ' + so; }
+    else {
+      const tk = (w.diem || []).join(' ').split(/[⇄·,()\s]+/).filter(Boolean);
+      ra = tk.find((p) => hdTraN(p).replace(/-/g, '') === bo) || '';
+      if (!ra && /^[^\d]+$/.test(q) && (hdTraN(hdTraC(w.tin)).includes(q) || hdTraN(hdTraC(b.ten)).includes(q))) ra = ' ';
+    }
+    if (ra) kq.push([bi, wi, ra]);
+  }));
+  if (!kq.length) return `<div class="muted hdtrr0">${L('Không thấy chân hay dây này trong bảng tra.', '未找到该针脚或线号。')}</div>`;
+  return kq.slice(0, 12).map(([bi, wi, ra]) => { const b = x.bo[bi], w = b.day[wi];
+    return `<button class="hdtrr" data-act="hdTRc" data-k="${esc(k)}" data-n="${bi}" data-w="${wi}">${ra.trim() ? `<b class="mono">${esc(ra)}</b>` : ''}<span>${hdL(b.ten)} · ${hdL(w.tin)}</span></button>`; }).join('')
+    + (kq.length > 12 ? `<div class="muted hdtrr0">${L('Còn', '还有')} ${kq.length - 12} ${L('kết quả, gõ rõ hơn để lọc.', '条结果，请输入更具体内容。')}</div>` : '');
+}
+function hdTra(x, mi) {
+  const k = S.hdMod + ':' + mi, t = hdTT(k), bo = x.bo || [], cn = x.cn || [];
+  if (t.cd !== undefined && t.cd !== '' && bo[t.cd]) { t.n = t.cd; t.sel = ''; }
+  t.cd = undefined;
+  const b = bo[t.n] || bo[0];
+  if (!b) return '';
+  const bi = bo.indexOf(b), day = b.day || [], nd = Math.max(1, day.length), v0 = hdTraN(hdTraC(b.v));
+  const ch = (i, on, ten, cls) => `<button class="${on ? 'on' : ''}${cls || ''}" data-act="hdDN" data-k="${esc(k)}" data-i="${i}">${ten}</button>`;
+  const tim = (f) => bo.findIndex(f);
+  // Hàng chọn: chức năng → cluster → vùng / cặp
+  const hCn = `<div class="chips hdcg hdtcn">${cn.map((c) => {
+    let i = tim((q) => q.cn === c.ma && q.cl === b.cl); if (i < 0) i = tim((q) => q.cn === c.ma);
+    return i < 0 ? '' : ch(i, c.ma === b.cn, `<i style="background:${/^#[0-9A-Fa-f]{6}$/.test(c.mau || '') ? c.mau : '#64748B'}"></i>${hdL(c.ten)}`);
+  }).join('')}</div>`;
+  const cls = [...new Set(bo.filter((q) => q.cn === b.cn).map((q) => q.cl))];
+  const hCl = cls.length > 1 ? `<div class="seg hdseg">${cls.map((c) => {
+    let i = tim((q) => q.cn === b.cn && q.cl === c && hdTraN(hdTraC(q.v)) === v0); if (i < 0) i = tim((q) => q.cn === b.cn && q.cl === c);
+    return ch(i, c === b.cl, 'Cluster ' + esc(c));
+  }).join('')}</div>` : '';
+  const vs = bo.map((q, i) => [q, i]).filter(([q]) => q.cn === b.cn && q.cl === b.cl);
+  const hV = vs.length > 1 ? `<div class="chips hdcg">${vs.map(([q, i]) => ch(i, i === bi, hdL(q.v || q.ten))).join('')}</div>` : '';
+  // Bảng: cột trái là trạm / đoạn cáp, mỗi dây một cột
+  const sel = t.sel === '' || t.sel === undefined ? -1 : Number(t.sel), lop = (j) => sel < 0 ? '' : j === sel ? ' on' : ' mo';
+  const o = (s) => `style="grid-column:span ${s}"`;
+  let g = `<div class="hdtr-l"></div>` + day.map((w, j) => `<button class="hdtr-d${lop(j)}" data-act="hdDS" data-k="${esc(k)}" data-i="${j}">${hdL(w.tin)}</button>`).join('');
+  (x.tram || []).forEach((tr, s) => {
+    const gt = day.map((w) => String((w.diem || [])[tr.i] == null ? '' : w.diem[tr.i])), mot = nd > 1 && gt.every((v) => v === gt[0]);
+    const o1 = (v, j, span) => `<div class="hdtr-c${lop(j)}"${span ? ' ' + o(span) : ''}>${v ? `<span class="hdtc${tr.gia ? ' gia' : ''}">${esc(v)}</span>` : `<span class="muted">${L('chưa rõ', '未知')}</span>`}</div>`;
+    g += `<div class="hdtr-l hdtr-s"><b>${hdL(tr.ten)}</b>${tr.gia ? `<small>${L('giả định', '推定')}</small>` : ''}${tr.toi ? `<button class="lk" data-act="hdHT" data-toi="${esc(tr.toi)}">${L('Xem', '查看')} ›</button>` : ''}</div>`
+      + (mot ? o1(gt[0], -1, nd) : gt.map((v, j) => o1(v, j)).join(''));
+    const d = (x.doan || [])[s];
+    if (!d) return;
+    g += `<div class="hdtr-l hdtr-o">${hdL(d.ten)}</div>` + day.map((w, j) => {
+      const m = (w.mau || [])[d.m], c = m ? hdMauD(m) : null;
+      return `<div class="hdtr-c hdtr-oc${lop(j)}"><i class="hdtb${c ? '' : ' ko'}"${c ? ` style="background:${c[0]}"` : ''}></i><small>${c ? esc(c[1]) : ''}${d.so && w.so ? `${c ? ' · ' : ''}${L('dây', '线')} ${esc(w.so)}` : ''}</small></div>`;
+    }).join('');
+  });
+  const ttin = (nhan, v) => v ? `<div class="hdjc-b"><b>${nhan}:</b> ${hdL(v)}</div>` : '';
+  return `<div class="hdtrq"><input class="hdtraq" type="search" data-k="${esc(k)}" value="${esc(t.q || '')}" placeholder="${L('Tìm chân hoặc số dây: J1A-12, MOD5-3, 21…', '搜索针脚或线号')}" autocomplete="off"><div class="hdtrk" data-kq="${esc(k)}">${hdTraKq(x, k)}</div></div>
+    ${hCn}${hCl}${hV}
+    <div class="hdjc hdtrh"><div class="hdjc-h"><b>${hdL(b.ten)}</b></div>${ttin(L('Đi tới', '到'), b.dich)}${ttin(L('Đo', '测量'), b.do)}</div>
+    ${b.canh ? `<div class="hdkc">${hdL(b.canh)}</div>` : ''}
+    <div class="hdtr" style="grid-template-columns:minmax(92px,1fr) repeat(${nd},minmax(72px,1fr))">${g}</div>
+    ${(b.toi || []).length ? `<div class="hdtrt">${b.toi.map((q) => `<button class="lk" data-act="hdHT" data-toi="${esc(q[0])}">${hdL(q[1])} ›</button>`).join('')}</div>` : ''}
+    ${b.ghi ? `<div class="muted" style="margin-top:6px">${hdL(b.ghi)}</div>` : ''}${x.ghi ? `<div class="muted" style="margin-top:6px">${hdL(x.ghi)}</div>` : ''}`;
 }
 // v1.27 Ảnh có điểm bấm (loai 'anh'): ảnh thật từ tài liệu + các ô bấm đặt theo % ảnh; bấm ô thì mở module / mục / giắc tương ứng.
 //   { loai:'anh', anh:'mã ảnh', ti: rộng/cao, diem:[{ x, y, w, h, ten:[vi,zh], toi:'module#mục@giắc' }], ghi }
@@ -8084,7 +8178,14 @@ VIEWS.hd = {
       <div class="muted hdsrc">${m.nguon ? `${L('Nguồn', '来源')}: ${esc(m.nguon)} · ` : ''}${L('Nhập lúc', '导入于')} ${esc(String(m.capNhat || '').slice(0, 16))}
         <button class="lk bad" data-act="hdXoa" data-m="${esc(m.id)}">${L('Xoá module', '删除模块')}</button></div>`;
   },
-  after() { const f = $('#hdFile'); if (f) f.onchange = () => { if (f.files[0]) hdNhapFile(f.files[0]); }; }
+  after() {
+    const f = $('#hdFile'); if (f) f.onchange = () => { if (f.files[0]) hdNhapFile(f.files[0]); };
+    $$('.hdtraq').forEach((i) => i.addEventListener('input', debounce(() => {
+      if (!i.isConnected) return;
+      const k = i.dataset.k, x = hdTraMuc(k); hdTT(k).q = i.value;
+      const o = $$('.hdtrk').find((e) => e.dataset.kq === k); if (o && x) o.innerHTML = hdTraKq(x, k);
+    }, 150)));
+  }
 };
 // Đọc file .json → gửi lên máy chủ. Kiểm khung ở đây để báo lỗi sớm (máy chủ kiểm lại)
 async function hdNhapFile(f) {
@@ -8643,6 +8744,7 @@ const ACT = {
   hdDA: (b) => { const t = hdTT(b.dataset.k); t.anh = String(t.anh) === b.dataset.i ? undefined : Number(b.dataset.i); render(); },
   hdDN: (b) => { const t = hdTT(b.dataset.k); t.n = Number(b.dataset.i); t.sel = ''; render(); },
   hdDS: (b) => { const t = hdTT(b.dataset.k); t.sel = t.sel === b.dataset.i ? '' : b.dataset.i; render(); },
+  hdTRc: (b) => { const t = hdTT(b.dataset.k); t.n = Number(b.dataset.n); t.sel = b.dataset.w; render(); const e = $('.hdtr'); if (e) e.scrollIntoView({ behavior: 'smooth', block: 'center' }); },
   hdGN: (b) => { const m = S.hdGN = S.hdGN || {}; m[b.dataset.mi] = m[b.dataset.mi] === b.dataset.g ? '' : b.dataset.g; render(); },
   hdGC: (b) => { const m = S.hdGC = S.hdGC || {}, i = Number(b.dataset.i); m[b.dataset.mi] = m[b.dataset.mi] === i ? undefined : i; render(); },
   hdMo: (b) => { S.hdMod = b.dataset.m; render(); window.scrollTo(0, 0); }, hdDen: (b) => { S.hdDen = b.dataset.v; render(); },
