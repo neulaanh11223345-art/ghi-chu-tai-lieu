@@ -1,4 +1,4 @@
-# Ghi chú & Tra cứu tài liệu · 笔记与资料查询 (v1.48.0)
+# Ghi chú & Tra cứu tài liệu · 笔记与资料查询 (v1.49.0)
 
 App riêng cho một người dùng: ghi chú ngay tại máy, tra cứu tài liệu (sổ tay, bản vẽ, quy trình), tra số dây điện theo bản vẽ, lưu thông số máy in theo từng chuyền và sản phẩm, tính DPI, tần số phun, delay, tra bảng chương trình PLC của từng chuyền, và tính tỉ số truyền servo theo biểu của từng chuyền.
 
@@ -13,9 +13,9 @@ App riêng cho một người dùng: ghi chú ngay tại máy, tra cứu tài li
 
 | File | Dùng để |
 |---|---|
-| `Code.gs-v1.48.0.txt` | Mã máy chủ, dán vào Apps Script của Google Sheet |
-| `app-v1.48.0.html` | App thật, gói trong một file (giống `docs/index.html`) |
-| `demo-v1.48.0.html` | Bản xem thử chạy hẳn trong trình duyệt, có máy chủ giả và dữ liệu mẫu `TEST-*` |
+| `Code.gs-v1.49.0.txt` | Mã máy chủ, dán vào Apps Script của Google Sheet |
+| `app-v1.49.0.html` | App thật, gói trong một file (giống `docs/index.html`) |
+| `demo-v1.49.0.html` | Bản xem thử chạy hẳn trong trình duyệt, có máy chủ giả và dữ liệu mẫu `TEST-*` |
 | `docs/` | Bộ PWA để đăng lên GitHub Pages: `index.html` (app thật), `demo.html` (bản xem thử), `sw.js`, `manifest.webmanifest`, `icons/` |
 | `docs/linh-kien/` | App riêng **Tra linh kiện điện tử** (tra linh kiện, bảng mạch, lắp ráp 3D, mô phỏng). File tĩnh, không dùng máy chủ; sửa trực tiếp trong thư mục này, dữ liệu ở `data.js` |
 | `src/` | Mã nguồn: `app.html`, `Code.gs`, `sw.js`, `config.json` (link máy chủ, phiên bản), `demo/`, `icons/` |
@@ -28,7 +28,7 @@ App riêng cho một người dùng: ghi chú ngay tại máy, tra cứu tài li
 
 ## Xem thử ngay
 
-Mở `docs/demo.html` (hoặc `demo-v1.48.0.html`) bằng trình duyệt và đăng nhập bằng PIN **111111**.
+Mở `docs/demo.html` (hoặc `demo-v1.49.0.html`) bằng trình duyệt và đăng nhập bằng PIN **111111**.
 
 - Muốn thử khi mất mạng: **Cài đặt → Giả lập mất mạng**.
 - Bản xem thử chỉ dịch được vài câu mẫu, ví dụ "Thay lọc mực", "Kiểm tra áp suất meniscus", "Mass chung", "Nối đất".
@@ -36,7 +36,7 @@ Mở `docs/demo.html` (hoặc `demo-v1.48.0.html`) bằng trình duyệt và đ�
 ## Cài đặt (lần đầu)
 
 1. Tạo **Google Sheet mới** (để trống), rồi vào **Tiện ích mở rộng → Apps Script**.
-2. Xoá mã có sẵn, dán toàn bộ `Code.gs-v1.48.0.txt`, rồi bấm **Lưu**.
+2. Xoá mã có sẵn, dán toàn bộ `Code.gs-v1.49.0.txt`, rồi bấm **Lưu**.
 3. Chọn hàm `caiDatBanDau` → **Chạy** → cấp quyền khi Google hỏi. Hàm này sẽ:
    - tạo các trang;
    - tạo 4 nhóm tài liệu;
@@ -122,6 +122,16 @@ Ký hiệu trong ngoặc là ô tương ứng trong file Excel.
 App làm đúng như file để số trùng với Excel. Lưu ý hai điểm của file:
 - Số PB2 có thể lẻ vì độ lệch PB2 không được làm tròn. App hiện cả số lẻ ("Tính ra") và số đã làm tròn ("Nhập máy").
 - Số ở DPI mới được nhân tỉ lệ từ số đã làm tròn, nên có thể lệch 1 chấm so với tính thẳng từ khoảng cách.
+
+## Điểm mới của v1.49.0: xếp thiết bị như app Bảo dưỡng, nhập thẳng file mật khẩu, xanh là đủ
+
+- **Xếp như app Bảo dưỡng:** màn Thiết bị · Mật khẩu chia theo **Xưởng** (cột ViTri của trang Chuyen bên app Bảo dưỡng) → **Dây chuyền** → **Chuyền sản xuất / Đóng gói** → **Máy** → thiết bị. Mỗi dây chuyền là một khối gập, bấm mới mở; mỗi thiết bị là một dòng gọn (loại, tên, hãng · model · IP, hai ô **Đ** / **G** cho mật khẩu đọc / ghi), bấm dòng mới hiện mật khẩu và các nút.
+- **Xanh là đủ:** thiết bị xanh khi có mật khẩu đọc và ghi (hoặc "Không đặt") và đã đối chiếu đúng. Máy, khối, dây chuyền, xưởng hiện "x/y đủ" và xanh khi mọi thiết bị đủ. Ô Đ / G: xanh đúng · cam chưa đối chiếu · đỏ sai · xám chưa có · gạch ngang không đặt. Hãng, model, IP, bản chương trình chỉ là "nên bổ sung", không làm mất màu xanh.
+- **Nhập thẳng file Excel mật khẩu** (nút **Nhập file Excel mật khẩu**, đầu màn): chọn file mật khẩu đang dùng. App đọc trang chuyền sản xuất (dòng tiêu đề có 处理方式; cột chuyền gộp ô; 类别 触摸屏 / 电视屏 / 运动控制 / PLC n; mật khẩu đọc, ghi; IP; ghi chú; máy đóng gói số 1 / số 2) và trang mật khẩu máy đóng gói (tài khoản HMI, mật khẩu HMI, PLC, điều khiển chuyển động). Đọc cả **màu ô**: trước khi ghi, app liệt kê các màu có trong ô mật khẩu và chọn sẵn màu xanh lá là "đã đối chiếu đúng"; bỏ chọn hay chọn thêm màu được. Ô `/` là không đặt mật khẩu, ô trống giữ nguyên. Có bảng xem trước theo máy (mật khẩu hiện `••••`). File được đọc ngay trên máy và gửi thẳng lên Google Sheet; mật khẩu không vào dữ liệu lưu trên điện thoại.
+- Máy đóng gói số 1 / số 2 khớp với máy đóng gói của chuyền trong app Bảo dưỡng theo thứ tự mã; chưa có thì đặt tên "Máy đóng gói số n VKYxx". Cột IP dùng chung cho hai máy đóng gói thì ghi vào ghi chú. Ô máy đóng gói chỉ có một mật khẩu nên nhập vào mật khẩu đọc. `VKYC04` / `VKYC4` hiểu là `VKY16`.
+- Bảng do nút Xuất Excel tạo vẫn nhập được như v1.48.
+
+Nâng cấp: dán `Code.gs-v1.49.0.txt` (máy chủ gửi thêm xưởng của từng chuyền), rồi đăng lại `app-v1.49.0.html` (hoặc thư mục `docs/`).
 
 ## Điểm mới của v1.48.0: thiết bị và mật khẩu PLC / HMI theo từng máy
 

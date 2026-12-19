@@ -1779,6 +1779,11 @@ try {
   await tab('tbct');
   assert.equal(await page.evaluate(() => S.view), 'tbct');
   assert.equal(await page.evaluate(() => JSON.stringify(S.data).includes('TEST-doc')), false, 'mật khẩu không nằm trong dữ liệu trên máy');
+  // v1.49: xếp theo app Bảo dưỡng (Xưởng → Dây chuyền → Chuyền sản xuất / Đóng gói → Máy), dòng thiết bị gập; mở VKY06 và PLC 1
+  assert.ok((await page.$$('.tbxu')).length >= 1 && (await page.$$('.tbcv')).length >= 2);
+  await page.click('.tbcv[data-mo="c:VKY06"] > summary'); await wait();
+  await page.click('#tb_TBTEST02 > summary'); await wait();
+  assert.ok(await page.$('#tb_TBTEST01.du'), 'HMI đủ mật khẩu và đã đối chiếu thì xanh');
   await page.click('[data-act="tbHien"][data-id="TBTEST02"]'); await wait(700);
   assert.match(await text('#tb_TBTEST02 .tbmk-v'), /TEST-doc/);
   await page.click('#tb_TBTEST02 [data-act="tbKiem"][data-k="Ghi"][data-v="dung"]'); await wait(700);
@@ -1801,6 +1806,15 @@ try {
   assert.equal(await page.evaluate(() => tbCua('TBTEST04').banCT), 'TEST-VKY23-v2');
   const [pdf] = await Promise.all([page.waitForEvent('download'), page.click('#tbPdf')]);
   assert.match(pdf.suggestedFilename(), /^Lich-su-sua-chuong-trinh_.*\.pdf$/);
+  // v1.49: nhập thẳng file mật khẩu kiểu bảng của người dùng (fixture TEST): ô xanh lá = đúng, "/" = không đặt, mật khẩu không vào dữ liệu trên máy
+  await page.click('[data-act="tbTab"][data-v="tb"]'); await wait();
+  await page.click('#tbNhapBtn'); await wait();
+  await page.setInputFiles('#tbFile', join(ROOT, 'tests/fixtures/TEST-mat-khau.xlsx')); await wait(1200);
+  assert.match(await text('#tbNhapKq .card'), /19/);
+  assert.equal(await page.isChecked('#tbNhapKq input[data-mau="92D050"]'), true);
+  await page.click('#tbNhapOk'); await wait(1500);
+  assert.equal(await page.evaluate(() => JSON.stringify(S.data).includes('TEST-dg1')), false);
+  assert.equal(await page.evaluate(() => { const x = S.data.thietBi.find((y) => y.maMay === 'VKY06' && y.loai === 'TV'); return x.kiemDoc + x.kiemGhi + tbDu(x); }), 'khongkhongtrue');
   ok('v1.48: Thiết bị · Mật khẩu — hiện mật khẩu, đối chiếu, thêm thiết bị, tạo khung, lịch sử sửa xuất PDF');
 
   assert.deepEqual(errs, [], 'Có lỗi JavaScript:\n' + errs.join('\n'));
