@@ -15,7 +15,7 @@
  * App chỉ có MỘT người dùng (chủ app), nên không chia vai trò. Mọi thao tác trừ ping/đăng nhập vẫn phải có
  * token hợp lệ: link /exec là công khai, không kiểm token thì ai biết link cũng đọc được tài liệu.
  */
-var PHIEN_BAN = '1.48.0';
+var PHIEN_BAN = '1.49.0';
 var TZ = 'Asia/Ho_Chi_Minh';
 var HAN_PHIEN_NGAY = 30;            // đăng nhập giữ 30 ngày
 var TEP_TOI_DA = 25 * 1024 * 1024;  // 25 MB/tệp: Apps Script nhận tối đa ~50 MB mỗi lần gửi, base64 làm to thêm 1/3
@@ -2070,24 +2070,24 @@ function taoPdf(p) {
   var pdf = Utilities.newBlob(html, 'text/html', 'ban-in.html').getAs('application/pdf');
   return { ten: ten, b64: Utilities.base64Encode(pdf.getBytes()) };
 }
-// Danh sách máy theo app Bảo dưỡng: trang Chuyen (thân dây chuyền) + trang May. Giữ 10 phút cho đỡ chậm.
+// Danh sách máy theo app Bảo dưỡng: trang Chuyen (thân dây chuyền, ViTri = xưởng) + trang May. Giữ 10 phút cho đỡ chậm.
 function dsMayCmms(p) {
   var id = cmmsId();
   if (!id) return { lienKet: false, chuyen: [], may: [] };
   var cache = CacheService.getScriptCache();
-  if (!(p && p.moi)) { var c = cache.get('CMMS_MAY'); if (c) { try { return JSON.parse(c); } catch (e) { /* đọc lại */ } } }
+  if (!(p && p.moi)) { var c = cache.get('CMMS_MAY2'); if (c) { try { return JSON.parse(c); } catch (e) { /* đọc lại */ } } }
   var kq;
   try {
     var ss = moCmms(id), ch = bangCmms(ss, 'Chuyen', ['Ma', 'Ten']), m = bangCmms(ss, 'May', ['Ma', 'Ten']);
     var o = function (b, r, k) { return b.h[k] === undefined ? '' : boNhay(tgStr(r[b.h[k]])); };
     var chuyen = ch.rows.filter(function (r) { return s(o(ch, r, 'Ma')) && (ch.h.HoatDong === undefined || s(o(ch, r, 'HoatDong')) === '' || hd(o(ch, r, 'HoatDong'))); })
-      .map(function (r) { return { ma: s(o(ch, r, 'Ma')).toUpperCase(), ten: catChu(o(ch, r, 'Ten'), 160), tenZh: catChu(o(ch, r, 'TenZh'), 160), maHT: catChu(o(ch, r, 'MaHT'), 40) }; });
+      .map(function (r) { return { ma: s(o(ch, r, 'Ma')).toUpperCase(), ten: catChu(o(ch, r, 'Ten'), 160), tenZh: catChu(o(ch, r, 'TenZh'), 160), maHT: catChu(o(ch, r, 'MaHT'), 40), viTri: catChu(o(ch, r, 'ViTri'), 60) }; });
     var may = m.rows.filter(function (r) { return s(o(m, r, 'Ma')) && !(m.h.Xoa !== undefined && s(o(m, r, 'Xoa')) && hd(o(m, r, 'Xoa'))); })
       .map(function (r) { return { ma: s(o(m, r, 'Ma')).toUpperCase(), ten: catChu(o(m, r, 'Ten'), 160), tenPhu: catChu(o(m, r, 'TenPhu'), 160), nhom: catChu(o(m, r, 'Nhom'), 60),
         chuyen: s(o(m, r, 'Chuyen')) ? maChuyenCmms(o(m, r, 'Chuyen')) : '', maHT: catChu(o(m, r, 'MaHT'), 40), hoatDong: m.h.HoatDong === undefined || s(o(m, r, 'HoatDong')) === '' || hd(o(m, r, 'HoatDong')) ? 1 : 0 }; });
     kq = { lienKet: true, chuyen: chuyen, may: may, luc: thoiGianStr() };
   } catch (e) { return { lienKet: true, loi: String((e && e.message) || e), chuyen: [], may: [] }; }
-  try { cache.put('CMMS_MAY', JSON.stringify(kq), 600); } catch (e) { /* quá lớn thì thôi */ }
+  try { cache.put('CMMS_MAY2', JSON.stringify(kq), 600); } catch (e) { /* quá lớn thì thôi */ }
   return kq;
 }
 

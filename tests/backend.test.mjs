@@ -1163,7 +1163,7 @@ test('lịch sử sửa chương trình: lưu có tự dịch, bản sau thành 
 test('danh sách máy theo app Bảo dưỡng: chuyền + máy, bỏ máy đã xoá, chưa nối thì báo chưa nối', () => {
   const b = setup('demo');
   const d = ok(b.call('tbMachines', {}, b.tk));
-  assert.equal(d.lienKet, true); assert.equal(d.chuyen.map((x) => x.ma).join(','), 'VKY06,VKY23');
+  assert.equal(d.lienKet, true); assert.equal(d.chuyen.map((x) => x.ma).join(','), 'VKY06,VKY23'); assert.equal(d.chuyen[0].viTri, 'TEST Xưởng 1');
   assert.ok(d.may.some((x) => x.ma === 'G06001' && x.chuyen === 'VKY06' && x.nhom === 'Máy đóng gói'));
   b.ctx.PropertiesService.getScriptProperties().deleteProperty('CMMS_SHEET');
   assert.equal(ok(b.call('tbMachines', { moi: 1 }, b.tk)).lienKet, false);

@@ -177,9 +177,9 @@ function pdfMau(dong) {
     var bk = SpreadsheetApp.create('TEST app Bảo dưỡng'), id = 'DEMOCMMS' + 'x'.repeat(30);
     delete SpreadsheetApp.__books[bk.id]; bk.id = id; SpreadsheetApp.__books[id] = bk;
     var ch = bk.insertSheet('Chuyen'), sp = bk.insertSheet('SanPham'), nk = bk.insertSheet('NhatKy');
-    ch.appendRow(['Ma', 'Ten', 'HoatDong', 'CapNhat', 'SpDang', 'SpTu']);
-    ch.appendRow(['VKY06', 'TEST chuyền 06', 1, bay, 'SPCTEST1', bay + ' · TEST']);
-    ch.appendRow(['VKY23', 'TEST chuyền 23', 1, bay, '', '']);
+    ch.appendRow(['Ma', 'Ten', 'HoatDong', 'CapNhat', 'SpDang', 'SpTu', 'ViTri']);
+    ch.appendRow(['VKY06', 'TEST chuyền 06', 1, bay, 'SPCTEST1', bay + ' · TEST', 'TEST Xưởng 1']);
+    ch.appendRow(['VKY23', 'TEST chuyền 23', 1, bay, '', '', 'TEST Xưởng 2']);
     sp.appendRow(['ID', 'Ma', 'Nhom', 'Chuyen', 'ThongSo', 'NgaySX', 'GhiChu', 'Anh', 'NguoiSua', 'CapNhat', 'Xoa']);
     [['SPCTEST1', 'TEST SIZE A', 'VKY06'], ['SPCTEST2', 'TEST SIZE B', 'VKY06'], ['SPCTEST3', 'TEST SP chung 06/23', 'VKY06, VKY23']].forEach(function (x) {
       sp.appendRow([x[0], x[1], 'TEST', x[2], '[]', '', '', '', '', bay, '']);
