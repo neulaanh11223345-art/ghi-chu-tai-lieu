@@ -1,4 +1,4 @@
-# Ghi chú & Tra cứu tài liệu · 笔记与资料查询 (v1.47.0)
+# Ghi chú & Tra cứu tài liệu · 笔记与资料查询 (v1.48.0)
 
 App riêng cho một người dùng: ghi chú ngay tại máy, tra cứu tài liệu (sổ tay, bản vẽ, quy trình), tra số dây điện theo bản vẽ, lưu thông số máy in theo từng chuyền và sản phẩm, tính DPI, tần số phun, delay, tra bảng chương trình PLC của từng chuyền, và tính tỉ số truyền servo theo biểu của từng chuyền.
 
@@ -13,9 +13,9 @@ App riêng cho một người dùng: ghi chú ngay tại máy, tra cứu tài li
 
 | File | Dùng để |
 |---|---|
-| `Code.gs-v1.47.0.txt` | Mã máy chủ, dán vào Apps Script của Google Sheet |
-| `app-v1.47.0.html` | App thật, gói trong một file (giống `docs/index.html`) |
-| `demo-v1.47.0.html` | Bản xem thử chạy hẳn trong trình duyệt, có máy chủ giả và dữ liệu mẫu `TEST-*` |
+| `Code.gs-v1.48.0.txt` | Mã máy chủ, dán vào Apps Script của Google Sheet |
+| `app-v1.48.0.html` | App thật, gói trong một file (giống `docs/index.html`) |
+| `demo-v1.48.0.html` | Bản xem thử chạy hẳn trong trình duyệt, có máy chủ giả và dữ liệu mẫu `TEST-*` |
 | `docs/` | Bộ PWA để đăng lên GitHub Pages: `index.html` (app thật), `demo.html` (bản xem thử), `sw.js`, `manifest.webmanifest`, `icons/` |
 | `docs/linh-kien/` | App riêng **Tra linh kiện điện tử** (tra linh kiện, bảng mạch, lắp ráp 3D, mô phỏng). File tĩnh, không dùng máy chủ; sửa trực tiếp trong thư mục này, dữ liệu ở `data.js` |
 | `src/` | Mã nguồn: `app.html`, `Code.gs`, `sw.js`, `config.json` (link máy chủ, phiên bản), `demo/`, `icons/` |
@@ -28,7 +28,7 @@ App riêng cho một người dùng: ghi chú ngay tại máy, tra cứu tài li
 
 ## Xem thử ngay
 
-Mở `docs/demo.html` (hoặc `demo-v1.47.0.html`) bằng trình duyệt và đăng nhập bằng PIN **111111**.
+Mở `docs/demo.html` (hoặc `demo-v1.48.0.html`) bằng trình duyệt và đăng nhập bằng PIN **111111**.
 
 - Muốn thử khi mất mạng: **Cài đặt → Giả lập mất mạng**.
 - Bản xem thử chỉ dịch được vài câu mẫu, ví dụ "Thay lọc mực", "Kiểm tra áp suất meniscus", "Mass chung", "Nối đất".
@@ -36,7 +36,7 @@ Mở `docs/demo.html` (hoặc `demo-v1.47.0.html`) bằng trình duyệt và đ�
 ## Cài đặt (lần đầu)
 
 1. Tạo **Google Sheet mới** (để trống), rồi vào **Tiện ích mở rộng → Apps Script**.
-2. Xoá mã có sẵn, dán toàn bộ `Code.gs-v1.47.0.txt`, rồi bấm **Lưu**.
+2. Xoá mã có sẵn, dán toàn bộ `Code.gs-v1.48.0.txt`, rồi bấm **Lưu**.
 3. Chọn hàm `caiDatBanDau` → **Chạy** → cấp quyền khi Google hỏi. Hàm này sẽ:
    - tạo các trang;
    - tạo 4 nhóm tài liệu;
@@ -122,6 +122,27 @@ Ký hiệu trong ngoặc là ô tương ứng trong file Excel.
 App làm đúng như file để số trùng với Excel. Lưu ý hai điểm của file:
 - Số PB2 có thể lẻ vì độ lệch PB2 không được làm tròn. App hiện cả số lẻ ("Tính ra") và số đã làm tròn ("Nhập máy").
 - Số ở DPI mới được nhân tỉ lệ từ số đã làm tròn, nên có thể lệch 1 chấm so với tính thẳng từ khoảng cách.
+
+## Điểm mới của v1.48.0: thiết bị và mật khẩu PLC / HMI theo từng máy
+
+Khu **Chương trình** có thêm màn **Thiết bị · Mật khẩu** (điện thoại: nút thứ hai ở hàng nút của khu; máy tính: thanh bên trái).
+
+- **Theo máy của app Bảo dưỡng:** mỗi máy (thân dây chuyền `VKYxx`, máy đóng gói, máy đóng bao…) có các thiết bị: **PLC**, **HMI**, **màn TV**, **điều khiển chuyển động**, **khác**. Mỗi thiết bị ghi hãng (Mitsubishi và hãng khác), model, phần mềm, địa chỉ IP, tài khoản HMI, cách xử lý, bản chương trình hiện tại, ghi chú.
+- **Tạo theo app Bảo dưỡng:** lấy danh sách chuyền và máy đóng gói / đóng bao từ file Google Sheet của app Bảo dưỡng (đã nối ở Cài đặt), tạo sẵn HMI, màn TV, điều khiển chuyển động, PLC 1 cho từng chuyền và HMI, PLC cho từng máy đóng gói. Máy đã có thiết bị thì bỏ qua.
+- **Mật khẩu đọc / ghi chương trình:** người dùng tự nhập trong app. Mật khẩu lưu ở trang riêng **`MatKhauCT`** (app tự ẩn trang này) trong Google Sheet, **không** nằm trong dữ liệu tải về điện thoại. Bấm **Hiện mật khẩu** thì app mới hỏi máy chủ; 60 giây sau tự ẩn; mỗi lần xem được ghi nhật ký (không ghi giá trị). Nhật ký sửa chỉ ghi "đổi mật khẩu đọc / ghi". Người mở được file Google Sheet vẫn xem được trang `MatKhauCT`. Lưu mật khẩu cần có mạng (không xếp vào hàng chờ trên máy).
+- **Đối chiếu:** dưới mỗi mật khẩu có nút **Đúng / Sai / Không đặt**; bấm lại nút đang chọn thì về **Chưa kiểm**. Lưu ngày và người đối chiếu. Đổi mật khẩu thì trạng thái của mật khẩu đó về Chưa kiểm.
+- **Thiếu dữ liệu:** liệt kê máy (theo app Bảo dưỡng) chưa khai thiết bị nào, và thiết bị còn thiếu hãng, model, IP, mật khẩu, chưa đối chiếu, mật khẩu sai, chưa có bản chương trình.
+- **Lịch sử sửa chương trình:** mỗi lần sửa một dòng: ngày, người sửa, lý do, đã sửa gì (tự dịch sang tiếng Trung), bản trước → bản sau, đã sao lưu ở đâu. Bản sau của lần sửa mới nhất thành bản chương trình hiện tại của thiết bị. Lọc theo chuyền, khoảng ngày, chữ.
+- **Xuất PDF:** bảng song ngữ có chỗ ký (Người lập · Người kiểm tra · Người phê duyệt). Máy chủ chuyển sang PDF bằng bộ chuyển của Google; mất mạng thì dùng nút **In** của máy.
+- **Xuất / nhập Excel:** Xuất Excel ra bảng thiết bị (không kèm mật khẩu) và lịch sử sửa. Bảng thiết bị cũng là mẫu để nhập: ô trống giữ nguyên, mật khẩu trống giữ nguyên, cột Đối chiếu ghi Đúng / Sai / Không. Có dòng lỗi thì không ghi gì và app báo đúng dòng.
+
+| Trang mới | Nội dung |
+|---|---|
+| `ThietBiCT` | Mỗi thiết bị một dòng: máy, chuyền, loại, hãng, model, IP, cờ đã có mật khẩu, trạng thái đối chiếu… (không có mật khẩu) |
+| `MatKhauCT` | ID thiết bị, mật khẩu đọc, mật khẩu ghi (trang ẩn) |
+| `SuaCT` | Lịch sử sửa chương trình |
+
+Nâng cấp: **phải dán `Code.gs-v1.48.0.txt`** (hoặc để script Tự cập nhật máy chủ lấy), rồi đăng lại `app-v1.48.0.html` (hoặc thư mục `docs/`). Máy chủ cũ thì màn này báo cần dán Code.gs và khoá các nút ghi.
 
 ## Điểm mới của v1.47.0: tra dây theo tín hiệu
 

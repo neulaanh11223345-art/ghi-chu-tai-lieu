@@ -156,6 +156,22 @@ function pdfMau(dong) {
     spp('SQTEST02', 'VKY06', 'TEST-nhóm B', 'TEST SIZE B', { '胶': 'TEST-背胶 5mm×6', '周封': 'TEST-周封B 光压', '成型': 'TEST-成型B', '其他': 'TEST-棉芯压实' }, 2),
     spp('SQTEST03', 'VKY06,VKY23', 'TEST-nhóm B', 'TEST SP chung 06/23', { '周封': 'TEST-周封C', '成型': 'TEST-成型C' }, 3)]);
   themNhieu('ChaySPPLC', [thanhDong('ChaySPPLC', { id: 'CQTEST01', chuyen: 'PL06', sanPham: 'SQTEST01', ten: 'TEST SIZE A', ghiChu: 'TEST', lucTao: bay, opId: '', xoa: 0 })]);
+  // v1.48: thiết bị có chương trình mẫu (TEST). Mật khẩu mẫu là chữ TEST, không phải mật khẩu thật nào.
+  function tb(id, may, tenMay, cv, loai, ten, hang, model, ip, kd, kg, ban) {
+    return thanhDong('ThietBiCT', { id: id, maMay: may, tenMay: tenMay, chuyen: cv, loai: loai, ten: ten, hang: hang, model: model, phanMem: hang === 'Mitsubishi' ? (loai === 'HMI' ? 'GT Designer3' : 'GX Works3') : '',
+      diaChiIP: ip, taiKhoan: '', coMkDoc: kd === null ? 0 : 1, coMkGhi: kg === null ? 0 : 1, kiemDoc: kd || '', kiemGhi: kg || '', ngayKiem: kd || kg ? '2026-10-18' : '', nguoiKiem: kd || kg ? 'TEST' : '',
+      cachXuLy: '', banCT: ban, ghiChu: '', thuTu: 0, capNhat: bay, opId: '', xoa: 0 });
+  }
+  themNhieu('ThietBiCT', [
+    tb('TBTEST01', 'VKY06', 'Thân dây chuyền VKY06', 'VKY06', 'HMI', 'HMI', 'Mitsubishi', 'TEST-GT27', '192.168.0.11', 'dung', 'dung', ''),
+    tb('TBTEST02', 'VKY06', 'Thân dây chuyền VKY06', 'VKY06', 'PLC', 'PLC 1', 'Mitsubishi', 'TEST-Q03', '192.168.0.10', 'dung', '', 'TEST-VKY06-v3'),
+    tb('TBTEST03', 'VKY06', 'Thân dây chuyền VKY06', 'VKY06', 'CD', 'Điều khiển chuyển động', 'Haina', '', '', null, null, ''),
+    tb('TBTEST04', 'VKY23', 'Thân dây chuyền VKY23', 'VKY23', 'PLC', 'PLC 1', 'Mitsubishi', 'TEST-FX5U', '192.168.1.10', 'sai', '', 'TEST-VKY23-v1')]);
+  themNhieu('MatKhauCT', [['TBTEST01', 'TEST-hmi', 'TEST-hmi', bay], ['TBTEST02', 'TEST-doc', 'TEST-ghi', bay], ['TBTEST04', 'TEST-cu', 'TEST-ghi', bay]].map(function (r) {
+    return thanhDong('MatKhauCT', { id: r[0], mkDoc: r[1], mkGhi: r[2], capNhat: r[3] }); }));
+  themNhieu('SuaCT', [thanhDong('SuaCT', { id: 'SCTEST01', thietBi: 'TBTEST02', maMay: 'VKY06', tenMay: 'Thân dây chuyền VKY06', chuyen: 'VKY06', tenTB: 'PLC 1', ngay: '2026-10-18', nguoi: 'TEST',
+    lyDo: 'Thông số ban đầu', lyDoDich: '初始参数', noiDung: 'Ghi chú thử', noiDungDich: '测试笔记', banTruoc: 'TEST-VKY06-v2', banSau: 'TEST-VKY06-v3', saoLuu: 'TEST-thư mục sao lưu', ghiChu: '',
+    lucTao: bay, capNhat: bay, opId: '', xoa: 0, dichTay: '' })]);
   // v1.13: file Google Sheet giả của app Bảo dưỡng (TEST) đã nối sẵn để thử đồng bộ sản phẩm đang chạy
   (function () {
     var bk = SpreadsheetApp.create('TEST app Bảo dưỡng'), id = 'DEMOCMMS' + 'x'.repeat(30);
@@ -169,6 +185,13 @@ function pdfMau(dong) {
       sp.appendRow([x[0], x[1], 'TEST', x[2], '[]', '', '', '', '', bay, '']);
     });
     nk.appendRow(['ID', 'ThoiGian', 'UID', 'Nguoi', 'HanhDong', 'Bang', 'Khoa', 'Truoc', 'Sau', 'LyDo']);
+    // v1.48: trang May (máy) của app Bảo dưỡng — máy mẫu TEST để thử "Tạo theo app Bảo dưỡng"
+    var my = bk.insertSheet('May');
+    my.appendRow(['Ma', 'Ten', 'TenPhu', 'Nhom', 'Chuyen', 'MaHT', 'HoatDong', 'Xoa']);
+    [['G06001', 'TEST máy đóng gói 06', 'TEST包装机', 'Máy đóng gói', 'VKY06'], ['G23001', 'TEST máy đóng gói 23', '', 'Máy đóng gói', 'VKY23'],
+      ['B00001', 'TEST máy đóng bao số 1', '', 'Máy đóng bao · 打包机', ''], ['Q06001', 'TEST quạt hút bụi 06', '', 'Quạt gió · 风机', 'VKY06']].forEach(function (x) {
+      my.appendRow([x[0], x[1], x[2], x[3], x[4], 'TEST-' + x[0], 1, 0]);
+    });
     PropertiesService.getScriptProperties().setProperty('CMMS_SHEET', id);
   })();
 })();

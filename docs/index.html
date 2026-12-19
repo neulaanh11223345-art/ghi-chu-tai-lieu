@@ -1005,6 +1005,22 @@ header.bar .avdot[hidden]{display:none}
 .vt-mat-t .zh{display:inline;margin-left:4px;font-size:11px}.vt-mat-t small .zh{display:none}
 .vt-mat-r{display:flex;align-items:center;flex-wrap:wrap;gap:8px 14px;margin-top:8px}.vt-mat-t{font-size:12.5px;color:var(--sub);flex:1 0 100%}.vt-mat-t small{margin-left:6px;font-size:11px}
 .vt-mat-so{display:inline-flex;align-items:baseline;gap:4px;background:var(--ac2,#E8F1FF);border-radius:10px;padding:6px 12px}.vt-mat-so b{font-size:20px;font-variant-numeric:tabular-nums;color:var(--acd,#1D4FC4)}.vt-mat-so small{font-size:12px;color:var(--sub)}
+/* v1.48 Thiết bị · Mật khẩu */
+.tbkpi{grid-template-columns:repeat(4,1fr);margin-bottom:10px}.tbkpi .big{font-size:22px}
+@media(max-width:430px){.tbkpi{grid-template-columns:1fr 1fr}}
+.tbnut{flex-wrap:wrap;margin:0 0 8px}
+.tbmay{margin:0 0 14px}.tbmay-h{display:flex;align-items:center;gap:8px;margin:14px 2px 6px}.tbmay-h>div{flex:1;min-width:0}
+.tbc{padding:10px 12px;margin-bottom:8px}.tbh{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px}.tbh .chip{margin:0}.tbr{margin-top:4px;font-size:13.5px}
+.tbmk{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:6px;padding:6px 8px;background:#F5F8FC;border-radius:10px}
+.tbmk-l{font-size:12.5px;color:var(--sub);min-width:112px}.tbmk-l .zh{display:block;font-size:11px}.tbmk-v{flex:1;min-width:80px;font-size:15px;word-break:break-all}
+.tbmk-k{display:flex;gap:4px}.tbk{border:1px solid var(--line);background:#fff;border-radius:8px;padding:5px 8px;font-size:12.5px;color:var(--sub)}
+.tbk-dung.on{background:var(--okbg);border-color:#9BD3B5;color:var(--ok);font-weight:700}.tbk-sai.on{background:var(--badbg);border-color:#F3A29B;color:var(--bad);font-weight:700}.tbk-khong.on{background:#E5EAF2;color:var(--ink);font-weight:700}
+.tbthieu{margin-top:4px}.tbmkin{display:flex;gap:6px}.tbmkin .i{flex:1;min-width:0}
+.tbkseg{margin-top:-4px}.tbkseg button{font-size:12.5px}
+.tbck{display:flex;flex-wrap:wrap;gap:6px 14px;margin:0 2px 6px}.tbck .ck{display:flex;align-items:center;gap:6px;font-size:14px}.tbck-may{flex-direction:column}
+.tbmt-i{display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--line)}.tbmt-i>div{flex:1;min-width:0}
+.chip.tbl{background:#E6F0FF;color:#1E4FB8;font-weight:600}.chip.tbl-HMI{background:#F1E8FF;color:#6A35B8}.chip.tbl-TV{background:#E8F7F1;color:#0F7A55}.chip.tbl-CD{background:#FFF1E0;color:#A55A00}.chip.tbl-KHAC{background:#EEF0F3;color:#444}
+.card.bad{border-color:#F3A29B;background:var(--badbg);color:var(--bad)}
 </style>
 </head>
 <body>
@@ -1012,7 +1028,7 @@ header.bar .avdot[hidden]{display:none}
 <script>
 const API_URL = "";
 const MODE = "live";
-const APP_VER = "1.47.0";
+const APP_VER = "1.48.0";
 const DemoBackend = null;
 'use strict';
 // ============ Tiện ích chung ============
@@ -1064,7 +1080,7 @@ const T = {
   home: ['Trang chủ', '首页'], them: ['Thêm', '更多'], tongQuan: ['Tổng quan', '概览'], capNhat: ['Cập nhật', '更新'], dangCapNhat: ['Đang cập nhật…', '正在更新…'],
   daDongBo: ['Đã đồng bộ', '已同步'], lanCuoi: ['Cập nhật lúc', '更新于'], mucKhac: ['Các mục', '功能'], mach: ['Mạch điện', '电路'], bangNguon: ['Bảng nguồn', '电源一览'],
   themMach: ['Mạch', '回路'], dongTo: ['Số dòng → tờ', '行号 → 图页'], ungDung: ['Ứng dụng', '应用'],
-  soSanh: ['So sánh các chuyền', '产线对比'], mayin: ['Máy in', '喷码机'], ct: ['Chương trình', 'PLC程序'], dangChay: ['Đang chạy', '运行中'], dsChuyen: ['Chuyền máy in', '喷码机产线'], dangGui: ['Đang gửi…', '发送中…'], daGui: ['Đã gửi hết', '已全部发送'], loiGui: ['gửi lỗi', '发送失败']
+  soSanh: ['So sánh các chuyền', '产线对比'], mayin: ['Máy in', '喷码机'], ct: ['Chương trình', 'PLC程序'], tbct: ['Thiết bị · Mật khẩu', '设备·密码'], dangChay: ['Đang chạy', '运行中'], dsChuyen: ['Chuyền máy in', '喷码机产线'], dangGui: ['Đang gửi…', '发送中…'], daGui: ['Đã gửi hết', '已全部发送'], loiGui: ['gửi lỗi', '发送失败']
 };
 const IC = {
   bell: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10.3 20a1.9 1.9 0 0 0 3.4 0"/></svg>',
@@ -1096,6 +1112,7 @@ const IC = {
   canh: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17v.5"/></svg>',
   logo: '<svg viewBox="0 0 40 40"><defs><linearGradient id="lg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2F6FDB"/><stop offset="1" stop-color="#1E3A5F"/></linearGradient></defs><rect x="2" y="2" width="36" height="36" rx="11" fill="url(#lg1)"/><path d="M12 11h11l5 5v13H12z" fill="#fff"/><path d="M23 11v5h5" fill="#C9D6EA"/><path d="M15.5 20h9M15.5 24h6" stroke="#2F6FDB" stroke-width="2" stroke-linecap="round"/><circle cx="27" cy="28" r="5" fill="#F59A3A" stroke="#fff" stroke-width="2"/></svg>'
 };
+IC.tbct = IC.khoa;
 
 // ============ Lưu trên máy: IndexedDB (hàng chờ kèm ảnh/tệp, bản sao dữ liệu, tài liệu xem khi mất mạng) ============
 const store = (() => {
@@ -1241,6 +1258,10 @@ function gopKetQua(action, d) {
   if (d.machDien) D.machDien = d.machDien;
   if (d.dongTo) D.dongTo = d.dongTo;
   if (action === 'circuitDelete') D.machDien = (D.machDien || []).filter((x) => x.id !== d.id);
+  if (d.thietBi) { if (Array.isArray(d.thietBi)) D.thietBi = d.thietBi; else { D.thietBi = D.thietBi || []; upsert(D.thietBi, d.thietBi); } }
+  if (action === 'tbDelete') D.thietBi = (D.thietBi || []).filter((x) => x.id !== d.id);
+  if (d.suaCT) { D.suaCT = D.suaCT || []; upsert(D.suaCT, d.suaCT); }
+  if (action === 'tbEditDelete') D.suaCT = (D.suaCT || []).filter((x) => x.id !== d.id);
   if (d.cauHinh) upsert(D.cauHinh, d.cauHinh);
   if (action === 'cfgDelete') D.cauHinh = D.cauHinh.filter((x) => x.id !== d.id);
   if (d.thongSo) { D.thongSo = D.thongSo || []; upsert(D.thongSo, d.thongSo); }
@@ -1284,6 +1305,29 @@ async function refresh(im) {
 }
 // Áp tạm thao tác chưa gửi được lên dữ liệu trên máy (ghi chú, dây, bộ thông số)
 const APDUNG = {
+  // v1.48 thiết bị · mật khẩu: KHÔNG giữ mật khẩu trong dữ liệu trên máy (chỉ cờ đã có / chưa có)
+  tbSave(op, p) {
+    const D = S.data; D.thietBi = D.thietBi || [];
+    const id = p.id || maTuOp('TB', op), cu = D.thietBi.find((x) => x.id === id);
+    const x = Object.assign({ coMkDoc: 0, coMkGhi: 0, kiemDoc: '', kiemGhi: '', ngayKiem: '', nguoiKiem: '', thuTu: 0 }, cu || {}, p, { id, _cho: op });
+    ['Doc', 'Ghi'].forEach((k) => { if (p['mk' + k] !== undefined) { x['coMk' + k] = p['mk' + k] ? 1 : 0; if (p['kiem' + k] === undefined) x['kiem' + k] = ''; } delete x['mk' + k]; });
+    if (p.kiemDoc !== undefined || p.kiemGhi !== undefined) { x.ngayKiem = TODAY(); x.nguoiKiem = (D.toi && D.toi.ten) || ''; }
+    upsert(D.thietBi, x);
+  },
+  tbCheck(op, p) {
+    const D = S.data, x = (D.thietBi || []).find((y) => y.id === p.id); if (!x) return;
+    ['kiemDoc', 'kiemGhi'].forEach((k) => { if (p[k] !== undefined) x[k] = p[k]; });
+    x.ngayKiem = TODAY(); x.nguoiKiem = (D.toi && D.toi.ten) || ''; x._cho = op;
+  },
+  tbDelete(op, p) { S.data.thietBi = (S.data.thietBi || []).filter((x) => x.id !== p.id); },
+  tbEditSave(op, p) {
+    const D = S.data; D.suaCT = D.suaCT || [];
+    const id = p.id || maTuOp('SC', op), cu = D.suaCT.find((x) => x.id === id), tb = (D.thietBi || []).find((x) => x.id === p.thietBi) || {};
+    upsert(D.suaCT, Object.assign({ lyDoDich: '', noiDungDich: '', lucTao: new Date(Date.now() + 7 * 3600000).toISOString().slice(0, 19).replace('T', ' ') }, cu || {}, p,
+      { id, maMay: tb.maMay || '', tenMay: tb.tenMay || '', chuyen: tb.chuyen || '', tenTB: tb.ten || '', _cho: op }));
+    if (p.banSau && tb.id) tb.banCT = p.banSau;
+  },
+  tbEditDelete(op, p) { S.data.suaCT = (S.data.suaCT || []).filter((x) => x.id !== p.id); },
   noteSave(op, p) {
     const D = S.data, id = p.id || maTuOp('GC', op), cu = D.ghiChu.find((x) => x.id === id);
     const x = Object.assign({ id, tieuDeDich: '', noiDungDich: '', anh: [], lucTao: '', dichTay: {} }, cu || {}, {
@@ -1369,7 +1413,7 @@ const VIEWS = {};
 // Thanh dưới = Trang chủ + 4 khu (5 nút ngang nhau). Tìm nằm ở thanh trên; Cài đặt mở từ hình tròn chữ cái.
 // Mỗi khu một màu (giống các khối trang chủ app Bảo dưỡng 2.92): k-ct xanh dương, k-sx chàm, k-mi xanh ngọc, k-tl cam.
 const KHU = {
-  ct: { ten: ['Chương trình', 'PLC程序'], ic: 'ct', views: ['ct'] },
+  ct: { ten: ['Chương trình', 'PLC程序'], ic: 'ct', views: ['ct', 'tbct'] },
   sx: { ten: ['Sản xuất', '生产'], ic: 'lich', views: ['sx'] },
   mi: { ten: ['Máy in', '喷码机'], ic: 'may', views: ['may', 'tinh', 'day', 'hd'] },
   tl: { ten: ['Tài liệu', '资料'], ic: 'tl', views: ['tl', 'gc'] }
@@ -1420,7 +1464,7 @@ function render() {
   const v = VIEWS[S.view] || VIEWS.home, khu = khuCua(S.view), tab = tabCua(S.view), mt = laMT();
   // Điện thoại: tiêu đề là tên khu, hàng nút con của khu (Máy in, Tài liệu) ngay dưới. Máy tính: thanh bên đã có đủ các màn nên bỏ hàng nút con, tiêu đề là tên màn
   const tieuDe = S.view === 'them' ? ['Cài đặt', '设置'] : khu && !mt ? KHU[khu].ten : T[S.view] || T.home;
-  const seg = !mt && (khu === 'mi' || khu === 'tl') ? khuSeg(khu) : '';
+  const seg = !mt && (khu === 'mi' || khu === 'tl' || khu === 'ct') ? khuSeg(khu) : '';
   const cha = chaCua(S.view);
   app.innerHTML = `<header class="bar">${cha ? `<button class="back" data-act="goBack" aria-label="Quay lại · 返回">${IC.back}</button>` : `<span class="lgo">${IC.logo}</span>`}<h1>${IS_DEMO ? `<span class="demo">${T.demo[0]} · ${T.demo[1]}</span>` : ''}${L(tieuDe[0], tieuDe[1])}</h1>
     <span id="netInfo"></span><span class="gd-luc" id="gdLuc"></span><button class="barbtn timBtn${S.view === 'tim' ? ' on' : ''}" id="timBtn" data-act="goV" data-v="tim" aria-label="Tìm · 搜索" title="Tìm · 搜索">${IC.tim}</button><button class="barbtn chuong" id="chuongBtn" data-act="chuong" aria-label="Cần bổ sung · 需补充" title="Cần bổ sung · 需补充">${IC.bell}<span class="cbdg" hidden></span></button><button class="barbtn${S.dangCN ? ' quay' : ''}" id="capNhatBtn" data-act="capNhat" aria-label="Cập nhật · 更新" title="Cập nhật · 更新">${IC.cn}</button><button class="av" data-act="goCai" aria-label="Cài đặt · 设置" id="caiBtn">${esc(chuDau())}<i class="avdot" hidden></i></button>${mt ? gdMe() : ''}</header>
@@ -5728,9 +5772,483 @@ async function hdXoa(id) {
 // Thanh bên trắng thay thanh dưới; thanh trên tiêu đề lớn song ngữ + Trực tuyến + giờ cập nhật + tên;
 // Trang chủ: ảnh nền nhà máy, ô số liệu trắng số lớn (đỏ khi cần chú ý), Sản xuất theo ca, ghi chú trong tuần, cần bổ sung, lối tắt.
 const laMT = () => !!(window.matchMedia && window.matchMedia('(min-width:1024px)').matches);
+// ===================== v1.48 Thiết bị · Mật khẩu: thiết bị có chương trình trên từng máy (khu Chương trình) =====================
+// Máy theo app Bảo dưỡng (mã chuyền VKYxx = thân dây chuyền, hoặc mã máy như O01001). Mỗi máy có nhiều thiết bị: PLC, HMI, màn TV,
+// điều khiển chuyển động. Mật khẩu KHÔNG có trong dữ liệu tải về máy: bấm Hiện mới hỏi máy chủ, 60 giây sau tự ẩn.
+// Đối chiếu từng mật khẩu (đúng / sai / không đặt) có ngày và người. Lịch sử sửa chương trình xuất PDF (máy chủ chuyển HTML → PDF).
+const TB_CAN = '1.48.0';
+const TB_LOAI = { PLC: ['PLC', 'PLC'], HMI: ['HMI', '触摸屏'], TV: ['Màn TV', '电视屏'], CD: ['Điều khiển chuyển động', '运动控制'], KHAC: ['Khác', '其他'] };
+const TB_KIEM = { '': ['Chưa kiểm', '未核对', 'warn'], dung: ['Đúng', '正确', 'ok'], sai: ['Sai', '错误', 'bad'], khong: ['Không đặt', '无密码', ''] };
+const TB_HANG = ['Mitsubishi', 'Siemens', 'Omron', 'Delta', 'Keyence', 'Panasonic', 'Inovance', 'Schneider', 'Beckhoff', 'Weinview', 'Kinco', 'Haina', 'Trio', 'Yaskawa', 'LS'];
+const TB_PM = { Mitsubishi: ['GX Works2', 'GX Works3', 'GX Developer', 'GT Designer3', 'MT Developer2'], Siemens: ['TIA Portal', 'STEP 7', 'WinCC'], Omron: ['CX-Programmer', 'Sysmac Studio', 'CX-Designer'],
+  Delta: ['ISPSoft', 'WPLSoft', 'DOPSoft'], Keyence: ['KV STUDIO'], Panasonic: ['FPWIN GR7'], Inovance: ['AutoShop', 'InoProShop'], Weinview: ['EasyBuilder Pro'], Kinco: ['Kinco DTools'], Beckhoff: ['TwinCAT'], Trio: ['Motion Perfect'] };
+// Khung mặc định khi tạo theo app Bảo dưỡng: thân dây chuyền và máy đóng gói (đúng cách bảng của người dùng chia)
+const TB_KHUNG = {
+  chuyen: [['HMI', 'HMI', 1], ['TV', 'Màn TV', 1], ['CD', 'Điều khiển chuyển động', 1], ['PLC', 'PLC 1', 1], ['PLC', 'PLC 2', 0], ['PLC', 'PLC 3', 0]],
+  may: [['HMI', 'HMI', 1], ['PLC', 'PLC', 1], ['CD', 'Điều khiển chuyển động', 0]]
+};
+const tbDs = () => (DL().thietBi || []);
+const tbCua = (id) => tbDs().find((x) => x.id === id);
+const tbSuaDs = () => (DL().suaCT || []);
+const tbMayKhoa = (x) => (x.maMay || ('~' + norm(x.tenMay)));
+const tbNhanMay = (x) => (x.maMay ? x.maMay + (x.tenMay ? ' · ' + x.tenMay : '') : x.tenMay || '—');
+const tbServerCu = () => !!(DL().phienBan && soSanhBan(DL().phienBan, TB_CAN) < 0);
+const tbChuyenCua = (x) => x.chuyen || '';
+const TB_IP_CAN = ['PLC', 'HMI', 'CD'];
+// Còn thiếu gì của một thiết bị (để hiện chip và đếm ở tab Thiếu dữ liệu)
+function tbThieu(x) {
+  const o = [];
+  if (!x.hang) o.push(['Hãng', '品牌']);
+  if (!x.model) o.push(['Model', '型号']);
+  if (TB_IP_CAN.indexOf(x.loai) >= 0 && !x.diaChiIP) o.push(['Địa chỉ IP', 'IP地址']);
+  if (!x.coMkDoc && x.kiemDoc !== 'khong') o.push(['Mật khẩu đọc', '读密码']);
+  if (!x.coMkGhi && x.kiemGhi !== 'khong') o.push(['Mật khẩu ghi', '写密码']);
+  if (x.coMkDoc && !x.kiemDoc) o.push(['Chưa đối chiếu MK đọc', '读密码未核对']);
+  if (x.coMkGhi && !x.kiemGhi) o.push(['Chưa đối chiếu MK ghi', '写密码未核对']);
+  if (x.kiemDoc === 'sai') o.push(['MK đọc sai', '读密码错误', 1]);
+  if (x.kiemGhi === 'sai') o.push(['MK ghi sai', '写密码错误', 1]);
+  if (!x.banCT) o.push(['Bản chương trình', '程序版本']);
+  return o;
+}
+// Danh sách máy của app Bảo dưỡng: hỏi máy chủ, nhớ trên máy để xem khi mất mạng
+const TB_MAY = { ds: null, dang: false, loi: '' };
+function tbMayCmms() { if (!TB_MAY.ds) { try { TB_MAY.ds = JSON.parse(localStorage.getItem('gctl_tbMay') || 'null'); } catch (e) { TB_MAY.ds = null; } } return TB_MAY.ds; }
+async function tbNapMay(moi) {
+  if (TB_MAY.dang || tbServerCu()) return tbMayCmms();
+  TB_MAY.dang = true;
+  try {
+    const d = await api('tbMachines', moi ? { moi: 1 } : {});
+    TB_MAY.loi = d.loi || (!d.lienKet ? L('Chưa nối app Bảo dưỡng (Cài đặt → Nối với app Bảo dưỡng)', '未连接保养APP') : '');
+    if (d.lienKet && !d.loi) { TB_MAY.ds = d; try { localStorage.setItem('gctl_tbMay', JSON.stringify(d)); } catch (e) { /* bỏ qua */ } }
+  } catch (e) { TB_MAY.loi = errMsg(e); }
+  TB_MAY.dang = false;
+  return tbMayCmms();
+}
+// Mọi máy để chọn: thân dây chuyền trước, rồi máy theo app Bảo dưỡng, rồi máy chỉ có ở đây (đã nhập tay)
+function tbMayChon() {
+  const m = tbMayCmms(), o = [], co = {};
+  if (m) {
+    m.chuyen.forEach((c) => { co[c.ma] = 1; o.push({ ma: c.ma, ten: 'Thân dây chuyền ' + c.ma + (c.tenZh ? ' · ' + c.tenZh : ''), chuyen: c.ma, nhom: 'chuyen' }); });
+    m.may.forEach((x) => { if (co[x.ma]) return; co[x.ma] = 1; o.push({ ma: x.ma, ten: x.ten + (x.tenPhu && x.tenPhu !== x.ten ? ' · ' + x.tenPhu : ''), chuyen: x.chuyen, nhom: x.nhom, hoatDong: x.hoatDong }); });
+  }
+  tbDs().forEach((x) => { const k = tbMayKhoa(x); if (co[k]) return; co[k] = 1; o.push({ ma: x.maMay, ten: x.tenMay, chuyen: x.chuyen, nhom: 'tay' }); });
+  return o;
+}
+const tbLaMayCT = (x) => x.nhom === 'chuyen' || /đóng gói|đóng bao|包装|打包|xếp hàng|xếp khăn/i.test(x.nhom + ' ' + x.ten);
+// Ô chuyền đang lọc ('' = tất cả, '~' = không thuộc chuyền)
+const tbLocCv = (x) => !S.tbCv || (S.tbCv === '~' ? !tbChuyenCua(x) : tbChuyenCua(x) === S.tbCv);
+function tbLocQ(x) {
+  const q = norm(S.tbQ || ''); if (!q) return true;
+  return norm([x.maMay, x.tenMay, x.chuyen, x.ten, x.hang, x.model, x.phanMem, x.diaChiIP, x.taiKhoan, x.banCT, x.ghiChu, TB_LOAI[x.loai] ? TB_LOAI[x.loai].join(' ') : ''].join(' ')).indexOf(q) >= 0;
+}
+const tbSapXep = (a, b) => String(a.chuyen || 'ZZZ').localeCompare(String(b.chuyen || 'ZZZ'), 'vi', { numeric: true }) || String(tbMayKhoa(a)).localeCompare(String(tbMayKhoa(b)), 'vi', { numeric: true })
+  || (a.thuTu || 0) - (b.thuTu || 0) || Object.keys(TB_LOAI).indexOf(a.loai) - Object.keys(TB_LOAI).indexOf(b.loai) || String(a.ten).localeCompare(String(b.ten), 'vi', { numeric: true });
+function tbNhom(ds) {
+  const g = []; let cur = null;
+  ds.slice().sort(tbSapXep).forEach((x) => { const k = tbMayKhoa(x); if (!cur || cur.k !== k) { cur = { k, x, ds: [] }; g.push(cur); } cur.ds.push(x); });
+  return g;
+}
+function tbSoLieu() {
+  const ds = tbDs(); let dung = 0, sai = 0, chua = 0, thieu = 0;
+  ds.forEach((x) => {
+    [['coMkDoc', 'kiemDoc'], ['coMkGhi', 'kiemGhi']].forEach(([c, k]) => { if (x[k] === 'dung') dung++; else if (x[k] === 'sai') sai++; else if (x[c] && !x[k]) chua++; });
+    if (tbThieu(x).length) thieu++;
+  });
+  return { n: ds.length, dung, sai, chua, thieu, may: tbMayThieu().length };
+}
+// Máy (theo app Bảo dưỡng) có chương trình nhưng chưa khai thiết bị nào ở đây
+function tbMayThieu() {
+  const co = {}; tbDs().forEach((x) => { co[tbMayKhoa(x)] = 1; });
+  return tbMayChon().filter((m) => m.ma && m.nhom !== 'tay' && m.hoatDong !== 0 && tbLaMayCT(m) && !co[m.ma]);
+}
+const tbChip = (k) => { const t = TB_KIEM[k || ''] || TB_KIEM['']; return `<span class="chip ${t[2]}">${t[0]} · ${t[1]}</span>`; };
+const tbLoaiChip = (l) => { const t = TB_LOAI[l] || TB_LOAI.KHAC; return `<span class="chip tbl tbl-${esc(l)}">${t[0]}${t[1] !== t[0] ? ' · ' + t[1] : ''}</span>`; };
+// Mật khẩu đang hiện (chỉ trong bộ nhớ, không lưu vào máy): id → { mkDoc, mkGhi, het }
+const TB_MK = {};
+function tbMkDong(x, k) {
+  const coMk = x['coMk' + k], kiem = x['kiem' + k], hien = TB_MK[x.id], v = hien ? hien['mk' + k] : '';
+  const nhan = k === 'Doc' ? ['Mật khẩu đọc', '读程序密码'] : ['Mật khẩu ghi', '写程序密码'];
+  return `<div class="tbmk"><span class="tbmk-l">${L(nhan[0], nhan[1])}</span>
+    <span class="tbmk-v mono">${hien ? (v ? esc(v) : `<i class="muted">${L('trống', '空')}</i>`) : coMk ? '••••••' : `<i class="muted">${L('chưa có', '未录入')}</i>`}</span>
+    ${hien && v ? `<button class="btn sm ghost tbcp" data-act="tbCopy" data-id="${esc(x.id)}" data-k="${k}">${L('Chép', '复制')}</button>` : ''}
+    <span class="tbmk-k">${['dung', 'sai', 'khong'].map((t) => `<button class="tbk tbk-${t}${kiem === t ? ' on' : ''}" data-act="tbKiem" data-id="${esc(x.id)}" data-k="${k}" data-v="${t}" title="${TB_KIEM[t][0]} · ${TB_KIEM[t][1]}">${TB_KIEM[t][0]}</button>`).join('')}</span></div>`;
+}
+function tbThe(x) {
+  const thieu = tbThieu(x), hien = !!TB_MK[x.id];
+  const dong2 = [x.hang, x.model].filter(Boolean).join(' · '), dong3 = [x.diaChiIP ? 'IP ' + x.diaChiIP : '', x.phanMem, x.taiKhoan ? L('Tài khoản', '账号') + ': ' + esc(x.taiKhoan) : ''].filter(Boolean);
+  return `<div class="card tbc" id="tb_${esc(x.id)}">
+    <div class="tbh">${tbLoaiChip(x.loai)}<b>${esc(x.ten)}</b>${dong2 ? `<span class="muted">${esc(dong2)}</span>` : ''}${x._cho ? ` <span class="chip warn">${T.choGui[0]}</span>` : ''}</div>
+    ${dong3.length ? `<div class="muted tbr">${dong3.map((t) => /<span/.test(t) ? t : esc(t)).join(' · ')}</div>` : ''}
+    ${x.banCT ? `<div class="tbr"><span class="muted">${L('Bản chương trình', '程序版本')}:</span> <span class="mono">${esc(x.banCT)}</span></div>` : ''}
+    ${tbMkDong(x, 'Doc')}${tbMkDong(x, 'Ghi')}
+    ${x.ngayKiem ? `<div class="muted tbr">${L('Đối chiếu lần cuối', '最后核对')}: ${esc(x.ngayKiem)}${x.nguoiKiem ? ' · ' + esc(x.nguoiKiem) : ''}</div>` : ''}
+    ${x.cachXuLy ? `<div class="tbr pre"><span class="muted">${L('Cách xử lý', '处理方式')}:</span> ${esc(x.cachXuLy)}</div>` : ''}
+    ${x.ghiChu ? `<div class="tbr pre muted">${esc(x.ghiChu)}</div>` : ''}
+    ${thieu.length ? `<div class="tbthieu">${thieu.map((t) => `<span class="chip ${t[2] ? 'bad' : 'warn'}">${t[0]}</span>`).join('')}</div>` : ''}
+    <div class="btns">${x.coMkDoc || x.coMkGhi ? `<button class="btn sm" data-act="tbHien" data-id="${esc(x.id)}">${IC.khoa}${hien ? L('Ẩn', '隐藏') : L('Hiện mật khẩu', '显示密码')}</button>` : ''}
+      <button class="btn sm ghost" data-act="tbForm" data-id="${esc(x.id)}">${L('Sửa', '编辑')}</button>
+      <button class="btn sm ghost" data-act="tbSuaForm" data-tb="${esc(x.id)}">${IC.plus}${L('Ghi lần sửa CT', '记录程序修改')}</button></div></div>`;
+}
+function tbNhomHtml(g) {
+  const x = g.x, nSua = tbSuaDs().filter((s2) => g.ds.some((d) => d.id === s2.thietBi)).length;
+  return `<div class="tbmay"><div class="tbmay-h"><div><b>${esc(x.maMay || x.tenMay)}</b>${x.maMay && x.tenMay ? `<span class="muted"> · ${esc(x.tenMay)}</span>` : ''}</div>
+    <span class="muted">${g.ds.length} ${L('thiết bị', '台')}${nSua ? ' · ' + nSua + ' ' + L('lần sửa', '次修改') : ''}</span>
+    <button class="btn sm ghost" data-act="tbForm" data-may="${esc(x.maMay)}" data-tenmay="${esc(x.tenMay)}" data-cv="${esc(x.chuyen)}">${IC.plus}</button></div>
+    ${g.ds.map(tbThe).join('')}</div>`;
+}
+const TB_TAB = [['tb', 'Thiết bị', '设备'], ['thieu', 'Thiếu dữ liệu', '缺资料'], ['ls', 'Lịch sử sửa', '修改记录']];
+function tbLocHtml() {
+  const cvs = {}; tbDs().forEach((x) => { cvs[tbChuyenCua(x) || '~'] = (cvs[tbChuyenCua(x) || '~'] || 0) + 1; });
+  const ks = Object.keys(cvs).sort((a, b) => a === '~' ? 1 : b === '~' ? -1 : a.localeCompare(b, 'vi', { numeric: true }));
+  return `<div class="chips plcl">${[['', L('Tất cả', '全部')]].concat(ks.map((k) => [k, k === '~' ? L('Không thuộc chuyền', '非产线') : esc(k)])).map(([k, t]) =>
+    `<button class="${(S.tbCv || '') === k ? 'on' : ''}" data-act="tbCv" data-v="${esc(k)}">${t}${k ? ` <span class="muted">${cvs[k]}</span>` : ''}</button>`).join('')}</div>`;
+}
+VIEWS.tbct = {
+  html() {
+    const sl = tbSoLieu(), tab = S.tbTab || 'tb', cu = tbServerCu();
+    const nLs = tbSuaDs().filter(tbLsLoc).length;
+    return `${cu ? `<div class="alert bad" id="tbCu">${IC.canh}<span class="main">${L('Máy chủ đang chạy bản ' + esc(DL().phienBan) + '. Dán Code.gs bản ' + TB_CAN + ' rồi bấm ↻ Cập nhật để dùng mục này', '服务器版本过旧，请粘贴 Code.gs ' + TB_CAN)}</span></div>` : ''}
+      <div class="kpis tbkpi">
+        <div class="kpi"><div class="k">${L('Thiết bị', '设备')}</div><div class="big">${sl.n}</div></div>
+        <div class="kpi ok"><div class="k">${L('Mật khẩu đúng', '密码正确')}</div><div class="big">${sl.dung}</div></div>
+        <div class="kpi${sl.chua ? ' warn' : ''}"><div class="k">${L('Chưa đối chiếu', '未核对')}</div><div class="big">${sl.chua}</div></div>
+        <div class="kpi${sl.sai ? ' bad' : ''}"><div class="k">${L('Mật khẩu sai', '密码错误')}</div><div class="big">${sl.sai}</div></div></div>
+      <div class="btns tbnut"><button class="btn sm" id="tbThem" data-act="tbForm"${cu ? ' disabled' : ''}>${IC.plus}${L('Thêm thiết bị', '添加设备')}</button>
+        <button class="btn sm ghost" id="tbKhungBtn" data-act="tbKhung"${cu ? ' disabled' : ''}>${IC.link}${L('Tạo theo app Bảo dưỡng', '按保养APP创建')}</button>
+        <button class="btn sm ghost" data-act="tbNhap"${cu ? ' disabled' : ''}>${IC.up}${L('Nhập Excel', '导入Excel')}</button>
+        <button class="btn sm ghost" data-act="tbXuat">${IC.xls}${L('Xuất Excel', '导出Excel')}</button></div>
+      ${dongHoi('Mỗi máy (theo app Bảo dưỡng) có các thiết bị: PLC, HMI, màn TV, điều khiển chuyển động. Mật khẩu chỉ nằm trong Google Sheet của bạn (trang MatKhauCT, đang ẩn), không tải về điện thoại: bấm Hiện mật khẩu thì app mới hỏi máy chủ, 60 giây sau tự ẩn, mỗi lần xem được ghi nhật ký. Ai mở được file Google Sheet đó cũng xem được trang này. Đối chiếu xong trên máy thật thì bấm Đúng / Sai / Không đặt ngay dưới mật khẩu. Nhập Excel: bấm Xuất Excel để lấy bảng mẫu đúng cột, chép số liệu vào rồi nhập; ô trống giữ nguyên, cột Đối chiếu ghi "Đúng" cho mật khẩu đã kiểm (app không đọc được màu ô).',
+        '每台设备（按保养APP）下有PLC、触摸屏、电视屏、运动控制。密码只保存在您的Google表格（隐藏页MatKhauCT），不下载到手机：点“显示密码”才向服务器读取，60秒后自动隐藏，每次查看都有记录。能打开该表格的人也能看到此页。在实机核对后，点密码下方的 正确/错误/无密码。导入Excel：先导出模板，填好后导入；空格保持不变，核对列填“正确”（应用读不到单元格颜色）。', 'margin:0 0 10px')}
+      <div class="dtabs tbtabs">${TB_TAB.map(([k, vi, zh]) => `<button class="${tab === k ? 'on' : ''}" data-act="tbTab" data-v="${k}">${L(vi, zh)}<span class="bd">${k === 'tb' ? sl.n || '' : k === 'thieu' ? (sl.thieu + sl.may) || '' : nLs || ''}</span></button>`).join('')}</div>
+      ${tbLocHtml()}
+      <div class="search">${IC.tim}<input id="tbQ" type="search" placeholder="${L('Tìm máy, IP, model, hãng…', '搜索设备、IP、型号…').replace(/<[^>]+>/g, ' ')}" value="${esc(S.tbQ || '')}" autocomplete="off"></div>
+      <div id="tbBox">${tbBoxHtml()}</div>`;
+  },
+  after() {
+    const bx = $('#tbBox');
+    if (bx) bx.addEventListener('change', (e) => { const t = e.target; if (t.id === 'tbTu' || t.id === 'tbDen') { S[t.id] = t.value; bx.innerHTML = tbBoxHtml(); } });
+    const i = $('#tbQ'); if (i) i.addEventListener('input', debounce(() => { S.tbQ = i.value; const b = $('#tbBox'); if (b) b.innerHTML = tbBoxHtml(); }, 200));
+    if (!tbServerCu() && navigator.onLine !== false && !S.offline) tbNapMay().then(() => { if (S.view === 'tbct' && (S.tbTab === 'thieu')) { const b = $('#tbBox'); if (b) b.innerHTML = tbBoxHtml(); } });
+  }
+};
+function tbBoxHtml() {
+  const tab = S.tbTab || 'tb';
+  if (tab === 'ls') return tbLsHtml();
+  const ds = tbDs().filter((x) => tbLocCv(x) && tbLocQ(x));
+  if (tab === 'thieu') {
+    const coThieu = ds.filter((x) => tbThieu(x).length), mt = tbMayThieu().filter((m) => !S.tbCv || (S.tbCv === '~' ? !m.chuyen : m.chuyen === S.tbCv)).filter((m) => !S.tbQ || norm(m.ma + ' ' + m.ten).indexOf(norm(S.tbQ)) >= 0);
+    return `${mt.length ? `<div class="sec">${L('Máy chưa khai thiết bị', '未录入设备的机器')}<span>${mt.length}</span></div>
+      <div class="card tbmt">${mt.map((m) => `<div class="tbmt-i"><div><b>${esc(m.ma)}</b> <span class="muted">${esc(m.ten)}</span></div>
+        <button class="btn sm ghost" data-act="tbForm" data-may="${esc(m.ma)}" data-tenmay="${esc(m.ten)}" data-cv="${esc(m.chuyen)}">${IC.plus}</button></div>`).join('')}
+        <div class="btns"><button class="btn sm" data-act="tbKhung">${L('Tạo khung cho các máy này', '为这些设备创建')}</button></div></div>` : ''}
+      ${TB_MAY.loi && !tbMayCmms() ? `<div class="card muted">${TB_MAY.loi}</div>` : ''}
+      <div class="sec">${L('Thiết bị còn thiếu', '资料不全的设备')}<span>${coThieu.length}</span></div>
+      ${coThieu.length ? tbNhom(coThieu).map(tbNhomHtml).join('') : `<div class="card empty">${L('Không còn thiết bị nào thiếu dữ liệu', '没有缺资料的设备')}</div>`}`;
+  }
+  if (!tbDs().length) return `<div class="card empty">${L('Chưa có thiết bị nào. Bấm "Tạo theo app Bảo dưỡng" để tạo sẵn HMI, màn TV, điều khiển chuyển động, PLC cho từng chuyền và máy đóng gói, hoặc "Thêm thiết bị".', '暂无设备。可按保养APP批量创建，或手动添加。')}</div>`;
+  return ds.length ? tbNhom(ds).map(tbNhomHtml).join('') : `<div class="card empty">${L('Không có thiết bị khớp ô lọc', '没有符合条件的设备')}</div>`;
+}
+function tbVeLai() { if (S.view === 'tbct' && $('#tbBox')) render(); }
+// ----- Hiện / ẩn mật khẩu (hỏi máy chủ, không lưu vào máy) -----
+async function tbHien(id) {
+  if (TB_MK[id]) { delete TB_MK[id]; tbVeThe(id); return; }
+  if (tbServerCu()) return;
+  try {
+    const d = await api('tbPw', { id });
+    TB_MK[id] = { mkDoc: d.mkDoc, mkGhi: d.mkGhi };
+    const het = setTimeout(() => { if (TB_MK[id] && TB_MK[id].t === het) { delete TB_MK[id]; tbVeThe(id); } }, 60000);
+    TB_MK[id].t = het; tbVeThe(id);
+  } catch (e) { toast(e && e.code === 'MANG' ? L('Cần có mạng để xem mật khẩu', '查看密码需要联网') : errMsg(e), true); }
+}
+function tbVeThe(id) { const el = $('#tb_' + CSS.escape(id)), x = tbCua(id); if (el && x) el.outerHTML = tbThe(x); }
+async function tbCopy(id, k) {
+  const v = TB_MK[id] && TB_MK[id]['mk' + k]; if (!v) return;
+  try { await navigator.clipboard.writeText(v); toast(L('Đã chép', '已复制')); } catch (e) { toast(L('Máy không cho chép, hãy đọc trên màn', '无法复制'), true); }
+}
+// ----- Đối chiếu nhanh: bấm lại nút đang chọn thì về "chưa kiểm" -----
+async function tbKiem(id, k, v) {
+  const x = tbCua(id); if (!x || tbServerCu()) return;
+  const moi = x['kiem' + k] === v ? '' : v, p = { id };
+  p['kiem' + k] = moi;
+  const r = await ghi('tbCheck', p, 'Đối chiếu mật khẩu ' + x.ten, (op) => APDUNG.tbCheck(op, p));
+  if (r.ok) { render(); if (!r.queued) toast(L('Đã ghi đối chiếu: ' + TB_KIEM[moi][0], '已记录核对：' + TB_KIEM[moi][1])); }
+}
+// ----- Thêm / sửa thiết bị -----
+function tbForm(id, pre) {
+  const x = id ? tbCua(id) : null; pre = pre || {};
+  const loai = x ? x.loai : pre.loai || 'PLC', hang = x ? x.hang : pre.hang !== undefined ? pre.hang : 'Mitsubishi';
+  const mayCo = x ? tbNhanMay(x) : pre.maMay ? pre.maMay + (pre.tenMay ? ' · ' + pre.tenMay : '') : '';
+  const pm = (TB_PM[hang] || []).concat(...Object.keys(TB_PM).filter((k) => k !== hang).map((k) => TB_PM[k]));
+  const oMk = (k, nhan, zh) => `<label class="f"><span class="l">${L(nhan, zh)}</span><div class="tbmkin"><input class="i mono" id="tbMk${k}" type="password" autocomplete="new-password" autocapitalize="off" spellcheck="false" maxlength="64"
+      placeholder="${x && x['coMk' + k] ? 'Đã lưu · 已保存 — bấm Hiện để xem / sửa' : 'Chưa có · 未录入'}"><button type="button" class="btn sm ghost" data-act="tbMat" data-k="${k}">${L('Hiện', '显示')}</button></div></label>
+    <div class="seg tbkseg" id="tbK${k}">${['', 'dung', 'sai', 'khong'].map((t) => `<button type="button" class="${(x ? x['kiem' + k] : '') === t ? 'on' : ''}" data-act="tbKSeg" data-k="${k}" data-v="${t}">${L(TB_KIEM[t][0], TB_KIEM[t][1])}</button>`).join('')}</div>`;
+  sheet(x ? `${L('Sửa thiết bị', '编辑设备')} · ${esc(x.ten)}` : L('Thêm thiết bị', '添加设备'), `
+    <label class="f"><span class="l">${L('Máy (theo app Bảo dưỡng)', '设备（按保养APP）')}</span><input class="i" id="tbMay" list="tbMayDs" value="${esc(mayCo)}" placeholder="VKY06 · …" autocomplete="off"></label>
+    <datalist id="tbMayDs">${tbMayChon().map((m) => `<option value="${esc((m.ma ? m.ma + ' · ' : '') + (m.ten || ''))}"></option>`).join('')}</datalist>
+    <div class="muted tbr" id="tbMayTT">${TB_MAY.dang ? L('Đang lấy danh sách máy…', '正在读取设备列表…') : TB_MAY.loi && !tbMayCmms() ? TB_MAY.loi : ''}</div>
+    <div class="seg" id="tbLoai">${Object.keys(TB_LOAI).map((k) => `<button type="button" class="${loai === k ? 'on' : ''}" data-act="tbLoaiChon" data-v="${k}">${L(TB_LOAI[k][0], TB_LOAI[k][1])}</button>`).join('')}</div>
+    <div class="grid2">${oTs('tbTen', 'Tên thiết bị', '设备名称', x ? x.ten : pre.ten || (loai === 'PLC' ? 'PLC 1' : TB_LOAI[loai][0]), 'autocomplete="off"')}
+      <label class="f"><span class="l">${L('Hãng', '品牌')}</span><input class="i" id="tbHang" list="tbHangDs" value="${esc(hang)}" autocomplete="off"></label></div>
+    <datalist id="tbHangDs">${TB_HANG.map((h) => `<option value="${h}"></option>`).join('')}</datalist>
+    <div class="grid2">${oTs('tbModel', 'Model', '型号', x ? x.model : '', 'autocomplete="off" autocapitalize="characters"')}
+      <label class="f"><span class="l">${L('Phần mềm', '编程软件')}</span><input class="i" id="tbPm" list="tbPmDs" value="${esc(x ? x.phanMem : '')}" autocomplete="off"></label></div>
+    <datalist id="tbPmDs">${pm.map((h) => `<option value="${h}"></option>`).join('')}</datalist>
+    <div class="grid2">${oTs('tbIP', 'Địa chỉ IP', 'IP地址', x ? x.diaChiIP : '', 'inputmode="decimal" autocomplete="off"')}
+      ${oTs('tbTk', 'Tài khoản (HMI)', '账号', x ? x.taiKhoan : '', 'autocomplete="off" autocapitalize="off"')}</div>
+    <div class="sec">${L('Mật khẩu và đối chiếu', '密码与核对')}</div>
+    ${x && (x.coMkDoc || x.coMkGhi) ? `<div class="btns" style="margin:0 0 8px"><button type="button" class="btn sm" id="tbNapMk" data-act="tbNapMk" data-id="${esc(x.id)}">${IC.khoa}${L('Hiện mật khẩu đang lưu', '显示已存密码')}</button></div>` : ''}
+    ${oMk('Doc', 'Mật khẩu đọc chương trình', '读程序密码')}
+    ${oMk('Ghi', 'Mật khẩu ghi chương trình', '写程序密码')}
+    <label class="f"><span class="l">${L('Cách xử lý', '处理方式')}</span><textarea class="i" id="tbXl" style="min-height:60px">${esc(x ? x.cachXuLy : '')}</textarea></label>
+    ${oTs('tbBan', 'Bản chương trình hiện tại (tên tệp / phiên bản)', '当前程序版本（文件名/版本）', x ? x.banCT : '', 'autocomplete="off"')}
+    <label class="f"><span class="l">${L('Ghi chú', '备注')}</span><textarea class="i" id="tbGc" style="min-height:50px">${esc(x ? x.ghiChu : '')}</textarea></label>
+    <div class="btns"><button class="btn wide" id="tbLuu" data-act="tbLuu" data-id="${esc(x ? x.id : '')}">${L(T.luu[0], T.luu[1])}</button></div>
+    ${x ? `<div class="btns"><button class="btn sm bad" data-act="tbXoa" data-id="${esc(x.id)}">${L(T.xoa[0], T.xoa[1])}</button></div>` : ''}
+    <p class="muted" style="font-size:12.5px">${L('Mật khẩu lưu trong Google Sheet của bạn (trang MatKhauCT, đang ẩn), không lưu trên điện thoại. Đổi mật khẩu thì trạng thái đối chiếu của mật khẩu đó về "Chưa kiểm", trừ khi bạn chọn lại.', '密码保存在您的Google表格（隐藏页），不存手机。修改密码后核对状态重置为“未核对”，除非重新选择。')}</p>`, (o) => {
+    ['Doc', 'Ghi'].forEach((k) => { const i = $('#tbMk' + k, o); i.addEventListener('input', () => { i.dataset.doi = '1'; }); });
+    if (!tbMayCmms() && !TB_MAY.dang) tbNapMay().then(() => { const dl = $('#tbMayDs', o); if (dl) dl.innerHTML = tbMayChon().map((m) => `<option value="${esc((m.ma ? m.ma + ' · ' : '') + (m.ten || ''))}"></option>`).join(''); const t = $('#tbMayTT', o); if (t) t.innerHTML = TB_MAY.loi && !tbMayCmms() ? TB_MAY.loi : ''; });
+  });
+}
+// Ô "Máy": "VKY06 · Thân dây chuyền 06" → mã VKY06; gõ tên khác danh sách thì là máy nhập tay (không có mã)
+function tbDocMay(v) {
+  v = String(v || '').trim(); if (!v) return null;
+  const ma = v.split(' · ')[0].trim().toUpperCase(), m = tbMayChon().find((x) => x.ma && x.ma.toUpperCase() === ma);
+  if (m) return { maMay: m.ma, tenMay: m.nhom === 'chuyen' ? 'Thân dây chuyền ' + m.ma : (m.ten || '').split(' · ')[0], chuyen: m.chuyen || '' };
+  if (/^[A-Z]{1,4}\d{2,6}$/.test(ma) && v.indexOf(' · ') < 0) return { maMay: ma, tenMay: '', chuyen: /^VKY\d+/.test(ma) ? ma.slice(0, 5) : '' };
+  return { maMay: '', tenMay: v.slice(0, 120), chuyen: '' };
+}
+async function tbNapMk(id) {
+  try {
+    const d = await api('tbPw', { id });
+    [['Doc', d.mkDoc], ['Ghi', d.mkGhi]].forEach(([k, v]) => { const i = $('#tbMk' + k); if (i) { i.value = v || ''; i.type = 'text'; i.dataset.doi = ''; } });
+    const b = $('#tbNapMk'); if (b) b.remove();
+  } catch (e) { toast(e && e.code === 'MANG' ? L('Cần có mạng để xem mật khẩu', '查看密码需要联网') : errMsg(e), true); }
+}
+async function tbLuu(id) {
+  const may = tbDocMay($('#tbMay').value);
+  if (!may) { toast(L('Chọn máy', '请选择设备'), true); return; }
+  const loai = ($('#tbLoai .on') || {}).dataset ? $('#tbLoai .on').dataset.v : 'PLC';
+  const p = Object.assign({ id: id || undefined, loai, ten: $('#tbTen').value.trim(), hang: $('#tbHang').value.trim(), model: $('#tbModel').value.trim(), phanMem: $('#tbPm').value.trim(),
+    diaChiIP: $('#tbIP').value.trim(), taiKhoan: $('#tbTk').value.trim(), cachXuLy: $('#tbXl').value.trim(), banCT: $('#tbBan').value.trim(), ghiChu: $('#tbGc').value.trim() }, may);
+  if (!p.ten) { toast(L('Nhập tên thiết bị', '请输入设备名称'), true); return; }
+  if (!id) delete p.id;
+  const x = id ? tbCua(id) : null;
+  let coMk = false;
+  ['Doc', 'Ghi'].forEach((k) => {
+    const i = $('#tbMk' + k); if (i.dataset.doi === '1') { p['mk' + k] = i.value.trim(); coMk = true; }
+    const on = $('#tbK' + k + ' .on'), v = on ? on.dataset.v : '';
+    if (!x || v !== (x['kiem' + k] || '') || (i.dataset.doi === '1' && v)) p['kiem' + k] = v;
+  });
+  if (coMk && (S.offline || S.Q.length)) { toast(L('Cần có mạng (và gửi xong việc đang chờ) mới lưu được mật khẩu', '保存密码需要联网'), true); return; }
+  $('#tbLuu').disabled = true;
+  const r = await ghi('tbSave', p, 'Thiết bị ' + p.ten, (op) => APDUNG.tbSave(op, p));
+  if (!r.ok) { $('#tbLuu').disabled = false; return; }
+  if (id) delete TB_MK[id];
+  closeSheet(); if (!r.queued) tt('daLuu'); tbVeLai();
+}
+async function tbXoa(id) {
+  const x = tbCua(id); if (!x || !confirmXoa()) return;
+  const r = await ghi('tbDelete', { id }, 'Xoá thiết bị ' + x.ten, (op) => APDUNG.tbDelete(op, { id }));
+  if (r.ok) { delete TB_MK[id]; closeSheet(); if (!r.queued) tt('daXoa'); tbVeLai(); }
+}
+// ----- Tạo khung theo app Bảo dưỡng -----
+async function tbKhung() {
+  sheet(L('Tạo theo app Bảo dưỡng', '按保养APP创建'), `<div id="tbKBox" class="card muted">${L('Đang lấy danh sách máy từ app Bảo dưỡng…', '正在读取保养APP设备列表…')}</div>`);
+  if (S.offline) { $('#tbKBox').innerHTML = L('Cần có mạng để lấy danh sách máy', '需要联网'); return; }
+  await tbNapMay(true);
+  const box = $('#tbKBox'); if (!box) return;
+  if (!tbMayCmms()) { box.innerHTML = TB_MAY.loi || L('Không lấy được danh sách máy', '无法读取设备列表'); return; }
+  const mt = tbMayThieu();
+  if (!mt.length) { box.innerHTML = L('Mọi dây chuyền và máy đóng gói của app Bảo dưỡng đã có thiết bị ở đây. Máy khác thì bấm Thêm thiết bị.', '保养APP的所有产线和包装机都已录入。'); return; }
+  const mau = (k) => TB_KHUNG[k].map((t, i) => `<label class="ck"><input type="checkbox" data-kk="${k}" data-i="${i}"${t[2] ? ' checked' : ''}>${esc(t[1])}</label>`).join('');
+  box.className = '';
+  box.innerHTML = `<div class="card muted" style="font-size:13px">${L('Chọn máy và các thiết bị cần tạo. Hãng, model, IP, mật khẩu điền sau. Máy đã có thiết bị không hiện ở đây.', '选择设备和要创建的项目，品牌、型号、IP、密码稍后填写。')}</div>
+    <div class="sec">${L('Thân dây chuyền tạo', '产线创建')}</div><div class="tbck">${mau('chuyen')}</div>
+    <div class="sec">${L('Máy đóng gói / đóng bao tạo', '包装机创建')}</div><div class="tbck">${mau('may')}</div>
+    <div class="sec">${L('Máy', '设备')}<span>${mt.length}</span></div>
+    <div class="tbck tbck-may">${mt.map((m, i) => `<label class="ck"><input type="checkbox" data-m="${i}" checked><b>${esc(m.ma)}</b> <span class="muted">${esc(m.ten)}</span></label>`).join('')}</div>
+    <div class="btns"><button class="btn wide" id="tbKTao" data-act="tbKTao">${L('Tạo', '创建')}</button></div>`;
+  box._mt = mt;
+}
+async function tbKTao() {
+  const box = $('#tbKBox'), mt = box && box._mt; if (!mt) return;
+  const chon = (k) => $$('#tbKBox input[data-kk="' + k + '"]').filter((i) => i.checked).map((i) => TB_KHUNG[k][+i.dataset.i]);
+  const mc = chon('chuyen'), mm = chon('may'), ds = [];
+  $$('#tbKBox input[data-m]').filter((i) => i.checked).forEach((i) => {
+    const m = mt[+i.dataset.m], laCv = m.nhom === 'chuyen';
+    (laCv ? mc : mm).forEach((t, j) => ds.push({ maMay: m.ma, tenMay: laCv ? 'Thân dây chuyền ' + m.ma : (m.ten || '').split(' · ')[0], chuyen: m.chuyen || '', loai: t[0], ten: t[1], thuTu: j + 1 }));
+  });
+  if (!ds.length) { toast(L('Chưa chọn gì', '未选择'), true); return; }
+  $('#tbKTao').disabled = true;
+  try {
+    const d = await api('tbFrame', { ds }, { opId: newOp() });
+    DL().thietBi = d.thietBi || DL().thietBi; await saveSnap();
+    closeSheet(); toast(L('Đã tạo ' + d.them + ' thiết bị' + (d.bo ? ', bỏ qua ' + d.bo + ' đã có' : ''), '已创建 ' + d.them + ' 项')); S.tbTab = 'tb'; tbVeLai();
+  } catch (e) { $('#tbKTao').disabled = false; toast(errMsg(e), true); }
+}
+// ----- Xuất / nhập Excel (cùng một mẫu cột). Mật khẩu KHÔNG xuất ra: cột để trống, nhập vào ô trống = giữ nguyên -----
+const TB_COT = [['id', 'Mã thiết bị (để trống khi thêm mới)', '设备编号'], ['chuyen', 'Chuyền', '产线'], ['maMay', 'Mã máy', '设备编号(保养)'], ['tenMay', 'Tên máy', '设备名称'],
+  ['loai', 'Loại (PLC/HMI/TV/CD/KHAC)', '类型'], ['ten', 'Thiết bị', '设备'], ['hang', 'Hãng', '品牌'], ['model', 'Model', '型号'], ['phanMem', 'Phần mềm', '软件'],
+  ['diaChiIP', 'Địa chỉ IP', 'IP地址'], ['taiKhoan', 'Tài khoản', '账号'], ['mkDoc', 'Mật khẩu đọc (trống = giữ nguyên)', '读密码'], ['mkGhi', 'Mật khẩu ghi (trống = giữ nguyên)', '写密码'],
+  ['kiemDoc', 'Đối chiếu MK đọc (Đúng/Sai/Không)', '读密码核对'], ['kiemGhi', 'Đối chiếu MK ghi (Đúng/Sai/Không)', '写密码核对'], ['ngayKiem', 'Ngày đối chiếu', '核对日期'],
+  ['nguoiKiem', 'Người đối chiếu', '核对人'], ['cachXuLy', 'Cách xử lý', '处理方式'], ['banCT', 'Bản chương trình', '程序版本'], ['ghiChu', 'Ghi chú', '备注']];
+function tbXuat() {
+  const ds = tbDs().slice().sort(tbSapXep), kiem = (v) => v ? TB_KIEM[v][0] : '';
+  const ls = tbSuaDs().slice().sort((a, b) => String(b.ngay + b.lucTao).localeCompare(String(a.ngay + a.lucTao)));
+  luuFile(xlsx([
+    { name: 'Thiết bị · 设备', w: [20, 9, 10, 28, 10, 18, 12, 16, 14, 15, 12, 18, 18, 14, 14, 12, 14, 30, 22, 30], head: TB_COT.map((c) => c[1] + ' · ' + c[2]),
+      rows: ds.map((x) => TB_COT.map(([k]) => k === 'mkDoc' || k === 'mkGhi' ? '' : k === 'kiemDoc' || k === 'kiemGhi' ? kiem(x[k]) : x[k] === undefined || x[k] === null ? '' : String(x[k]))) },
+    { name: 'Lịch sử sửa · 修改记录', w: [11, 9, 22, 14, 14, 30, 30, 40, 40, 18, 18, 24, 24],
+      head: ['Ngày · 日期', 'Chuyền · 产线', 'Máy · 设备', 'Thiết bị · 设备', 'Người sửa · 修改人', 'Lý do · 原因', 'Lý do (中文)', 'Đã sửa gì · 修改内容', 'Đã sửa gì (中文)', 'Bản trước · 修改前版本', 'Bản sau · 修改后版本', 'Sao lưu · 备份', 'Ghi chú · 备注'],
+      rows: ls.map((x) => [x.ngay, x.chuyen, tbNhanMay(x), x.tenTB, x.nguoi, x.lyDo, x.lyDoDich, x.noiDung, x.noiDungDich, x.banTruoc, x.banSau, x.saoLuu, x.ghiChu]) }
+  ]), 'Thiet-bi-chuong-trinh_' + TODAY() + '.xlsx');
+  toast(L('Đã xuất ' + ds.length + ' thiết bị (không kèm mật khẩu)', '已导出 ' + ds.length + ' 项（不含密码）'));
+}
+function tbNhap() {
+  sheet(L('Nhập thiết bị từ Excel', '从Excel导入设备'), `<div class="card muted" style="font-size:13px">${L('Dùng bảng do nút Xuất Excel tạo ra (trang đầu tiên). Ô trống giữ nguyên; mật khẩu trống giữ nguyên. Cột Đối chiếu ghi Đúng / Sai / Không. Có dòng lỗi thì không ghi gì, app báo dòng nào sai.', '使用“导出Excel”生成的表格（第一页）。空格保持不变；核对列填 正确/错误/无。有错误行时不写入。')}</div>
+    <label class="f"><span class="l">${L('File .xlsx', 'xlsx文件')}</span><input class="i" type="file" id="tbFile" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"></label>
+    <div id="tbNhapKq"></div>`, (o) => { $('#tbFile', o).addEventListener('change', tbDocFile); });
+}
+// Tiêu đề cột (bỏ phần sau " · ", bỏ dấu) → khoá
+function tbKhoaCot(h) {
+  const t = norm(String(h || '').split(' · ')[0].split('(')[0]);
+  const bang = { 'ma thiet bi': 'id', id: 'id', chuyen: 'chuyen', 'ma may': 'maMay', 'ten may': 'tenMay', may: 'tenMay', loai: 'loai', 'thiet bi': 'ten', 'ten thiet bi': 'ten', hang: 'hang', model: 'model',
+    'phan mem': 'phanMem', 'dia chi ip': 'diaChiIP', ip: 'diaChiIP', 'tai khoan': 'taiKhoan', user: 'taiKhoan', 'mat khau doc': 'mkDoc', 'mat khau ghi': 'mkGhi', 'doi chieu mk doc': 'kiemDoc',
+    'doi chieu mk ghi': 'kiemGhi', 'ngay doi chieu': 'ngayKiem', 'nguoi doi chieu': 'nguoiKiem', 'cach xu ly': 'cachXuLy', 'ban chuong trinh': 'banCT', 'ghi chu': 'ghiChu' };
+  return bang[t.trim()] || '';
+}
+async function tbDocFile(e) {
+  const f = e.target.files[0], kq = $('#tbNhapKq'); if (!f) return;
+  try {
+    const rows = await docXlsx(await f.arrayBuffer());
+    const hi = rows.findIndex((r) => (r || []).filter((h) => tbKhoaCot(h)).length >= 3);
+    if (hi < 0) throw new Error('Không thấy dòng tiêu đề đúng mẫu (Mã máy, Thiết bị, Mật khẩu đọc…) · 找不到标题行');
+    const k = rows[hi].map(tbKhoaCot), ds = [];
+    rows.slice(hi + 1).forEach((r) => { const o = {}; let co = false; k.forEach((kk, i) => { if (kk && r[i] !== undefined && String(r[i]).trim() !== '') { o[kk] = String(r[i]); co = true; } }); if (co) ds.push(o); });
+    if (!ds.length) throw new Error('File không có dòng dữ liệu · 文件没有数据');
+    const nMk = ds.filter((r) => r.mkDoc || r.mkGhi).length, nMoi = ds.filter((r) => !r.id).length;
+    kq.innerHTML = `<div class="card"><b>${ds.length}</b> ${L('dòng', '行')} · ${nMoi} ${L('dòng không có mã (thêm mới hoặc khớp theo máy + thiết bị)', '行无编号')} · ${nMk} ${L('dòng có mật khẩu', '行含密码')}</div>
+      <div class="btns"><button class="btn wide" id="tbNhapOk" data-act="tbNhapOk">${IC.up}${L('Nhập ' + ds.length + ' dòng', '导入 ' + ds.length + ' 行')}</button></div>`;
+    kq._ds = ds;
+  } catch (x) { kq.innerHTML = `<div class="card bad">${errMsg(x)}</div>`; }
+}
+async function tbNhapOk() {
+  const kq = $('#tbNhapKq'), ds = kq && kq._ds; if (!ds) return;
+  if (S.offline) { toast(L('Cần có mạng để nhập', '导入需要联网'), true); return; }
+  $('#tbNhapOk').disabled = true;
+  try {
+    const d = await api('tbImport', { rows: ds }, { timeout: 120 });
+    if (d.loi) { kq.innerHTML = `<div class="card bad"><b>${L('Chưa ghi gì — sửa các dòng sau rồi nhập lại', '未写入 — 请修改以下行后重新导入')}</b>${d.loi.slice(0, 30).map((x) => `<div>${L('Dòng', '行')} ${x.dong}: ${errMsg({ message: x.ly })}</div>`).join('')}</div>`; return; }
+    DL().thietBi = d.thietBi; Object.keys(TB_MK).forEach((k) => delete TB_MK[k]); await saveSnap();
+    closeSheet(); toast(L(`Đã nhập: thêm ${d.them}, sửa ${d.sua}, ${d.matKhau} mật khẩu, ${d.doiChieu} đối chiếu`, `已导入：新增 ${d.them}，修改 ${d.sua}`)); tbVeLai();
+  } catch (e) { $('#tbNhapOk').disabled = false; toast(errMsg(e), true); }
+}
+// ----- Lịch sử sửa chương trình -----
+function tbLsLoc(x) {
+  const tb = tbCua(x.thietBi) || x;
+  if (S.tbCv && (S.tbCv === '~' ? x.chuyen : x.chuyen !== S.tbCv)) return false;
+  if (S.tbTu && x.ngay < S.tbTu) return false;
+  if (S.tbDen && x.ngay > S.tbDen) return false;
+  const q = norm(S.tbQ || '');
+  return !q || norm([x.ngay, x.chuyen, x.maMay, x.tenMay, x.tenTB, tb.ten, x.nguoi, x.lyDo, x.lyDoDich, x.noiDung, x.noiDungDich, x.banTruoc, x.banSau, x.saoLuu, x.ghiChu].join(' ')).indexOf(q) >= 0;
+}
+const tbLsSap = (a, b) => String(b.ngay + b.lucTao).localeCompare(String(a.ngay + a.lucTao));
+function tbLsHtml() {
+  const ds = tbSuaDs().filter(tbLsLoc).sort(tbLsSap), nCu = (DL().ghiChu || []).filter((x) => x.loai).length;
+  return `<div class="grid2 tbngay">${oTs('tbTu', 'Từ ngày', '开始日期', S.tbTu || '', 'type="date"')}${oTs('tbDen', 'Đến ngày', '结束日期', S.tbDen || '', 'type="date"')}</div>
+    <div class="btns"><button class="btn sm" data-act="tbSuaForm"${tbServerCu() || !tbDs().length ? ' disabled' : ''}>${IC.plus}${L('Ghi lần sửa', '记录修改')}</button>
+      <button class="btn sm ghost" id="tbPdf" data-act="tbPdf"${ds.length ? '' : ' disabled'}>${IC.tl}${L('Xuất PDF', '导出PDF')}</button>
+      <button class="btn sm ghost" data-act="tbIn"${ds.length ? '' : ' disabled'}>${L('In', '打印')}</button></div>
+    ${nCu ? `<button class="alert" data-act="homeSua" style="margin-top:6px"><span class="main" style="font-weight:500">${L('Còn ' + nCu + ' ghi chú "Sửa PLC / HMI" cũ ở mục Ghi chú (không có trong bảng này)', '笔记中还有 ' + nCu + ' 条旧的PLC/HMI修改记录')}</span>›</button>` : ''}
+    ${ds.length ? ds.map(tbLsThe).join('') : `<div class="card empty">${L('Chưa có lần sửa nào khớp ô lọc', '没有符合条件的修改记录')}</div>`}`;
+}
+function tbLsThe(x) {
+  const tb = tbCua(x.thietBi);
+  return `<div class="card tbls"><div class="tbh"><b>${esc(x.ngay)}</b><span class="muted">${esc(x.nguoi)}</span>${x._cho ? ` <span class="chip warn">${T.choGui[0]}</span>` : ''}</div>
+    <div class="tbr">${x.chuyen ? `<span class="chip">${esc(x.chuyen)}</span>` : ''}<b>${esc(tbNhanMay(x))}</b> · ${tb ? tbLoaiChip(tb.loai) : ''}${esc(tb ? tb.ten : x.tenTB)}</div>
+    ${x.lyDo ? `<div class="tbr"><span class="muted">${L('Lý do', '原因')}:</span> <span class="pre">${esc(x.lyDo)}</span>${x.lyDoDich ? `<div class="muted pre">${esc(x.lyDoDich)}</div>` : ''}</div>` : ''}
+    <div class="tbr"><span class="muted">${L('Đã sửa', '修改内容')}:</span> <span class="pre">${esc(x.noiDung)}</span>${x.noiDungDich ? `<div class="muted pre">${esc(x.noiDungDich)}</div>` : ''}</div>
+    ${x.banTruoc || x.banSau ? `<div class="tbr mono">${esc(x.banTruoc || '—')} → ${esc(x.banSau || '—')}</div>` : ''}
+    ${x.saoLuu ? `<div class="tbr"><span class="muted">${L('Sao lưu', '备份')}:</span> ${esc(x.saoLuu)}</div>` : ''}
+    ${x.ghiChu ? `<div class="tbr muted pre">${esc(x.ghiChu)}</div>` : ''}
+    ${x._cho ? '' : `<div class="btns"><button class="btn sm ghost" data-act="tbSuaForm" data-id="${esc(x.id)}">${L('Sửa', '编辑')}</button><button class="btn sm bad" data-act="tbSuaXoa" data-id="${esc(x.id)}">${L(T.xoaNham[0], T.xoaNham[1])}</button></div>`}</div>`;
+}
+function tbSuaForm(id, tbId) {
+  const x = id ? tbSuaDs().find((y) => y.id === id) : null, chon = x ? x.thietBi : tbId || '';
+  const tb0 = tbCua(chon), ten = (S.data.toi && S.data.toi.ten) || '';
+  const g = tbNhom(tbDs());
+  sheet(x ? L('Sửa lần sửa chương trình', '编辑修改记录') : L('Ghi lần sửa chương trình', '记录程序修改'), `
+    <label class="f"><span class="l">${L('Thiết bị đã sửa', '修改的设备')}</span><select class="i" id="scTb">${chon ? '' : `<option value="">— ${L('Chọn thiết bị', '选择设备')} —</option>`}
+      ${g.map((n) => `<optgroup label="${esc(tbNhanMay(n.x))}">${n.ds.map((d) => `<option value="${esc(d.id)}"${d.id === chon ? ' selected' : ''}>${esc(d.ten)} (${esc(TB_LOAI[d.loai] ? TB_LOAI[d.loai][0] : d.loai)})</option>`).join('')}</optgroup>`).join('')}</select></label>
+    <div class="grid2">${oTs('scNgay', 'Ngày sửa', '修改日期', x ? x.ngay : TODAY(), 'type="date"')}${oTs('scNguoi', 'Người sửa', '修改人', x ? x.nguoi : ten, 'autocomplete="off"')}</div>
+    <label class="f"><span class="l">${L('Lý do sửa', '修改原因')}</span><textarea class="i" id="scLyDo" style="min-height:56px">${esc(x ? x.lyDo : '')}</textarea></label>
+    <label class="f"><span class="l">${L('Đã sửa gì (địa chỉ, giá trị cũ → mới…)', '修改内容（地址、旧值→新值…）')}</span><textarea class="i" id="scND" style="min-height:90px">${esc(x ? x.noiDung : '')}</textarea></label>
+    <div class="grid2">${oTs('scTruoc', 'Bản trước khi sửa', '修改前版本', x ? x.banTruoc : (tb0 ? tb0.banCT : ''), 'autocomplete="off"')}${oTs('scSau', 'Bản sau khi sửa', '修改后版本', x ? x.banSau : '', 'autocomplete="off"')}</div>
+    ${oTs('scSaoLuu', 'Đã sao lưu ở đâu (tệp / thư mục)', '备份位置', x ? x.saoLuu : '', 'autocomplete="off"')}
+    <label class="f"><span class="l">${L('Ghi chú', '备注')}</span><textarea class="i" id="scGc" style="min-height:50px">${esc(x ? x.ghiChu : '')}</textarea></label>
+    <div class="btns"><button class="btn wide" id="scLuu" data-act="tbSuaLuu" data-id="${esc(x ? x.id : '')}">${L(T.luu[0], T.luu[1])}</button></div>
+    <p class="muted" style="font-size:12.5px">${L('Lý do và nội dung tự dịch sang tiếng Trung. Bản sau của lần sửa mới nhất thành "Bản chương trình hiện tại" của thiết bị.', '原因和内容自动翻译成中文。最新一次修改的“修改后版本”成为设备的当前程序版本。')}</p>`, (o) => {
+    $('#scTb', o).addEventListener('change', () => { const t = tbCua($('#scTb', o).value), b = $('#scTruoc', o); if (t && b && !x) b.value = t.banCT || ''; });
+  });
+}
+async function tbSuaLuu(id) {
+  const p = { thietBi: $('#scTb').value, ngay: $('#scNgay').value, nguoi: $('#scNguoi').value.trim(), lyDo: $('#scLyDo').value.trim(), noiDung: $('#scND').value.trim(),
+    banTruoc: $('#scTruoc').value.trim(), banSau: $('#scSau').value.trim(), saoLuu: $('#scSaoLuu').value.trim(), ghiChu: $('#scGc').value.trim() };
+  if (id) p.id = id;
+  if (!p.thietBi) { toast(L('Chọn thiết bị', '请选择设备'), true); return; }
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(p.ngay)) { toast(L('Chọn ngày sửa', '请选择日期'), true); return; }
+  if (!p.noiDung) { toast(L('Ghi đã sửa gì', '请填写修改内容'), true); return; }
+  $('#scLuu').disabled = true;
+  const r = await ghi('tbEditSave', p, 'Lần sửa chương trình ' + p.ngay, (op) => APDUNG.tbEditSave(op, p));
+  if (!r.ok) { $('#scLuu').disabled = false; return; }
+  closeSheet(); if (!r.queued) tt('daLuu'); S.tbTab = 'ls'; tbVeLai();
+}
+async function tbSuaXoa(id) {
+  if (!confirmXoa()) return;
+  const r = await ghi('tbEditDelete', { id }, 'Xoá lần sửa chương trình', (op) => APDUNG.tbEditDelete(op, { id }));
+  if (r.ok) { if (!r.queued) tt('daXoa'); tbVeLai(); }
+}
+// Bản in / PDF: bảng song ngữ, khổ ngang, chỗ ký ở cuối. Cùng một HTML cho "Xuất PDF" (máy chủ chuyển) và "In" (máy này)
+function tbInHtml() {
+  const ds = tbSuaDs().filter(tbLsLoc).sort(tbLsSap).reverse(), e = (v) => esc(v || '');
+  const loc = [S.tbCv ? (S.tbCv === '~' ? 'Không thuộc chuyền' : 'Chuyền ' + S.tbCv) : 'Tất cả chuyền · 全部产线', S.tbTu || S.tbDen ? (S.tbTu || '…') + ' → ' + (S.tbDen || '…') : '', S.tbQ ? 'Lọc · 筛选: ' + S.tbQ : ''].filter(Boolean).join(' · ');
+  const hai = (vi, zh) => `${e(vi)}${zh ? `<div class="zh">${e(zh)}</div>` : ''}`;
+  return `<!DOCTYPE html><html><head><meta charset="utf-8"><title>Lịch sử sửa chương trình</title><style>
+    @page{size:A4 landscape;margin:12mm}body{font-family:Arial,'Noto Sans SC','Microsoft YaHei',sans-serif;font-size:9pt;color:#111}
+    h1{font-size:14pt;margin:0 0 2px}.sub{color:#555;margin:0 0 8px}table{border-collapse:collapse;width:100%}
+    th,td{border:1px solid #888;padding:3px 4px;vertical-align:top;text-align:left}th{background:#E8EEF6;font-size:8.5pt}.zh{color:#555;font-size:8pt}
+    .ky{margin-top:16px;width:100%}.ky td{border:1px solid #888;height:56px;width:33%;vertical-align:top}.mono{font-family:Consolas,monospace}</style></head><body>
+    <h1>LỊCH SỬ SỬA CHƯƠNG TRÌNH · 程序修改记录</h1>
+    <div class="sub">${e(loc)} · ${ds.length} lần sửa · 次 · In lúc · 打印时间: ${e(new Date(Date.now() + 7 * 3600000).toISOString().slice(0, 16).replace('T', ' '))}</div>
+    <table><thead><tr><th>STT<div class="zh">序号</div></th><th>Ngày<div class="zh">日期</div></th><th>Chuyền<div class="zh">产线</div></th><th>Máy<div class="zh">设备</div></th><th>Thiết bị<div class="zh">设备</div></th>
+      <th>Người sửa<div class="zh">修改人</div></th><th>Lý do<div class="zh">原因</div></th><th>Đã sửa gì<div class="zh">修改内容</div></th><th>Bản trước → sau<div class="zh">版本</div></th><th>Sao lưu<div class="zh">备份</div></th></tr></thead><tbody>
+    ${ds.map((x, i) => { const tb = tbCua(x.thietBi); return `<tr><td>${i + 1}</td><td>${e(x.ngay)}</td><td>${e(x.chuyen)}</td><td>${e(tbNhanMay(x))}</td><td>${e(tb ? tb.ten : x.tenTB)}${tb ? `<div class="zh">${e((TB_LOAI[tb.loai] || [])[1])}</div>` : ''}</td>
+      <td>${e(x.nguoi)}</td><td>${hai(x.lyDo, x.lyDoDich)}</td><td>${hai(x.noiDung, x.noiDungDich)}${x.ghiChu ? `<div class="zh">${e(x.ghiChu)}</div>` : ''}</td><td class="mono">${e(x.banTruoc || '—')} → ${e(x.banSau || '—')}</td><td>${e(x.saoLuu)}</td></tr>`; }).join('')}
+    </tbody></table>
+    <table class="ky"><tr><td>Người lập · 制表人</td><td>Người kiểm tra · 审核人</td><td>Người phê duyệt · 批准人</td></tr></table></body></html>`;
+}
+const tbTenTep = () => 'Lich-su-sua-chuong-trinh' + (S.tbCv && S.tbCv !== '~' ? '_' + S.tbCv : '') + '_' + TODAY();
+async function tbPdf() {
+  if (S.offline) { toast(L('Cần có mạng để xuất PDF — dùng nút In', '导出PDF需要联网，可用打印'), true); return; }
+  const b = $('#tbPdf'); if (b) b.disabled = true;
+  try {
+    const d = await api('pdf', { html: tbInHtml(), ten: tbTenTep() }, { timeout: 120 });
+    const bin = atob(d.b64), u8 = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
+    await luuFile(new Blob([u8], { type: 'application/pdf' }), d.ten);
+  } catch (e) { toast(errMsg(e), true); }
+  if (b) b.disabled = false;
+}
+function tbIn() {
+  let f = $('#tbInFrame'); if (f) f.remove();
+  f = document.createElement('iframe'); f.id = 'tbInFrame'; f.style.cssText = 'position:fixed;width:0;height:0;border:0;right:0;bottom:0';
+  document.body.appendChild(f);
+  const d = f.contentWindow.document; d.open(); d.write(tbInHtml()); d.close();
+  setTimeout(() => { try { f.contentWindow.focus(); f.contentWindow.print(); } catch (e) { toast(L('Máy này không in được, dùng Xuất PDF', '无法打印，请导出PDF'), true); } }, 300);
+}
+
 const GD_MENU = [
   [null, '', [['home', 'home', T.home], ['tim', 'tim', ['Tìm kiếm', '搜索']]]],
-  [KHU.ct.ten, 'ct', [['ct', 'ct', T.ct]]],
+  [KHU.ct.ten, 'ct', [['ct', 'ct', T.ct], ['tbct', 'khoa', T.tbct]]],
   [KHU.sx.ten, 'sx', [['sx', 'lich', T.sx]]],
   [KHU.mi.ten, 'mi', [['may', 'may', T.may], ['tinh', 'tinh', T.tinh], ['day', 'day', T.day], ['hd', 'hd', T.hd]]],
   [KHU.tl.ten, 'tl', [['tl', 'tl', T.tl], ['gc', 'gc', T.gc]]],
@@ -5848,7 +6366,9 @@ function khuMuc(k) {
   const D = S.data, cvs = dsChuyen();
   if (k === 'ct') {
     const cv = chuyenChon(), nSua = (D.ghiChu || []).filter((x) => x.loai && x.chuyen === cv).length;
-    return CT_MUC.map((m) => ({ act: 'khuCt', data: { m: m.id }, ic: m.ic, t: [m.vi, m.zh], so: m.id === 'sua' && nSua ? String(nSua) : '' }));
+    const sl = tbSoLieu(), canTb = sl.sai + sl.chua;
+    return [{ act: 'goV', v: 'tbct', ic: 'khoa', t: T.tbct, em: canTb ? String(canTb) : '', so: String(sl.n) }]
+      .concat(CT_MUC.map((m) => ({ act: 'khuCt', data: { m: m.id }, ic: m.ic, t: [m.vi, m.zh], so: m.id === 'sua' && nSua ? String(nSua) : '' })));
   }
   if (k === 'sx') {
     const kh = khNap(), nDoi = kh ? sxDoiDs().length : 0;
@@ -6223,6 +6743,21 @@ const ACT = {
   theChon: (b) => { S.the = b.dataset.t; render(); },
   homeSua: () => { S.the = '§sua'; go('gc'); },
   khuMo: (b) => khuMo(b.dataset.k),
+  // v1.48 Thiết bị · Mật khẩu
+  tbTab: (b) => { S.tbTab = b.dataset.v; render(); }, tbCv: (b) => { S.tbCv = b.dataset.v; render(); },
+  tbForm: (b) => tbForm(b.dataset.id || '', 'may' in b.dataset ? { maMay: b.dataset.may, tenMay: b.dataset.tenmay, chuyen: b.dataset.cv, hang: '' } : null),
+  tbLoaiChon: (b) => {
+    $$('#tbLoai button').forEach((x) => x.classList.toggle('on', x === b));
+    const t = $('#tbTen'), mac = ['PLC 1', 'PLC'].concat(Object.keys(TB_LOAI).map((k) => TB_LOAI[k][0]));
+    if (t && (!t.value.trim() || mac.indexOf(t.value.trim()) >= 0)) t.value = b.dataset.v === 'PLC' ? 'PLC 1' : TB_LOAI[b.dataset.v][0];
+  },
+  tbKSeg: (b) => { $$('#tbK' + b.dataset.k + ' button').forEach((x) => x.classList.toggle('on', x === b)); },
+  tbMat: (b) => { const i = $('#tbMk' + b.dataset.k); if (i) { i.type = i.type === 'password' ? 'text' : 'password'; b.innerHTML = i.type === 'password' ? L('Hiện', '显示') : L('Ẩn', '隐藏'); } },
+  tbNapMk: (b) => tbNapMk(b.dataset.id), tbLuu: (b) => tbLuu(b.dataset.id), tbXoa: (b) => tbXoa(b.dataset.id), tbHien: (b) => tbHien(b.dataset.id),
+  tbCopy: (b) => tbCopy(b.dataset.id, b.dataset.k), tbKiem: (b) => tbKiem(b.dataset.id, b.dataset.k, b.dataset.v),
+  tbKhung: () => tbKhung(), tbKTao: () => tbKTao(), tbNhap: () => tbNhap(), tbNhapOk: () => tbNhapOk(), tbXuat: () => tbXuat(),
+  tbSuaForm: (b) => tbSuaForm(b.dataset.id || '', b.dataset.tb || ''), tbSuaLuu: (b) => tbSuaLuu(b.dataset.id), tbSuaXoa: (b) => tbSuaXoa(b.dataset.id),
+  tbPdf: () => tbPdf(), tbIn: () => tbIn(),
   khuDi: (b) => { closeSheet(); const f = ACT[b.dataset.a]; if (f) f(b); },
   khuCt: (b) => { S.ctm = b.dataset.m; try { localStorage.setItem('gctl_ctm', S.ctm); } catch (e) { /* bỏ qua */ } go('ct'); }, nhomChon: (b) => { S.nhom = b.dataset.n; render(); },
   noteNew: () => noteEdit(''),

@@ -221,6 +221,18 @@ var Utilities = (function () {
     if (r === 2) { var n2 = (bytes[i] << 16) | (bytes[i + 1] << 8); s += A[(n2 >> 18) & 63] + A[(n2 >> 12) & 63] + A[(n2 >> 6) & 63] + '='; }
     return s;
   }
+  function pdfThu() {
+    var luong = 'BT /F1 14 Tf 50 780 Td (Ban xem thu: PDF that do Google tao tu bang lich su sua) Tj ET';
+    var vat = ['<< /Type /Catalog /Pages 2 0 R >>', '<< /Type /Pages /Kids [3 0 R] /Count 1 >>',
+      '<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >>',
+      '<< /Length ' + luong.length + ' >>\nstream\n' + luong + '\nendstream', '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>'];
+    var s = '%PDF-1.4\n', off = [];
+    vat.forEach(function (v, i) { off.push(s.length); s += (i + 1) + ' 0 obj\n' + v + '\nendobj\n'; });
+    var x = s.length;
+    s += 'xref\n0 ' + (vat.length + 1) + '\n0000000000 65535 f \n' + off.map(function (o) { return ('000000000' + o).slice(-10) + ' 00000 n \n'; }).join('');
+    s += 'trailer\n<< /Size ' + (vat.length + 1) + ' /Root 1 0 R >>\nstartxref\n' + x + '\n%%EOF';
+    return utf8(s);
+  }
   function pad(n, l) { n = String(n); while (n.length < (l || 2)) n = '0' + n; return n; }
   return {
     DigestAlgorithm: { SHA_256: 'SHA_256' },
@@ -249,7 +261,9 @@ var Utilities = (function () {
       return {
         data: bytes || [], type: contentType || 'application/octet-stream', nm: name || 'file',
         getBytes: function () { return this.data; }, getName: function () { return this.nm; },
-        setName: function (n) { this.nm = n; return this; }, getContentType: function () { return this.type; }
+        setName: function (n) { this.nm = n; return this; }, getContentType: function () { return this.type; },
+        // Bản xem thử không có bộ chuyển HTML → PDF của Google: trả một PDF một trang ghi rõ đây là bản thử
+        getAs: function (t) { return Utilities.newBlob(pdfThu(), t, (this.nm || 'file').replace(/\.[^.]+$/, '') + '.pdf'); }
       };
     },
     sleep: function () {}
