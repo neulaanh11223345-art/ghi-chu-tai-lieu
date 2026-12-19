@@ -32,7 +32,7 @@ let step = 0;
 const ok = (msg) => console.log(`✓ ${++step}. ${msg}`);
 // v1.41: thanh dưới = Trang chủ · Chương trình · Sản xuất · Máy in · Tài liệu (4 khu). Máy in có hàng nút con
 // Thông số / Tính toán / Tra dây / Hướng dẫn; Tài liệu có Tài liệu / Ghi chú. Tìm ở thanh trên, Cài đặt mở từ hình tròn chữ cái.
-const KHU_CUA = { ct: 'ct', sx: 'sx', may: 'mi', tinh: 'mi', day: 'mi', hd: 'mi', tl: 'tl', gc: 'tl' };
+const KHU_CUA = { ct: 'ct', tbct: 'ct', sx: 'sx', may: 'mi', tinh: 'mi', day: 'mi', hd: 'mi', tl: 'tl', gc: 'tl' };
 const tab = async (v) => {
   if (v === 'home') await page.click('.tabs .tab[data-v="home"]');
   else if (v === 'tim') await page.click('#timBtn');
@@ -1774,6 +1774,34 @@ try {
   assert.ok(gHien.length < (await page.evaluate(() => DL().ghiChu.length)));
   await page.evaluate(() => { S.data.ghiChu = S.data.ghiChu.filter((x) => x.id !== 'GCTEST994'); S.the = ''; render(); });
   ok('v1.37: Ghi chú xuất Excel đúng danh sách đang lọc, song ngữ, có link ảnh');
+
+  // v1.48 Thiết bị · Mật khẩu: mật khẩu không có trong dữ liệu trên máy, bấm Hiện mới hỏi máy chủ; đối chiếu; tạo khung; lịch sử sửa → PDF
+  await tab('tbct');
+  assert.equal(await page.evaluate(() => S.view), 'tbct');
+  assert.equal(await page.evaluate(() => JSON.stringify(S.data).includes('TEST-doc')), false, 'mật khẩu không nằm trong dữ liệu trên máy');
+  await page.click('[data-act="tbHien"][data-id="TBTEST02"]'); await wait(700);
+  assert.match(await text('#tb_TBTEST02 .tbmk-v'), /TEST-doc/);
+  await page.click('#tb_TBTEST02 [data-act="tbKiem"][data-k="Ghi"][data-v="dung"]'); await wait(700);
+  assert.equal(await page.evaluate(() => tbCua('TBTEST02').kiemGhi), 'dung');
+  await page.click('#tbThem'); await wait();
+  await page.fill('#tbMay', 'VKY23 · Thân dây chuyền VKY23'); await page.click('#tbLoai [data-v="HMI"]');
+  assert.equal(await page.inputValue('#tbTen'), 'HMI');
+  await page.fill('#tbMkDoc', 'TEST-moi'); await page.click('#tbKDoc [data-v="dung"]');
+  await page.click('#tbLuu'); await wait(900);
+  assert.equal(await page.evaluate(() => { const x = S.data.thietBi.find((y) => y.maMay === 'VKY23' && y.loai === 'HMI'); return x && x.coMkDoc + x.kiemDoc + (x.mkDoc === undefined); }), '1dungtrue');
+  await page.click('[data-act="tbTab"][data-v="thieu"]'); await wait(900);
+  await page.click('#tbBox [data-act="tbKhung"]'); await wait(1200);
+  assert.ok((await page.$$('#tbKBox input[data-m]')).length >= 2);
+  await page.click('#tbKTao'); await wait(1200);
+  await page.click('[data-act="tbTab"][data-v="ls"]'); await wait();
+  await page.click('#tbBox [data-act="tbSuaForm"]'); await wait();
+  await page.selectOption('#scTb', 'TBTEST04'); assert.equal(await page.inputValue('#scTruoc'), 'TEST-VKY23-v1');
+  await page.fill('#scND', 'Ghi chú thử'); await page.fill('#scSau', 'TEST-VKY23-v2');
+  await page.click('#scLuu'); await wait(900);
+  assert.equal(await page.evaluate(() => tbCua('TBTEST04').banCT), 'TEST-VKY23-v2');
+  const [pdf] = await Promise.all([page.waitForEvent('download'), page.click('#tbPdf')]);
+  assert.match(pdf.suggestedFilename(), /^Lich-su-sua-chuong-trinh_.*\.pdf$/);
+  ok('v1.48: Thiết bị · Mật khẩu — hiện mật khẩu, đối chiếu, thêm thiết bị, tạo khung, lịch sử sửa xuất PDF');
 
   assert.deepEqual(errs, [], 'Có lỗi JavaScript:\n' + errs.join('\n'));
   ok('Không có lỗi JavaScript trong console');

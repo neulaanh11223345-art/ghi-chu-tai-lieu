@@ -1068,3 +1068,103 @@ test('ảnh hướng dẫn máy in: lưu chia khúc, đọc ghép lại, ghi đ�
   err(b.call('hdAnhLuu', { id: 'ok', du: 'data:text/html;base64,AAAA' }, b.tk), 'SAI');
   err(b.call('hdAnhLuu', { id: 'ok', du: '<script>' }, b.tk), 'SAI');
 });
+
+// ===================== v1.48 Thiết bị · Mật khẩu =====================
+test('thiết bị chương trình: mật khẩu ở trang riêng (ẩn), không có trong dữ liệu tải về và nhật ký; xem phải hỏi riêng', () => {
+  const b = setup();
+  const x = ok(b.call('tbSave', { maMay: 'vky06', tenMay: 'Thân dây chuyền VKY06', chuyen: '06', loai: 'PLC', ten: 'PLC 1', hang: 'Mitsubishi', mkDoc: ' TEST-doc ', mkGhi: 'TEST-ghi' }, b.tk, 'opTB1')).thietBi;
+  assert.equal(x.id, 'TBOPTB1'); assert.equal(x.maMay, 'VKY06'); assert.equal(x.chuyen, 'VKY06');
+  assert.equal(x.coMkDoc, 1); assert.equal(x.coMkGhi, 1); assert.equal(x.mkDoc, undefined);
+  assert.equal(ok(b.call('tbSave', { maMay: 'VKY06', ten: 'PLC 1', mkDoc: 'khác' }, b.tk, 'opTB1')).dup, true, 'gửi lại cùng opId không tạo trùng');
+  const d = ok(b.call('data', {}, b.tk));
+  assert.equal(d.thietBi.length, 1);
+  const txt = JSON.stringify(d); assert.ok(txt.indexOf('TEST-doc') < 0 && txt.indexOf('TEST-ghi') < 0, 'dữ liệu tải về không có mật khẩu');
+  const nk = JSON.stringify(rawRows(b, 'NhatKy')); assert.ok(nk.indexOf('TEST-doc') < 0 && nk.indexOf('TEST-ghi') < 0, 'nhật ký không có mật khẩu');
+  assert.ok(nk.indexOf('doiMatKhau') >= 0);
+  assert.equal(JSON.stringify(rawRows(b, 'MatKhauCT').map((r) => [r[0], r[1], r[2]])), JSON.stringify([['TBOPTB1', 'TEST-doc', 'TEST-ghi']]), 'cắt khoảng trắng hai đầu');
+  assert.equal(JSON.stringify(rawRows(b, 'ThietBiCT')).indexOf('TEST-doc'), -1, 'trang ThietBiCT không chứa mật khẩu');
+  const mk = ok(b.call('tbPw', { id: x.id }, b.tk));
+  assert.deepEqual([mk.mkDoc, mk.mkGhi], ['TEST-doc', 'TEST-ghi']);
+  assert.ok(JSON.stringify(rawRows(b, 'NhatKy')).indexOf('xemMatKhau') >= 0, 'lần xem được ghi nhật ký');
+  err(b.call('tbPw', { id: x.id }, 'gia.mao.token'), 'HET_PHIEN');
+  err(b.call('tbSave', { maMay: 'VKY06', ten: 'plc  1' }, b.tk), 'TRUNG');
+  err(b.call('tbSave', { ten: 'PLC 2' }, b.tk), 'TRONG');
+  err(b.call('tbSave', { maMay: 'VKY06', ten: 'PLC 2', loai: 'XYZ' }, b.tk), 'SO');
+  err(b.call('tbSave', { maMay: 'VKY06', ten: 'PLC 2', mkDoc: 'a'.repeat(65) }, b.tk), 'SO');
+});
+
+test('thiết bị chương trình: đối chiếu từng mật khẩu, đổi mật khẩu thì về chưa kiểm, sửa không gửi mật khẩu thì giữ nguyên', () => {
+  const b = setup();
+  const x = ok(b.call('tbSave', { maMay: 'O01001', tenMay: 'Máy đóng gói', chuyen: 'VKY01', loai: 'HMI', ten: 'HMI', mkDoc: 'TEST-a', mkGhi: 'TEST-b', kiemDoc: 'Đúng' }, b.tk)).thietBi;
+  assert.equal(x.kiemDoc, 'dung'); assert.equal(x.ngayKiem, '2026-10-20'); assert.equal(x.nguoiKiem, 'Chủ app');
+  let y = ok(b.call('tbCheck', { id: x.id, kiemGhi: 'sai' }, b.tk)).thietBi;
+  assert.equal(y.kiemGhi, 'sai'); assert.equal(y.kiemDoc, 'dung');
+  err(b.call('tbCheck', { id: x.id, kiemGhi: 'abc' }, b.tk), 'SO');
+  y = ok(b.call('tbSave', { id: x.id, model: 'TEST-GT27' }, b.tk)).thietBi;
+  assert.equal(y.model, 'TEST-GT27'); assert.equal(y.coMkDoc, 1); assert.equal(y.kiemGhi, 'sai');
+  assert.equal(ok(b.call('tbPw', { id: x.id }, b.tk)).mkGhi, 'TEST-b', 'không gửi mật khẩu thì giữ nguyên');
+  y = ok(b.call('tbSave', { id: x.id, mkGhi: 'TEST-c' }, b.tk)).thietBi;
+  assert.equal(y.kiemGhi, '', 'đổi mật khẩu ghi → chưa kiểm'); assert.equal(y.kiemDoc, 'dung');
+  y = ok(b.call('tbSave', { id: x.id, mkDoc: '' }, b.tk)).thietBi;
+  assert.equal(y.coMkDoc, 0, 'xoá trắng mật khẩu đọc');
+  y = ok(b.call('tbCheck', { id: x.id, kiemDoc: 'khong' }, b.tk)).thietBi;
+  assert.equal(y.kiemDoc, 'khong');
+  ok(b.call('tbDelete', { id: x.id }, b.tk));
+  assert.equal(ok(b.call('data', {}, b.tk)).thietBi.length, 0);
+  err(b.call('tbPw', { id: x.id }, b.tk), 'KHONG_THAY');
+});
+
+test('thiết bị chương trình: tạo khung bỏ qua máy đã có; nhập Excel khớp theo mã hoặc máy + tên, ô trống giữ nguyên, có dòng lỗi thì không ghi gì', () => {
+  const b = setup();
+  ok(b.call('tbSave', { maMay: 'VKY06', tenMay: 'Thân dây chuyền VKY06', chuyen: 'VKY06', loai: 'PLC', ten: 'PLC 1', hang: 'Mitsubishi', mkDoc: 'TEST-giu' }, b.tk));
+  const k = ok(b.call('tbFrame', { ds: [{ maMay: 'VKY06', tenMay: 'x', chuyen: 'VKY06', loai: 'PLC', ten: 'PLC 1' }, { maMay: 'VKY06', chuyen: 'VKY06', loai: 'HMI', ten: 'HMI' },
+    { maMay: 'VKY23', chuyen: 'VKY23', loai: 'TV', ten: 'Màn TV' }] }, b.tk, 'opK'));
+  assert.equal(k.them, 2); assert.equal(k.bo, 1); assert.equal(k.thietBi.length, 3);
+  assert.equal(ok(b.call('tbFrame', { ds: [{ maMay: 'VKY99', ten: 'HMI' }] }, b.tk, 'opK')).dup, true);
+  const hmi = k.thietBi.find((x) => x.ten === 'HMI');
+  const r1 = ok(b.call('tbImport', { rows: [{ id: hmi.id, model: 'TEST-GT25', mkDoc: 'TEST-n1', kiemDoc: 'OK' }, { maMay: 'VKY06', ten: 'plc 1', diaChiIP: '192.168.0.10', mkDoc: '', kiemDoc: 'đúng' },
+    { maMay: 'VKY12', tenMay: 'Thân dây chuyền VKY12', chuyen: '12', loai: 'Điều khiển chuyển động', ten: 'Motion', hang: 'Haina' }] }, b.tk));
+  assert.deepEqual([r1.them, r1.sua, r1.matKhau, r1.doiChieu], [1, 2, 1, 2]);
+  const plc = r1.thietBi.find((x) => x.ten.toUpperCase() === 'PLC 1'), mo = r1.thietBi.find((x) => x.ten === 'Motion');
+  assert.equal(plc.diaChiIP, '192.168.0.10'); assert.equal(plc.hang, 'Mitsubishi'); assert.equal(plc.kiemDoc, 'dung');
+  assert.equal(ok(b.call('tbPw', { id: plc.id }, b.tk)).mkDoc, 'TEST-giu', 'mật khẩu trống trong file = giữ nguyên');
+  assert.equal(ok(b.call('tbPw', { id: hmi.id }, b.tk)).mkDoc, 'TEST-n1');
+  assert.equal(mo.loai, 'CD'); assert.equal(mo.chuyen, 'VKY12');
+  assert.ok(JSON.stringify(rawRows(b, 'NhatKy')).indexOf('TEST-n1') < 0);
+  const truoc = rawRows(b, 'ThietBiCT').length;
+  const r2 = ok(b.call('tbImport', { rows: [{ maMay: 'VKY13', ten: 'PLC', hang: 'Delta' }, { maMay: 'VKY13', ten: 'HMI', loai: 'XYZ' }] }, b.tk));
+  assert.equal(r2.loi.length, 1); assert.equal(r2.loi[0].dong, 3);
+  assert.equal(rawRows(b, 'ThietBiCT').length, truoc, 'có dòng lỗi thì không ghi dòng nào');
+});
+
+test('lịch sử sửa chương trình: lưu có tự dịch, bản sau thành bản hiện tại của thiết bị, sửa và xoá chỉ đánh dấu; xuất PDF', () => {
+  const b = setup('demo');
+  const x = ok(b.call('tbSave', { maMay: 'VKY09', chuyen: 'VKY09', ten: 'PLC 1', banCT: 'TEST-v1' }, b.tk)).thietBi;
+  err(b.call('tbEditSave', { thietBi: x.id, ngay: '2026-10-19' }, b.tk), 'TRONG');
+  err(b.call('tbEditSave', { thietBi: x.id, ngay: '2030-01-01', noiDung: 'Ghi chú thử' }, b.tk), 'SO');
+  err(b.call('tbEditSave', { thietBi: 'TBKHONG', ngay: '2026-10-19', noiDung: 'Ghi chú thử' }, b.tk), 'KHONG_THAY');
+  const r = ok(b.call('tbEditSave', { thietBi: x.id, ngay: '2026-10-19', noiDung: 'Ghi chú thử', lyDo: 'Bảo trì', banTruoc: 'TEST-v1', banSau: 'TEST-v2' }, b.tk, 'opSC1'));
+  assert.equal(r.suaCT.id, 'SCOPSC1'); assert.equal(r.suaCT.noiDungDich, '测试笔记'); assert.equal(r.suaCT.lyDoDich, '维护');
+  assert.equal(r.suaCT.chuyen, 'VKY09'); assert.equal(r.suaCT.tenTB, 'PLC 1'); assert.equal(r.suaCT.nguoi, 'Chủ app');
+  assert.equal(r.thietBi.banCT, 'TEST-v2');
+  // lần sửa cũ hơn không đè bản hiện tại
+  const r2 = ok(b.call('tbEditSave', { thietBi: x.id, ngay: '2026-10-01', noiDung: 'Ghi chú thử', banSau: 'TEST-v0' }, b.tk));
+  assert.equal(r2.thietBi, undefined);
+  ok(b.call('tbEditSave', { id: r.suaCT.id, thietBi: x.id, ngay: '2026-10-19', noiDung: 'Ghi chú thử', ghiChu: 'TEST sửa' }, b.tk));
+  ok(b.call('tbEditDelete', { id: r2.suaCT.id }, b.tk));
+  const d = ok(b.call('data', {}, b.tk));
+  assert.equal(JSON.stringify(d.suaCT.map((y) => y.id).filter((i) => i !== 'SCTEST01')), JSON.stringify(['SCOPSC1'])); assert.equal(d.suaCT.find((y) => y.id === 'SCOPSC1').ghiChu, 'TEST sửa');
+  assert.equal(rawRows(b, 'SuaCT').length, 3, 'xoá chỉ đánh dấu');
+  const pdf = ok(b.call('pdf', { html: '<p>TEST</p>', ten: 'Lich su/06' }, b.tk));
+  assert.equal(pdf.ten, 'Lich su-06.pdf'); assert.ok(Buffer.from(pdf.b64, 'base64').toString().startsWith('%PDF'));
+  err(b.call('pdf', { html: '' }, b.tk), 'TRONG');
+});
+
+test('danh sách máy theo app Bảo dưỡng: chuyền + máy, bỏ máy đã xoá, chưa nối thì báo chưa nối', () => {
+  const b = setup('demo');
+  const d = ok(b.call('tbMachines', {}, b.tk));
+  assert.equal(d.lienKet, true); assert.equal(d.chuyen.map((x) => x.ma).join(','), 'VKY06,VKY23');
+  assert.ok(d.may.some((x) => x.ma === 'G06001' && x.chuyen === 'VKY06' && x.nhom === 'Máy đóng gói'));
+  b.ctx.PropertiesService.getScriptProperties().deleteProperty('CMMS_SHEET');
+  assert.equal(ok(b.call('tbMachines', { moi: 1 }, b.tk)).lienKet, false);
+});
