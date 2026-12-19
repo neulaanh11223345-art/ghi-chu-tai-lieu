@@ -1087,6 +1087,7 @@ test('thiết bị chương trình: mật khẩu ở trang riêng (ẩn), không
   assert.deepEqual([mk.mkDoc, mk.mkGhi], ['TEST-doc', 'TEST-ghi']);
   assert.ok(JSON.stringify(rawRows(b, 'NhatKy')).indexOf('xemMatKhau') >= 0, 'lần xem được ghi nhật ký');
   err(b.call('tbPw', { id: x.id }, 'gia.mao.token'), 'HET_PHIEN');
+  assert.equal(ok(b.call('tbSave', { maMay: 'VKY06', ten: 'PLC 9', diaChiIP: '192,168,0,10' }, b.tk)).thietBi.diaChiIP, '192.168.0.10', 'IP gõ dấu phẩy thành dấu chấm');
   err(b.call('tbSave', { maMay: 'VKY06', ten: 'plc  1' }, b.tk), 'TRUNG');
   err(b.call('tbSave', { ten: 'PLC 2' }, b.tk), 'TRONG');
   err(b.call('tbSave', { maMay: 'VKY06', ten: 'PLC 2', loai: 'XYZ' }, b.tk), 'SO');

@@ -6050,7 +6050,7 @@ function tbForm(id, pre) {
     <div class="grid2">${oTs('tbModel', 'Model', '型号', x ? x.model : '', 'autocomplete="off" autocapitalize="characters"')}
       <label class="f"><span class="l">${L('Phần mềm', '编程软件')}</span><input class="i" id="tbPm" list="tbPmDs" value="${esc(x ? x.phanMem : '')}" autocomplete="off"></label></div>
     <datalist id="tbPmDs">${pm.map((h) => `<option value="${h}"></option>`).join('')}</datalist>
-    <div class="grid2">${oTs('tbIP', 'Địa chỉ IP', 'IP地址', x ? x.diaChiIP : '', 'inputmode="decimal" autocomplete="off"')}
+    <div class="grid2">${oTs('tbIP', 'Địa chỉ IP', 'IP地址', x ? x.diaChiIP : '', 'inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="192.168.0.10"')}
       ${oTs('tbTk', 'Tài khoản (HMI)', '账号', x ? x.taiKhoan : '', 'autocomplete="off" autocapitalize="off"')}</div>
     <div class="sec">${L('Mật khẩu và đối chiếu', '密码与核对')}</div>
     ${x && (x.coMkDoc || x.coMkGhi) ? `<div class="btns" style="margin:0 0 8px"><button type="button" class="btn sm" id="tbNapMk" data-act="tbNapMk" data-id="${esc(x.id)}">${IC.khoa}${L('Hiện mật khẩu đang lưu', '显示已存密码')}</button></div>` : ''}
@@ -6063,9 +6063,15 @@ function tbForm(id, pre) {
     ${x ? `<div class="btns"><button class="btn sm bad" data-act="tbXoa" data-id="${esc(x.id)}">${L(T.xoa[0], T.xoa[1])}</button></div>` : ''}
     <p class="muted" style="font-size:12.5px">${L('Mật khẩu lưu trong Google Sheet của bạn (trang MatKhauCT, đang ẩn), không lưu trên điện thoại. Đổi mật khẩu thì trạng thái đối chiếu của mật khẩu đó về "Chưa kiểm", trừ khi bạn chọn lại.', '密码保存在您的Google表格（隐藏页），不存手机。修改密码后核对状态重置为“未核对”，除非重新选择。')}</p>`, (o) => {
     ['Doc', 'Ghi'].forEach((k) => { const i = $('#tbMk' + k, o); i.addEventListener('input', () => { i.dataset.doi = '1'; }); });
+    // v1.49.1: bàn phím số tiếng Việt chỉ có dấu phẩy → gõ phẩy (hoặc cách) giữa các số thì tự đổi thành dấu chấm
+    const ip = $('#tbIP', o); ip.addEventListener('input', () => { const v = tbChuanIP(ip.value); if (v !== ip.value) { const c = ip.selectionStart; ip.value = v; try { ip.setSelectionRange(c, c); } catch (e) { /* bỏ qua */ } } });
     if (!tbMayCmms() && !TB_MAY.dang) tbNapMay().then(() => { const dl = $('#tbMayDs', o); if (dl) dl.innerHTML = tbMayChon().map((m) => `<option value="${esc((m.ma ? m.ma + ' · ' : '') + (m.ten || ''))}"></option>`).join(''); const t = $('#tbMayTT', o); if (t) t.innerHTML = TB_MAY.loi && !tbMayCmms() ? TB_MAY.loi : ''; });
   });
 }
+// v1.49.1 Địa chỉ IP: dấu phẩy / dấu chấm Trung (，。) / dấu cách giữa hai số → dấu chấm. Hợp lệ: IPv4 (vd 192.168.0.10), có thể kèm :cổng;
+// nhiều địa chỉ cách nhau bởi " / " hoặc ";". Chữ khác (ghi chú) thì báo để sửa trong form; khi nhập Excel thì giữ nguyên.
+const tbChuanIP = (v) => String(v || '').replace(/(\d)\s*[,，。]\s*(?=\d)/g, '$1.').replace(/(\d)[,，。]$/, '$1.');
+const tbLaIP = (v) => String(v || '').split(/\s*[\/;]\s*/).every((p) => { const m = /^(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})(:\d{1,5})?$/.exec(p.trim()); return !!m && m.slice(1, 5).every((n) => +n <= 255); });
 // Ô "Máy": "VKY06 · Thân dây chuyền 06" → mã VKY06; gõ tên khác danh sách thì là máy nhập tay (không có mã)
 function tbDocMay(v) {
   v = String(v || '').trim(); if (!v) return null;
@@ -6088,6 +6094,8 @@ async function tbLuu(id) {
   const p = Object.assign({ id: id || undefined, loai, ten: $('#tbTen').value.trim(), hang: $('#tbHang').value.trim(), model: $('#tbModel').value.trim(), phanMem: $('#tbPm').value.trim(),
     diaChiIP: $('#tbIP').value.trim(), taiKhoan: $('#tbTk').value.trim(), cachXuLy: $('#tbXl').value.trim(), banCT: $('#tbBan').value.trim(), ghiChu: $('#tbGc').value.trim() }, may);
   if (!p.ten) { toast(L('Nhập tên thiết bị', '请输入设备名称'), true); return; }
+  p.diaChiIP = tbChuanIP(p.diaChiIP).replace(/[.,]$/, '');
+  if (p.diaChiIP && !tbLaIP(p.diaChiIP)) { toast(L('Địa chỉ IP chưa đúng dạng 192.168.0.10 (mỗi số 0–255)', 'IP地址格式不正确'), true); const i = $('#tbIP'); if (i) i.focus(); return; }
   if (!id) delete p.id;
   const x = id ? tbCua(id) : null;
   let coMk = false;
@@ -6371,6 +6379,7 @@ function tbXemTruoc(kq, ds, doc) {
 function tbThanhDong(x, mauOk) {
   const o = { maMay: x.maMay, tenMay: x.tenMay, chuyen: x.chuyen, loai: x.loai, ten: x.ten };
   ['cachXuLy', 'diaChiIP', 'ghiChu', 'taiKhoan'].forEach((k) => { if (x[k] && !tbKhongMk(x[k])) o[k] = x[k]; });
+  if (o.diaChiIP && tbLaIP(tbChuanIP(o.diaChiIP))) o.diaChiIP = tbChuanIP(o.diaChiIP);
   ['Doc', 'Ghi'].forEach((k) => {
     const c = x.mk[k]; if (!c || !c.v) return;
     if (tbKhongMk(c.v)) { o['kiem' + k] = 'khong'; return; }
