@@ -15,7 +15,7 @@
  * App chỉ có MỘT người dùng (chủ app), nên không chia vai trò. Mọi thao tác trừ ping/đăng nhập vẫn phải có
  * token hợp lệ: link /exec là công khai, không kiểm token thì ai biết link cũng đọc được tài liệu.
  */
-var PHIEN_BAN = '1.49.0';
+var PHIEN_BAN = '1.49.1';
 var TZ = 'Asia/Ho_Chi_Minh';
 var HAN_PHIEN_NGAY = 30;            // đăng nhập giữ 30 ngày
 var TEP_TOI_DA = 25 * 1024 * 1024;  // 25 MB/tệp: Apps Script nhận tối đa ~50 MB mỗi lần gửi, base64 làm to thêm 1/3
@@ -1846,6 +1846,8 @@ function ganTB(x, p, moi) {
   TB_TRUONG.forEach(function (t) { if (moi || p[t[0]] !== undefined) x[t[0]] = catChu(p[t[0]], t[1]); });
   if (moi || p.maMay !== undefined) x.maMay = s(x.maMay).toUpperCase();
   if (moi || p.chuyen !== undefined) x.chuyen = s(x.chuyen) ? maChuyenCmms(x.chuyen) : '';
+  // v1.49.1: IP gõ bằng dấu phẩy (bàn phím số tiếng Việt) hoặc nhập từ Excel kiểu "192,168,0,10" → dấu chấm
+  if (moi || p.diaChiIP !== undefined) x.diaChiIP = s(x.diaChiIP).replace(/(\d)\s*[,，。]\s*(?=\d)/g, '$1.');
   if (moi || p.cachXuLy !== undefined) x.cachXuLy = catNhieuDong(p.cachXuLy, 500);
   if (moi || p.ghiChu !== undefined) x.ghiChu = catNhieuDong(p.ghiChu, 1000);
   if (moi || p.loai !== undefined) x.loai = s(p.loai).toUpperCase() || 'PLC';
