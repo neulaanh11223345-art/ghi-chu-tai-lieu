@@ -15,7 +15,7 @@
  * App chỉ có MỘT người dùng (chủ app), nên không chia vai trò. Mọi thao tác trừ ping/đăng nhập vẫn phải có
  * token hợp lệ: link /exec là công khai, không kiểm token thì ai biết link cũng đọc được tài liệu.
  */
-var PHIEN_BAN = '1.51.2';
+var PHIEN_BAN = '1.52.0';
 var TZ = 'Asia/Ho_Chi_Minh';
 var HAN_PHIEN_NGAY = 30;            // đăng nhập giữ 30 ngày
 var TEP_TOI_DA = 25 * 1024 * 1024;  // 25 MB/tệp: Apps Script nhận tối đa ~50 MB mỗi lần gửi, base64 làm to thêm 1/3
@@ -111,7 +111,11 @@ var BANG = {
   MatKhauCT: ['ID', 'MkDoc', 'MkGhi', 'CapNhat'],
   // Lịch sử sửa chương trình: mỗi lần sửa một dòng. MaMay / TenMay / Chuyen / TenTB chép từ thiết bị lúc lưu (để PDF in đúng dù sau này đổi tên)
   SuaCT: ['ID', 'ThietBi', 'MaMay', 'TenMay', 'Chuyen', 'TenTB', 'Ngay', 'Nguoi', 'LyDo', 'LyDoDich', 'NoiDung', 'NoiDungDich', 'BanTruoc', 'BanSau',
-    'SaoLuu', 'GhiChu', 'LucTao', 'CapNhat', 'OpId', 'Xoa', 'DichTay']
+    'SaoLuu', 'GhiChu', 'LucTao', 'CapNhat', 'OpId', 'Xoa', 'DichTay'],
+  // v1.52: thông số trên màn HMI theo chuyền PLC + sản phẩm (servo, xả cuộn, điểm 0 lực căng, tốc độ chuẩn…).
+  // KHÔNG sửa dòng cũ: mỗi lần lưu một dòng mới; dòng mới nhất của cặp chuyền + sản phẩm là thông số hiện tại.
+  // SanPham = ID ở SanPhamPLC (để trống khi sản phẩm chưa có trong danh mục, khi đó khớp theo TenSP). DuLieu = JSON các màn.
+  ThongSoHMI: ['ID', 'Chuyen', 'SanPham', 'TenSP', 'DuLieu', 'GhiChu', 'GhiChuDich', 'LucTao', 'OpId', 'Xoa', 'DichTay']
 };
 // Cột lưu dạng số (còn lại để dạng chữ "@" — tránh Sheets tự đổi "1-2" thành ngày, "007" thành 7)
 var COT_SO = {
@@ -119,13 +123,13 @@ var COT_SO = {
   DayDien: ['Trang', 'Xoa'], CauHinhMay: ['EncoderPPR', 'DuongKinh', 'SoCanh', 'Divider', 'DaiSP', 'TocDo', 'KhoangJA', 'KhoangPB', 'BuPB', 'GioiHan', 'Xoa'],
   NhatKy: [], Chuyen: ['SoMau', 'ThuTu', 'HoatDong'], SanPham: ['HoatDong'], ChuyenSP: ['HoatDong'], ChaySP: ['Xoa'], ThongSo: ['SoMau', 'Xoa'], BangMay: ['Xoa'], ChuyenPLC: ['ThuTu', 'HoatDong'], GhiChuPLC: ['Xoa'], TinhDauIn: ['Xoa'], SanPhamPLC: ['ThuTu', 'HoatDong'], ChaySPPLC: ['Xoa'], KeHoachCa: ['Dem', 'DangChay'], KhMa: [], MayInMa: [], HuongDan: ['ThuTu', 'Xoa'], HuongDanAnh: ['Phan'],
   MachDien: ['Trang', 'Xoa'], DongTo: ['TuDong', 'DenDong', 'Trang', 'Xoa'], TiSoServo: ['Xoa'], TocDoTruc: ['ThuTu', 'Xoa'],
-  ThietBiCT: ['CoMkDoc', 'CoMkGhi', 'ThuTu', 'Xoa'], MatKhauCT: [], SuaCT: ['Xoa']
+  ThietBiCT: ['CoMkDoc', 'CoMkGhi', 'ThuTu', 'Xoa'], MatKhauCT: [], SuaCT: ['Xoa'], ThongSoHMI: ['Xoa']
 };
 var COT_DD = { CauHinhMay: { DuongKinh: '0.###', KhoangJA: '0.####', KhoangPB: '0.####', BuPB: '0.###', GioiHan: '0.##', DaiSP: '0.##' } };
 var HANH_DONG_GHI = ['spChung', 'changePin', 'noteSave', 'noteDelete', 'groupSave', 'docUpload', 'docLink', 'docSave', 'docCurrent', 'docDelete',
   'wireSave', 'wireImport', 'wireDelete', 'cfgSave', 'cfgDelete', 'lineSave', 'productSave', 'lineProduct', 'runSet', 'paramSave', 'paramDelete', 'plcUpload', 'plcDelete', 'plcLineSave', 'plcNoteSave', 'plcNoteDelete', 'calcSave', 'calcDelete', 'circuitSave', 'circuitDelete',
   'servoSave', 'servoDelete', 'plcSpImport', 'plcSpSave', 'plcRun', 'cmmsLink', 'khImport', 'khConfirm', 'khMap', 'mayInMap', 'hdImport', 'hdDelete', 'hdAnhLuu', 'speedSave', 'speedDelete',
-  'tbSave', 'tbCheck', 'tbDelete', 'tbFrame', 'tbImport', 'tbEditSave', 'tbEditDelete', 'tbPw'];
+  'tbSave', 'tbCheck', 'tbDelete', 'tbFrame', 'tbImport', 'tbEditSave', 'tbEditDelete', 'tbPw', 'hmiSave', 'hmiDelete'];
 var KIEU_TL = ['FILE', 'LINK'];
 var NHOM_MAU = [['Sổ tay thiết bị', '设备手册'], ['Bản vẽ điện', '电气图纸'], ['Quy trình', '操作规程'], ['Khác', '其他']];
 // Thông số máy in hiện tại (đầu in Galaxy 80 HM, bộ điều khiển Merlin D CE). Khoảng cách JA/PB lấy theo bảng tính của nhà cung cấp.
@@ -244,6 +248,8 @@ function dieuHuong(a, p, req) {
     case 'tbEditDelete': return xoaSuaCT(p);
     case 'tbMachines': return dsMayCmms(p);
     case 'pdf': return taoPdf(p);
+    case 'hmiSave': return luuThongSoHMI(p, op);
+    case 'hmiDelete': return xoaThongSoHMI(p);
   }
   throw loi('KHONG_HIEU', 'Máy chủ chưa hiểu yêu cầu này · 服务器无法识别: ' + a);
 }
@@ -459,7 +465,7 @@ function apDich(x, cu, p, truong, truongDich, dichTay) {
 // ===================== Dữ liệu tổng =====================
 function layDuLieu(u) {
   var cmms = keoCmms(u);
-  ['GhiChu', 'NhomTL', 'TaiLieu', 'DayDien', 'CauHinhMay', 'NhatKy', 'Chuyen', 'SanPham', 'ChuyenSP', 'ChaySP', 'ThongSo', 'BangMay', 'ChuyenPLC', 'GhiChuPLC', 'TinhDauIn', 'MachDien', 'DongTo', 'TiSoServo', 'SanPhamPLC', 'ChaySPPLC', 'MayInMa', 'HuongDan', 'TocDoTruc', 'ThietBiCT', 'SuaCT'].forEach(trang);
+  ['GhiChu', 'NhomTL', 'TaiLieu', 'DayDien', 'CauHinhMay', 'NhatKy', 'Chuyen', 'SanPham', 'ChuyenSP', 'ChaySP', 'ThongSo', 'BangMay', 'ChuyenPLC', 'GhiChuPLC', 'TinhDauIn', 'MachDien', 'DongTo', 'TiSoServo', 'SanPhamPLC', 'ChaySPPLC', 'MayInMa', 'HuongDan', 'TocDoTruc', 'ThietBiCT', 'SuaCT', 'ThongSoHMI'].forEach(trang);
   trangMk();
   var kh = khChung();
   var chuyenPLC = docBang('ChuyenPLC');
@@ -487,6 +493,8 @@ function layDuLieu(u) {
     tinhDauIn: docBang('TinhDauIn').filter(function (x) { return !x.xoa; }).map(sachGCP),
     tiSoServo: docBang('TiSoServo').filter(function (x) { return !x.xoa; }).map(sachTSV),
     tocDoTruc: docBang('TocDoTruc').filter(function (x) { return !x.xoa; }).map(sachTDT),
+    // v1.52: thông số HMI theo chuyền + sản phẩm (mọi lần lưu, app lấy lần mới nhất làm hiện tại)
+    thongSoHMI: docBang('ThongSoHMI').filter(function (x) { return !x.xoa; }).map(sachHMI),
     // v1.48: thiết bị có chương trình (KHÔNG kèm mật khẩu) + lịch sử sửa chương trình
     thietBi: docBang('ThietBiCT').filter(function (x) { return !x.xoa; }).map(sachTB),
     // v1.50: app một người dùng, mật khẩu luôn hiện → tải về cùng dữ liệu (nhật ký sửa vẫn không ghi giá trị)
@@ -1801,6 +1809,93 @@ function xoaTocDoTruc(p) {
   x.xoa = 1; x.capNhat = thoiGianStr();
   suaDong('TocDoTruc', x._r, thanhDong('TocDoTruc', x));
   ghiNhatKy('xoa', 'TocDoTruc', x.id, truoc, null);
+  return { id: x.id };
+}
+
+// ===================== v1.52 Thông số HMI theo chuyền + sản phẩm =====================
+// Ghi lại đúng các màn trên HMI của máy khi chạy một sản phẩm, để đổi sang sản phẩm đó thì tra lại được.
+// DuLieu = { tocDo, hmi, man: [màn] }. Hai kiểu màn:
+//   servo: { loai: 'servo', ten, vi, doan: [{ ten, vi, kenh, truc: [{ so, ten, vi, bat, vc, kd }] }] }
+//          kenh = chiều dài kênh 通道长度 (mm); vc = vi chỉnh 微调; bat = 1 bật / 0 tắt; kd = 1 trục không có ô chiều dài (cam, dao…).
+//          Ô 长度显示 trên máy = kenh + vc nên không lưu, app tự tính.
+//   bang:  { loai: 'bang', ten, vi, cot: [{ ten, vi }], dong: [{ ten, vi, v: [ô theo cột] }], cong: [{ ten, vi, bat }] } (nút bật/tắt dưới bảng)
+// Ô số để dạng chữ đúng như gõ ("8.00"); ô trống = chưa ghi (khác 0). Repo không chứa tên trục hay số của máy thật.
+var HMI_GH = { man: 20, doan: 30, truc: 80, cot: 12, dong: 80, cong: 20, json: 45000 };
+function sachHMI(x) { var o = congKhai(x); o.duLieu = docJson(x.duLieu, { man: [] }); o.dichTay = docJson(x.dichTay, {}); return o; }
+function soHMI(v, ten) {
+  var t = s(v).replace(',', '.');
+  if (t === '') return '';
+  var n = Number(t);
+  if (!isFinite(n) || Math.abs(n) > 1e9) throw loi('SO', 'Số không hợp lệ · 数值无效: ' + ten + ' "' + s(v) + '"');
+  return t;
+}
+function dsHMI(v, n) { return (Array.isArray(v) ? v : []).slice(0, n).map(function (x) { return x && typeof x === 'object' ? x : {}; }); }
+function sachDuLieuHMI(d) {
+  d = d && typeof d === 'object' ? d : {};
+  var o = { tocDo: soHMI(d.tocDo, 'Tốc độ chuẩn'), hmi: catChu(d.hmi, 30), man: [] };
+  dsHMI(d.man, HMI_GH.man).forEach(function (m, i) {
+    var x = { loai: m.loai === 'bang' ? 'bang' : 'servo', ten: catChu(m.ten, 60), vi: catChu(m.vi, 80) }, tenM = x.ten || x.vi;
+    if (!tenM) throw loi('TRONG', 'Màn thứ ' + (i + 1) + ' chưa có tên · 第' + (i + 1) + '个画面缺少名称');
+    if (x.loai === 'servo') {
+      x.doan = dsHMI(m.doan, HMI_GH.doan).map(function (g, j) {
+        var y = { ten: catChu(g.ten, 60), vi: catChu(g.vi, 80) }, tenG = y.ten || y.vi;
+        if (!tenG) throw loi('TRONG', tenM + ': đoạn thứ ' + (j + 1) + ' chưa có tên · 缺少段名称');
+        y.kenh = soHMI(g.kenh, tenG + ' 通道长度');
+        y.truc = dsHMI(g.truc, HMI_GH.truc).map(function (t) {
+          var kd = t.kd ? 1 : 0, z = { so: catChu(t.so, 12), ten: catChu(t.ten, 60), vi: catChu(t.vi, 80), bat: t.bat ? 1 : 0, vc: '', kd: kd };
+          if (!kd) z.vc = soHMI(t.vc, tenG + ' ' + (z.so || z.ten) + ' 微调');
+          return z;
+        }).filter(function (t) { return t.so || t.ten || t.vi; });
+        return y;
+      });
+    } else {
+      x.cot = dsHMI(m.cot, HMI_GH.cot).map(function (c) { return { ten: catChu(c.ten, 40), vi: catChu(c.vi, 60) }; });
+      var n = x.cot.length;
+      x.dong = dsHMI(m.dong, HMI_GH.dong).map(function (r) {
+        var v = Array.isArray(r.v) ? r.v : [], a = [];
+        for (var k = 0; k < n; k++) a.push(catChu(v[k], 20));
+        return { ten: catChu(r.ten, 60), vi: catChu(r.vi, 80), v: a };
+      }).filter(function (r) { return r.ten || r.vi || r.v.join(''); });
+      x.cong = dsHMI(m.cong, HMI_GH.cong).map(function (c) { return { ten: catChu(c.ten, 40), vi: catChu(c.vi, 60), bat: c.bat ? 1 : 0 }; })
+        .filter(function (c) { return c.ten || c.vi; });
+    }
+    o.man.push(x);
+  });
+  if (!o.man.length && !o.tocDo) throw loi('TRONG', 'Chưa có thông số nào · 没有参数');
+  return o;
+}
+function luuThongSoHMI(p, op) {
+  var ds = docBang('ThongSoHMI');
+  if (op) { var t = ds.filter(function (x) { return x.opId === op; })[0]; if (t) return { dup: true, thongSoHMI: sachHMI(t) }; }
+  var cv = timChuyenPLC(p.chuyen), sp = null, tenSP = catChu(p.tenSP, 120);
+  if (s(p.sanPham)) {
+    sp = docBang('SanPhamPLC').filter(function (x) { return x.id === s(p.sanPham); })[0];
+    if (!sp) throw loi('KHONG_THAY', 'Không thấy sản phẩm · 找不到产品');
+    tenSP = sp.ten;
+  }
+  if (!tenSP) throw loi('TRONG', 'Thiếu tên sản phẩm · 缺少产品名称');
+  var dl = JSON.stringify(sachDuLieuHMI(p.duLieu));
+  if (dl.length > HMI_GH.json) throw loi('DAI', 'Bảng thông số quá dài · 参数表太长');
+  var x = { id: op ? maTuOp('HM', op) : idMoi('HM', dsIdCo(ds)), chuyen: cv.id, sanPham: sp ? sp.id : '', tenSP: tenSP, duLieu: dl,
+    ghiChu: catNhieuDong(p.ghiChu, 1000) };
+  var dichTay = {};
+  apDich(x, null, p, 'ghiChu', 'ghiChuDich', dichTay);
+  x.dichTay = Object.keys(dichTay).length ? JSON.stringify(dichTay) : '';
+  x.lucTao = thoiGianStr(); x.opId = op || ''; x.xoa = 0;
+  themNhieu('ThongSoHMI', [thanhDong('ThongSoHMI', x)]);
+  var sau = sachHMI(x);
+  ghiNhatKy('tao', 'ThongSoHMI', x.id, null, sau);
+  return { thongSoHMI: sau };
+}
+// Xoá một lần lưu nhầm: chỉ đánh dấu Xoa = 1; lần lưu trước đó tự thành thông số hiện tại
+function xoaThongSoHMI(p) {
+  var ds = docBang('ThongSoHMI'), x = ds.filter(function (t) { return t.id === s(p.id); })[0];
+  if (!x) throw loi('KHONG_THAY', 'Không thấy lần lưu thông số · 找不到参数记录');
+  if (x.xoa) return { id: x.id, dup: true };
+  var truoc = sachHMI(x);
+  x.xoa = 1;
+  suaDong('ThongSoHMI', x._r, thanhDong('ThongSoHMI', x));
+  ghiNhatKy('xoa', 'ThongSoHMI', x.id, truoc, null);
   return { id: x.id };
 }
 
