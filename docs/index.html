@@ -1038,6 +1038,19 @@ header.bar .avdot[hidden]{display:none}
 .tbdot.ok{background:#2E9E6A;color:#fff}.tbdot.warn{background:#F5B342;color:#fff}.tbdot.bad{background:#D9443A;color:#fff}.tbdot.kh{background:#DDE3EC;color:#4B5563;text-decoration:line-through}
 .tbsw{display:inline-block;width:14px;height:14px;border-radius:4px;border:1px solid rgba(0,0,0,.2);vertical-align:-2px;margin-right:4px}
 .tbxt{margin:8px 0}.tbxt>summary{cursor:pointer;font-weight:600;padding:6px 2px}.tbxt-m{margin:6px 0 8px;font-size:13px}.tbxt-d{margin:3px 0 0 8px;display:flex;flex-wrap:wrap;gap:4px;align-items:center}.tbxt-d .chip{margin:0}
+/* v1.50 Thiết bị · Mật khẩu dạng ô */
+.tbo-luoi{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin:4px 0 10px}
+.tbo-luoi-cv{grid-template-columns:repeat(auto-fill,minmax(130px,1fr))}
+.tbo{display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;border:1px solid var(--line);background:#fff;border-radius:14px;padding:10px 11px;min-width:0;color:var(--ink);font:inherit;cursor:pointer}
+.tbo:active{transform:scale(.98)}.tbo.du{background:var(--okbg);border-color:#9BD3B5}.tbo.sai{border-color:#E5776E;box-shadow:inset 0 0 0 1px #E5776E}
+.tbo-h{display:flex;align-items:center;gap:4px;flex-wrap:wrap;min-height:20px}.tbo-h .chip{margin:0}
+.tbo-t{font-size:15px;line-height:1.2;word-break:break-word}.tbo-ma{font-size:20px;letter-spacing:.01em}
+.tbo-s{font-size:12px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tbo-mk{display:flex;align-items:center;gap:6px;max-width:100%;font-size:14px}.tbo-mk .mono{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tbo-bar{display:block;width:100%;height:6px;border-radius:3px;background:#E7EDF6;overflow:hidden}.tbo-bar i{display:block;height:100%;background:#2E9E6A}
+.tbo-cv.du .tbo-ma{color:var(--ok)}
+.tbcv-h{display:flex;align-items:center;gap:8px;margin:12px 2px 2px;font-size:16px}.tbcv-h .tbsm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tbmay-h{display:flex;align-items:center;gap:8px}.tbmay-h>div{flex:1;min-width:0}
 </style>
 </head>
 <body>
@@ -1045,7 +1058,7 @@ header.bar .avdot[hidden]{display:none}
 <script>
 const API_URL = "";
 const MODE = "live";
-const APP_VER = "1.49.1";
+const APP_VER = "1.50.0";
 const DemoBackend = null;
 'use strict';
 // ============ Tiện ích chung ============
@@ -1277,6 +1290,7 @@ function gopKetQua(action, d) {
   if (action === 'circuitDelete') D.machDien = (D.machDien || []).filter((x) => x.id !== d.id);
   if (d.thietBi) { if (Array.isArray(d.thietBi)) D.thietBi = d.thietBi; else { D.thietBi = D.thietBi || []; upsert(D.thietBi, d.thietBi); } }
   if (action === 'tbDelete') D.thietBi = (D.thietBi || []).filter((x) => x.id !== d.id);
+  if (d.matKhau) { D.matKhau = D.matKhau || {}; Object.keys(d.matKhau).forEach((k) => { D.matKhau[k] = d.matKhau[k]; }); }
   if (d.suaCT) { D.suaCT = D.suaCT || []; upsert(D.suaCT, d.suaCT); }
   if (action === 'tbEditDelete') D.suaCT = (D.suaCT || []).filter((x) => x.id !== d.id);
   if (d.cauHinh) upsert(D.cauHinh, d.cauHinh);
@@ -1327,7 +1341,8 @@ const APDUNG = {
     const D = S.data; D.thietBi = D.thietBi || [];
     const id = p.id || maTuOp('TB', op), cu = D.thietBi.find((x) => x.id === id);
     const x = Object.assign({ coMkDoc: 0, coMkGhi: 0, kiemDoc: '', kiemGhi: '', ngayKiem: '', nguoiKiem: '', thuTu: 0 }, cu || {}, p, { id, _cho: op });
-    ['Doc', 'Ghi'].forEach((k) => { if (p['mk' + k] !== undefined) { x['coMk' + k] = p['mk' + k] ? 1 : 0; if (p['kiem' + k] === undefined) x['kiem' + k] = ''; } delete x['mk' + k]; });
+    D.matKhau = D.matKhau || {};
+    ['Doc', 'Ghi'].forEach((k) => { if (p['mk' + k] !== undefined) { x['coMk' + k] = p['mk' + k] ? 1 : 0; if (p['kiem' + k] === undefined) x['kiem' + k] = ''; (D.matKhau[id] = D.matKhau[id] || {})['mk' + k] = p['mk' + k]; } delete x['mk' + k]; });
     if (p.kiemDoc !== undefined || p.kiemGhi !== undefined) { x.ngayKiem = TODAY(); x.nguoiKiem = (D.toi && D.toi.ten) || ''; }
     upsert(D.thietBi, x);
   },
@@ -5883,13 +5898,13 @@ function tbMayThieu() {
 }
 const tbChip = (k) => { const t = TB_KIEM[k || ''] || TB_KIEM['']; return `<span class="chip ${t[2]}">${t[0]} · ${t[1]}</span>`; };
 const tbLoaiChip = (l) => { const t = TB_LOAI[l] || TB_LOAI.KHAC; return `<span class="chip tbl tbl-${esc(l)}">${t[0]}${t[1] !== t[0] ? ' · ' + t[1] : ''}</span>`; };
-// Mật khẩu đang hiện (chỉ trong bộ nhớ, không lưu vào máy): id → { mkDoc, mkGhi, het }
-const TB_MK = {};
+// v1.50: mật khẩu luôn hiện (app một người dùng). Mật khẩu tải về cùng dữ liệu: DL().matKhau = { id thiết bị: { mkDoc, mkGhi } }
+const tbMkCua = (id) => (DL().matKhau || {})[id] || {};
 function tbMkDong(x, k) {
-  const coMk = x['coMk' + k], kiem = x['kiem' + k], hien = TB_MK[x.id], v = hien ? hien['mk' + k] : '';
+  const kiem = x['kiem' + k], v = tbMkCua(x.id)['mk' + k] || '', hien = true;
   const nhan = k === 'Doc' ? ['Mật khẩu đọc', '读程序密码'] : ['Mật khẩu ghi', '写程序密码'];
   return `<div class="tbmk"><span class="tbmk-l">${L(nhan[0], nhan[1])}</span>
-    <span class="tbmk-v mono">${hien ? (v ? esc(v) : `<i class="muted">${L('trống', '空')}</i>`) : coMk ? '••••••' : `<i class="muted">${L('chưa có', '未录入')}</i>`}</span>
+    <span class="tbmk-v mono">${v ? esc(v) : kiem === 'khong' ? `<i class="muted">${L('không đặt', '无密码')}</i>` : `<i class="muted">${L('chưa có', '未录入')}</i>`}</span>
     ${hien && v ? `<button class="btn sm ghost tbcp" data-act="tbCopy" data-id="${esc(x.id)}" data-k="${k}">${L('Chép', '复制')}</button>` : ''}
     <span class="tbmk-k">${['dung', 'sai', 'khong'].map((t) => `<button class="tbk tbk-${t}${kiem === t ? ' on' : ''}" data-act="tbKiem" data-id="${esc(x.id)}" data-k="${k}" data-v="${t}" title="${TB_KIEM[t][0]} · ${TB_KIEM[t][1]}">${TB_KIEM[t][0]}</button>`).join('')}</span></div>`;
 }
@@ -5900,26 +5915,35 @@ function tbCham(x, k) {
   const t = v === 'khong' ? TB_KIEM.khong : v === 'dung' ? TB_KIEM.dung : v === 'sai' ? TB_KIEM.sai : c ? TB_KIEM[''] : ['Chưa có', '未录入'];
   return `<span class="tbdot ${cls}" title="${t[0]} · ${t[1]}">${k === 'Doc' ? 'Đ' : 'G'}</span>`;
 }
+// v1.50: mỗi thiết bị một ô (bấm ô mở chi tiết). Ô xanh = đủ, viền đỏ = có mật khẩu sai. Mật khẩu hiện sẵn trên ô.
 function tbThe(x) {
-  const thieu = tbThieu(x), du = !thieu.some((t) => t[2]), sai = thieu.some((t) => t[2] === 2), hien = !!TB_MK[x.id];
-  const mo = hien || (S.tbMo || {})['d:' + x.id];
-  const tom = [x.hang, x.model, x.diaChiIP].filter(Boolean).join(' · ');
-  const dong3 = [x.phanMem, x.taiKhoan ? L('Tài khoản', '账号') + ': ' + esc(x.taiKhoan) : ''].filter(Boolean);
-  return `<details class="tbd${du ? ' du' : ''}${sai ? ' sai' : ''}" id="tb_${esc(x.id)}" data-mo="d:${esc(x.id)}"${mo ? ' open' : ''}>
-    <summary>${du ? '<span class="tbok">✓</span>' : ''}${tbLoaiChip(x.loai)}<b>${esc(x.ten)}</b><span class="muted tbsm">${esc(tom)}</span>${x._cho ? `<span class="chip warn">${T.choGui[0]}</span>` : ''}<span class="tbdots">${tbCham(x, 'Doc')}${tbCham(x, 'Ghi')}</span></summary>
-    <div class="tbd-b">
-    ${dong3.length ? `<div class="muted tbr">${dong3.map((t) => /<span/.test(t) ? t : esc(t)).join(' · ')}</div>` : ''}
-    ${x.banCT ? `<div class="tbr"><span class="muted">${L('Bản chương trình', '程序版本')}:</span> <span class="mono">${esc(x.banCT)}</span></div>` : ''}
+  const thieu = tbThieu(x), du = !thieu.some((t) => t[2]), sai = thieu.some((t) => t[2] === 2), mk = tbMkCua(x.id);
+  const gt = (k) => { const v = mk['mk' + k]; return v ? esc(v) : x['kiem' + k] === 'khong' ? '<i>/</i>' : '<i class="muted">—</i>'; };
+  return `<button class="tbo tbo-tb${du ? ' du' : ''}${sai ? ' sai' : ''}" id="tb_${esc(x.id)}" data-act="tbChiTiet" data-id="${esc(x.id)}">
+    <span class="tbo-h">${du ? '<span class="tbok">✓</span>' : ''}${tbLoaiChip(x.loai)}${x._cho ? `<span class="chip warn">${T.choGui[0]}</span>` : ''}</span>
+    <b class="tbo-t">${esc(x.ten)}</b>
+    <span class="tbo-s muted">${esc([x.hang, x.model].filter(Boolean).join(' · ') || ' ')}</span>
+    <span class="tbo-mk">${tbCham(x, 'Doc')}<span class="mono">${gt('Doc')}</span></span>
+    <span class="tbo-mk">${tbCham(x, 'Ghi')}<span class="mono">${gt('Ghi')}</span></span>
+    ${x.diaChiIP ? `<span class="tbo-s muted mono">${esc(x.diaChiIP)}</span>` : ''}</button>`;
+}
+// Chi tiết một thiết bị (bảng trượt): mật khẩu, nút Chép, Đúng / Sai / Không đặt, thông tin, Sửa, Ghi lần sửa
+function tbChiTiet(id) {
+  const x = tbCua(id); if (!x) return;
+  const thieu = tbThieu(x), dong3 = [x.diaChiIP ? 'IP ' + x.diaChiIP : '', x.phanMem, x.taiKhoan ? 'Tài khoản · 账号: ' + x.taiKhoan : ''].filter(Boolean);
+  sheet(`${tbLoaiChip(x.loai)} ${esc(x.ten)}`, `<div class="tbct-ct" data-id="${esc(x.id)}">
+    <div class="muted tbr">${esc(tbNhanMay(x))}${x.chuyen && x.maMay !== x.chuyen ? ' · ' + esc(x.chuyen) : ''}</div>
+    ${[x.hang, x.model].filter(Boolean).length ? `<div class="tbr"><b>${esc([x.hang, x.model].filter(Boolean).join(' · '))}</b></div>` : ''}
+    ${dong3.length ? `<div class="muted tbr">${dong3.map(esc).join(' · ')}</div>` : ''}
     ${tbMkDong(x, 'Doc')}${tbMkDong(x, 'Ghi')}
     ${x.ngayKiem ? `<div class="muted tbr">${L('Đối chiếu lần cuối', '最后核对')}: ${esc(x.ngayKiem)}${x.nguoiKiem ? ' · ' + esc(x.nguoiKiem) : ''}</div>` : ''}
+    ${x.banCT ? `<div class="tbr"><span class="muted">${L('Bản chương trình', '程序版本')}:</span> <span class="mono">${esc(x.banCT)}</span></div>` : ''}
     ${x.cachXuLy ? `<div class="tbr pre"><span class="muted">${L('Cách xử lý', '处理方式')}:</span> ${esc(x.cachXuLy)}</div>` : ''}
     ${x.ghiChu ? `<div class="tbr pre muted">${esc(x.ghiChu)}</div>` : ''}
     ${thieu.length ? `<div class="tbthieu">${thieu.map((t) => `<span class="chip ${t[2] === 2 ? 'bad' : t[2] ? 'warn' : ''}">${t[0]}</span>`).join('')}</div>` : ''}
-    <div class="btns">${x.coMkDoc || x.coMkGhi ? `<button class="btn sm" data-act="tbHien" data-id="${esc(x.id)}">${IC.khoa}${hien ? L('Ẩn', '隐藏') : L('Hiện mật khẩu', '显示密码')}</button>` : ''}
-      <button class="btn sm ghost" data-act="tbForm" data-id="${esc(x.id)}">${L('Sửa', '编辑')}</button>
-      <button class="btn sm ghost" data-act="tbSuaForm" data-tb="${esc(x.id)}">${IC.plus}${L('Ghi lần sửa CT', '记录程序修改')}</button></div></div></details>`;
+    <div class="btns"><button class="btn sm" data-act="tbForm" data-id="${esc(x.id)}">${L('Sửa', '编辑')}</button>
+      <button class="btn sm ghost" data-act="tbSuaForm" data-tb="${esc(x.id)}">${IC.plus}${L('Ghi lần sửa CT', '记录程序修改')}</button></div></div>`);
 }
-// Xếp như app Bảo dưỡng: Xưởng → Dây chuyền → Chuyền sản xuất / Đóng gói → Máy → thiết bị. Xưởng lấy theo trang Chuyen (cột ViTri) của app Bảo dưỡng.
 const TB_DONG_GOI = /đóng gói|đóng bao|包装|打包|xếp hàng|xếp khăn|carton|stacking|sealing|封箱|装箱/i;
 function tbKhoiCua(x, nhomMay) {
   if (!x.chuyen || (x.maMay && x.maMay === x.chuyen)) return 'sx';
@@ -5927,32 +5951,50 @@ function tbKhoiCua(x, nhomMay) {
 }
 const tbTien = (a) => { const n = a.filter(tbDu).length; return `<span class="tbtien${n === a.length ? ' du' : ''}">${n}/${a.length} ${L('đủ', '齐全')}</span>`; };
 function tbMoCua(k, macDinh) { const m = S.tbMo || {}; return m[k] !== undefined ? m[k] : macDinh; }
+function tbCmmsMap() {
+  const m = tbMayCmms(), cvInfo = {}, nhomMay = {};
+  if (m) { (m.chuyen || []).forEach((c) => { cvInfo[c.ma] = c; }); (m.may || []).forEach((y) => { nhomMay[y.ma] = y.nhom || ''; }); }
+  return { cvInfo, nhomMay };
+}
 function tbMayHtml(g) {
   const x = g.x, du = g.ds.every(tbDu), nSua = tbSuaDs().filter((s2) => g.ds.some((d) => d.id === s2.thietBi)).length;
-  return `<div class="tbmay${du ? ' du' : ''}"><div class="tbmay-h"><div>${du ? '<span class="tbok">✓</span>' : ''}<b>${esc(x.maMay || x.tenMay)}</b>${x.maMay && x.tenMay ? `<span class="muted"> · ${esc(x.tenMay)}</span>` : ''}${nSua ? `<span class="muted"> · ${nSua} ${L('lần sửa', '次修改')}</span>` : ''}</div>
-    <button class="btn sm ghost" data-act="tbForm" data-may="${esc(x.maMay)}" data-tenmay="${esc(x.tenMay)}" data-cv="${esc(x.chuyen)}" title="Thêm thiết bị cho máy này · 添加设备">${IC.plus}</button></div>
-    ${g.ds.slice().sort(tbSapXep).map(tbThe).join('')}</div>`;
+  return `<div class="tbmay${du ? ' du' : ''}"><div class="tbmay-h"><div>${du ? '<span class="tbok">✓</span>' : ''}<b>${esc(x.maMay && x.maMay === x.chuyen ? L('Thân dây chuyền', '产线本体') : x.maMay || x.tenMay)}</b>${x.maMay && x.tenMay && x.maMay !== x.chuyen ? `<span class="muted"> · ${esc(x.tenMay)}</span>` : ''}${nSua ? `<span class="muted"> · ${nSua} ${L('lần sửa', '次修改')}</span>` : ''}</div>
+    ${tbTien(g.ds)}<button class="btn sm ghost" data-act="tbForm" data-may="${esc(x.maMay)}" data-tenmay="${esc(x.tenMay)}" data-cv="${esc(x.chuyen)}" title="Thêm thiết bị cho máy này · 添加设备">${IC.plus}</button></div>
+    <div class="tbo-luoi">${g.ds.slice().sort(tbSapXep).map(tbThe).join('')}</div></div>`;
 }
+// Một dây chuyền đã chọn: Chuyền sản xuất / Đóng gói → Máy → ô thiết bị
 function tbCvHtml(cv, ds, c, nhomMay) {
-  const du = ds.every(tbDu), k = 'c:' + cv, mo = tbMoCua(k, !!(S.tbQ || S.tbCv));
   const sx = ds.filter((x) => tbKhoiCua(x, nhomMay) === 'sx'), dg = ds.filter((x) => tbKhoiCua(x, nhomMay) === 'dg');
   const khoi = (vi, zh, a) => a.length ? `<div class="tbkhoi"><span>${L(vi, zh)}</span>${tbTien(a)}</div>${tbNhom(a).map(tbMayHtml).join('')}` : '';
-  const ten = c ? String(c.tenZh || c.ten || '').slice(0, 40) : '';
-  return `<details class="tbcv${du ? ' du' : ''}" data-mo="${esc(k)}"${mo ? ' open' : ''}><summary>${du ? '<span class="tbok">✓</span>' : ''}<b>${cv === '~' ? L('Máy không thuộc chuyền', '非产线设备') : esc(cv)}</b><span class="muted tbsm">${esc(ten)}</span>${tbTien(ds)}</summary>
-    <div class="tbcv-b">${cv === '~' ? tbNhom(ds).map(tbMayHtml).join('') : khoi('Chuyền sản xuất', '生产线', sx) + khoi('Đóng gói', '包装', dg)}</div></details>`;
+  return cv === '~' ? tbNhom(ds).map(tbMayHtml).join('') : khoi('Chuyền sản xuất', '生产线', sx) + khoi('Đóng gói', '包装', dg);
+}
+// Ô dây chuyền (màn đầu): bấm ô mở dây chuyền đó
+function tbOCv(cv, ds, c) {
+  const n = ds.filter(tbDu).length, sai = ds.some((x) => x.kiemDoc === 'sai' || x.kiemGhi === 'sai'), du = n === ds.length;
+  const ten = c ? String(c.tenZh || c.ten || '').slice(0, 26) : cv === '~' ? 'Máy không thuộc chuyền' : '';
+  return `<button class="tbo tbo-cv${du ? ' du' : ''}${sai ? ' sai' : ''}" data-act="tbCv" data-v="${esc(cv)}">
+    <span class="tbo-h">${du ? '<span class="tbok">✓</span>' : ''}<b class="tbo-ma">${cv === '~' ? L('Máy lẻ', '单机') : esc(cv)}</b></span>
+    <span class="tbo-s muted">${esc(ten)}</span>
+    <span class="tbo-bar"><i style="width:${ds.length ? Math.round(n * 100 / ds.length) : 0}%"></i></span>
+    <span class="tbo-s">${n}/${ds.length} ${L('đủ', '齐全')}</span></button>`;
 }
 function tbCayHtml(ds) {
-  const m = tbMayCmms(), cvInfo = {}, nhomMay = {}, xu = {};
-  if (m) { (m.chuyen || []).forEach((c) => { cvInfo[c.ma] = c; }); (m.may || []).forEach((y) => { nhomMay[y.ma] = y.nhom || ''; }); }
-  ds.forEach((x) => {
-    const cv = x.chuyen || '', c = cvInfo[cv], tx = cv ? (c && c.viTri) || 'Chưa rõ xưởng · 未知车间' : 'Ngoài dây chuyền · 非产线';
-    xu[tx] = xu[tx] || {}; (xu[tx][cv || '~'] = xu[tx][cv || '~'] || []).push(x);
-  });
+  const { cvInfo, nhomMay } = tbCmmsMap(), theoCv = {};
+  ds.forEach((x) => { (theoCv[x.chuyen || '~'] = theoCv[x.chuyen || '~'] || []).push(x); });
+  const sapCv = (a, b) => a === '~' ? 1 : b === '~' ? -1 : a.localeCompare(b, 'vi', { numeric: true });
+  // Đã chọn một dây chuyền (hoặc đang tìm): hiện ô thiết bị
+  if (S.tbCv || S.tbQ) {
+    return Object.keys(theoCv).sort(sapCv).map((cv) => { const c = cvInfo[cv];
+      return `<div class="tbcv-h"><b>${cv === '~' ? L('Máy không thuộc chuyền', '非产线设备') : esc(cv)}</b><span class="muted tbsm">${esc(c ? String(c.tenZh || c.ten || '').slice(0, 40) : '')}</span>${tbTien(theoCv[cv])}</div>${tbCvHtml(cv, theoCv[cv], c, nhomMay)}`; }).join('');
+  }
+  // Màn đầu: ô dây chuyền, chia theo xưởng của app Bảo dưỡng
+  const xu = {};
+  Object.keys(theoCv).forEach((cv) => { const c = cvInfo[cv], tx = cv === '~' ? 'Ngoài dây chuyền · 非产线' : (c && c.viTri) || 'Chưa rõ xưởng · 未知车间'; (xu[tx] = xu[tx] || []).push(cv); });
   const thu = (t) => /^Ngoài/.test(t) ? 'zz' : /^Chưa rõ/.test(t) ? 'zy' : t;
   return Object.keys(xu).sort((a, b) => thu(a).localeCompare(thu(b), 'vi', { numeric: true })).map((tx) => {
-    const lines = xu[tx], tat = [].concat(...Object.keys(lines).map((k) => lines[k]));
+    const tat = [].concat(...xu[tx].map((cv) => theoCv[cv]));
     return `<div class="tbxu"><div class="tbxu-h"><b>${esc(tx)}</b>${tbTien(tat)}</div>
-      ${Object.keys(lines).sort((a, b) => a.localeCompare(b, 'vi', { numeric: true })).map((cv) => tbCvHtml(cv, lines[cv], cvInfo[cv], nhomMay)).join('')}</div>`;
+      <div class="tbo-luoi tbo-luoi-cv">${xu[tx].sort(sapCv).map((cv) => tbOCv(cv, theoCv[cv], cvInfo[cv])).join('')}</div></div>`;
   }).join('');
 }
 const TB_TAB = [['tb', 'Thiết bị', '设备'], ['thieu', 'Thiếu dữ liệu', '缺资料'], ['ls', 'Lịch sử sửa', '修改记录']];
@@ -5976,10 +6018,10 @@ VIEWS.tbct = {
         <button class="btn sm ghost" id="tbThem" data-act="tbForm"${cu ? ' disabled' : ''}>${IC.plus}${L('Thêm thiết bị', '添加设备')}</button>
         <button class="btn sm ghost" id="tbKhungBtn" data-act="tbKhung"${cu ? ' disabled' : ''}>${IC.link}${L('Tạo theo app Bảo dưỡng', '按保养APP创建')}</button>
         <button class="btn sm ghost" data-act="tbXuat">${IC.xls}${L('Xuất Excel', '导出Excel')}</button></div>
-      ${dongHoi('Mỗi máy (theo app Bảo dưỡng) có các thiết bị: PLC, HMI, màn TV, điều khiển chuyển động. Mật khẩu chỉ nằm trong Google Sheet của bạn (trang MatKhauCT, đang ẩn), không tải về điện thoại: bấm Hiện mật khẩu thì app mới hỏi máy chủ, 60 giây sau tự ẩn, mỗi lần xem được ghi nhật ký. Ai mở được file Google Sheet đó cũng xem được trang này. Đối chiếu xong trên máy thật thì bấm Đúng / Sai / Không đặt ngay dưới mật khẩu. Nhập file Excel mật khẩu: chọn thẳng file mật khẩu của bạn, app đọc cả trang chuyền sản xuất lẫn trang máy đóng gói, hỏi màu ô nào là đã đối chiếu đúng (chọn sẵn màu xanh lá), "/" là không đặt mật khẩu, ô trống giữ nguyên. Thiết bị, máy, dây chuyền tô xanh khi đã đủ: có mật khẩu đọc và ghi (hoặc không đặt) và đã đối chiếu đúng. Danh sách xếp như app Bảo dưỡng: Xưởng → Dây chuyền → Chuyền sản xuất / Đóng gói → Máy.',
-        '每台设备（按保养APP）下有PLC、触摸屏、电视屏、运动控制。密码只保存在您的Google表格（隐藏页MatKhauCT），不下载到手机：点“显示密码”才向服务器读取，60秒后自动隐藏，每次查看都有记录。能打开该表格的人也能看到此页。在实机核对后，点密码下方的 正确/错误/无密码。导入密码Excel：直接选择您的密码文件，应用会询问哪种颜色表示已核对正确（默认绿色），“/”表示无密码，空格保持不变。密码齐全且已核对正确的设备、机器、产线显示为绿色。列表按保养APP排列：车间 → 产线 → 生产线/包装 → 设备。', 'margin:0 0 10px')}
+      ${dongHoi('Mỗi máy (theo app Bảo dưỡng) có các thiết bị: PLC, HMI, màn TV, điều khiển chuyển động. Mật khẩu luôn hiện, bấm Chép để chép. Mật khẩu lưu trong Google Sheet của bạn (trang MatKhauCT, đang ẩn) và trên máy này để xem khi mất mạng. Đối chiếu xong trên máy thật thì bấm Đúng / Sai / Không đặt ngay dưới mật khẩu. Nhập file Excel mật khẩu: chọn thẳng file mật khẩu của bạn, app đọc cả trang chuyền sản xuất lẫn trang máy đóng gói, hỏi màu ô nào là đã đối chiếu đúng (chọn sẵn màu xanh lá), "/" là không đặt mật khẩu, ô trống giữ nguyên. Thiết bị, máy, dây chuyền tô xanh khi đã đủ: có mật khẩu đọc và ghi (hoặc không đặt) và đã đối chiếu đúng. Danh sách xếp như app Bảo dưỡng: Xưởng → Dây chuyền → Chuyền sản xuất / Đóng gói → Máy.',
+        '每台设备（按保养APP）下有PLC、触摸屏、电视屏、运动控制。密码始终显示，点“复制”可复制。密码保存在您的Google表格（隐藏页MatKhauCT）及本机，离线也可查看。在实机核对后，点密码下方的 正确/错误/无密码。导入密码Excel：直接选择您的密码文件，应用会询问哪种颜色表示已核对正确（默认绿色），“/”表示无密码，空格保持不变。密码齐全且已核对正确的设备、机器、产线显示为绿色。列表按保养APP排列：车间 → 产线 → 生产线/包装 → 设备。', 'margin:0 0 10px')}
       <div class="dtabs tbtabs">${TB_TAB.map(([k, vi, zh]) => `<button class="${tab === k ? 'on' : ''}" data-act="tbTab" data-v="${k}">${L(vi, zh)}<span class="bd">${k === 'tb' ? sl.n || '' : k === 'thieu' ? (sl.thieu + sl.may) || '' : nLs || ''}</span></button>`).join('')}</div>
-      ${tbLocHtml()}
+      ${S.tbCv ? tbLocHtml() : ''}
       <div class="search">${IC.tim}<input id="tbQ" type="search" placeholder="${L('Tìm máy, IP, model, hãng…', '搜索设备、IP、型号…').replace(/<[^>]+>/g, ' ')}" value="${esc(S.tbQ || '')}" autocomplete="off"></div>
       <div id="tbBox">${tbBoxHtml()}</div>`;
   },
@@ -6009,20 +6051,9 @@ function tbBoxHtml() {
   return ds.length ? tbCayHtml(ds) : `<div class="card empty">${L('Không có thiết bị khớp ô lọc', '没有符合条件的设备')}</div>`;
 }
 function tbVeLai() { if (S.view === 'tbct' && $('#tbBox')) render(); }
-// ----- Hiện / ẩn mật khẩu (hỏi máy chủ, không lưu vào máy) -----
-async function tbHien(id) {
-  if (TB_MK[id]) { delete TB_MK[id]; tbVeThe(id); return; }
-  if (tbServerCu()) return;
-  try {
-    const d = await api('tbPw', { id });
-    TB_MK[id] = { mkDoc: d.mkDoc, mkGhi: d.mkGhi };
-    const het = setTimeout(() => { if (TB_MK[id] && TB_MK[id].t === het) { delete TB_MK[id]; tbVeThe(id); } }, 60000);
-    TB_MK[id].t = het; tbVeThe(id);
-  } catch (e) { toast(e && e.code === 'MANG' ? L('Cần có mạng để xem mật khẩu', '查看密码需要联网') : errMsg(e), true); }
-}
 function tbVeThe(id) { const el = $('#tb_' + CSS.escape(id)), x = tbCua(id); if (el && x) el.outerHTML = tbThe(x); }
 async function tbCopy(id, k) {
-  const v = TB_MK[id] && TB_MK[id]['mk' + k]; if (!v) return;
+  const v = tbMkCua(id)['mk' + k]; if (!v) return;
   try { await navigator.clipboard.writeText(v); toast(L('Đã chép', '已复制')); } catch (e) { toast(L('Máy không cho chép, hãy đọc trên màn', '无法复制'), true); }
 }
 // ----- Đối chiếu nhanh: bấm lại nút đang chọn thì về "chưa kiểm" -----
@@ -6031,7 +6062,7 @@ async function tbKiem(id, k, v) {
   const moi = x['kiem' + k] === v ? '' : v, p = { id };
   p['kiem' + k] = moi;
   const r = await ghi('tbCheck', p, 'Đối chiếu mật khẩu ' + x.ten, (op) => APDUNG.tbCheck(op, p));
-  if (r.ok) { render(); if (!r.queued) toast(L('Đã ghi đối chiếu: ' + TB_KIEM[moi][0], '已记录核对：' + TB_KIEM[moi][1])); }
+  if (r.ok) { render(); if ($('#ov .tbct-ct')) tbChiTiet(id); if (!r.queued) toast(L('Đã ghi đối chiếu: ' + TB_KIEM[moi][0], '已记录核对：' + TB_KIEM[moi][1])); }
 }
 // ----- Thêm / sửa thiết bị -----
 function tbForm(id, pre) {
@@ -6039,8 +6070,9 @@ function tbForm(id, pre) {
   const loai = x ? x.loai : pre.loai || 'PLC', hang = x ? x.hang : pre.hang !== undefined ? pre.hang : 'Mitsubishi';
   const mayCo = x ? tbNhanMay(x) : pre.maMay ? pre.maMay + (pre.tenMay ? ' · ' + pre.tenMay : '') : '';
   const pm = (TB_PM[hang] || []).concat(...Object.keys(TB_PM).filter((k) => k !== hang).map((k) => TB_PM[k]));
-  const oMk = (k, nhan, zh) => `<label class="f"><span class="l">${L(nhan, zh)}</span><div class="tbmkin"><input class="i mono" id="tbMk${k}" type="password" autocomplete="new-password" autocapitalize="off" spellcheck="false" maxlength="64"
-      placeholder="${x && x['coMk' + k] ? 'Đã lưu · 已保存 — bấm Hiện để xem / sửa' : 'Chưa có · 未录入'}"><button type="button" class="btn sm ghost" data-act="tbMat" data-k="${k}">${L('Hiện', '显示')}</button></div></label>
+  const mk = x ? tbMkCua(x.id) : {};
+  const oMk = (k, nhan, zh) => `<label class="f"><span class="l">${L(nhan, zh)}</span><input class="i mono" id="tbMk${k}" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="64"
+      value="${esc(mk['mk' + k] || '')}" placeholder="Chưa có · 未录入"></label>
     <div class="seg tbkseg" id="tbK${k}">${['', 'dung', 'sai', 'khong'].map((t) => `<button type="button" class="${(x ? x['kiem' + k] : '') === t ? 'on' : ''}" data-act="tbKSeg" data-k="${k}" data-v="${t}">${L(TB_KIEM[t][0], TB_KIEM[t][1])}</button>`).join('')}</div>`;
   sheet(x ? `${L('Sửa thiết bị', '编辑设备')} · ${esc(x.ten)}` : L('Thêm thiết bị', '添加设备'), `
     <label class="f"><span class="l">${L('Máy (theo app Bảo dưỡng)', '设备（按保养APP）')}</span><input class="i" id="tbMay" list="tbMayDs" value="${esc(mayCo)}" placeholder="VKY06 · …" autocomplete="off"></label>
@@ -6056,7 +6088,6 @@ function tbForm(id, pre) {
     <div class="grid2">${oTs('tbIP', 'Địa chỉ IP', 'IP地址', x ? x.diaChiIP : '', 'inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="192.168.0.10"')}
       ${oTs('tbTk', 'Tài khoản (HMI)', '账号', x ? x.taiKhoan : '', 'autocomplete="off" autocapitalize="off"')}</div>
     <div class="sec">${L('Mật khẩu và đối chiếu', '密码与核对')}</div>
-    ${x && (x.coMkDoc || x.coMkGhi) ? `<div class="btns" style="margin:0 0 8px"><button type="button" class="btn sm" id="tbNapMk" data-act="tbNapMk" data-id="${esc(x.id)}">${IC.khoa}${L('Hiện mật khẩu đang lưu', '显示已存密码')}</button></div>` : ''}
     ${oMk('Doc', 'Mật khẩu đọc chương trình', '读程序密码')}
     ${oMk('Ghi', 'Mật khẩu ghi chương trình', '写程序密码')}
     <label class="f"><span class="l">${L('Cách xử lý', '处理方式')}</span><textarea class="i" id="tbXl" style="min-height:60px">${esc(x ? x.cachXuLy : '')}</textarea></label>
@@ -6064,7 +6095,7 @@ function tbForm(id, pre) {
     <label class="f"><span class="l">${L('Ghi chú', '备注')}</span><textarea class="i" id="tbGc" style="min-height:50px">${esc(x ? x.ghiChu : '')}</textarea></label>
     <div class="btns"><button class="btn wide" id="tbLuu" data-act="tbLuu" data-id="${esc(x ? x.id : '')}">${L(T.luu[0], T.luu[1])}</button></div>
     ${x ? `<div class="btns"><button class="btn sm bad" data-act="tbXoa" data-id="${esc(x.id)}">${L(T.xoa[0], T.xoa[1])}</button></div>` : ''}
-    <p class="muted" style="font-size:12.5px">${L('Mật khẩu lưu trong Google Sheet của bạn (trang MatKhauCT, đang ẩn), không lưu trên điện thoại. Đổi mật khẩu thì trạng thái đối chiếu của mật khẩu đó về "Chưa kiểm", trừ khi bạn chọn lại.', '密码保存在您的Google表格（隐藏页），不存手机。修改密码后核对状态重置为“未核对”，除非重新选择。')}</p>`, (o) => {
+    <p class="muted" style="font-size:12.5px">${L('Đổi mật khẩu thì trạng thái đối chiếu của mật khẩu đó về "Chưa kiểm", trừ khi bạn chọn lại.', '修改密码后核对状态重置为“未核对”，除非重新选择。')}</p>`, (o) => {
     ['Doc', 'Ghi'].forEach((k) => { const i = $('#tbMk' + k, o); i.addEventListener('input', () => { i.dataset.doi = '1'; }); });
     // v1.49.1: bàn phím số tiếng Việt chỉ có dấu phẩy → gõ phẩy (hoặc cách) giữa các số thì tự đổi thành dấu chấm
     const ip = $('#tbIP', o); ip.addEventListener('input', () => { const v = tbChuanIP(ip.value); if (v !== ip.value) { const c = ip.selectionStart; ip.value = v; try { ip.setSelectionRange(c, c); } catch (e) { /* bỏ qua */ } } });
@@ -6083,13 +6114,6 @@ function tbDocMay(v) {
   if (/^[A-Z]{1,4}\d{2,6}$/.test(ma) && v.indexOf(' · ') < 0) return { maMay: ma, tenMay: '', chuyen: /^VKY\d+/.test(ma) ? ma.slice(0, 5) : '' };
   return { maMay: '', tenMay: v.slice(0, 120), chuyen: '' };
 }
-async function tbNapMk(id) {
-  try {
-    const d = await api('tbPw', { id });
-    [['Doc', d.mkDoc], ['Ghi', d.mkGhi]].forEach(([k, v]) => { const i = $('#tbMk' + k); if (i) { i.value = v || ''; i.type = 'text'; i.dataset.doi = ''; } });
-    const b = $('#tbNapMk'); if (b) b.remove();
-  } catch (e) { toast(e && e.code === 'MANG' ? L('Cần có mạng để xem mật khẩu', '查看密码需要联网') : errMsg(e), true); }
-}
 async function tbLuu(id) {
   const may = tbDocMay($('#tbMay').value);
   if (!may) { toast(L('Chọn máy', '请选择设备'), true); return; }
@@ -6107,17 +6131,15 @@ async function tbLuu(id) {
     const on = $('#tbK' + k + ' .on'), v = on ? on.dataset.v : '';
     if (!x || v !== (x['kiem' + k] || '') || (i.dataset.doi === '1' && v)) p['kiem' + k] = v;
   });
-  if (coMk && (S.offline || S.Q.length)) { toast(L('Cần có mạng (và gửi xong việc đang chờ) mới lưu được mật khẩu', '保存密码需要联网'), true); return; }
   $('#tbLuu').disabled = true;
   const r = await ghi('tbSave', p, 'Thiết bị ' + p.ten, (op) => APDUNG.tbSave(op, p));
   if (!r.ok) { $('#tbLuu').disabled = false; return; }
-  if (id) delete TB_MK[id];
   closeSheet(); if (!r.queued) tt('daLuu'); tbVeLai();
 }
 async function tbXoa(id) {
   const x = tbCua(id); if (!x || !confirmXoa()) return;
   const r = await ghi('tbDelete', { id }, 'Xoá thiết bị ' + x.ten, (op) => APDUNG.tbDelete(op, { id }));
-  if (r.ok) { delete TB_MK[id]; closeSheet(); if (!r.queued) tt('daXoa'); tbVeLai(); }
+  if (r.ok) { closeSheet(); if (!r.queued) tt('daXoa'); tbVeLai(); }
 }
 // ----- Tạo khung theo app Bảo dưỡng -----
 async function tbKhung() {
@@ -6181,7 +6203,7 @@ function tbKhoaCot(h) {
   return bang[t.trim()] || '';
 }
 function tbNhap() {
-  sheet(L('Nhập mật khẩu từ file Excel', '从Excel导入密码'), `<div class="card muted" style="font-size:13px">${L('Chọn thẳng file Excel mật khẩu của bạn (trang "Chuyền sản xuất": 类别 触摸屏 / 电视屏 / 运动控制 / PLC, 处理方式, mật khẩu đọc, mật khẩu ghi, địa chỉ IP, ghi chú, máy đóng gói số 1 / số 2; trang mật khẩu máy đóng gói khác), hoặc bảng do nút Xuất Excel tạo ra. App đọc file ngay trên máy này rồi gửi thẳng lên Google Sheet của bạn. Trước khi ghi, app cho xem sẽ nhập gì và hỏi màu ô nào là đã đối chiếu đúng. Ô "/" là không đặt mật khẩu; ô trống thì giữ nguyên.', '直接选择您的密码Excel文件（或“导出Excel”生成的表格）。应用在本机读取后直接写入您的Google表格。写入前可预览，并选择哪种单元格颜色表示已核对正确。“/”表示无密码，空格保持不变。')}</div>
+  sheet(L('Nhập mật khẩu từ file Excel', '从Excel导入密码'), `<div class="card muted" style="font-size:13px">${L('Chọn thẳng file Excel mật khẩu của bạn (trang "Chuyền sản xuất": 类别 触摸屏 / 电视屏 / 运动控制 / PLC, 处理方式, mật khẩu đọc, mật khẩu ghi, địa chỉ IP, ghi chú, máy đóng gói số 1 / số 2; trang mật khẩu máy đóng gói khác), hoặc bảng do nút Xuất Excel tạo ra. App đọc file ngay trên máy này rồi gửi lên Google Sheet của bạn. Trước khi ghi, app cho xem sẽ nhập gì và hỏi màu ô nào là đã đối chiếu đúng. Ô "/" là không đặt mật khẩu; ô trống thì giữ nguyên.', '直接选择您的密码Excel文件（或“导出Excel”生成的表格）。应用在本机读取后直接写入您的Google表格。写入前可预览，并选择哪种单元格颜色表示已核对正确。“/”表示无密码，空格保持不变。')}</div>
     <label class="f"><span class="l">${L('File .xlsx', 'xlsx文件')}</span><input class="i" type="file" id="tbFile" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"></label>
     <div id="tbNhapKq"></div>`, (o) => { $('#tbFile', o).addEventListener('change', tbDocFile); });
 }
@@ -6399,7 +6421,7 @@ async function tbNhapOk() {
   try {
     const d = await api('tbImport', { rows: ds }, { timeout: 120 });
     if (d.loi) { kq.innerHTML = `<div class="card bad"><b>${L('Chưa ghi gì — sửa các dòng sau rồi nhập lại', '未写入 — 请修改以下行后重新导入')}</b>${d.loi.slice(0, 30).map((x) => `<div>${L('Mục', '项')} ${x.dong - 1}: ${errMsg({ message: x.ly })}</div>`).join('')}</div>`; return; }
-    DL().thietBi = d.thietBi; Object.keys(TB_MK).forEach((k) => delete TB_MK[k]); await saveSnap();
+    DL().thietBi = d.thietBi; if (d.matKhau) DL().matKhau = d.matKhau; await saveSnap();
     closeSheet(); S.tbTab = 'tb'; toast(L(`Đã nhập: thêm ${d.them}, sửa ${d.sua}, ${d.matKhau} mật khẩu, ${d.doiChieu} đối chiếu`, `已导入：新增 ${d.them}，修改 ${d.sua}`)); tbVeLai();
   } catch (e) { $('#tbNhapOk').disabled = false; toast(errMsg(e), true); }
 }
@@ -7004,7 +7026,7 @@ const ACT = {
   homeSua: () => { S.the = '§sua'; go('gc'); },
   khuMo: (b) => khuMo(b.dataset.k),
   // v1.48 Thiết bị · Mật khẩu
-  tbTab: (b) => { S.tbTab = b.dataset.v; render(); }, tbCv: (b) => { S.tbCv = b.dataset.v; render(); },
+  tbTab: (b) => { S.tbTab = b.dataset.v; render(); }, tbCv: (b) => { S.tbCv = b.dataset.v; render(); window.scrollTo(0, 0); }, tbChiTiet: (b) => tbChiTiet(b.dataset.id),
   tbForm: (b) => tbForm(b.dataset.id || '', 'may' in b.dataset ? { maMay: b.dataset.may, tenMay: b.dataset.tenmay, chuyen: b.dataset.cv, hang: '' } : null),
   tbLoaiChon: (b) => {
     $$('#tbLoai button').forEach((x) => x.classList.toggle('on', x === b));
@@ -7012,8 +7034,7 @@ const ACT = {
     if (t && (!t.value.trim() || mac.indexOf(t.value.trim()) >= 0)) t.value = b.dataset.v === 'PLC' ? 'PLC 1' : TB_LOAI[b.dataset.v][0];
   },
   tbKSeg: (b) => { $$('#tbK' + b.dataset.k + ' button').forEach((x) => x.classList.toggle('on', x === b)); },
-  tbMat: (b) => { const i = $('#tbMk' + b.dataset.k); if (i) { i.type = i.type === 'password' ? 'text' : 'password'; b.innerHTML = i.type === 'password' ? L('Hiện', '显示') : L('Ẩn', '隐藏'); } },
-  tbNapMk: (b) => tbNapMk(b.dataset.id), tbLuu: (b) => tbLuu(b.dataset.id), tbXoa: (b) => tbXoa(b.dataset.id), tbHien: (b) => tbHien(b.dataset.id),
+  tbLuu: (b) => tbLuu(b.dataset.id), tbXoa: (b) => tbXoa(b.dataset.id),
   tbCopy: (b) => tbCopy(b.dataset.id, b.dataset.k), tbKiem: (b) => tbKiem(b.dataset.id, b.dataset.k, b.dataset.v),
   tbKhung: () => tbKhung(), tbKTao: () => tbKTao(), tbNhap: () => tbNhap(), tbNhapOk: () => tbNhapOk(), tbXuat: () => tbXuat(),
   tbSuaForm: (b) => tbSuaForm(b.dataset.id || '', b.dataset.tb || ''), tbSuaLuu: (b) => tbSuaLuu(b.dataset.id), tbSuaXoa: (b) => tbSuaXoa(b.dataset.id),
