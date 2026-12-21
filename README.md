@@ -1,4 +1,4 @@
-# Ghi chú & Tra cứu tài liệu · 笔记与资料查询 (v1.51.2)
+# Ghi chú & Tra cứu tài liệu · 笔记与资料查询 (v1.52.0)
 
 App riêng cho một người dùng: ghi chú ngay tại máy, tra cứu tài liệu (sổ tay, bản vẽ, quy trình), tra số dây điện theo bản vẽ, lưu thông số máy in theo từng chuyền và sản phẩm, tính DPI, tần số phun, delay, tra bảng chương trình PLC của từng chuyền, và tính tỉ số truyền servo theo biểu của từng chuyền.
 
@@ -13,9 +13,9 @@ App riêng cho một người dùng: ghi chú ngay tại máy, tra cứu tài li
 
 | File | Dùng để |
 |---|---|
-| `Code.gs-v1.51.2.txt` | Mã máy chủ, dán vào Apps Script của Google Sheet |
-| `app-v1.51.2.html` | App thật, gói trong một file (giống `docs/index.html`) |
-| `demo-v1.51.2.html` | Bản xem thử chạy hẳn trong trình duyệt, có máy chủ giả và dữ liệu mẫu `TEST-*` |
+| `Code.gs-v1.52.0.txt` | Mã máy chủ, dán vào Apps Script của Google Sheet |
+| `app-v1.52.0.html` | App thật, gói trong một file (giống `docs/index.html`) |
+| `demo-v1.52.0.html` | Bản xem thử chạy hẳn trong trình duyệt, có máy chủ giả và dữ liệu mẫu `TEST-*` |
 | `docs/` | Bộ PWA để đăng lên GitHub Pages: `index.html` (app thật), `demo.html` (bản xem thử), `sw.js`, `manifest.webmanifest`, `icons/` |
 | `docs/linh-kien/` | App riêng **Tra linh kiện điện tử** (tra linh kiện, bảng mạch, lắp ráp 3D, mô phỏng). File tĩnh, không dùng máy chủ; sửa trực tiếp trong thư mục này, dữ liệu ở `data.js` |
 | `src/` | Mã nguồn: `app.html`, `Code.gs`, `sw.js`, `config.json` (link máy chủ, phiên bản), `demo/`, `icons/` |
@@ -28,7 +28,7 @@ App riêng cho một người dùng: ghi chú ngay tại máy, tra cứu tài li
 
 ## Xem thử ngay
 
-Mở `docs/demo.html` (hoặc `demo-v1.51.2.html`) bằng trình duyệt và đăng nhập bằng PIN **111111**.
+Mở `docs/demo.html` (hoặc `demo-v1.52.0.html`) bằng trình duyệt và đăng nhập bằng PIN **111111**.
 
 - Muốn thử khi mất mạng: **Cài đặt → Giả lập mất mạng**.
 - Bản xem thử chỉ dịch được vài câu mẫu, ví dụ "Thay lọc mực", "Kiểm tra áp suất meniscus", "Mass chung", "Nối đất".
@@ -36,7 +36,7 @@ Mở `docs/demo.html` (hoặc `demo-v1.51.2.html`) bằng trình duyệt và đ�
 ## Cài đặt (lần đầu)
 
 1. Tạo **Google Sheet mới** (để trống), rồi vào **Tiện ích mở rộng → Apps Script**.
-2. Xoá mã có sẵn, dán toàn bộ `Code.gs-v1.51.2.txt`, rồi bấm **Lưu**.
+2. Xoá mã có sẵn, dán toàn bộ `Code.gs-v1.52.0.txt`, rồi bấm **Lưu**.
 3. Chọn hàm `caiDatBanDau` → **Chạy** → cấp quyền khi Google hỏi. Hàm này sẽ:
    - tạo các trang;
    - tạo 4 nhóm tài liệu;
@@ -82,7 +82,7 @@ App chia thành 4 khu: **Chương trình · Sản xuất · Máy in · Tài li�
 | **Tài liệu · 资料** (khu) | Hai màn con chọn ở thanh trên: **Tài liệu** và **Ghi chú** |
 | ↳ **Ghi chú · 笔记** | Tiêu đề, nội dung, thẻ, mã máy và tối đa 6 ảnh chụp tại chỗ (ảnh tự thu nhỏ). Lọc theo thẻ, nút **Xuất Excel** xuất đúng danh sách đang lọc (v1.37). Lúc mất mạng vẫn ghi và sửa được |
 | ↳ **Tài liệu · 资料** | Tải lên PDF, Word, Excel hoặc ảnh (tối đa 25 MB), hoặc dán link Google Drive cho tệp lớn hơn. Một tài liệu có nhiều phiên bản, và đúng một bản **Đang hiệu lực**. Bấm **Lưu xem khi mất mạng** để mở được cả khi không có sóng |
-| **Chương trình · PLC程序** | Chọn chuyền sản xuất (16 chuyền, danh sách riêng với máy in). Chia thành các **ô mục**: **Kiểm tra I/O** (gõ đúng địa chỉ như `M570` là ra ngay địa chỉ đó ứng với gì, kèm ghi chú và lịch sử), **Tỉ lệ truyền động** (v1.9–1.10), **Tham số driver** (v1.10), **Cuộn nguyên liệu** (v1.29) và **Tốc độ trục** (v1.36; v1.43 thêm ô đường kính lô ra tốc độ mặt lô mm/s, m/ph) |
+| **Chương trình · PLC程序** | Chọn chuyền sản xuất (16 chuyền, danh sách riêng với máy in). Chia thành các **ô mục**: **Thông số HMI** (v1.52), **Kiểm tra I/O** (gõ đúng địa chỉ như `M570` là ra ngay địa chỉ đó ứng với gì, kèm ghi chú và lịch sử), **Tỉ lệ truyền động** (v1.9–1.10), **Tham số driver** (v1.10), **Cuộn nguyên liệu** (v1.29) và **Tốc độ trục** (v1.36; v1.43 thêm ô đường kính lô ra tốc độ mặt lô mm/s, m/ph) |
 | **Máy in · 喷码机** | Gom bốn màn của máy in phun, chọn ở thanh trên: **Thông số**, **Tính toán**, **Tra dây**, **Hướng dẫn** |
 | ↳ **Thông số** | Thông số máy in theo chuyền → sản phẩm, chia đúng các màn hình bộ điều khiển Merlin D CE. Mỗi lần đổi là một lần ghi mới có ngày và lý do (chi tiết: `LICH-SU.md`, v1.1.0) |
 | ↳ **Tra dây** | Tra theo **mạch**: gõ hàng kẹp, cầu chì, mã cáp hoặc điện áp là ra cả đường đi và dây về; gõ số dòng là ra tờ nào. Vẫn tìm theo số dây, điểm đầu/cuối, tín hiệu như cũ. Nút **Mở bản vẽ** mở thẳng PDF ở đúng trang (chi tiết: `LICH-SU.md`, v1.6.0) |
@@ -122,6 +122,22 @@ Ký hiệu trong ngoặc là ô tương ứng trong file Excel.
 App làm đúng như file để số trùng với Excel. Lưu ý hai điểm của file:
 - Số PB2 có thể lẻ vì độ lệch PB2 không được làm tròn. App hiện cả số lẻ ("Tính ra") và số đã làm tròn ("Nhập máy").
 - Số ở DPI mới được nhân tỉ lệ từ số đã làm tròn, nên có thể lệch 1 chấm so với tính thẳng từ khoảng cách.
+
+## Điểm mới của v1.52.0: thông số HMI theo sản phẩm và chuyền
+
+Khu **Chương trình** có thêm ô **Thông số HMI · HMI参数**: lưu các màn trên HMI của máy khi chạy một sản phẩm, theo **cặp chuyền + sản phẩm**, để khi chuyền đổi sang sản phẩm đó thì tra lại ngay.
+
+- **Màn servo (伺服控制):** từng đoạn (芯体段输送, ADL, 产品段输送…) với chiều dài kênh 通道长度; từng trục: số trục, tên Trung (kèm tên Việt), bật / tắt, vi chỉnh 微调. Ô **Dài** (长度显示 trên máy) app tự tính = chiều dài kênh + vi chỉnh. Trục không có ô chiều dài (dao, cam, encoder…) hiện "—". Trục tắt hiện màu xám.
+- **Màn dạng bảng:** ví dụ 开卷调试参数 (mỗi vật liệu một dòng, các cột hệ số) hay 张力零点设置; kèm các nút bật / tắt dưới bảng (储料电位器, 二级摆杆…).
+- **Tốc độ chuẩn** và tên màn HMI (HMI 01 / 02) ghi ở đầu bộ thông số.
+- **Chọn sản phẩm:** mặc định là sản phẩm đang chạy của chuyền; danh sách đánh dấu ✓ sản phẩm đã có thông số.
+- **Sửa / ghi lần mới:** bảng sửa có sẵn số đang lưu; thêm, bớt màn, đoạn, trục, cột, dòng. Trước khi lưu, app liệt kê thay đổi (ví dụ "芯体段输送 · 2-9 无尘纸一次牵引 · 微调: 8.00 → 8.50"), kèm lý do nếu muốn.
+- **Lịch sử:** mỗi lần lưu là một dòng mới, không ghi đè. Xem lại bản cũ, dùng lại bản cũ, xoá lần lưu nhầm (chỉ đánh dấu xoá).
+- **Chép:** chép cả bộ sang sản phẩm / chuyền khác rồi sửa; sản phẩm chưa có thì nhập theo **khung của chuyền** (giữ tên màn, đoạn, trục, xoá ô số).
+- **Tra nhanh từ Sản xuất:** khu Sản xuất có mục **Thông số HMI** (mọi chuyền: sản phẩm đang chạy đã có thông số chưa); màn **Thay đổi mã sản phẩm** có nút mở thông số HMI của sản phẩm sắp đổi sang. Mục **Sản phẩm** của Chương trình gắn nhãn **HMI** cho sản phẩm đã có thông số.
+- Dữ liệu ở trang mới **`ThongSoHMI`** trong Google Sheet (tự tạo). Repo chỉ có mẫu `TEST-*`.
+
+Nâng cấp: dán `Code.gs-v1.52.0.txt` (máy chủ thêm trang `ThongSoHMI`, lệnh `hmiSave` / `hmiDelete`), rồi đăng lại app (thư mục `docs/`). Máy chủ cũ hơn 1.52.0 thì app báo cần dán Code.gs mới, các phần khác vẫn chạy.
 
 ## Điểm mới của v1.51.2: chỉ bảng bật lên to hơn
 

@@ -156,6 +156,22 @@ function pdfMau(dong) {
     spp('SQTEST02', 'VKY06', 'TEST-nhóm B', 'TEST SIZE B', { '胶': 'TEST-背胶 5mm×6', '周封': 'TEST-周封B 光压', '成型': 'TEST-成型B', '其他': 'TEST-棉芯压实' }, 2),
     spp('SQTEST03', 'VKY06,VKY23', 'TEST-nhóm B', 'TEST SP chung 06/23', { '周封': 'TEST-周封C', '成型': 'TEST-成型C' }, 3)]);
   themNhieu('ChaySPPLC', [thanhDong('ChaySPPLC', { id: 'CQTEST01', chuyen: 'PL06', sanPham: 'SQTEST01', ten: 'TEST SIZE A', ghiChu: 'TEST', lucTao: bay, opId: '', xoa: 0 })]);
+  // v1.52: thông số HMI mẫu (TEST, tên và số giả) của chuyền 06 · TEST SIZE A — hai lần lưu để thử lịch sử
+  (function () {
+    function tr(so, ten, vi, bat, vc) { return { so: so, ten: ten, vi: vi, bat: bat, vc: vc === null ? '' : vc, kd: vc === null ? 1 : 0 }; }
+    var d1 = { tocDo: '1200', hmi: 'TEST HMI 02', man: [
+      { loai: 'servo', ten: 'TEST-伺服控制', vi: 'TEST điều khiển servo', doan: [
+        { ten: 'TEST-段A输送', vi: 'TEST băng tải đoạn A', kenh: '150.0', truc: [tr('2-1', 'TEST-A一次牵引', 'TEST kéo A lần 1', 1, '6.00'), tr('2-2', 'TEST-A输送', 'TEST băng tải A', 0, '7.50'),
+          tr('1-1', 'TEST-切刀', 'TEST dao cắt', 1, null), tr('2-3', 'TEST-A转移', 'TEST chuyển A', 1, '20.00')] },
+        { ten: 'TEST-段B输送', vi: 'TEST băng tải đoạn B', kenh: '170.5', truc: [tr('3-1', 'TEST-B定位', 'TEST định vị B', 1, '-0.50'), tr('3-2', 'TEST-B牵引', 'TEST kéo B', 1, '0.20')] }] },
+      { loai: 'bang', ten: 'TEST-开卷参数', vi: 'TEST xả cuộn', cot: [{ ten: 'TEST-速度系数', vi: 'TEST hệ số tốc độ' }, { ten: 'TEST-时间(S)', vi: 'TEST thời gian (s)' }],
+        dong: [{ ten: 'TEST-材料1', vi: 'TEST vật liệu 1', v: ['10.000', '1.00'] }, { ten: 'TEST-材料2（预留）', vi: 'TEST vật liệu 2 (dự phòng)', v: ['15.000', '1.00'] }],
+        cong: [{ ten: 'TEST-摆杆', vi: 'TEST cần lắc', bat: 1 }] }] };
+    var d2 = JSON.parse(JSON.stringify(d1)); d2.man[0].doan[0].truc[0].vc = '6.50'; d2.man[0].doan[0].truc[1].bat = 0;
+    themNhieu('ThongSoHMI', [[ 'HMTEST01', d1, '2026-10-17 08:00:00', 'TEST lần đầu' ], [ 'HMTEST02', d2, bay, 'TEST chỉnh vi chỉnh A' ]].map(function (r) {
+      return thanhDong('ThongSoHMI', { id: r[0], chuyen: 'PL06', sanPham: 'SQTEST01', tenSP: 'TEST SIZE A', duLieu: JSON.stringify(r[1]), ghiChu: r[3], ghiChuDich: '', lucTao: r[2], opId: '', xoa: 0, dichTay: '' });
+    }));
+  })();
   // v1.48: thiết bị có chương trình mẫu (TEST). Mật khẩu mẫu là chữ TEST, không phải mật khẩu thật nào.
   function tb(id, may, tenMay, cv, loai, ten, hang, model, ip, kd, kg, ban) {
     return thanhDong('ThietBiCT', { id: id, maMay: may, tenMay: tenMay, chuyen: cv, loai: loai, ten: ten, hang: hang, model: model, phanMem: hang === 'Mitsubishi' ? (loai === 'HMI' ? 'GT Designer3' : 'GX Works3') : '',

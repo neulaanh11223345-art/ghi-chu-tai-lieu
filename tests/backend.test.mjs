@@ -819,6 +819,49 @@ test('tính tốc độ: lưu trục theo chuyền PLC, chỉ giữ ô nhập c�
   for (const a of ['speedSave', 'speedDelete']) err(b.call(a, {}, 'gia.mao'), 'HET_PHIEN');
 });
 
+// ===== v1.52.0: thông số HMI theo chuyền + sản phẩm — số giả TEST =====
+test('thông số HMI: lưu theo chuyền + sản phẩm, mỗi lần một dòng, làm sạch dữ liệu, xoá chỉ đánh dấu', () => {
+  const b = setup('demo');
+  const du = { tocDo: ' 1550 ', hmi: 'TEST HMI', la: 'x', man: [
+    { loai: 'servo', ten: 'TEST-伺服', vi: 'TEST servo', doan: [{ ten: 'TEST-段A', vi: 'TEST đoạn A', kenh: '156,0', truc: [
+      { so: '2-9', ten: 'TEST-牵引', vi: 'TEST kéo', bat: 1, vc: '8.00' }, { so: '2-10', ten: 'TEST-输送', bat: 0, vc: '-0.80' },
+      { so: '1-2', ten: 'TEST-切', bat: true, vc: '99', kd: 1 }, { so: '', ten: '', vi: '' }] }] },
+    { loai: 'bang', ten: 'TEST-开卷', cot: [{ ten: 'TEST-系数' }, { ten: 'TEST-时间' }], dong: [{ ten: 'TEST-纸', v: ['10.186', '1.00', 'thừa'] }, { ten: '', v: ['', ''] }],
+      cong: [{ ten: 'TEST-摆杆', bat: 1 }, { ten: '' }] }] };
+  const x = ok(b.call('hmiSave', { chuyen: 'PL06', sanPham: 'SQTEST01', tenSP: 'bị bỏ', duLieu: du, ghiChu: 'TEST lần 1' }, b.tk, 'op-h1')).thongSoHMI;
+  assert.equal(x.id, 'HMOPH1'); assert.equal(x.chuyen, 'PL06'); assert.equal(x.sanPham, 'SQTEST01'); assert.equal(x.tenSP, 'TEST SIZE A', 'tên lấy theo danh mục');
+  const d = x.duLieu;
+  assert.equal(d.tocDo, '1550'); assert.equal(d.hmi, 'TEST HMI'); assert.equal(d.la, undefined);
+  assert.equal(d.man[0].doan[0].kenh, '156.0', 'dấu phẩy thành dấu chấm, giữ đúng chữ số');
+  assert.deepEqual(d.man[0].doan[0].truc.map((t) => [t.so, t.bat, t.vc, t.kd]), [['2-9', 1, '8.00', 0], ['2-10', 0, '-0.80', 0], ['1-2', 1, '', 1]], 'bỏ trục trống; trục không có ô chiều dài thì bỏ vi chỉnh');
+  assert.deepEqual(d.man[1].dong, [{ ten: 'TEST-纸', vi: '', v: ['10.186', '1.00'] }], 'ô theo số cột, bỏ dòng trống');
+  assert.deepEqual(d.man[1].cong, [{ ten: 'TEST-摆杆', vi: '', bat: 1 }]);
+  assert.equal(ok(b.call('hmiSave', { chuyen: 'PL06', sanPham: 'SQTEST01', duLieu: du }, b.tk, 'op-h1')).dup, true);
+  // lần 2: cùng cặp → dòng mới; sản phẩm chỉ có tên (chưa có trong danh mục)
+  const du2 = JSON.parse(JSON.stringify(du)); du2.man[0].doan[0].truc[0].vc = '8.50';
+  const y = ok(b.call('hmiSave', { chuyen: 'PL06', sanPham: 'SQTEST01', duLieu: du2 }, b.tk, 'op-h2')).thongSoHMI;
+  const z = ok(b.call('hmiSave', { chuyen: 'PL23', tenSP: 'TEST sản phẩm ngoài danh mục', duLieu: { man: [], tocDo: '900' } }, b.tk)).thongSoHMI;
+  assert.equal(z.sanPham, ''); assert.equal(z.tenSP, 'TEST sản phẩm ngoài danh mục');
+  assert.equal(rawRows(b, 'ThongSoHMI').length, 5, 'mỗi lần lưu một dòng (2 dòng mẫu + 3)');
+  assert.deepEqual(ok(b.call('data', {}, b.tk)).thongSoHMI.map((t) => t.id).sort(), ['HMTEST01', 'HMTEST02', x.id, y.id, z.id].sort());
+  err(b.call('hmiSave', { chuyen: 'PL06', sanPham: 'SQTEST01', duLieu: { man: [] } }, b.tk), 'TRONG');
+  err(b.call('hmiSave', { chuyen: 'PL06', duLieu: du }, b.tk), 'TRONG');
+  err(b.call('hmiSave', { chuyen: 'PL06', sanPham: 'SQKHONG', duLieu: du }, b.tk), 'KHONG_THAY');
+  err(b.call('hmiSave', { chuyen: 'KHONG', sanPham: 'SQTEST01', duLieu: du }, b.tk), 'KHONG_THAY');
+  err(b.call('hmiSave', { chuyen: 'PL06', sanPham: 'SQTEST01', duLieu: { man: [{ loai: 'servo', ten: 'A', doan: [{ ten: 'B', kenh: 'abc' }] }] } }, b.tk), 'SO');
+  err(b.call('hmiSave', { chuyen: 'PL06', sanPham: 'SQTEST01', duLieu: { man: [{ loai: 'servo', ten: 'A', doan: [{ ten: 'B', truc: [{ so: '1', vc: '1e12' }] }] }] } }, b.tk), 'SO');
+  err(b.call('hmiSave', { chuyen: 'PL06', sanPham: 'SQTEST01', duLieu: { man: [{ loai: 'servo', ten: '', vi: '' }] } }, b.tk), 'TRONG');
+  const bangDai = (ten) => ({ loai: 'bang', ten, cot: Array.from({ length: 12 }, () => ({ ten: 'x'.repeat(40), vi: 'y'.repeat(60) })), dong: Array.from({ length: 80 }, () => ({ ten: 'z'.repeat(60), vi: 'w'.repeat(80), v: Array(12).fill('9'.repeat(20)) })) }), dai = { man: [bangDai('A'), bangDai('B')] };
+  err(b.call('hmiSave', { chuyen: 'PL06', sanPham: 'SQTEST01', duLieu: dai }, b.tk), 'DAI');
+  ok(b.call('hmiDelete', { id: y.id }, b.tk));
+  assert.equal(ok(b.call('hmiDelete', { id: y.id }, b.tk)).dup, true);
+  assert.ok(!ok(b.call('data', {}, b.tk)).thongSoHMI.some((t) => t.id === y.id));
+  assert.ok(rawRows(b, 'ThongSoHMI').some((r) => r[0] === y.id), 'xoá chỉ đánh dấu');
+  err(b.call('hmiDelete', { id: 'HMKHONG' }, b.tk), 'KHONG_THAY');
+  assert.deepEqual(ok(b.call('audit', { bang: 'ThongSoHMI', khoa: y.id }, b.tk)).nhatKy.map((n) => n.hanhDong), ['xoa', 'tao']);
+  for (const a of ['hmiSave', 'hmiDelete']) err(b.call(a, {}, 'gia.mao'), 'HET_PHIEN');
+});
+
 // ===== v1.5.0: bảng tính Encoder/Delay/Alignment lưu theo đầu in, có lịch sử =====
 const TINH1 = { encoderPPR: '2500', duongKinh: '120', soCanh: 4, divider: '49', kheHoPB1: '0', lechPB2: '1,8', daiSP: '190', tocDo: '850', dpiMoi: '74.86', dpiLapTrinh: '1200' };
 test('bảng tính đầu in: lưu đúng các ô xanh, mỗi lần lưu một dòng mới (lịch sử), máy 2 màu nhận JA1–8, opId không trùng', () => {
