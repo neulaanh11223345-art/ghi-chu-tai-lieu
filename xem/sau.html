@@ -10218,8 +10218,9 @@ Object.assign(ACT, {
     await sl(600);
     var c=q('#ov [data-act="close"]'); if(c){ck(c);await sl(300);}
     var t=q('.toast'); if(t)t.remove();
-    try{S.tbCv='';S.tbQ='';go('tbct')}catch(e){}
-    await sl(700);
+    await sl(1500);
+    for(var r=0;r<12;r++){try{if(S.view!=='tbct'){S.tbCv='';S.tbQ='';go('tbct')}}catch(e){}await sl(400)}
+    await sl(300);
     var h=location.hash.slice(1)||'cv';
     if(h!=='cv'){ck(q('.tbo-cv[data-v="VKY06"]'));await sl(700);}
     if(h==='ct'){ck(q('#tb_TBTEST02'));await sl(600);}
