@@ -10139,17 +10139,21 @@ Object.assign(ACT, {
   var sl=function(ms){return new Promise(function(r){setTimeout(r,ms)})};
   var q=function(s){return document.querySelector(s)};
   var ck=function(e){if(e)e.dispatchEvent(new MouseEvent('click',{bubbles:true}))};
+  var cho=async function(f,ms){for(var i=0;i<(ms||8000)/100;i++){try{var v=f();if(v)return v}catch(e){}await sl(100)}return null};
   (async function(){
-    await sl(1200);
-    for (var k of '111111'){ck([].slice.call(document.querySelectorAll('#pinPad [data-k]')).find(function(b){return b.dataset.k===k}));await sl(120);}
-    await sl(1500);
+    var pad=await cho(function(){return q('#pinPad [data-k]')||(window.S&&S.data&&S.data.thietBi&&'ok')});
+    if(pad&&pad!=='ok'){for(var k of '111111'){ck([].slice.call(document.querySelectorAll('#pinPad [data-k]')).find(function(b){return b.dataset.k===k}));await sl(150);}}
+    await cho(function(){return window.S&&S.data&&S.data.thietBi&&!q('#pinPad')});
+    await sl(600);
     var c=q('#ov [data-act="close"]'); if(c){ck(c);await sl(300);}
-    try{go('tbct')}catch(e){}
+    var t=q('.toast'); if(t)t.remove();
+    try{S.tbCv='';S.tbQ='';go('tbct')}catch(e){}
     await sl(700);
     var h=location.hash.slice(1)||'cv';
-    if(h!=='cv'){ck(q('.tbo-cv[data-v="VKY06"]')||q('.tbcv[data-mo="c:VKY06"] > summary'));await sl(600);}
-    if(h==='ct'){ck(q('#tb_TBTEST02')||q('#tb_TBTEST02 > summary'));await sl(500);}
-    if(h==='form'){ck(q('#tbThem'));await sl(600);var hg=q('#tbHang');if(hg){hg.value='Weintek';hg.dispatchEvent(new Event('input',{bubbles:true}));}}
+    if(h!=='cv'){ck(q('.tbo-cv[data-v="VKY06"]'));await sl(700);}
+    if(h==='ct'){ck(q('#tb_TBTEST02'));await sl(600);}
+    if(h==='form'){ck(q('#tbThem'));await sl(700);var hg=q('#tbHang');if(hg){hg.value='Weintek';hg.dispatchEvent(new Event('input',{bubbles:true}));}}
+    setInterval(function(){var t=q('.toast');if(t)t.remove()},300);
   })();
 })();
 </script>
