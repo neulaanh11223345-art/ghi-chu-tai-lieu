@@ -8999,7 +8999,7 @@ function tbForm(id, pre) {
     <label class="f"><span class="l">${L('Máy (theo app Bảo dưỡng)', '设备（按保养APP）')}</span><input class="i" id="tbMay" list="tbMayDs" value="${esc(mayCo)}" placeholder="VKY06 · …" autocomplete="off"></label>
     <datalist id="tbMayDs">${tbMayChon().map((m) => `<option value="${esc((m.ma ? m.ma + ' · ' : '') + (m.ten || ''))}"></option>`).join('')}</datalist>
     <div class="muted tbr" id="tbMayTT">${TB_MAY.dang ? L('Đang lấy danh sách máy…', '正在读取设备列表…') : TB_MAY.loi && !tbMayCmms() ? TB_MAY.loi : ''}</div>
-    <div class="seg" id="tbLoai">${Object.keys(TB_LOAI).map((k) => `<button type="button" class="${loai === k ? 'on' : ''}" data-act="tbLoaiChon" data-v="${k}">${L(TB_LOAI[k][0], TB_LOAI[k][1])}</button>`).join('')}</div>
+    <div class="seg" id="tbLoai">${Object.keys(TB_LOAI).map((k) => `<button type="button" class="${loai === k ? 'on' : ''}" data-act="tbLoaiChon" data-v="${k}">${L(TB_NGAN[k] || TB_LOAI[k][0], TB_LOAI[k][1])}</button>`).join('')}</div>
     <div class="grid2">${oTs('tbTen', 'Tên thiết bị', '设备名称', x ? x.ten : pre.ten || (loai === 'PLC' ? 'PLC 1' : TB_LOAI[loai][0]), 'autocomplete="off"')}
       <label class="f"><span class="l">${L('Hãng', '品牌')}</span><input class="i" id="tbHang" list="tbHangDs" value="${esc(hang)}" autocomplete="off"></label></div>
     <datalist id="tbHangDs">${TB_HANG.map((h) => `<option value="${h}"></option>`).join('')}</datalist>
