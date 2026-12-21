@@ -1053,8 +1053,9 @@ header.bar .avdot[hidden]{display:none}
 .tbmay-h{display:flex;align-items:center;gap:8px}.tbmay-h>div{flex:1;min-width:0}
 /* v1.50.1 Thiết bị · Mật khẩu: bố cục gọn, đều, căn thẳng hàng trên máy tính và điện thoại */
 .tbnut{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:0 0 10px}
-.tbnut .btn{width:100%;min-height:46px;padding:10px 12px;justify-content:flex-start;text-align:left;line-height:1.2}
-.tbnut .btn .zh{font-size:11px}
+.tbnut .btn{width:100%;min-height:52px;padding:8px 12px;display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:10px;align-items:center;justify-items:start;text-align:left;line-height:1.2}
+.tbnut .btn svg{grid-row:1/3}.tbnut .btn .vi{grid-column:2}
+.tbnut .btn .zh{grid-column:2;display:block;margin:2px 0 0;font-size:11px}
 @media(max-width:900px){.tbnut{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .tbtien .vi,.tbtien .zh{display:inline}.tbtien .zh{margin-left:4px;font-size:inherit;color:inherit;opacity:.75}
 .tbxu{margin:18px 0 6px}.tbxu-h{display:flex;align-items:center;gap:10px;margin:0 2px 8px;font-size:15px}.tbxu-h b{flex:1}
