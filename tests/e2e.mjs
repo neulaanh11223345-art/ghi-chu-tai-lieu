@@ -1778,15 +1778,15 @@ try {
   // v1.48 Thiết bị · Mật khẩu: mật khẩu không có trong dữ liệu trên máy, bấm Hiện mới hỏi máy chủ; đối chiếu; tạo khung; lịch sử sửa → PDF
   await tab('tbct');
   assert.equal(await page.evaluate(() => S.view), 'tbct');
-  assert.equal(await page.evaluate(() => JSON.stringify(S.data).includes('TEST-doc')), false, 'mật khẩu không nằm trong dữ liệu trên máy');
+  // v1.50: mật khẩu luôn hiện; màn đầu là ô dây chuyền, bấm ô vào dây chuyền, ô thiết bị hiện sẵn mật khẩu
   // v1.49: xếp theo app Bảo dưỡng (Xưởng → Dây chuyền → Chuyền sản xuất / Đóng gói → Máy), dòng thiết bị gập; mở VKY06 và PLC 1
-  assert.ok((await page.$$('.tbxu')).length >= 1 && (await page.$$('.tbcv')).length >= 2);
-  await page.click('.tbcv[data-mo="c:VKY06"] > summary'); await wait();
-  await page.click('#tb_TBTEST02 > summary'); await wait();
+  assert.ok((await page.$$('.tbxu')).length >= 1 && (await page.$$('.tbo-cv')).length >= 2);
+  await page.click('.tbo-cv[data-v="VKY06"]'); await wait();
   assert.ok(await page.$('#tb_TBTEST01.du'), 'HMI đủ mật khẩu và đã đối chiếu thì xanh');
-  await page.click('[data-act="tbHien"][data-id="TBTEST02"]'); await wait(700);
-  assert.match(await text('#tb_TBTEST02 .tbmk-v'), /TEST-doc/);
-  await page.click('#tb_TBTEST02 [data-act="tbKiem"][data-k="Ghi"][data-v="dung"]'); await wait(700);
+  assert.match(await text('#tb_TBTEST02'), /TEST-doc/);
+  await page.click('#tb_TBTEST02'); await wait();
+  await page.click('#ov [data-act="tbKiem"][data-k="Ghi"][data-v="dung"]'); await wait(700);
+  await page.click('#ov [data-act="close"]'); await wait();
   assert.equal(await page.evaluate(() => tbCua('TBTEST02').kiemGhi), 'dung');
   await page.click('#tbThem'); await wait();
   await page.fill('#tbMay', 'VKY23 · Thân dây chuyền VKY23'); await page.click('#tbLoai [data-v="HMI"]');

@@ -15,7 +15,7 @@
  * App chỉ có MỘT người dùng (chủ app), nên không chia vai trò. Mọi thao tác trừ ping/đăng nhập vẫn phải có
  * token hợp lệ: link /exec là công khai, không kiểm token thì ai biết link cũng đọc được tài liệu.
  */
-var PHIEN_BAN = '1.49.1';
+var PHIEN_BAN = '1.50.0';
 var TZ = 'Asia/Ho_Chi_Minh';
 var HAN_PHIEN_NGAY = 30;            // đăng nhập giữ 30 ngày
 var TEP_TOI_DA = 25 * 1024 * 1024;  // 25 MB/tệp: Apps Script nhận tối đa ~50 MB mỗi lần gửi, base64 làm to thêm 1/3
@@ -489,6 +489,8 @@ function layDuLieu(u) {
     tocDoTruc: docBang('TocDoTruc').filter(function (x) { return !x.xoa; }).map(sachTDT),
     // v1.48: thiết bị có chương trình (KHÔNG kèm mật khẩu) + lịch sử sửa chương trình
     thietBi: docBang('ThietBiCT').filter(function (x) { return !x.xoa; }).map(sachTB),
+    // v1.50: app một người dùng, mật khẩu luôn hiện → tải về cùng dữ liệu (nhật ký sửa vẫn không ghi giá trị)
+    matKhau: mapMatKhau(),
     suaCT: docBang('SuaCT').filter(function (x) { return !x.xoa; }).map(sachSuaCT),
     sanPhamPLC: docBang('SanPhamPLC').filter(function (x) { return x.hoatDong; }).map(sachSPP),
     chaySPPLC: docBang('ChaySPPLC').filter(function (x) { return !x.xoa; }).map(congKhai),
@@ -1822,6 +1824,12 @@ function trangMk() {
   try { if (sh.isSheetHidden && !sh.isSheetHidden()) sh.hideSheet(); } catch (e) { /* trang duy nhất đang hiện thì không ẩn được — bỏ qua */ }
   return sh;
 }
+function mapMatKhau() {
+  var co = {}, o = {}, mk = docMk();
+  docBang('ThietBiCT').forEach(function (x) { if (!x.xoa) co[x.id] = 1; });
+  Object.keys(mk).forEach(function (id) { if (co[id] && (s(mk[id].mkDoc) || s(mk[id].mkGhi))) o[id] = { mkDoc: s(mk[id].mkDoc), mkGhi: s(mk[id].mkGhi) }; });
+  return o;
+}
 function docMk() { trangMk(); var o = {}; docBang('MatKhauCT').forEach(function (x) { o[x.id] = x; }); return o; }
 function chuanKiem(v) {
   var t = boDau(v);
@@ -1914,7 +1922,8 @@ function luuThietBi(p, op, u) {
   var sau = sachTB(x);
   if (cu) { suaDong('ThietBiCT', cu._r, thanhDong('ThietBiCT', x)); ghiNhatKy('sua', 'ThietBiCT', x.id, sachTB(cu), doiMk.length ? Object.assign({ doiMatKhau: doiMk }, sau) : sau); }
   else { themNhieu('ThietBiCT', [thanhDong('ThietBiCT', x)]); ghiNhatKy('tao', 'ThietBiCT', x.id, null, doiMk.length ? Object.assign({ doiMatKhau: doiMk }, sau) : sau); }
-  return { thietBi: sau };
+  var mo = {}; mo[x.id] = { mkDoc: s(m.mkDoc), mkGhi: s(m.mkGhi) };
+  return { thietBi: sau, matKhau: mo };
 }
 // Đánh dấu đối chiếu nhanh (Đúng / Sai / Không đặt) cho mật khẩu đọc hoặc ghi
 function kiemThietBi(p, u) {
@@ -2009,7 +2018,7 @@ function nhapThietBi(p, u) {
   ghiLaiTrang('MatKhauCT', Object.keys(mkSua).map(function (k) { return mkSua[k]; }));
   themNhieu('MatKhauCT', mkThem.map(function (m) { return thanhDong('MatKhauCT', m); }));
   ghiNhatKy('nhap', 'ThietBiCT', 'excel', null, { them: nThem, sua: nSua, doiMatKhau: nMk, doiChieu: nKiem, ma: ghi.join(',').slice(0, 3000) });
-  return { them: nThem, sua: nSua, matKhau: nMk, doiChieu: nKiem, thietBi: docBang('ThietBiCT').filter(function (x) { return !x.xoa; }).map(sachTB) };
+  return { them: nThem, sua: nSua, soMatKhau: nMk, doiChieu: nKiem, matKhau: mapMatKhau(), thietBi: docBang('ThietBiCT').filter(function (x) { return !x.xoa; }).map(sachTB) };
 }
 var LOAI_TU = { 'plc': 'PLC', 'hmi': 'HMI', 'man hinh': 'HMI', 'man hinh cam ung': 'HMI', '触摸屏': 'HMI', 'tv': 'TV', 'man tv': 'TV', 'man hinh tv': 'TV', '电视屏': 'TV',
   'cd': 'CD', 'dieu khien chuyen dong': 'CD', 'motion': 'CD', '运动控制': 'CD', 'khac': 'KHAC', 'other': 'KHAC', '其他': 'KHAC' };

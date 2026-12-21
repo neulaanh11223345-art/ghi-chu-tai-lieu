@@ -1,4 +1,4 @@
-# Ghi chú & Tra cứu tài liệu · 笔记与资料查询 (v1.49.1)
+# Ghi chú & Tra cứu tài liệu · 笔记与资料查询 (v1.50.0)
 
 App riêng cho một người dùng: ghi chú ngay tại máy, tra cứu tài liệu (sổ tay, bản vẽ, quy trình), tra số dây điện theo bản vẽ, lưu thông số máy in theo từng chuyền và sản phẩm, tính DPI, tần số phun, delay, tra bảng chương trình PLC của từng chuyền, và tính tỉ số truyền servo theo biểu của từng chuyền.
 
@@ -13,9 +13,9 @@ App riêng cho một người dùng: ghi chú ngay tại máy, tra cứu tài li
 
 | File | Dùng để |
 |---|---|
-| `Code.gs-v1.49.1.txt` | Mã máy chủ, dán vào Apps Script của Google Sheet |
-| `app-v1.49.1.html` | App thật, gói trong một file (giống `docs/index.html`) |
-| `demo-v1.49.1.html` | Bản xem thử chạy hẳn trong trình duyệt, có máy chủ giả và dữ liệu mẫu `TEST-*` |
+| `Code.gs-v1.50.0.txt` | Mã máy chủ, dán vào Apps Script của Google Sheet |
+| `app-v1.50.0.html` | App thật, gói trong một file (giống `docs/index.html`) |
+| `demo-v1.50.0.html` | Bản xem thử chạy hẳn trong trình duyệt, có máy chủ giả và dữ liệu mẫu `TEST-*` |
 | `docs/` | Bộ PWA để đăng lên GitHub Pages: `index.html` (app thật), `demo.html` (bản xem thử), `sw.js`, `manifest.webmanifest`, `icons/` |
 | `docs/linh-kien/` | App riêng **Tra linh kiện điện tử** (tra linh kiện, bảng mạch, lắp ráp 3D, mô phỏng). File tĩnh, không dùng máy chủ; sửa trực tiếp trong thư mục này, dữ liệu ở `data.js` |
 | `src/` | Mã nguồn: `app.html`, `Code.gs`, `sw.js`, `config.json` (link máy chủ, phiên bản), `demo/`, `icons/` |
@@ -28,7 +28,7 @@ App riêng cho một người dùng: ghi chú ngay tại máy, tra cứu tài li
 
 ## Xem thử ngay
 
-Mở `docs/demo.html` (hoặc `demo-v1.49.1.html`) bằng trình duyệt và đăng nhập bằng PIN **111111**.
+Mở `docs/demo.html` (hoặc `demo-v1.50.0.html`) bằng trình duyệt và đăng nhập bằng PIN **111111**.
 
 - Muốn thử khi mất mạng: **Cài đặt → Giả lập mất mạng**.
 - Bản xem thử chỉ dịch được vài câu mẫu, ví dụ "Thay lọc mực", "Kiểm tra áp suất meniscus", "Mass chung", "Nối đất".
@@ -36,7 +36,7 @@ Mở `docs/demo.html` (hoặc `demo-v1.49.1.html`) bằng trình duyệt và đ�
 ## Cài đặt (lần đầu)
 
 1. Tạo **Google Sheet mới** (để trống), rồi vào **Tiện ích mở rộng → Apps Script**.
-2. Xoá mã có sẵn, dán toàn bộ `Code.gs-v1.49.1.txt`, rồi bấm **Lưu**.
+2. Xoá mã có sẵn, dán toàn bộ `Code.gs-v1.50.0.txt`, rồi bấm **Lưu**.
 3. Chọn hàm `caiDatBanDau` → **Chạy** → cấp quyền khi Google hỏi. Hàm này sẽ:
    - tạo các trang;
    - tạo 4 nhóm tài liệu;
@@ -122,6 +122,13 @@ Ký hiệu trong ngoặc là ô tương ứng trong file Excel.
 App làm đúng như file để số trùng với Excel. Lưu ý hai điểm của file:
 - Số PB2 có thể lẻ vì độ lệch PB2 không được làm tròn. App hiện cả số lẻ ("Tính ra") và số đã làm tròn ("Nhập máy").
 - Số ở DPI mới được nhân tỉ lệ từ số đã làm tròn, nên có thể lệch 1 chấm so với tính thẳng từ khoảng cách.
+
+## Điểm mới của v1.50.0: mật khẩu luôn hiện, chọn bằng ô
+
+- **Mật khẩu luôn hiện** (app chỉ một người dùng): bỏ nút Hiện mật khẩu. Mật khẩu tải về cùng dữ liệu (trường `matKhau`) nên xem được cả khi mất mạng, và lưu trên máy này. Form sửa thiết bị hiện sẵn mật khẩu đang lưu. Lưu mật khẩu khi mất mạng thì xếp hàng chờ như các việc khác. Nhật ký sửa vẫn chỉ ghi "đổi mật khẩu", không ghi giá trị.
+- **Chọn bằng ô:** màn Thiết bị · Mật khẩu mở ra là các **ô dây chuyền** chia theo xưởng (mã chuyền, thanh tiến độ, "x/y đủ"; xanh khi mọi thiết bị đủ, viền đỏ khi có mật khẩu sai). Bấm ô thì vào dây chuyền đó: Chuyền sản xuất / Đóng gói → Máy → **ô thiết bị** (loại, tên, hãng · model, mật khẩu đọc và ghi hiện sẵn, IP). Bấm ô thiết bị mở chi tiết: nút Chép, Đúng / Sai / Không đặt, Sửa, Ghi lần sửa CT. Hàng chip chuyền ở trên để đổi nhanh hoặc bấm "Tất cả" để quay lại.
+
+Nâng cấp: dán `Code.gs-v1.50.0.txt` (máy chủ gửi kèm mật khẩu), rồi đăng lại `app-v1.50.0.html` (hoặc thư mục `docs/`).
 
 ## Điểm mới của v1.49.1: ô địa chỉ IP gõ được dấu chấm
 
