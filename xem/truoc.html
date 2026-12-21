@@ -10220,7 +10220,8 @@ Object.assign(ACT, {
     var c=q('#ov [data-act="close"]'); if(c){ck(c);await sl(300);}
     var t=q('.toast'); if(t)t.remove();
     await sl(1500);
-    for(var r=0;r<12;r++){try{if(S.view!=='tbct'){S.tbCv='';S.tbQ='';go('tbct')}}catch(e){}await sl(400)}
+    var dich=location.hash.slice(1)==='home'?'home':'tbct';
+    for(var r=0;r<12;r++){try{if(S.view!==dich){S.tbCv='';S.tbQ='';go(dich)}}catch(e){}await sl(400)}
     await sl(300);
     var h=location.hash.slice(1)||'cv';
     if(h==='home'){try{go('home')}catch(e){}return;}

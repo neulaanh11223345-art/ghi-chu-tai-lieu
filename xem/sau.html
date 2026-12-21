@@ -1174,6 +1174,11 @@ header.bar .net{background:#F59E0B}
 .dtabs button.on .zh,.seg button.on .zh{color:rgba(255,255,255,.65)}
 .dtabs .bd{background:var(--ngocd)}.dtabs button.on .bd{background:var(--ngoc);color:#0B2E2A}
 .search{border-radius:16px}
+.seg.khu-seg{background:transparent;gap:8px}
+.seg.khu-seg button{background:#fff;border:1px solid #E3E0D9;color:var(--ink);border-radius:18px;padding:10px 6px}
+.seg.khu-seg button svg{color:var(--ac)}
+.seg.khu-seg button.on{background:var(--toi);border-color:var(--toi);color:#fff;box-shadow:none}.seg.khu-seg button.on svg{color:var(--ngoc)}
+.seg.khu-seg button.on .zh{color:rgba(255,255,255,.65)}
 .sheet{background:var(--bg);border-radius:24px 24px 0 0}
 .sheet .hd button{background:#E7E4DE}
 /* Thanh dưới điện thoại: nút + tròn xanh ngọc ở giữa */
@@ -10357,7 +10362,8 @@ Object.assign(ACT, {
     var c=q('#ov [data-act="close"]'); if(c){ck(c);await sl(300);}
     var t=q('.toast'); if(t)t.remove();
     await sl(1500);
-    for(var r=0;r<12;r++){try{if(S.view!=='tbct'){S.tbCv='';S.tbQ='';go('tbct')}}catch(e){}await sl(400)}
+    var dich=location.hash.slice(1)==='home'?'home':'tbct';
+    for(var r=0;r<12;r++){try{if(S.view!==dich){S.tbCv='';S.tbQ='';go(dich)}}catch(e){}await sl(400)}
     await sl(300);
     var h=location.hash.slice(1)||'cv';
     if(h==='home'){try{go('home')}catch(e){}return;}
