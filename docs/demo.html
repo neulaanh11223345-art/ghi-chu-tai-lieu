@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#1E3A5F">
+<meta name="theme-color" content="#2B2F37">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Tra cứu">
@@ -1107,6 +1107,125 @@ header.bar .avdot[hidden]{display:none}
   .tbmay{padding:10px}
   .tbtt{grid-template-columns:1fr;gap:2px}.tbtt dd{margin-bottom:8px}
 }
+
+/* ===================== v1.51 Giao diện mới (theo mẫu của người dùng): đầu trang nền tối, thân nền sáng ấm,
+   thẻ trắng bo góc lớn, biểu tượng trong ô vuông bo góc bên trái, chữ Việt to kèm dòng chữ Trung nhỏ, nút lọc dạng viên có số đếm,
+   thanh dưới có nút + tròn xanh ngọc ở giữa, màu nhấn xanh ngọc. Áp cho cả điện thoại và máy tính. ===================== */
+:root{--bg:#F2F1ED;--card:#fff;--ink:#1F232B;--sub:#6B7079;--line:#E6E3DC;--pri:#2B2F37;--pri2:#13A594;--toi:#2B2F37;--toi2:#383D47;--ngoc:#2EC4B0;--ngocd:#0E8C7E;--ngoc2:#DDF5F1;--r:20px}
+html,body{background:var(--bg);color:var(--ink)}
+.card{border-radius:20px;border-color:#ECE9E3;box-shadow:0 1px 2px rgba(31,35,43,.04)}
+.btn{background:var(--ngocd);border-radius:14px}
+.btn.ghost{background:#ECEAE4;color:var(--ink)}.btn.ghost .zh{color:var(--sub)}
+.btn.sm{border-radius:12px}
+/* Đầu trang: nền tối, chữ trắng, nút tròn mờ */
+header.bar{background:var(--toi);color:#fff;border-bottom:0}
+header.bar h1 .vi,header.bar h1{color:#fff}header.bar h1 .zh{color:rgba(255,255,255,.6)}
+header.bar .demo{background:rgba(255,193,7,.18);color:#FFD166}
+header.bar button.barbtn{background:rgba(255,255,255,.09);border:0;color:#fff;width:42px;height:42px}
+header.bar button.barbtn:active{background:rgba(255,255,255,.18)}
+header.bar button.barbtn.timBtn.on{background:var(--ngoc);color:#fff}
+header.bar button.barbtn.chuong.co{background:rgba(251,191,36,.2);color:#FFD166;border:0}
+header.bar .back{background:rgba(255,255,255,.1);color:#fff}
+header.bar button.av{background:var(--ngoc);color:#fff}
+header.bar .avdot{border-color:var(--toi)}
+header.bar .net{background:#F59E0B}
+.v-home header.bar h1{visibility:hidden}
+/* Trang chủ: khối chào nền tối nối liền với đầu trang */
+.ho-hero{background:var(--toi);color:#fff;margin:-14px -16px 18px;padding:6px 18px 22px}
+.ho-chao{font-size:14px;color:rgba(255,255,255,.72);line-height:1.35}.ho-chao .zh{display:inline;margin-left:4px;color:rgba(255,255,255,.55);font-size:13px}
+.ho-tit{margin:6px 0 2px;font-size:27px;line-height:1.2;font-weight:800;letter-spacing:-.01em;color:#fff}
+.ho-tit .zh{display:block;margin-top:4px;font-size:16px;font-weight:600;color:rgba(255,255,255,.62)}
+.ho-sy{margin-top:8px;font-size:13px}.ho-sy .sy{color:rgba(255,255,255,.72)}.ho-sy .sy .zh{color:rgba(255,255,255,.5)}
+.ho-sy .sy.bad{background:rgba(239,68,68,.16);color:#FCA5A5;border:0;border-radius:999px;padding:4px 10px}
+.ho-nen{display:flex;gap:16px;align-items:center;margin-top:18px;padding:18px;border-radius:22px;background:var(--toi2);border:1px solid rgba(255,255,255,.07)}
+.ho-ring{flex:none;width:68px;height:68px;border-radius:50%;border:6px solid var(--ngoc);display:grid;place-items:center;font-size:22px;font-weight:800;color:#fff;font-variant-numeric:tabular-nums}
+.ho-ring svg{width:28px;height:28px;stroke-width:2.6}
+.ho-nt{flex:1;min-width:0}
+.ho-nl{font-size:13px;color:rgba(255,255,255,.7)}.ho-nl .zh{display:inline;margin-left:5px;color:rgba(255,255,255,.5);font-size:12px}
+.ho-nb{display:block;margin-top:4px;font-size:18px;line-height:1.3;color:#fff}
+.ho-nz{display:block;margin-top:3px;font-size:13.5px;color:rgba(255,255,255,.62)}
+.ho-nbtn{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.ho-nbtn .btn{padding:10px 16px;border-radius:14px;font-size:15px}
+.ho-nbtn .btn .zh{display:inline;margin-left:6px}
+.ho-nbtn .ho-p{background:var(--ngoc);color:#0B2E2A}.ho-nbtn .ho-p .zh{color:#0B4A43}
+.ho-nbtn .ho-g{background:rgba(255,255,255,.1);color:#fff}.ho-nbtn .ho-g .zh{color:rgba(255,255,255,.6)}
+.ho-sec{display:flex;align-items:baseline;gap:6px;margin:4px 4px 10px;font-size:14px;font-weight:700;color:var(--sub);text-transform:none;letter-spacing:0}
+.ho-sec .zh{display:inline;font-weight:500}.ho-sec b{color:var(--ink)}
+/* Bốn khu: thẻ trắng, ô biểu tượng màu nhạt bên trái */
+.ho-khus{display:grid;grid-template-columns:1fr;gap:12px;margin:0 0 14px}
+.ho-khu{display:flex;align-items:center;gap:14px;width:100%;text-align:left;border:1px solid #ECE9E3;background:#fff;border-radius:22px;padding:16px;color:var(--ink);cursor:pointer;box-shadow:0 1px 2px rgba(31,35,43,.04)}
+.ho-khu:active{transform:scale(.99)}
+.ho-ic{flex:none;width:52px;height:52px;border-radius:16px;background:var(--ac2,#EEF0F3);color:var(--ac,var(--sub));display:grid;place-items:center}
+.ho-ic svg{width:26px;height:26px;stroke-width:1.9}
+.ho-t{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.25}
+.ho-t>b{font-size:19px;font-weight:700}.ho-t>.zh{display:block;font-size:14px;color:var(--sub);margin-top:2px}
+.ho-m{display:block;margin-top:8px;font-size:13.5px;color:var(--sub)}.ho-m b{color:var(--ink);font-variant-numeric:tabular-nums}.ho-m .vi,.ho-m .zh{display:inline}.ho-m .zh{margin-left:4px;font-size:12px}
+.ho-can{flex:none;font-style:normal;min-width:30px;height:30px;border-radius:15px;background:#FDE8E7;color:var(--bad);font-weight:800;font-size:14px;display:grid;place-items:center;padding:0 8px}
+.ho-v{flex:none;color:#A3A7AE;font-size:26px;line-height:1}
+/* Nút lọc dạng viên, có số đếm */
+.chips{gap:8px;padding:2px 0 12px}
+.chips button{border:1px solid #E3E0D9;background:#fff;border-radius:999px;padding:9px 16px;font-size:15px;font-weight:600;align-items:center}
+.chips button .muted{display:inline-grid;place-items:center;min-width:24px;height:24px;border-radius:12px;background:#EFEDE8;color:var(--ink);font-size:13px;font-weight:700;padding:0 7px}
+.chips button.on{background:var(--toi);border-color:var(--toi);color:#fff}.chips button.on .zh{color:rgba(255,255,255,.65)}
+.chips button.on .muted{background:rgba(255,255,255,.16);color:#fff}
+.dtabs,.seg{background:transparent;padding:0;gap:8px}
+.dtabs button,.seg button{background:#fff;border:1px solid #E3E0D9;border-radius:999px;padding:9px 10px;color:var(--ink)}
+.dtabs button.on,.seg button.on{background:var(--toi);border-color:var(--toi);color:#fff;box-shadow:none}
+.dtabs button.on .zh,.seg button.on .zh{color:rgba(255,255,255,.65)}
+.dtabs .bd{background:var(--ngocd)}.dtabs button.on .bd{background:var(--ngoc);color:#0B2E2A}
+.search{border-radius:16px}
+.seg.khu-seg{background:transparent;gap:8px}
+.seg.khu-seg button{background:#fff;border:1px solid #E3E0D9;color:var(--ink);border-radius:18px;padding:10px 6px}
+.seg.khu-seg button svg{color:var(--ac)}
+.seg.khu-seg button.on{background:var(--toi);border-color:var(--toi);color:#fff;box-shadow:none}.seg.khu-seg button.on svg{color:var(--ngoc)}
+.seg.khu-seg button.on .zh{color:rgba(255,255,255,.65)}
+.sheet{background:var(--bg);border-radius:24px 24px 0 0}
+.sheet .hd button{background:#E7E4DE}
+/* Màn Chương trình, Sản xuất: thẻ đầu nền tối, hàng mục nền trắng, mục đang mở nền tối */
+@media (max-width:1023px){
+  .cthero{background:var(--toi);box-shadow:none;border-radius:22px}
+  .cthf{background:rgba(255,255,255,.08)}.cth-k,.cthf span{color:rgba(255,255,255,.6)}.cth-meta{color:rgba(255,255,255,.72)}
+  .sxo.ca{background:var(--toi)}
+}
+.cth-btn{background:var(--ngoc);color:#0B2E2A}.cth-btn .zh{color:#0B4A43}
+.shell .cth-btn{background:var(--ngocd);color:#fff}.shell .cth-btn .zh{color:#fff}
+.cttabs{background:#fff;border:1px solid #ECE9E3;border-radius:20px}
+#main.k-ct .ctmo.on{background:var(--toi);border-color:var(--toi);color:#fff}
+#main.k-ct .ctmo.on .mic{background:rgba(255,255,255,.12);color:var(--ngoc)}
+.sxact{background:#fff;border-color:#ECE9E3;color:var(--ink)}
+/* Thanh dưới điện thoại: nút + tròn xanh ngọc ở giữa */
+.tabs{background:#fff;border-top:1px solid #ECE9E3;align-items:end;grid-template-columns:repeat(3,minmax(0,1fr)) 76px repeat(2,minmax(0,1fr))}
+.login{background:linear-gradient(180deg,#2B2F37,#1F2228)}
+.tab .tic{width:56px;height:32px}
+.tab.on{color:var(--ink)}.tab.on .tic{background:var(--ngoc2);color:var(--ngocd)}.tab.on .zh{color:var(--sub)}
+.tab-fab{flex:none;align-self:start;justify-self:center;width:64px;height:64px;margin:-26px 0 0;border-radius:50%;border:5px solid #fff;background:var(--ngoc);color:#fff;display:grid;place-items:center;box-shadow:0 8px 20px -6px rgba(46,196,176,.7);cursor:pointer;padding:0}
+.tab-fab svg{width:28px;height:28px;stroke-width:2.6}
+.tab-fab:active{transform:scale(.95)}
+@media (min-width:1024px){
+  .tab-fab{display:none}
+  /* Thanh bên nền tối */
+  .gd-side{background:var(--toi);border-right:0;color:#fff}
+  .gd-brand b{color:#fff}.gd-brand small,.gd-nhom,.gd-nhom .zh{color:rgba(255,255,255,.5)}
+  .gd-nav{color:rgba(255,255,255,.88)}.gd-nav svg{color:rgba(255,255,255,.6)}.gd-nav .zh{color:rgba(255,255,255,.45)}
+  .gd-nav:hover{background:rgba(255,255,255,.06)}
+  .gd-nav.on{background:rgba(46,196,176,.16);color:#fff}.gd-nav.on svg{color:var(--ngoc)}.gd-nav.on .zh{color:rgba(255,255,255,.6)}
+  .gd-ver{color:rgba(255,255,255,.4)}
+  .shell header.bar{background:var(--toi);border-bottom:1px solid rgba(255,255,255,.06)}
+  .shell header.bar h1 .zh{color:rgba(255,255,255,.55)}.shell header.bar h1 .zh::before{color:rgba(255,255,255,.35)}
+  .shell .v-home header.bar h1,.v-home header.bar h1{visibility:visible}
+  .gd-luc,.gd-luc .zh{color:rgba(255,255,255,.55)}
+  header.bar button.gd-me{color:#fff;border-left-color:rgba(255,255,255,.12)}
+  .gd-me i{background:var(--ngoc);color:#fff}.gd-me em{background:rgba(46,196,176,.18);color:var(--ngoc)}
+  .shell #syncOk{background:rgba(46,196,176,.16);color:var(--ngoc)}.shell #syncOk .zh{color:var(--ngoc)}
+  .ho-hero{margin:0 0 4px;border-radius:26px;padding:26px 28px 26px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:26px;align-items:center}
+  .ho-nen{margin-top:0}
+  .ho-tit{font-size:32px}
+  .ho-khus{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:0}
+  .ho-khu{flex-direction:column;align-items:flex-start;gap:12px;padding:18px;position:relative}
+  .ho-khu .ho-can,.ho-khu .ho-v{position:absolute;top:16px;right:16px}
+  .gd-card{border-radius:22px;border-color:#ECE9E3}
+  .gd-home{gap:18px}
+}
 </style>
 </head>
 <body>
@@ -1114,7 +1233,7 @@ header.bar .avdot[hidden]{display:none}
 <script>
 const API_URL = "";
 const MODE = "demo";
-const APP_VER = "1.50.1";
+const APP_VER = "1.51.0";
 const DemoBackend = (function () {
 // ===== Giả lập dịch vụ Google Apps Script (dùng cho bản xem thử và kiểm tra) =====
 // SpreadsheetApp, CacheService, LockService, PropertiesService, Utilities,
@@ -1525,7 +1644,7 @@ var DriveApp = (function () {
  * App chỉ có MỘT người dùng (chủ app), nên không chia vai trò. Mọi thao tác trừ ping/đăng nhập vẫn phải có
  * token hợp lệ: link /exec là công khai, không kiểm token thì ai biết link cũng đọc được tài liệu.
  */
-var PHIEN_BAN = '1.50.1';
+var PHIEN_BAN = '1.51.0';
 var TZ = 'Asia/Ho_Chi_Minh';
 var HAN_PHIEN_NGAY = 30;            // đăng nhập giữ 30 ngày
 var TEP_TOI_DA = 25 * 1024 * 1024;  // 25 MB/tệp: Apps Script nhận tối đa ~50 MB mỗi lần gửi, base64 làm to thêm 1/3
@@ -4401,6 +4520,7 @@ function render() {
   const app = $('#app');
   S.daGo = false; S.choVe = false;
   app.classList.toggle('shell', !!(S.tk && S.data));
+  app.classList.toggle('v-home', S.view === 'home');
   if (!S.tk) { renderLogin(); return; }
   if (!S.data) { app.innerHTML = `<div class="empty" style="padding-top:40vh">${TT('dangTai')}</div>`; return; }
   const v = VIEWS[S.view] || VIEWS.home, khu = khuCua(S.view), tab = tabCua(S.view), mt = laMT();
@@ -4412,7 +4532,7 @@ function render() {
     <span id="netInfo"></span><span class="gd-luc" id="gdLuc"></span><button class="barbtn timBtn${S.view === 'tim' ? ' on' : ''}" id="timBtn" data-act="goV" data-v="tim" aria-label="Tìm · 搜索" title="Tìm · 搜索">${IC.tim}</button><button class="barbtn chuong" id="chuongBtn" data-act="chuong" aria-label="Cần bổ sung · 需补充" title="Cần bổ sung · 需补充">${IC.bell}<span class="cbdg" hidden></span></button><button class="barbtn${S.dangCN ? ' quay' : ''}" id="capNhatBtn" data-act="capNhat" aria-label="Cập nhật · 更新" title="Cập nhật · 更新">${IC.cn}</button><button class="av" data-act="goCai" aria-label="Cài đặt · 设置" id="caiBtn">${esc(chuDau())}<i class="avdot" hidden></i></button>${mt ? gdMe() : ''}</header>
     <main id="main" class="${khu ? 'k-' + khu : ''}${mt && S.view === 'home' ? ' gd-rong' : ''}">${seg}${v.html()}</main>
     <nav class="tabs">${TABS.map((k) => { const kk = k.slice(4), t = kk ? KHU[kk].ten : T.home, ic = kk ? KHU[kk].ic : 'home';
-      return `<button class="tab${kk ? ' k-' + kk : ''}${tab === k ? ' on' : ''}" data-v="${k}" aria-label="${t[0]} · ${t[1]}"><span class="tic">${IC[ic]}${k === 'home' ? '<span class="bdg" hidden></span>' : ''}</span>${L(t[0], t[1])}</button>`; }).join('')}</nav>${mt ? gdSide() : ''}`;
+      return `<button class="tab${kk ? ' k-' + kk : ''}${tab === k ? ' on' : ''}" data-v="${k}" aria-label="${t[0]} · ${t[1]}"><span class="tic">${IC[ic]}${k === 'home' ? '<span class="bdg" hidden></span>' : ''}</span>${L(t[0], t[1])}</button>`; }).map((h, i) => i === 3 ? `<button class="tab-fab" id="tabFab" data-act="fabMoi" aria-label="Thêm mới · 新建" title="Thêm mới · 新建">${IC.plus}</button>` + h : h).join('')}</nav>${mt ? gdSide() : ''}`;
   renderBar();
   if (v.after) v.after();
 }
@@ -4424,6 +4544,11 @@ function sheet(title, body, after) {
   document.body.appendChild(o);
   if (after) after(o);
   return o;
+}
+// v1.51 Nút + giữa thanh dưới: các việc thêm mới hay dùng (đều là chức năng sẵn có)
+function fabMoi() {
+  const ds = [['noteNew', 'gc', 'Ghi chú mới', '新建笔记'], ['noteSuaPLC', 'ct', 'Ghi lần sửa PLC/HMI', '记录PLC/HMI修改'], ['tbForm', 'khoa', 'Thêm thiết bị', '添加设备'], ['khForm', 'up', 'Nhập kế hoạch ca', '导入班次计划']];
+  sheet(L('Thêm mới', '新建'), `<div class="khm-ds" id="fabDs">${ds.map(([a, ic, vi, zh]) => `<button class="khm-i" data-act="fabDi" data-a="${a}"><span class="khm-ii">${IC[ic] || ''}</span><span class="khm-it">${L(vi, zh)}</span></button>`).join('')}</div>`);
 }
 function closeSheet() { const o = $('#ov'); if (o) { o.remove(); if (S.choVe) veLaiEm(); } }
 // Nút ? (v1.38.0): đoạn giải thích dài ẩn vào nút, bấm mới hiện. Hộp mở đè lên trên, không đóng hộp bên dưới.
@@ -9502,13 +9627,10 @@ function gdHome() {
   const lech = D.phienBan && soSanhBan(D.phienBan, MAY_CHU_CAN) < 0;
   const caTx = caD && kh ? L('Ca: ' + esc(khNhanCa(caD, true)), '班次：' + esc(khNhanZh(caD))) : kh ? L('Chưa chọn ca', '未选班次') : L('Chưa nhập kế hoạch', '尚未导入计划');
   return `<div class="gd-home">
-    <section class="gd-ban" id="gdBan">${GD_ART}
-      <div class="gd-bantx"><b>${L('Xin chào, ' + esc(ten), '你好，' + esc(ten))}</b>
-        <span>${thu[0]} · ${homNay.slice(8, 10)}/${homNay.slice(5, 7)}/${homNay.slice(0, 4)} <span class="zh" style="display:inline">${thu[1]}</span></span>
-        <span>${homeDongBo()}</span></div></section>
+    ${hoHero(bs)}
     ${S.Q.length ? `<button class="alert${S.Q.some((q) => q.err) ? ' bad' : ''}" data-act="qOpen">${IC.canh}<span class="main">${L(S.Q.length + ' việc đang chờ gửi lên máy chủ', S.Q.length + '项待发送到服务器')}</span></button>` : ''}
     ${lech ? `<div class="alert bad" id="lechBan">${IC.canh}<span class="main">${L('Máy chủ đang chạy bản ' + esc(D.phienBan) + ', app cần từ bản ' + MAY_CHU_CAN + ' — dán Code.gs mới nhất rồi bấm ↻ Cập nhật', '服务器版本 ' + esc(D.phienBan) + '，应用需要 ' + MAY_CHU_CAN + ' 以上 — 请粘贴最新 Code.gs 后点 ↻ 更新')}</span></div>` : ''}
-    ${khuBon()}
+    ${khuDs()}
     <div class="gd-cols">
       <div class="gd-col">
         <section class="gd-card" id="gdSx"><div class="gd-h"><h3>${L('Sản xuất theo ca', '班次生产')}</h3>
@@ -9620,16 +9742,47 @@ VIEWS.home = {
     if (laMT()) return gdHome();
     const D = S.data, homNay = TODAY(), thu = THU[new Date(homNay + 'T00:00:00Z').getUTCDay()], ten = (D.toi && D.toi.ten) || 'Chủ app';
     const lech = D.phienBan && soSanhBan(D.phienBan, MAY_CHU_CAN) < 0, khLoi = khLoiHtml();
-    // v1.31 Trang chủ gọn: thẻ chào gồm luôn đồng bộ + giờ cập nhật; lịch sử sửa PLC/HMI gom một ô; ghi chú gần đây 2 dòng
-    return `<div class="card hello gon"><span class="avt">${esc(chuDau())}</span><div class="hm"><b>${esc(ten)}</b>
-        <div class="lnhd">${homeDongBo()}</div></div>
-      <div class="hd"><b>${homNay.slice(8, 10)}/${homNay.slice(5, 7)}/${homNay.slice(0, 4)}</b><div class="muted">${thu[0]} · ${thu[1]}</div>${S.lanCuoi ? `<div class="muted lc" id="lanCuoi">${T.lanCuoi[0]} ${gioPhut(S.lanCuoi)}</div>` : ''}</div></div>
+    // v1.51: khối chào nền tối + thẻ Nên làm trước, rồi các cảnh báo, rồi bốn khu dạng thẻ trắng
+    void ten;
+    return `${hoHero(hoBs())}
       ${S.Q.length ? `<button class="alert${S.Q.some((q) => q.err) ? ' bad' : ''}" data-act="qOpen">${IC.canh}<span class="main">${L(S.Q.length + ' việc đang chờ gửi lên máy chủ', S.Q.length + '项待发送到服务器')}</span></button>` : ''}
       ${lech ? `<div class="alert bad" id="lechBan">${IC.canh}<span class="main">${L('Máy chủ đang chạy bản ' + esc(D.phienBan) + ', app cần từ bản ' + MAY_CHU_CAN + ' — dán Code.gs mới nhất rồi bấm ↻ Cập nhật', '服务器版本 ' + esc(D.phienBan) + '，应用需要 ' + MAY_CHU_CAN + ' 以上 — 请粘贴最新 Code.gs 后点 ↻ 更新')}</span></div>` : ''}
       ${khLoi ? `<button class="alert bad" data-act="goV" data-v="sx">${IC.canh}<span class="main">${L('Kế hoạch ca có lỗi — mở Sản xuất để xem', '班次计划有错误')}</span></button>` : ''}
-      ${khuBon()}`;
+      <div class="ho-sec"><b>Khu làm việc</b><span class="zh">工作区</span></div>${khuDs()}`;
   }
 };
+// v1.51 Trang chủ theo mẫu: khối chào nền tối (lời chào theo giờ, ngày, câu tóm tắt), thẻ "Nên làm trước" là mục đầu tiên của Cần bổ sung
+function hoChao() {
+  const h = new Date().getHours();
+  return h < 11 ? ['Chào buổi sáng', '早上好'] : h < 13 ? ['Chào buổi trưa', '中午好'] : h < 18 ? ['Chào buổi chiều', '下午好'] : ['Chào buổi tối', '晚上好'];
+}
+function hoHero(bs) {
+  const homNay = TODAY(), thu = THU[new Date(homNay + 'T00:00:00Z').getUTCDay()], chao = hoChao(), x = bs[0];
+  const dl = (o) => Object.keys((o && o.data) || {}).map((d) => ` data-${d}="${esc(o.data[d])}"`).join('');
+  const tit = bs.length ? ['Có ' + bs.length + ' việc cần bổ sung', bs.length + ' 项需要补充'] : ['Không có việc cần bổ sung', '没有需要补充的事项'];
+  return `<section class="ho-hero" id="hoHero"><div class="ho-hd">
+      <div class="ho-chao">${chao[0]} · ${thu[0]}, ${homNay.slice(8, 10)}/${homNay.slice(5, 7)}<span class="zh">${chao[1]} · ${thu[1]}</span></div>
+      <h2 class="ho-tit">${tit[0]}<span class="zh">${tit[1]}</span></h2>
+      <div class="ho-sy">${homeDongBo()}</div></div>
+    ${x ? `<div class="ho-nen" id="hoNen"><span class="ho-ring">${bs.length}</span><div class="ho-nt">
+        <div class="ho-nl">${L('Nên làm trước · Cần bổ sung', '优先处理 · 需补充')}</div>
+        <b class="ho-nb">${x.cv ? esc(x.cv) + ' · ' : ''}${esc(x.vi)}</b><span class="ho-nz">${esc(x.zh)}</span>
+        <div class="ho-nbtn"><button class="btn ho-p" data-act="${x.act}"${dl(x)}>${L(x.nut[0], x.nut[1])}</button>
+          <button class="btn ho-g" data-act="chuong">${L('Tất cả ' + bs.length, '全部 ' + bs.length)}</button></div></div></div>`
+      : `<div class="ho-nen ok" id="hoNen"><span class="ho-ring">${IC.ok || '✓'}</span><div class="ho-nt">
+        <div class="ho-nl">${L('Mọi thứ đã đủ', '一切就绪')}</div>
+        <b class="ho-nb">${L('Kế hoạch, chương trình, máy in và thông số đều khớp', '计划、程序、喷码机和参数都已对应')}</b></div></div>`}
+  </section>`;
+}
+function khuDong(k) {
+  const o = khuSo(k), t = KHU[k].ten, can = khuMuc(k).reduce((n, x) => n + (Number(x.em) || 0), 0);
+  return `<button class="ho-khu k-${k}" id="khu_${k}" data-act="khuMo" data-k="${k}" aria-label="${t[0]} · ${t[1]}">
+    <span class="ho-ic">${IC[KHU[k].ic]}</span>
+    <span class="ho-t"><b>${t[0]}</b><span class="zh">${t[1]}</span><span class="ho-m"><b>${o.so}${o.sau || ''}</b> ${L(o.nhan[0], o.nhan[1])}</span></span>
+    ${can ? `<em class="ho-can" title="Cần làm · 待处理">${can}</em>` : '<span class="ho-v">›</span>'}</button>`;
+}
+const khuDs = () => `<div class="ho-khus">${KHU_THU.map(khuDong).join('')}</div>`;
+const hoBs = () => { try { return chuongDS(); } catch (e) { return []; } };
 // v1.32 Ô "Sản xuất" ở trang chủ: ca đang chạy + 3 số (chuyền chạy, đổi mã, ca có kế hoạch); bấm → trang Sản xuất (chọn ca · chuyền · đổi mã · nhập kế hoạch)
 function homeSxO(plc, nChay) {
   khDoiLenMayChu();
@@ -9968,6 +10121,7 @@ const ACT = {
   khuDi: (b) => { closeSheet(); const f = ACT[b.dataset.a]; if (f) f(b); },
   khuCt: (b) => { S.ctm = b.dataset.m; try { localStorage.setItem('gctl_ctm', S.ctm); } catch (e) { /* bỏ qua */ } go('ct'); }, nhomChon: (b) => { S.nhom = b.dataset.n; render(); },
   noteNew: () => noteEdit(''),
+  fabMoi: () => fabMoi(), fabDi: (b) => { const a = b.dataset.a; closeSheet(); if (ACT[a]) ACT[a]({ dataset: {} }); },
   khForm: () => khForm(), khDoi: (b) => khDoi(Number(b.dataset.k)), mitLuu: (b) => mitLuu(b),
   hdNhap: () => { const f = $('#hdFile'); if (f) { f.value = ''; f.click(); } }, hdXoa: (b) => hdXoa(b.dataset.m),
   // Ô có thông tin (ct) thì bấm hiện thông tin, có nút mở chi tiết; ô chỉ có đích thì đi thẳng
