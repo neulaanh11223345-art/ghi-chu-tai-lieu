@@ -107,7 +107,7 @@ table.kvt th{width:45%}
 .gcsua{border-left:4px solid var(--pri2,#2B6DE8);padding:12px 14px;margin:0 0 12px}.gcsua .ngay{font-size:20px;font-weight:700;color:var(--ink);margin:2px 0}
 .sutl{position:relative;padding-left:18px}.sutl:before{content:'';position:absolute;left:6px;top:6px;bottom:6px;width:2px;background:#D5DEEC}
 .sui{position:relative;margin-bottom:10px}.sui:before{content:'';position:absolute;left:-16px;top:16px;width:10px;height:10px;border-radius:50%;background:var(--pri2,#2B6DE8);box-shadow:0 0 0 3px #fff}
-.sui.hmi:before{background:#7A45C8}.sui.drv:before{background:#12A06A}.sui.mon:before{background:#E08A00}.sui .row{margin:0}.sudate{font-size:12.5px;font-weight:700;color:var(--sub);margin:0 0 3px 2px}
+.sunut{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:0 0 12px}.sunut .btn{width:100%;justify-content:center;padding-left:8px;padding-right:8px}@media(max-width:600px){.sunut{grid-template-columns:1fr 1fr}}.sui.hmi:before{background:#7A45C8}.sui.drv:before{background:#12A06A}.sui.mon:before{background:#E08A00}.sui .row{margin:0}.sudate{font-size:12.5px;font-weight:700;color:var(--sub);margin:0 0 3px 2px}
 .chip.ok{background:var(--okbg);color:var(--ok)} .chip.warn{background:var(--warnbg);color:var(--warn)} .chip.bad{background:var(--badbg);color:var(--bad)}
 .chips{display:flex;gap:6px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}
 .chips button{flex:none;border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;font-size:14px}
@@ -7958,7 +7958,8 @@ function veSua() {
   const b = $('#suaBox'); if (!b) return;
   const cv = chuyenChon(), ds = (DL().ghiChu || []).filter((x) => x.loai && x.chuyen === cv).sort((a, c) => String(c.lucTao).localeCompare(String(a.lucTao)));
   const dem = gcDem(ds);
-  b.innerHTML = `<div class="btns" style="margin:0 0 12px">${Object.keys(GC_LOAI).map((k, i) => `<button class="btn${i ? ' ghost' : ''}" data-act="noteSuaPLC" data-loai="${k}" data-cv="${esc(cv)}">${IC.plus}${L('Ghi lần sửa ' + GC_NGAN[k], '记录' + GC_NGAN[k] + '修改')}</button>`).join('')}</div>
+  b.innerHTML = `<div class="muted" style="margin:0 0 6px;font-weight:600">${L('Ghi lần sửa', '记录修改')}</div>
+    <div class="sunut">${Object.keys(GC_LOAI).map((k, i) => `<button class="btn${i ? ' ghost' : ''}" data-act="noteSuaPLC" data-loai="${k}" data-cv="${esc(cv)}">${IC.plus}${L(GC_NGAN[k], GC_LOAI[k][1].replace(/^改/, ''))}</button>`).join('')}</div>
     ${ds.length ? `<div class="muted" style="margin:0 0 8px">${L(ds.length + ' lần sửa' + dem, '共' + ds.length + '次' + dem)}</div>
     <div class="sutl">${ds.map((x) => `<div class="sui ${x.loai.toLowerCase()}"><div class="sudate">${esc(String(x.lucTao).slice(0, 16))}</div>${rowGC(x, '', true)}</div>`).join('')}</div>`
     : `<div class="card empty">${L('Chưa ghi lần sửa nào cho chuyền này. Mỗi lần sửa chương trình PLC, màn HMI, thông số driver hay monitor, bấm nút ở trên để ghi lại — ngày sửa tự lấy lúc nhập.', '本线暂无修改记录。每次修改PLC程序、HMI画面、驱动器参数或监控数值后，点上方按钮记录——修改日期自动取录入时间。')}</div>`}`;
