@@ -1,4 +1,4 @@
-# Ghi chú & Tra cứu tài liệu · 笔记与资料查询 (v1.52.0)
+# Ghi chú & Tra cứu tài liệu · 笔记与资料查询 (v1.52.1)
 
 App riêng cho một người dùng: ghi chú ngay tại máy, tra cứu tài liệu (sổ tay, bản vẽ, quy trình), tra số dây điện theo bản vẽ, lưu thông số máy in theo từng chuyền và sản phẩm, tính DPI, tần số phun, delay, tra bảng chương trình PLC của từng chuyền, và tính tỉ số truyền servo theo biểu của từng chuyền.
 
@@ -13,9 +13,9 @@ App riêng cho một người dùng: ghi chú ngay tại máy, tra cứu tài li
 
 | File | Dùng để |
 |---|---|
-| `Code.gs-v1.52.0.txt` | Mã máy chủ, dán vào Apps Script của Google Sheet |
-| `app-v1.52.0.html` | App thật, gói trong một file (giống `docs/index.html`) |
-| `demo-v1.52.0.html` | Bản xem thử chạy hẳn trong trình duyệt, có máy chủ giả và dữ liệu mẫu `TEST-*` |
+| `Code.gs-v1.52.1.txt` | Mã máy chủ, dán vào Apps Script của Google Sheet |
+| `app-v1.52.1.html` | App thật, gói trong một file (giống `docs/index.html`) |
+| `demo-v1.52.1.html` | Bản xem thử chạy hẳn trong trình duyệt, có máy chủ giả và dữ liệu mẫu `TEST-*` |
 | `docs/` | Bộ PWA để đăng lên GitHub Pages: `index.html` (app thật), `demo.html` (bản xem thử), `sw.js`, `manifest.webmanifest`, `icons/` |
 | `docs/linh-kien/` | App riêng **Tra linh kiện điện tử** (tra linh kiện, bảng mạch, lắp ráp 3D, mô phỏng). File tĩnh, không dùng máy chủ; sửa trực tiếp trong thư mục này, dữ liệu ở `data.js` |
 | `src/` | Mã nguồn: `app.html`, `Code.gs`, `sw.js`, `config.json` (link máy chủ, phiên bản), `demo/`, `icons/` |
@@ -28,7 +28,7 @@ App riêng cho một người dùng: ghi chú ngay tại máy, tra cứu tài li
 
 ## Xem thử ngay
 
-Mở `docs/demo.html` (hoặc `demo-v1.52.0.html`) bằng trình duyệt và đăng nhập bằng PIN **111111**.
+Mở `docs/demo.html` (hoặc `demo-v1.52.1.html`) bằng trình duyệt và đăng nhập bằng PIN **111111**.
 
 - Muốn thử khi mất mạng: **Cài đặt → Giả lập mất mạng**.
 - Bản xem thử chỉ dịch được vài câu mẫu, ví dụ "Thay lọc mực", "Kiểm tra áp suất meniscus", "Mass chung", "Nối đất".
@@ -36,7 +36,7 @@ Mở `docs/demo.html` (hoặc `demo-v1.52.0.html`) bằng trình duyệt và đ�
 ## Cài đặt (lần đầu)
 
 1. Tạo **Google Sheet mới** (để trống), rồi vào **Tiện ích mở rộng → Apps Script**.
-2. Xoá mã có sẵn, dán toàn bộ `Code.gs-v1.52.0.txt`, rồi bấm **Lưu**.
+2. Xoá mã có sẵn, dán toàn bộ `Code.gs-v1.52.1.txt`, rồi bấm **Lưu**.
 3. Chọn hàm `caiDatBanDau` → **Chạy** → cấp quyền khi Google hỏi. Hàm này sẽ:
    - tạo các trang;
    - tạo 4 nhóm tài liệu;
@@ -123,6 +123,14 @@ App làm đúng như file để số trùng với Excel. Lưu ý hai điểm c�
 - Số PB2 có thể lẻ vì độ lệch PB2 không được làm tròn. App hiện cả số lẻ ("Tính ra") và số đã làm tròn ("Nhập máy").
 - Số ở DPI mới được nhân tỉ lệ từ số đã làm tròn, nên có thể lệch 1 chấm so với tính thẳng từ khoảng cách.
 
+## Điểm mới của v1.52.1: thanh dưới điện thoại không còn lệch
+
+- Nút **+** nằm đúng giữa thanh dưới (trước đây lệch sang phải vì bên trái 3 ô, bên phải 2 ô chia đều).
+- Biểu tượng các ô trên thanh dưới nằm cùng một hàng; ô có tên dài như **Chương trình** xuống 2 dòng nhưng biểu tượng không bị đẩy lên nữa. Chữ trên thanh dưới nhỏ đi 1 px cho vừa màn iPhone.
+- Chỉ đổi thanh dưới trên điện thoại; các phần khác và giao diện máy tính giữ nguyên.
+
+Nâng cấp: chỉ cần đăng lại app (thư mục `docs/`). `Code.gs` chỉ đổi số phiên bản, máy chủ 1.52.0 vẫn chạy được.
+
 ## Điểm mới của v1.52.0: thông số HMI theo sản phẩm và chuyền
 
 Khu **Chương trình** có thêm ô **Thông số HMI · HMI参数**: lưu các màn trên HMI của máy khi chạy một sản phẩm, theo **cặp chuyền + sản phẩm**, để khi chuyền đổi sang sản phẩm đó thì tra lại ngay.
@@ -137,7 +145,7 @@ Khu **Chương trình** có thêm ô **Thông số HMI · HMI参数**: lưu các
 - **Tra nhanh từ Sản xuất:** khu Sản xuất có mục **Thông số HMI** (mọi chuyền: sản phẩm đang chạy đã có thông số chưa); màn **Thay đổi mã sản phẩm** có nút mở thông số HMI của sản phẩm sắp đổi sang. Mục **Sản phẩm** của Chương trình gắn nhãn **HMI** cho sản phẩm đã có thông số.
 - Dữ liệu ở trang mới **`ThongSoHMI`** trong Google Sheet (tự tạo). Repo chỉ có mẫu `TEST-*`.
 
-Nâng cấp: dán `Code.gs-v1.52.0.txt` (máy chủ thêm trang `ThongSoHMI`, lệnh `hmiSave` / `hmiDelete`), rồi đăng lại app (thư mục `docs/`). Máy chủ cũ hơn 1.52.0 thì app báo cần dán Code.gs mới, các phần khác vẫn chạy.
+Nâng cấp: dán `Code.gs-v1.52.1.txt` (máy chủ thêm trang `ThongSoHMI`, lệnh `hmiSave` / `hmiDelete`), rồi đăng lại app (thư mục `docs/`). Máy chủ cũ hơn 1.52.0 thì app báo cần dán Code.gs mới, các phần khác vẫn chạy.
 
 ## Điểm mới của v1.51.2: chỉ bảng bật lên to hơn
 
