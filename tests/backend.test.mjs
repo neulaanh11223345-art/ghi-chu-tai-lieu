@@ -604,6 +604,20 @@ test('máy in đổi theo sản phẩm PLC: khớp tên, chọn tay (MayInMa) r�
   err(b.call('mayInMap', { plcSp: 'X', sanPham: 'SPTEST05' }, b.tk), 'KHONG_THAY');
 });
 
+// ===== v1.53.0: ghi chú sửa thông số driver và monitor, cùng cách với PLC / HMI =====
+test('ghi chú sửa driver / monitor: lưu được loại DRV, MON, gắn chuyền, đọc lại đúng', () => {
+  const b = setup('demo');
+  err(b.call('noteSave', { tieuDe: 'TEST sửa driver', loai: 'DRV' }, b.tk), 'KHONG_THAY');
+  const dv = ok(b.call('noteSave', { tieuDe: 'TEST trục 3 Pr.PA06 10 → 12', noiDung: 'TEST lý do', loai: 'DRV', chuyen: 'PL06' }, b.tk, 'op-dv1')).ghiChu;
+  assert.equal(dv.loai, 'DRV'); assert.equal(dv.chuyen, 'PL06');
+  const mo = ok(b.call('noteSave', { tieuDe: 'TEST D100 1500 → 1550', loai: 'MON', chuyen: 'PL06' }, b.tk)).ghiChu;
+  assert.equal(mo.loai, 'MON');
+  const mo2 = ok(b.call('noteSave', { id: mo.id, tieuDe: 'TEST D100 1500 → 1560' }, b.tk)).ghiChu;
+  assert.equal(mo2.loai, 'MON', 'sửa lại không gửi loại thì giữ'); assert.equal(mo2.lucTao, mo.lucTao);
+  const d = ok(b.call('data', {}, b.tk));
+  assert.deepEqual(d.ghiChu.filter((x) => x.loai).map((x) => x.loai).sort(), ['DRV', 'MON']);
+});
+
 // ===== v1.14.0: ghi chú sửa chương trình PLC / HMI — gắn chuyền, ngày sửa = lúc nhập =====
 test('ghi chú sửa PLC/HMI: bắt buộc chuyền, ngày sửa lấy lúc nhập (giờ máy khi gửi sau), sửa lại không đổi ngày; ghi chú thường giữ nguyên', () => {
   const b = setup('demo');

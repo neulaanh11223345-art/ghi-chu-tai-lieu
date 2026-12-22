@@ -103,11 +103,11 @@ table.kvt th{width:45%}
 .row .sub{font-size:13px;color:var(--sub);margin-top:2px;word-break:break-word}.row .sub .zh{display:inline;margin-left:5px;font-size:12px}
 .row svg{flex:none;width:22px;height:22px;color:var(--pri2)}
 .chip{display:inline-block;font-size:12px;padding:2px 8px;border-radius:999px;background:#EAF0FA;color:#29446B;margin:3px 4px 0 0;white-space:nowrap}
-.chip.plc{background:#E6F0FF;color:#1E4FB8;font-weight:600}.chip.hmi{background:#F1E8FF;color:#6A35B8;font-weight:600}
+.chip.plc{background:#E6F0FF;color:#1E4FB8;font-weight:600}.chip.hmi{background:#F1E8FF;color:#6A35B8;font-weight:600}.chip.drv{background:#E3F6EE;color:#0F7A4E;font-weight:600}.chip.mon{background:#FFF1DE;color:#A85A00;font-weight:600}
 .gcsua{border-left:4px solid var(--pri2,#2B6DE8);padding:12px 14px;margin:0 0 12px}.gcsua .ngay{font-size:20px;font-weight:700;color:var(--ink);margin:2px 0}
 .sutl{position:relative;padding-left:18px}.sutl:before{content:'';position:absolute;left:6px;top:6px;bottom:6px;width:2px;background:#D5DEEC}
 .sui{position:relative;margin-bottom:10px}.sui:before{content:'';position:absolute;left:-16px;top:16px;width:10px;height:10px;border-radius:50%;background:var(--pri2,#2B6DE8);box-shadow:0 0 0 3px #fff}
-.sui.hmi:before{background:#7A45C8}.sui .row{margin:0}.sudate{font-size:12.5px;font-weight:700;color:var(--sub);margin:0 0 3px 2px}
+.sui.hmi:before{background:#7A45C8}.sui.drv:before{background:#12A06A}.sui.mon:before{background:#E08A00}.sui .row{margin:0}.sudate{font-size:12.5px;font-weight:700;color:var(--sub);margin:0 0 3px 2px}
 .chip.ok{background:var(--okbg);color:var(--ok)} .chip.warn{background:var(--warnbg);color:var(--warn)} .chip.bad{background:var(--badbg);color:var(--bad)}
 .chips{display:flex;gap:6px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}
 .chips button{flex:none;border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;font-size:14px}
@@ -360,7 +360,7 @@ header.bar button.barbtn.quay svg{animation:quay 1s linear infinite;color:var(--
 .lnc .sp{font-weight:700;font-size:13.5px;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
 .lnc .sp.mo{color:var(--sub);font-weight:500;font-size:12.5px}.lnc .sp .zh{font-size:11px}
 .lnc .mt{font-size:12px;color:var(--sub);margin-top:auto}
-.lnc .su{font-size:11.5px;font-weight:600;color:#1E4FB8}.lnc .su.hmi{color:#6A35B8}
+.lnc .su{font-size:11.5px;font-weight:600;color:#1E4FB8}.lnc .su.hmi{color:#6A35B8}.lnc .su.drv{color:#0F7A4E}.lnc .su.mon{color:#A85A00}
 .lnc.on{border-color:var(--pri2);box-shadow:0 0 0 1px var(--pri2) inset}
 /* Tốc độ trục */
 .tdg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:8px}
@@ -477,7 +477,7 @@ header.bar button.barbtn.quay svg{animation:quay 1s linear infinite;color:var(--
 .sxhome .zh{color:rgba(255,255,255,.72)!important}.sxh-loi{display:block;margin-top:8px;font-size:12.5px;font-weight:600;color:#FDE68A}.hsua .hsm{flex:1;min-width:0;display:flex;align-items:center;gap:12px;padding:12px 14px;border:0;background:none;text-align:left;font:inherit;color:inherit}
 .hsua .hsic{width:40px;height:40px;border-radius:12px;background:#EEF2FF;color:#4F46E5;display:grid;place-items:center;flex:none}.hsua .hsic svg{width:20px;height:20px}
 .hsua .hst{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.hsua .hst b{font-size:15px}.hsua .hsn{font-size:12.5px;color:var(--sub)}
-.hsua .hsl{font-size:12.5px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.hsua .hsl i{font-style:normal;font-size:10.5px;font-weight:700;padding:1px 5px;border-radius:5px;margin-right:5px;background:#DBEAFE;color:#1D4ED8}.hsua .hsl i.hmi{background:#FCE7F3;color:#BE185D}
+.hsua .hsl{font-size:12.5px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.hsua .hsl i{font-style:normal;font-size:10.5px;font-weight:700;padding:1px 5px;border-radius:5px;margin-right:5px;background:#DBEAFE;color:#1D4ED8}.hsua .hsl i.hmi{background:#FCE7F3;color:#BE185D}.hsua .hsl i.drv{background:#DCFCE7;color:#15803D}.hsua .hsl i.mon{background:#FEF3C7;color:#B45309}
 .hsua .hsv{font-size:22px;color:#94A3B8}.hsua .hsp{flex:none;width:52px;border:0;border-left:1px solid var(--line);background:#F8FAFC;color:var(--pri2);display:grid;place-items:center}.hsua .hsp svg{width:20px;height:20px}.hello.gon .avt{width:42px;height:42px;font-size:17px}.hello.gon .hm b{font-size:16.5px}
 /* Lối tắt dạng ô màu (cùng kiểu 3 ô sản xuất) */
 .mtiles.gon .mtile{position:relative;overflow:hidden;border:0;color:#fff;border-radius:18px;padding:12px 11px;min-height:118px;box-shadow:0 5px 14px -8px rgba(20,40,90,.45)}
@@ -771,7 +771,7 @@ table.hdt td.k{font-weight:700;color:var(--ink)}table.hdt td.n{font-variant-nume
   .gd-wm b{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .gd-wm small{display:block;font-size:12px;color:var(--gd-ink3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .gd-lo{font-style:normal;font-size:11.5px;font-weight:700;border-radius:999px;padding:2px 9px;white-space:nowrap;background:var(--gd-soft);color:var(--sub)}
-  .gd-lo.plc{background:#E7EFFE;color:#1E5EEA}.gd-lo.hmi{background:#EFEAFD;color:#6E4BE0}
+  .gd-lo.plc{background:#E7EFFE;color:#1E5EEA}.gd-lo.hmi{background:#EFEAFD;color:#6E4BE0}.gd-lo.drv{background:#E3F6EE;color:#0F7A4E}.gd-lo.mon{background:#FFF1DE;color:#A85A00}
   .gd-wempty{color:var(--gd-ink3);font-size:13.5px;padding:18px 4px;text-align:center}
   .gd-ca{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
   .gd-ca>span{border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:13px;font-weight:600;color:var(--sub)}
@@ -1322,7 +1322,7 @@ table.hmt tr.off td{background:#F6F7F9;color:#8A94A6}table.hmt tr.off .hz{color:
 <script>
 const API_URL = "";
 const MODE = "live";
-const APP_VER = "1.52.1";
+const APP_VER = "1.53.0";
 const DemoBackend = null;
 'use strict';
 // ============ Tiện ích chung ============
@@ -1789,7 +1789,7 @@ function sheet(title, body, after) {
 }
 // v1.51 Nút + giữa thanh dưới: các việc thêm mới hay dùng (đều là chức năng sẵn có)
 function fabMoi() {
-  const ds = [['noteNew', 'gc', 'Ghi chú mới', '新建笔记'], ['noteSuaPLC', 'ct', 'Ghi lần sửa PLC/HMI', '记录PLC/HMI修改'], ['tbForm', 'khoa', 'Thêm thiết bị', '添加设备'], ['khForm', 'up', 'Nhập kế hoạch ca', '导入班次计划']];
+  const ds = [['noteNew', 'gc', 'Ghi chú mới', '新建笔记'], ['noteSuaPLC', 'ct', 'Ghi lần sửa PLC, driver…', '记录PLC/驱动器修改'], ['tbForm', 'khoa', 'Thêm thiết bị', '添加设备'], ['khForm', 'up', 'Nhập kế hoạch ca', '导入班次计划']];
   sheet(L('Thêm mới', '新建'), `<div class="khm-ds" id="fabDs">${ds.map(([a, ic, vi, zh]) => `<button class="khm-i" data-act="fabDi" data-a="${a}"><span class="khm-ii">${IC[ic] || ''}</span><span class="khm-it">${L(vi, zh)}</span></button>`).join('')}</div>`);
 }
 function closeSheet() { const o = $('#ov'); if (o) { o.remove(); if (S.choVe) veLaiEm(); } }
@@ -1851,7 +1851,13 @@ async function logout() {
 function hayGC(x) { const c = x.chuyen ? plcOf(x.chuyen) : null; return norm([x.tieuDe, x.tieuDeDich, x.noiDung, x.noiDungDich, (x.the || []).join(' '), x.maMay, x.id,
   x.loai ? 'sua ' + x.loai + ' ' + GC_LOAI[x.loai][0] : '', c ? 'chuyen ' + c.ma + ' ' + maCmms(c.ma) : ''].join(' ')); }
 // v1.14: ghi chú sửa chương trình — loại, nhãn, giờ máy lúc bấm Lưu (ngày sửa = ngày nhập)
-const GC_LOAI = { PLC: ['Sửa PLC', '改PLC'], HMI: ['Sửa HMI', '改HMI'] };
+// v1.53: thêm sửa thông số driver (servo) và monitor, ngoài PLC / HMI
+const GC_LOAI = { PLC: ['Sửa PLC', '改PLC'], HMI: ['Sửa HMI', '改HMI'], DRV: ['Sửa driver', '改驱动器'], MON: ['Sửa monitor', '改监控'] };
+const GC_NGAN = { PLC: 'PLC', HMI: 'HMI', DRV: 'Driver', MON: 'Monitor' };
+const GC_GOI = { PLC: ['VD: thêm bước chờ trục 1-5', '例：轴1-5增加等待步'], HMI: ['VD: thêm nút xoá đếm ở màn chính', '例：主画面增加计数清零按钮'],
+  DRV: ['VD: trục 3 Pr.PA06 10 → 12', '例：轴3 PA06 10→12'], MON: ['VD: D100 1500 → 1550', '例：D100 1500→1550'] };
+const gcGoi = (v) => (GC_GOI[v] ? GC_GOI[v][0] + ' · ' + GC_GOI[v][1] : '');
+const gcThan = (v) => (!v ? '' : v === 'DRV' ? 'Trục / driver nào…\nThông số: giá trị cũ → mới…\nLý do…\nĐã thử chạy…' : v === 'MON' ? 'Sửa ở đâu (địa chỉ D/M…, màn monitor)…\nGiá trị cũ → mới…\nLý do…\nĐã thử chạy…' : 'Sửa ở đâu (địa chỉ, màn hình)…\nLý do…\nTrước → sau…\nĐã thử chạy…');
 const gioMay = () => window.__gioThu || new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 19).replace('T', ' ');
 const chipLoai = (x, khongNgay) => { if (!x.loai || !GC_LOAI[x.loai]) return ''; const c = plcOf(x.chuyen);
   return `<span class="chip ${x.loai.toLowerCase()}" title="${GC_LOAI[x.loai][1]}">${GC_LOAI[x.loai][0]}${c ? ' · Chuyền ' + esc(c.ma) : ''}</span>${khongNgay ? '' : `<span class="chip">${esc(String(x.lucTao || '').slice(0, 16))}</span>`}`; };
@@ -1963,7 +1969,7 @@ VIEWS.gc = {
     const sua = S.the === '§sua', nSua = D.ghiChu.filter((x) => x.loai).length;
     const ds = dsGCLoc();
     return `<div class="gcx"><span class="muted" id="gcDem">${L(ds.length + ' ghi chú', ds.length + ' 条笔记')}</span>${ds.length ? `<button class="btn ghost sm" id="gcXuat" data-act="gcXuat">${IC.xls}${L('Xuất Excel', '导出Excel')}</button>` : ''}</div>
-    <div class="chips"><button class="${!S.the ? 'on' : ''}" data-act="theChon" data-t="">${L(T.tatCa[0], T.tatCa[1])}</button><button class="${sua ? 'on' : ''}" data-act="theChon" data-t="§sua">${L('Sửa PLC / HMI', '改PLC / HMI')} <span class="muted">${nSua}</span></button>${Object.keys(tags).sort().map((t) => `<button class="${S.the === t ? 'on' : ''}" data-act="theChon" data-t="${esc(t)}">#${esc(t)} <span class="muted">${tags[t]}</span></button>`).join('')}</div>
+    <div class="chips"><button class="${!S.the ? 'on' : ''}" data-act="theChon" data-t="">${L(T.tatCa[0], T.tatCa[1])}</button><button class="${sua ? 'on' : ''}" data-act="theChon" data-t="§sua">${L('Lần sửa PLC · HMI · driver · monitor', '修改记录')} <span class="muted">${nSua}</span></button>${Object.keys(tags).sort().map((t) => `<button class="${S.the === t ? 'on' : ''}" data-act="theChon" data-t="${esc(t)}">#${esc(t)} <span class="muted">${tags[t]}</span></button>`).join('')}</div>
       ${ds.length ? ds.map((x) => rowGC(x)).join('') : `<div class="card empty">—</div>`}
       <button class="btn fab" id="fabNote" data-act="${sua ? 'noteSuaPLC' : 'noteNew'}">${IC.plus}${L(T.themGC[0], T.themGC[1])}</button>`;
   }
@@ -1997,15 +2003,15 @@ function noteEdit(id) {
   ANH_MOI = []; ANH_GIU = x ? (x.anh || []).slice() : [];
   const loai = x ? x.loai || '' : pre.loai || '', cvNote = (x && x.chuyen) || pre.chuyen || (dsCPLC().length ? chuyenChon() : '');
   sheet(x ? L(T.sua[0], T.sua[1]) : L(T.themGC[0], T.themGC[1]), `
-    <div class="seg" id="nLoai">${[['', 'Ghi chú', '笔记'], ['PLC', 'Sửa PLC', '改PLC'], ['HMI', 'Sửa HMI', '改HMI']].map((v) => `<button class="${loai === v[0] ? 'on' : ''}" data-act="nLoai" data-v="${v[0]}">${L(v[1], v[2])}</button>`).join('')}</div>
+    <div class="seg" id="nLoai">${[['', 'Ghi chú', '笔记']].concat(Object.keys(GC_LOAI).map((k) => [k, GC_LOAI[k][0], GC_LOAI[k][1]])).map((v) => `<button class="${loai === v[0] ? 'on' : ''}" data-act="nLoai" data-v="${v[0]}">${L(v[1], v[2])}</button>`).join('')}</div>
     <div class="card gcsua" id="nSuaBox"${loai ? '' : ' hidden'}>
       <div class="muted">${L('Ngày sửa', '修改日期')}</div>
       <div class="ngay">${esc(x ? String(x.lucTao).slice(0, 16) : gioMay().slice(0, 16))}</div>
       <div class="muted" style="font-size:12.5px">${x ? L('lúc nhập lần đầu, không đổi khi sửa lại', '首次录入时间，修改备注不变') : L('tự lấy lúc bấm Lưu', '保存时自动记录')}</div>
       <label class="f" style="margin:10px 0 0"><span class="l">${L('Chuyền', '产线')}</span><select class="i" id="nCv"><option value="">— ${L('Chọn chuyền', '选择产线')} —</option>${dsCPLC().map((c) => `<option value="${esc(c.id)}"${c.id === cvNote ? ' selected' : ''}>${esc(c.ma)}</option>`).join('')}</select></label>
     </div>
-    <label class="f"><span class="l" id="nTitleL">${loai ? L('Đã sửa gì', '修改了什么') : L(T.tieuDe[0], T.tieuDe[1])}</span><input class="i" id="nTitle" value="${esc(x ? x.tieuDe : pre.tieuDe || '')}" maxlength="200" placeholder="${loai ? 'VD: thêm bước chờ trục 1-5 · 例：轴1-5增加等待步' : ''}"></label>
-    <label class="f"><span class="l">${L(T.noiDung[0], T.noiDung[1])}</span><textarea class="i" id="nBody" placeholder="${loai ? 'Sửa ở đâu (địa chỉ, màn hình)…\nLý do…\nTrước → sau…\nĐã thử chạy…' : ''}">${esc(x ? x.noiDung : pre.noiDung || '')}</textarea></label>
+    <label class="f"><span class="l" id="nTitleL">${loai ? L('Đã sửa gì', '修改了什么') : L(T.tieuDe[0], T.tieuDe[1])}</span><input class="i" id="nTitle" value="${esc(x ? x.tieuDe : pre.tieuDe || '')}" maxlength="200" placeholder="${esc(gcGoi(loai))}"></label>
+    <label class="f"><span class="l">${L(T.noiDung[0], T.noiDung[1])}</span><textarea class="i" id="nBody" placeholder="${esc(gcThan(loai))}">${esc(x ? x.noiDung : pre.noiDung || '')}</textarea></label>
     <div class="grid2"><label class="f"><span class="l">${L(T.the[0], T.the[1])}</span><input class="i" id="nTags" value="${esc(x ? (x.the || []).join(', ') : (pre.the || S.the || ''))}"></label>
     <label class="f"><span class="l">${L(T.maMay[0], T.maMay[1])}</span><input class="i" id="nMay" value="${esc(x ? x.maMay : pre.maMay || '')}"></label></div>
     <div class="f"><span class="l" style="font-weight:600;font-size:14px">${L(T.anh[0], T.anh[1])}</span>
@@ -2049,6 +2055,7 @@ async function noteSave(id) {
   p.loai = o.dataset.loai || ''; p.chuyen = p.loai ? $('#nCv').value : '';
   if (p.loai && !p.chuyen) { toast(L('Chọn chuyền đã sửa chương trình', '请选择修改程序的产线'), true); return; }
   if (p.loai && DL().phienBan && soSanhBan(DL().phienBan, '1.14.0') < 0) { toast(L('Máy chủ cũ: dán Code.gs bản 1.14.0 rồi mới lưu được ghi chú sửa PLC/HMI', '服务器版本旧：请更新 Code.gs 1.14.0'), true); return; }
+  if ((p.loai === 'DRV' || p.loai === 'MON') && DL().phienBan && soSanhBan(DL().phienBan, '1.53.0') < 0) { toast(L('Máy chủ cũ: dán Code.gs bản 1.53.0 rồi mới lưu được ghi chú sửa driver / monitor', '服务器版本旧：请更新 Code.gs 1.53.0'), true); return; }
   if (!id) p.lucNhap = gioMay();
   // Chỉ gửi bản dịch khi người dùng tự sửa ô dịch: máy chủ đánh dấu "sửa tay" và không dịch đè về sau
   const zh = $('#nTitleZh').value.trim(), zhb = $('#nBodyZh').value.trim();
@@ -4022,7 +4029,7 @@ const CT_MUC = [
   // v1.36 Tính tốc độ: trục tự khai, lưu Google Sheet. v1.40: thêm trục lấy thẳng từ bảng chương trình đã tải (J4伺服配置 / 伺服配置)
   { id: 'tocdo', vi: 'Tốc độ trục', zh: '轴速度', mo: 'Trục lấy từ bảng chương trình đã tải, hoặc tự khai (kéo liệu, dao/cam, cuộn xả, lô kéo) → v, vòng lô, vòng motor, lệnh, cảnh báo', ic: 'toc',
     html: () => '<div id="vtBox"></div>', sau: () => {}, ve: () => vtVe() },
-  { id: 'sua', vi: 'Lịch sử sửa', zh: '修改记录', mo: 'Mỗi lần sửa chương trình PLC / HMI: đã sửa gì, ngày sửa lấy theo lúc nhập', ic: 'gc',
+  { id: 'sua', vi: 'Lịch sử sửa', zh: '修改记录', mo: 'Mỗi lần sửa chương trình PLC / HMI, thông số driver, monitor: đã sửa gì, ngày sửa lấy theo lúc nhập', ic: 'gc',
     html: () => '<div id="suaBox"></div>', sau: () => {}, ve: () => veSua() }
 ];
 function ctMucDang() {
@@ -4979,15 +4986,16 @@ function spHtml(cv) {
     <button class="row" data-act="spDanhMuc" style="margin-top:14px">${IC.xls}<div class="main"><div class="nm">${L('Danh mục sản phẩm', '产品目录')}</div><div class="sub">${L('Mọi chuyền · nhập / xuất Excel', '全部产线 · 导入/导出Excel')}</div></div></button>`;
 }
 // ---- Lịch sử sửa chương trình PLC / HMI của chuyền (ghi chú loại PLC/HMI) ----
+// " · PLC 3 · Driver 1": chỉ kể loại có lần sửa
+const gcDem = (ds) => Object.keys(GC_LOAI).map((k) => [k, ds.filter((x) => x.loai === k).length]).filter((v) => v[1]).map((v) => ' · ' + GC_NGAN[v[0]] + ' ' + v[1]).join('');
 function veSua() {
   const b = $('#suaBox'); if (!b) return;
   const cv = chuyenChon(), ds = (DL().ghiChu || []).filter((x) => x.loai && x.chuyen === cv).sort((a, c) => String(c.lucTao).localeCompare(String(a.lucTao)));
-  const n = (k) => ds.filter((x) => x.loai === k).length;
-  b.innerHTML = `<div class="btns" style="margin:0 0 12px"><button class="btn" data-act="noteSuaPLC" data-loai="PLC" data-cv="${esc(cv)}">${IC.plus}${L('Ghi lần sửa PLC', '记录PLC修改')}</button>
-    <button class="btn ghost" data-act="noteSuaPLC" data-loai="HMI" data-cv="${esc(cv)}">${IC.plus}${L('Ghi lần sửa HMI', '记录HMI修改')}</button></div>
-    ${ds.length ? `<div class="muted" style="margin:0 0 8px">${L(ds.length + ' lần sửa · PLC ' + n('PLC') + ' · HMI ' + n('HMI'), '共' + ds.length + '次 · PLC ' + n('PLC') + ' · HMI ' + n('HMI'))}</div>
+  const dem = gcDem(ds);
+  b.innerHTML = `<div class="btns" style="margin:0 0 12px">${Object.keys(GC_LOAI).map((k, i) => `<button class="btn${i ? ' ghost' : ''}" data-act="noteSuaPLC" data-loai="${k}" data-cv="${esc(cv)}">${IC.plus}${L('Ghi lần sửa ' + GC_NGAN[k], '记录' + GC_NGAN[k] + '修改')}</button>`).join('')}</div>
+    ${ds.length ? `<div class="muted" style="margin:0 0 8px">${L(ds.length + ' lần sửa' + dem, '共' + ds.length + '次' + dem)}</div>
     <div class="sutl">${ds.map((x) => `<div class="sui ${x.loai.toLowerCase()}"><div class="sudate">${esc(String(x.lucTao).slice(0, 16))}</div>${rowGC(x, '', true)}</div>`).join('')}</div>`
-    : `<div class="card empty">${L('Chưa ghi lần sửa nào cho chuyền này. Mỗi lần sửa chương trình PLC hoặc màn HMI, bấm nút ở trên để ghi lại — ngày sửa tự lấy lúc nhập.', '本线暂无修改记录。每次修改PLC程序或HMI画面后，点上方按钮记录——修改日期自动取录入时间。')}</div>`}`;
+    : `<div class="card empty">${L('Chưa ghi lần sửa nào cho chuyền này. Mỗi lần sửa chương trình PLC, màn HMI, thông số driver hay monitor, bấm nút ở trên để ghi lại — ngày sửa tự lấy lúc nhập.', '本线暂无修改记录。每次修改PLC程序、HMI画面、驱动器参数或监控数值后，点上方按钮记录——修改日期自动取录入时间。')}</div>`}`;
 }
 function veSP() { const b = $('#spBox'); if (b) b.innerHTML = spHtml(chuyenChon()); }
 
@@ -5979,7 +5987,7 @@ VIEWS.cai = {
 // ============ Trang chủ (v1.6): lời chào, ô tổng quan bấm vào mở thẳng từng phần, nút Cập nhật ============
 // Bản Code.gs cũ nhất mà app này chạy được. Bản app chỉ đổi giao diện (như v1.7.0) không cần dán lại Code.gs,
 // nên chỉ nhắc khi máy chủ cũ hơn số này. Lần nào Code.gs có thay đổi thật thì nâng số này lên đúng bản đó.
-const MAY_CHU_CAN = '1.52.0';
+const MAY_CHU_CAN = '1.53.0';
 const soSanhBan = (a, b) => { const x = String(a).split('.').map(Number), y = String(b).split('.').map(Number); for (let i = 0; i < 3; i++) { if ((x[i] || 0) !== (y[i] || 0)) return (x[i] || 0) - (y[i] || 0); } return 0; };
 const THU = [['Chủ nhật', '星期日'], ['Thứ Hai', '星期一'], ['Thứ Ba', '星期二'], ['Thứ Tư', '星期三'], ['Thứ Năm', '星期四'], ['Thứ Sáu', '星期五'], ['Thứ Bảy', '星期六']];
 const gioPhut = (t) => { const d = new Date(t + 7 * 3600000); return d.toISOString().slice(11, 16) + ' ' + d.toISOString().slice(8, 10) + '/' + d.toISOString().slice(5, 7); };
@@ -7094,7 +7102,7 @@ function tbLsHtml() {
     <div class="btns"><button class="btn sm" data-act="tbSuaForm"${tbServerCu() || !tbDs().length ? ' disabled' : ''}>${IC.plus}${L('Ghi lần sửa', '记录修改')}</button>
       <button class="btn sm ghost" id="tbPdf" data-act="tbPdf"${ds.length ? '' : ' disabled'}>${IC.tl}${L('Xuất PDF', '导出PDF')}</button>
       <button class="btn sm ghost" data-act="tbIn"${ds.length ? '' : ' disabled'}>${L('In', '打印')}</button></div>
-    ${nCu ? `<button class="alert" data-act="homeSua" style="margin-top:6px"><span class="main" style="font-weight:500">${L('Còn ' + nCu + ' ghi chú "Sửa PLC / HMI" cũ ở mục Ghi chú (không có trong bảng này)', '笔记中还有 ' + nCu + ' 条旧的PLC/HMI修改记录')}</span>›</button>` : ''}
+    ${nCu ? `<button class="alert" data-act="homeSua" style="margin-top:6px"><span class="main" style="font-weight:500">${L('Còn ' + nCu + ' ghi chú lần sửa PLC / HMI / driver / monitor ở mục Ghi chú (không có trong bảng này)', '笔记中还有 ' + nCu + ' 条旧的PLC/HMI修改记录')}</span>›</button>` : ''}
     ${ds.length ? ds.map(tbLsThe).join('') : `<div class="card empty">${L('Chưa có lần sửa nào khớp ô lọc', '没有符合条件的修改记录')}</div>`}`;
 }
 function tbLsThe(x) {
@@ -7317,7 +7325,7 @@ function khuMuc(k) {
       { act: 'lines', ic: 'set', t: ['Chuyền máy in', '喷码机产线'], so: String(cvs.length) }];
   }
   return [{ act: 'goV', v: 'tl', ic: 'tl', t: T.tl }, { act: 'goV', v: 'gc', ic: 'gc', t: T.gc }, { act: 'noteNew', ic: 'plus', t: ['Ghi chú mới', '新建笔记'] },
-    { act: 'homeSua', ic: 'gc', t: ['Sửa PLC/HMI', 'PLC/HMI修改'], so: String((D.ghiChu || []).filter((x) => x.loai).length) },
+    { act: 'homeSua', ic: 'gc', t: ['Lần sửa', '修改记录'], so: String((D.ghiChu || []).filter((x) => x.loai).length) },
     { act: 'groups', ic: 'tl', t: ['Nhóm tài liệu', '资料分组'] }, { act: 'export', ic: 'xls', t: ['Xuất Excel', '导出Excel'] }];
 }
 // v1.42: trang chủ chỉ hiện 4 ô biểu tượng lớn (màu của khu, số chính, chấm đỏ khi có việc cần làm);
@@ -7410,14 +7418,14 @@ VIEWS.sx = {
       ${khLoiHtml()}${homeSX(plc, nChay)}`;
   }
 };
-// Ô "Lịch sử sửa PLC/HMI": số lần sửa (PLC / HMI, 7 ngày qua) và lần gần nhất; bấm → Ghi chú lọc Sửa PLC/HMI; nút + → ghi lần sửa mới
+// Ô "Lịch sử sửa": số lần sửa theo loại (PLC / HMI / driver / monitor, 7 ngày qua) và lần gần nhất; bấm → Ghi chú lọc Sửa PLC/HMI; nút + → ghi lần sửa mới
 function homeSua(sua) {
   const n7 = sua.filter((x) => String(x.lucTao).slice(0, 10) >= new Date(Date.now() + 7 * 3600000 - 6 * 86400000).toISOString().slice(0, 10)).length;
-  const nP = sua.filter((x) => x.loai === 'PLC').length, x = sua[0], cv = x && dsCPLC().find((c) => c.id === x.chuyen);
+  const dem = gcDem(sua), x = sua[0], cv = x && dsCPLC().find((c) => c.id === x.chuyen);
   return `<div class="card hsua"><button class="hsm" data-act="homeSua" id="homeSuaBtn"><span class="hsic">${IC.gc}</span>
-      <span class="hst"><b>${L('Lịch sử sửa PLC/HMI', 'PLC/HMI修改记录')}</b>
-        <span class="hsn">${sua.length ? L(sua.length + ' lần · PLC ' + nP + ' · HMI ' + (sua.length - nP) + (n7 ? ' · ' + n7 + ' trong 7 ngày' : ''), sua.length + '次') : L('Chưa có lần sửa nào', '暂无记录')}</span>
-        ${x ? `<span class="hsl"><i class="${x.loai.toLowerCase()}">${x.loai}</i>${cv ? esc(cv.ma) + ' · ' : ''}${esc(String(x.lucTao).slice(8, 10) + '/' + String(x.lucTao).slice(5, 7))} · ${esc(x.tieuDe || '')}</span>` : ''}</span>
+      <span class="hst"><b>${L('Lịch sử sửa PLC · HMI · driver · monitor', 'PLC · HMI · 驱动器 · 监控修改记录')}</b>
+        <span class="hsn">${sua.length ? L(sua.length + ' lần' + dem + (n7 ? ' · ' + n7 + ' trong 7 ngày' : ''), sua.length + '次' + dem) : L('Chưa có lần sửa nào', '暂无记录')}</span>
+        ${x ? `<span class="hsl"><i class="${x.loai.toLowerCase()}">${esc(GC_NGAN[x.loai] || x.loai)}</i>${cv ? esc(cv.ma) + ' · ' : ''}${esc(String(x.lucTao).slice(8, 10) + '/' + String(x.lucTao).slice(5, 7))} · ${esc(x.tieuDe || '')}</span>` : ''}</span>
       <span class="hsv">›</span></button>
     <button class="hsp" data-act="noteSuaPLC" data-loai="PLC" aria-label="Ghi lần sửa" title="Ghi lần sửa · 记录">${IC.plus}</button></div>`;
 }
@@ -7765,8 +7773,8 @@ const ACT = {
     $$('#nLoai button').forEach((x) => x.classList.toggle('on', x === b));
     $('#nSuaBox').hidden = !v;
     $('#nTitleL').innerHTML = v ? L('Đã sửa gì', '修改了什么') : L(T.tieuDe[0], T.tieuDe[1]);
-    $('#nTitle').placeholder = v ? 'VD: thêm bước chờ trục 1-5 · 例：轴1-5增加等待步' : '';
-    $('#nBody').placeholder = v ? 'Sửa ở đâu (địa chỉ, màn hình)…\nLý do…\nTrước → sau…\nĐã thử chạy…' : '';
+    $('#nTitle').placeholder = gcGoi(v);
+    $('#nBody').placeholder = gcThan(v);
   }, noteView: (b) => noteView(b.dataset.id), noteEdit: (b) => noteEdit(b.dataset.id), noteSave: (b) => noteSave(b.dataset.id), noteDel: (b) => noteDel(b.dataset.id),
   anhBoGiu: (b) => { ANH_GIU.splice(Number(b.dataset.i), 1); veAnhSua(); }, anhBoMoi: (b) => { ANH_MOI.splice(Number(b.dataset.i), 1); veAnhSua(); },
   docNew: () => docForm({}), docView: (b) => docView(b.dataset.matl), docEdit: (b) => docForm({ id: b.dataset.id }), docNewVer: (b) => docForm({ maTL: b.dataset.matl }),
