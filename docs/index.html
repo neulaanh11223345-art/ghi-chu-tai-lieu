@@ -1307,6 +1307,14 @@ table.hmt tr.off td{background:#F6F7F9;color:#8A94A6}table.hmt tr.off .hz{color:
   .hme-tr.hd .c-vi{display:none}.hme-tr .c-vi{font-size:13px!important;padding:5px 8px!important}
   table.hmt th,table.hmt td{padding:6px 5px}table.hmt{font-size:13px}.hmk b{font-size:19px}
 }
+/* ===== v1.52.1 iPhone: nút + đúng giữa thanh dưới, biểu tượng các ô cùng một hàng =====
+   Trước: 3 ô bên trái và 2 ô bên phải chia đều nên nút + lệch sang phải; ô có tên dài xuống 2 dòng làm biểu tượng của ô đó bị đẩy lên cao hơn các ô khác. */
+@media (max-width:1023px){
+  .tabs{grid-template-columns:repeat(3,calc((100% - 56px) / 6)) 56px repeat(2,calc((100% - 56px) / 4));align-items:start}
+  .tab{min-width:0;padding-left:0;padding-right:0}
+  .tab .vi{font-size:11px;line-height:1.2;letter-spacing:-.01em}.tab .zh{font-size:10px}
+  .tab .tic{width:calc(100% - 6px);max-width:56px}
+}
 </style>
 </head>
 <body>
@@ -1314,7 +1322,7 @@ table.hmt tr.off td{background:#F6F7F9;color:#8A94A6}table.hmt tr.off .hz{color:
 <script>
 const API_URL = "";
 const MODE = "live";
-const APP_VER = "1.52.0";
+const APP_VER = "1.52.1";
 const DemoBackend = null;
 'use strict';
 // ============ Tiện ích chung ============
