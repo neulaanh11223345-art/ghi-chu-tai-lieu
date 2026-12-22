@@ -1315,6 +1315,12 @@ table.hmt tr.off td{background:#F6F7F9;color:#8A94A6}table.hmt tr.off .hz{color:
   .tab .vi{font-size:11px;line-height:1.2;letter-spacing:-.01em}.tab .zh{font-size:10px}
   .tab .tic{width:calc(100% - 6px);max-width:56px}
 }
+.loicanh{background:var(--warnbg);color:var(--warn);font-size:14px}.loic .loih{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.loic .loih .chip{margin:0}
+.loima{font-size:18px;margin-right:2px}.loit{margin:8px 0 4px;font-size:15px}.loit .zh{color:var(--sub);font-weight:400}
+.loidl{display:grid;grid-template-columns:minmax(92px,30%) 1fr;gap:6px 12px;margin:8px 0 10px}.loidl dt{color:var(--sub);font-size:13px}.loidl dd{margin:0;font-size:14px;line-height:1.45}
+.loidl .lzh{display:block;color:var(--sub);font-size:13px;margin-top:2px}.loigc{background:var(--okbg);border-radius:10px;padding:8px 10px;margin:0 0 10px;font-size:13px}.loigc .lnk{display:block;text-align:left;margin-top:4px}
+.loin{font-size:13px;color:var(--sub);white-space:nowrap}
+@media (min-width:1024px){.loidl{grid-template-columns:200px 1fr}}
 </style>
 </head>
 <body>
@@ -1371,7 +1377,7 @@ const T = {
   home: ['Trang chủ', '首页'], them: ['Thêm', '更多'], tongQuan: ['Tổng quan', '概览'], capNhat: ['Cập nhật', '更新'], dangCapNhat: ['Đang cập nhật…', '正在更新…'],
   daDongBo: ['Đã đồng bộ', '已同步'], lanCuoi: ['Cập nhật lúc', '更新于'], mucKhac: ['Các mục', '功能'], mach: ['Mạch điện', '电路'], bangNguon: ['Bảng nguồn', '电源一览'],
   themMach: ['Mạch', '回路'], dongTo: ['Số dòng → tờ', '行号 → 图页'], ungDung: ['Ứng dụng', '应用'],
-  soSanh: ['So sánh các chuyền', '产线对比'], mayin: ['Máy in', '喷码机'], ct: ['Chương trình', 'PLC程序'], tbct: ['Thiết bị · Mật khẩu', '设备·密码'], dangChay: ['Đang chạy', '运行中'], dsChuyen: ['Chuyền máy in', '喷码机产线'], dangGui: ['Đang gửi…', '发送中…'], daGui: ['Đã gửi hết', '已全部发送'], loiGui: ['gửi lỗi', '发送失败']
+  soSanh: ['So sánh các chuyền', '产线对比'], mayin: ['Máy in', '喷码机'], ct: ['Chương trình', 'PLC程序'], tbct: ['Thiết bị · Mật khẩu', '设备·密码'], loi: ['Tra lỗi', '故障查询'], dangChay: ['Đang chạy', '运行中'], dsChuyen: ['Chuyền máy in', '喷码机产线'], dangGui: ['Đang gửi…', '发送中…'], daGui: ['Đã gửi hết', '已全部发送'], loiGui: ['gửi lỗi', '发送失败']
 };
 const IC = {
   bell: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10.3 20a1.9 1.9 0 0 0 3.4 0"/></svg>',
@@ -1403,7 +1409,7 @@ const IC = {
   canh: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17v.5"/></svg>',
   logo: '<svg viewBox="0 0 40 40"><defs><linearGradient id="lg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2F6FDB"/><stop offset="1" stop-color="#1E3A5F"/></linearGradient></defs><rect x="2" y="2" width="36" height="36" rx="11" fill="url(#lg1)"/><path d="M12 11h11l5 5v13H12z" fill="#fff"/><path d="M23 11v5h5" fill="#C9D6EA"/><path d="M15.5 20h9M15.5 24h6" stroke="#2F6FDB" stroke-width="2" stroke-linecap="round"/><circle cx="27" cy="28" r="5" fill="#F59A3A" stroke="#fff" stroke-width="2"/></svg>'
 };
-IC.tbct = IC.khoa;
+IC.tbct = IC.khoa; IC.loi = IC.canh;
 
 // ============ Lưu trên máy: IndexedDB (hàng chờ kèm ảnh/tệp, bản sao dữ liệu, tài liệu xem khi mất mạng) ============
 const store = (() => {
@@ -1713,7 +1719,7 @@ const VIEWS = {};
 // Thanh dưới = Trang chủ + 4 khu (5 nút ngang nhau). Tìm nằm ở thanh trên; Cài đặt mở từ hình tròn chữ cái.
 // Mỗi khu một màu (giống các khối trang chủ app Bảo dưỡng 2.92): k-ct xanh dương, k-sx chàm, k-mi xanh ngọc, k-tl cam.
 const KHU = {
-  ct: { ten: ['Chương trình', 'PLC程序'], ic: 'ct', views: ['ct', 'tbct'] },
+  ct: { ten: ['Chương trình', 'PLC程序'], ic: 'ct', views: ['ct', 'tbct', 'loi'] },
   sx: { ten: ['Sản xuất', '生产'], ic: 'lich', views: ['sx'] },
   mi: { ten: ['Máy in', '喷码机'], ic: 'may', views: ['may', 'tinh', 'day', 'hd'] },
   tl: { ten: ['Tài liệu', '资料'], ic: 'tl', views: ['tl', 'gc'] }
@@ -7189,7 +7195,7 @@ function tbIn() {
 
 const GD_MENU = [
   [null, '', [['home', 'home', T.home], ['tim', 'tim', ['Tìm kiếm', '搜索']]]],
-  [KHU.ct.ten, 'ct', [['ct', 'ct', T.ct], ['tbct', 'khoa', T.tbct]]],
+  [KHU.ct.ten, 'ct', [['ct', 'ct', T.ct], ['tbct', 'khoa', T.tbct], ['loi', 'canh', T.loi]]],
   [KHU.sx.ten, 'sx', [['sx', 'lich', T.sx]]],
   [KHU.mi.ten, 'mi', [['may', 'may', T.may], ['tinh', 'tinh', T.tinh], ['day', 'day', T.day], ['hd', 'hd', T.hd]]],
   [KHU.tl.ten, 'tl', [['tl', 'tl', T.tl], ['gc', 'gc', T.gc]]],
@@ -7305,7 +7311,7 @@ function khuMuc(k) {
   if (k === 'ct') {
     const cv = chuyenChon(), nSua = (D.ghiChu || []).filter((x) => x.loai && x.chuyen === cv).length;
     const sl = tbSoLieu(), canTb = sl.sai + sl.chua;
-    return [{ act: 'goV', v: 'tbct', ic: 'khoa', t: T.tbct, em: canTb ? String(canTb) : '', so: String(sl.n) }]
+    return [{ act: 'goV', v: 'tbct', ic: 'khoa', t: T.tbct, em: canTb ? String(canTb) : '', so: String(sl.n) }, { act: 'goV', v: 'loi', ic: 'canh', t: T.loi, so: String(TT_LOI.length) }]
       .concat(CT_MUC.map((m) => ({ act: 'khuCt', data: { m: m.id }, ic: m.ic, t: [m.vi, m.zh], so: m.id === 'sua' && nSua ? String(nSua) : '' })));
   }
   if (k === 'sx') {
@@ -7346,6 +7352,562 @@ function khuMo(k) {
       <span class="khm-ii">${IC[x.ic] || ''}</span><span class="khm-it">${L(x.t[0], x.t[1])}</span>${x.em ? `<em>${x.em}</em>` : x.so && x.so !== '0' ? `<i>${x.so}</i>` : ''}</button>`).join('')}</div></div>`);
 }
 const oTong = (mau, v, ic, ten, so, them) => `<button class="mtile ${mau}" data-act="goV" data-v="${v}"><span class="mic">${ic}</span><span class="mtx"><span>${L(ten[0], ten[1])}</span>${so}${them || ''}</span></button>`;
+// ----- v1.54 Tra lỗi: mã lỗi PLC Mitsubishi Q, servo và biến tần (chép bảng tra của app Bảo dưỡng, thêm tiếng Trung) -----
+const TT_HSX = { FR: 'MIT', 'MR-J4': 'MIT', Q: 'MIT', MD: 'INV', SV660: 'INV', VFD: 'DEL', ASDA: 'DEL', MINAS: 'PAN', SGD7: 'YAS', V1000: 'YAS' };
+const TT_HANG_TEN = { MIT: 'Mitsubishi', INV: 'Inovance', DEL: 'Delta', PAN: 'Panasonic', YAS: 'Yaskawa' };
+// Tên đầy đủ của dòng máy hiện trên thẻ lỗi
+const TT_DONG_TEN = { FR: 'FR', 'MR-J4': 'MR-J4 · MR-JE', Q: 'PLC MELSEC-Q', MD: 'MD', SV660: 'SV660 · IS620', VFD: 'VFD', ASDA: 'ASDA', MINAS: 'MINAS A5 · A6', SGD7: 'Σ-V · Σ-7', V1000: 'V1000 · A1000' };
+// Nguyên nhân và cách xử lý tiếng Trung cho các mã Mitsubishi (biến tần FR, servo MR-J4 · MR-JE)
+const TT_LOI_ZH = {
+  'FR|E.OC1': ['加速时间过短；负载卡死或突然加重；输出短路；启动转矩设定过高。', '延长加速时间（Pr.7）。手动盘车检查是否卡死。测量输出三相绝缘和通断，检查电机电缆。'],
+  'FR|E.OC2': ['负载突然增大、机械卡死；输出缺相；输出电缆短路。', '检查机械负载和轴承。测量三相电流是否不平衡。检查电机电缆和端子。'],
+  'FR|E.OC3': ['减速时间过短；机械抱闸未松开；惯量负载大。', '延长减速时间（Pr.8）。检查机械抱闸是否完全松开。考虑加装制动电阻。'],
+  'FR|E.OV1': ['电网电压高；加速过程中负载反拖。', '测量电网电压。启用防过压功能（Pr.882–885）或延长加速时间。'],
+  'FR|E.OV2': ['负载反拖（下放、输送带下坡）；电网电压波动偏高。', '加装制动电阻或再生制动单元。检查电网电压和变压器。'],
+  'FR|E.OV3': ['大惯量负载减速过快，回馈能量使直流母线电压升高。', '延长减速时间（Pr.8）。安装功率合适的制动电阻；检查制动电阻是否断路。'],
+  'FR|E.THT': ['长时间超过变频器额定电流运行；变频器选型小于负载。', '减轻负载或更换更大功率的变频器。检查Pr.9是否按电机电流设定。'],
+  'FR|E.THM': ['电机长时间过载；Pr.9设定错误；电机冷却风扇损坏；长时间低频运行。', '测量电机实际电流。按电机铭牌额定电流重新设定Pr.9。检查风扇和机械负载。'],
+  'FR|E.FIN': ['冷却风扇损坏或积尘；柜内温度高；安装贴墙散热空间不足。', '清洁散热片和风口，更换风扇。检查柜体排风扇和柜内温度。'],
+  'FR|E.IPF': ['电网瞬时停电；输入接触器触点烧蚀；附近大负载启动造成电压跌落。', '检查输入电源和R/S/T端子。如工艺允许，启用瞬停再启动功能（Pr.57）。'],
+  'FR|E.UVT': ['电网电压下降；输入缺相；输入接触器或熔断器接触不良。', '带载时测量三相输入电压。紧固端子，检查熔断器和接触器。'],
+  'FR|E.ILF': ['电源断一相；一相熔断器熔断；端子松动。', '测量R/S/T各相电压。检查熔断器、断路器和端子。'],
+  'FR|E.LF': ['电机电缆断一相；电机端子松动；电机绕组断线。', '测量输出三相通断和三个绕组电阻是否平衡。'],
+  'FR|E.GF': ['电机电缆碰壳；电机受潮或绝缘烧坏。', '拆下电缆，分别测量电缆和电机的绝缘电阻以判断位置。绝缘低则烘干或更换电机。'],
+  'FR|E.OLT': ['负载长时间过重，变频器在失速防止电流下维持后跳闸。', '减轻负载，检查机械。检查失速防止水平Pr.22和加减速时间。'],
+  'FR|E.OHT': ['电机热继电器动作；OH端子接线断开。', '检查热继电器和电机电流。如不使用OH端子，须按说明短接。'],
+  'FR|E.PTC': ['电机过热；PTC传感器断线或接错。', '测量电机温度和PTC通断。检查电机冷却风扇。'],
+  'FR|E.BE': ['连续制动导致制动晶体管损坏；制动电阻阻值不对或短路。', '断电后测量制动电阻。制动晶体管损坏须维修或更换变频器。'],
+  'FR|E.PE': ['参数写入次数过多或写入时停电导致EEPROM损坏。', '尝试恢复出厂设定后重新写入参数。仍报警则更换控制板。'],
+  'FR|E.PUE': ['Pr.75设为禁止时拔下了操作面板；PU电缆松动。', '重新插好操作面板，检查电缆。如需运行中拔面板，检查Pr.75。'],
+  'FR|E.RET': ['原始故障反复出现，变频器再试次数已用完。', '查看变频器故障履历找到原始故障并处理，不要只增加再试次数。'],
+  'FR|E.CPU': ['其他设备的干扰；控制板损坏。', '检查接地和抗干扰措施，动力线与信号线分开走线。仍报警则更换控制板。'],
+  'FR|E.OPT': ['通讯卡或扩展卡松动、损坏或参数设置错误。', '断电后重新插好卡。检查通讯参数和网络电缆。'],
+  'FR|E.AIE': ['电流/电压输入设定与拨码开关不一致；信号超出范围。', '检查V/I选择开关及对应参数；测量输入信号。'],
+  'FR|E.SAF': ['安全端子S1/S2断开；安全短接线被拆除。', '按图纸检查急停回路和安全端子接线。'],
+  'FR|OL': ['变频器正在限流防止失速——尚未跳闸但即将跳闸。', '在变成E.OLT前减轻负载或延长加速时间。'],
+  'FR|oL': ['减速中直流母线电压升高，变频器自动延长减速。', '延长减速时间或加装制动电阻。'],
+  'FR|TH': ['已达到电子热继电器预警值，即将变成E.THM / E.THT。', '立即减轻负载，检查电机风扇和实际电流。'],
+  'FR|RB': ['制动使用率超过电阻允许值。', '减少急停次数，或加装更大的制动电阻。'],
+  'FR|FN': ['风扇积尘卡住、损坏或转速下降。', '清洁或更换风扇。检查电柜进风过滤网。'],
+  'FR|PS': ['外部运行模式下操作者按了面板上的STOP键。', '复位后从正确的指令源重新运行；查看Pr.75。'],
+  'FR|E.P24': ['24V输出端子短路；接入的传感器短路。', '逐根拆开24V接线，找出短路点。'],
+  'FR|E.CTE': ['PU通讯电缆短路或针脚接错。', '拔下PU电缆，检查电缆和接口；使用原厂电缆。'],
+  'FR|Err': ['运行中写参数；参数被锁定；输入值超出范围。', '停止变频器后再写入。检查Pr.77（参数写入禁止）和允许范围。'],
+  'FR|HOLD': ['按键锁定功能已启用。', '按住MODE键约2秒解锁。'],
+  'FR|LOCd': ['已在Pr.297设定密码。', '在Pr.296输入正确密码。忘记密码则须全部参数清除。'],
+  'MR-J4|AL.10': ['电源电压下降；缺相；输入接触器接触不良。', '带载测量电源电压，紧固L1/L2/L3端子，检查熔断器。'],
+  'MR-J4|AL.11': ['驱动器内控制板或电源板损坏；强干扰。', '断电后重新上电。反复出现则更换伺服放大器。'],
+  'MR-J4|AL.12': ['控制板损坏；强干扰。', '断电后重新上电。反复出现则更换伺服放大器。'],
+  'MR-J4|AL.13': ['控制板上的时钟电路异常。', '尝试断电重启；反复出现则更换伺服放大器。'],
+  'MR-J4|AL.14': ['干扰导致CPU处理超时；控制板损坏。', '检查接地，动力线与信号线分开走线。反复出现则更换驱动器。'],
+  'MR-J4|AL.15': ['参数写入次数过多或写入时停电导致EEPROM损坏。', '重新写入参数；仍报警则更换放大器。'],
+  'MR-J4|AL.16': ['编码器电缆断线、松动、插错；编码器损坏；干扰。', '重新插好并测量编码器电缆通断。换一根电缆试。编码器电缆与动力线分开。'],
+  'MR-J4|AL.17': ['放大器硬件损坏。', '更换伺服放大器。'],
+  'MR-J4|AL.19': ['驱动器内部Flash存储器损坏。', '更换伺服放大器。'],
+  'MR-J4|AL.1A': ['电机型号与放大器不匹配；电机参数错误。', '按样本核对电机和放大器型号；按正确组合重设参数。'],
+  'MR-J4|AL.1E': ['编码器损坏；编码器电缆受干扰或时通时断。', '检查CN2电缆和电缆屏蔽接地。编码器损坏则更换电机。'],
+  'MR-J4|AL.1F': ['所配电机的编码器与驱动器不兼容。', '按样本检查电机与驱动器是否为正确组合。'],
+  'MR-J4|AL.20': ['编码器电缆接触不良、插头受潮；干扰；编码器损坏。', '检查插头和防潮密封圈，电缆远离动力线重新走线，测量通断。'],
+  'MR-J4|AL.21': ['干扰、强振动或编码器损坏导致编码器数据错误。', '检查编码器电缆、抗干扰和接地。检查机械振动。必要时更换电机。'],
+  'MR-J4|AL.24': ['电机动力电缆碰壳；电机绝缘烧坏。', '断电并等CHARGE灯熄灭。拆下U/V/W，分别测量电缆和电机绝缘。'],
+  'MR-J4|AL.25': ['编码器电池耗尽或断电时拔掉了电池线。', '更换电池，然后必须重新回原点并重设绝对位置。'],
+  'MR-J4|AL.30': ['制动过多；制动电阻阻值不对、断路或未接；制动电阻参数错误。', '测量制动电阻，检查P/C接线。正确设定制动电阻类型参数。减少急停次数。'],
+  'MR-J4|AL.31': ['速度指令过高；增益过高导致超调；编码器信号错误。', '降低速度指令，重新调整增益（自动调谐），检查编码器和电子齿轮比。'],
+  'MR-J4|AL.32': ['U/V/W输出短路；电机机械卡死；增益过高；IGBT损坏。', '断电后测量输出电缆通断和绝缘。手动盘车检查是否卡死。降低增益后空载试运行。'],
+  'MR-J4|AL.33': ['电网电压高；大惯量负载未装制动电阻；制动电阻断路。', '测量电网电压。安装或更换阻值正确的制动电阻，检查P/C接线。'],
+  'MR-J4|AL.34': ['SSCNET光纤电缆脏污、折断、插接不牢；干扰。', '用专用擦拭布清洁光纤端头，插牢，折断则更换电缆。'],
+  'MR-J4|AL.35': ['PLC发出的脉冲频率超过允许值；脉冲线上有干扰。', '降低脉冲频率或修改电子齿轮比。使用带屏蔽的双绞线，屏蔽层接地。'],
+  'MR-J4|AL.37': ['参数超出范围或相互矛盾；EEPROM异常。', '查看报警附带的参数号，按范围重新设定。必要时恢复出厂设定后重新写入。'],
+  'MR-J4|AL.3A': ['驱动器内浪涌抑制电路（继电器、电阻）损坏；电源通断过于频繁。', '不要频繁通断电源。反复出现则更换驱动器。'],
+  'MR-J4|AL.3E': ['控制模式（PA01）与接线/控制器不符；运行中更改了模式。', '将PA01重新设为正确的控制模式，断电后重新上电。'],
+  'MR-J4|AL.42': ['指令与反馈偏差过大；U/V/W相序接错；编码器偏移。', '检查U/V/W相序、编码器电缆以及机械负载是否卡死。'],
+  'MR-J4|AL.45': ['风扇损坏、散热片积尘、柜内温度高、负荷率高。', '清洁散热片，更换风扇，检查柜体排风扇和安装间距。'],
+  'MR-J4|AL.46': ['电机长时间过载；环境温度高；电机内温度传感器异常。', '测量电机外壳温度，减轻负载或延长周期时间。检查编码器电缆（传输温度信号）。'],
+  'MR-J4|AL.47': ['风扇卡住、积尘或损坏。', '清洁或更换放大器风扇。'],
+  'MR-J4|AL.50': ['长时间超过额定转矩运行；机械卡死；抱闸未松开；增益低。', '手动盘车检查是否卡死，检查电磁抱闸是否松开，减轻负载或调整增益。'],
+  'MR-J4|AL.51': ['电机被卡死；U/V/W相序接错；编码器错误。', '检查机械是否有障碍物，核对相序和编码器电缆。'],
+  'MR-J4|AL.52': ['负载重或卡死；增益过低；加速时间过短；抱闸未松开。', '检查机械和抱闸，提高增益，延长加速时间，检查转矩限制。'],
+  'MR-J4|AL.56': ['运行中急停回路断开；EM2/EM1端子接线错误。', '检查急停按钮、安全继电器和急停端子接线。'],
+  'MR-J4|AL.63': ['STO两路信号长时间不一致；一路接线断开。', '检查STO两路回路和安全继电器，测量通断时间。'],
+  'MR-J4|AL.8A': ['上位机（PLC/PC）停止发送指令；通讯电缆松动。', '检查电缆和上位机程序，核对两端通讯参数。'],
+  'MR-J4|AL.8E': ['波特率不符、干扰、电缆损坏。', '重新设定通讯参数，使用屏蔽电缆，屏蔽层接地。'],
+  'MR-J4|AL.888': ['放大器CPU死机；强干扰。', '断电重启。反复出现则检查接地和抗干扰，然后更换放大器。'],
+  'MR-J4|AL.90': ['上电后或绝对位置丢失后尚未回原点。', '自动运行前先执行回原点。'],
+  'MR-J4|AL.91': ['即将达到AL.45阈值——散热不良或柜内温度高。', '在变成停机报警前清洁散热片，检查柜体风扇。'],
+  'MR-J4|AL.92': ['编码器电池被拔下、电池线松动或电池电压低。', '在放大器通电状态下检查电池线并更换电池，以免丢失绝对位置。'],
+  'MR-J4|AL.95': ['STO安全回路断开；CN8插头被拔出。', '检查安全停止回路和CN8插头。'],
+  'MR-J4|AL.96': ['回原点未完成：没有Z相脉冲、中途停止。', '重新回原点；检查原点传感器和回原点速度。'],
+  'MR-J4|AL.99': ['碰到LSP / LSN限位开关。', '反向退出限位；检查限位开关及接线。'],
+  'MR-J4|AL.9F': ['保持绝对位置的电池即将耗尽。', '在放大器通电时立即更换电池；断电时更换会丢失位置（AL.25）。'],
+  'MR-J4|AL.E0': ['制动电阻使用率接近允许值。', '在变成AL.30前减少急停次数或加装更大的制动电阻。'],
+  'MR-J4|AL.E1': ['转矩接近过载阈值。', '在变成AL.50前减轻负载或检查机械。'],
+  'MR-J4|AL.E2': ['电机温度接近阈值：负载重、环境热、风扇损坏。', '在变成AL.46前减轻负载，检查电机周围通风。'],
+  'MR-J4|AL.E3': ['干扰导致绝对值编码器多圈计数错误。', '检查编码器电缆，重新回原点。'],
+  'MR-J4|AL.E4': ['控制器写入的参数超出允许范围。', '检查刚写入的参数值。'],
+  'MR-J4|AL.E6': ['急停端子EM2/EM1断开。', '松开急停按钮并检查安全回路。'],
+  'MR-J4|AL.E8': ['驱动器风扇积尘，即将损坏。', '在变成AL.47前清洁或更换风扇。'],
+  'MR-J4|AL.E9': ['控制电源已接通，但主电源L1/L2/L3未接通。', '检查主电源接触器及其控制回路。'],
+  'MR-J4|AL.EC': ['短时间内多次出现峰值电流。', '降低加减速频率，检查负载惯量。'],
+  'MR-J4|AL.F0': ['驱动器刚自动处理了瞬时欠压或过载以免停机。', '检查电源和负载；这是AL.10 / AL.50的早期征兆。']
+};
+// [loại thiết bị, dòng, mã, tên VI, tên ZH, nguyên nhân, cách xử lý, (nguyên nhân ZH, cách xử lý ZH, tên tiếng Anh)]
+const TT_LOI = [
+  // ----- Biến tần Mitsubishi FR (E700 · D700 · A700 · F700) -----
+  ['BT', 'FR', 'E.OC1', 'Quá dòng khi tăng tốc', '加速中过电流', 'Thời gian tăng tốc quá ngắn; tải kẹt hoặc nặng đột ngột; ngắn mạch đầu ra; đặt mô-men khởi động quá cao.', 'Kéo dài thời gian tăng tốc (Pr.7). Quay tay thử trục xem có kẹt không. Đo cách điện và thông mạch ba pha đầu ra, kiểm tra cáp ra motor.'],
+  ['BT', 'FR', 'E.OC2', 'Quá dòng khi chạy đều', '恒速中过电流', 'Tải tăng đột ngột, kẹt cơ khí; mất pha đầu ra; cáp ra chạm chập.', 'Kiểm tra tải cơ khí và bạc đạn. Đo dòng ba pha xem có lệch. Kiểm tra cáp và đầu cốt ra motor.'],
+  ['BT', 'FR', 'E.OC3', 'Quá dòng khi giảm tốc / dừng', '减速中过电流', 'Thời gian giảm tốc quá ngắn; phanh cơ khí bó; tải quán tính lớn.', 'Kéo dài thời gian giảm tốc (Pr.8). Kiểm tra phanh cơ khí có nhả hết không. Cân nhắc lắp điện trở hãm.'],
+  ['BT', 'FR', 'E.OV1', 'Quá áp khi tăng tốc', '加速中过电压', 'Điện áp lưới cao; tải kéo ngược trong lúc tăng tốc.', 'Đo điện áp lưới. Bật chức năng chống quá áp (Pr.882–885) hoặc kéo dài thời gian tăng tốc.'],
+  ['BT', 'FR', 'E.OV2', 'Quá áp khi chạy đều', '恒速中过电压', 'Tải kéo ngược (hạ hàng, băng tải xuống dốc); điện áp lưới dao động cao.', 'Lắp điện trở hãm hoặc bộ hãm tái sinh. Kiểm tra điện áp lưới và máy biến áp.'],
+  ['BT', 'FR', 'E.OV3', 'Quá áp khi giảm tốc / dừng', '减速中过电压', 'Giảm tốc quá nhanh với tải quán tính lớn — năng lượng trả về làm dâng áp DC bus.', 'Kéo dài thời gian giảm tốc (Pr.8). Lắp điện trở hãm đúng công suất; kiểm tra điện trở hãm có đứt không.'],
+  ['BT', 'FR', 'E.THT', 'Quá tải biến tần (rơle nhiệt điện tử)', '变频器过载', 'Chạy quá dòng định mức biến tần kéo dài; biến tần chọn nhỏ hơn tải.', 'Giảm tải hoặc đổi biến tần công suất lớn hơn. Kiểm tra Pr.9 đặt đúng dòng motor chưa.'],
+  ['BT', 'FR', 'E.THM', 'Quá tải động cơ (rơle nhiệt điện tử)', '电机过载', 'Motor chạy quá tải lâu; đặt Pr.9 sai; motor quạt làm mát hỏng; chạy tần số thấp kéo dài.', 'Đo dòng thực tế của motor. Đặt lại Pr.9 bằng dòng định mức trên nhãn motor. Kiểm tra quạt và tải cơ khí.'],
+  ['BT', 'FR', 'E.FIN', 'Quá nhiệt tản nhiệt', '散热片过热', 'Quạt làm mát hỏng hoặc bám bụi; nhiệt độ tủ cao; lắp sát tường thiếu khe thoát nhiệt.', 'Vệ sinh tản nhiệt và lưới gió, thay quạt. Kiểm tra quạt hút tủ và nhiệt độ trong tủ.'],
+  ['BT', 'FR', 'E.IPF', 'Mất điện tức thời', '瞬时停电', 'Lưới chớp mất điện; tiếp điểm contactor đầu vào rỗ; sụt áp do khởi động tải lớn gần đó.', 'Kiểm tra nguồn vào và các đầu cốt R/S/T. Bật chức năng chạy tiếp khi mất điện ngắn (Pr.57) nếu quy trình cho phép.'],
+  ['BT', 'FR', 'E.UVT', 'Thấp áp', '欠电压', 'Điện áp lưới tụt; mất pha đầu vào; contactor hoặc cầu chì đầu vào tiếp xúc kém.', 'Đo điện áp ba pha đầu vào lúc đang tải. Siết lại đầu cốt, kiểm tra cầu chì và contactor.'],
+  ['BT', 'FR', 'E.ILF', 'Mất pha đầu vào', '输入缺相', 'Đứt một pha nguồn; cầu chì một pha đứt; đầu cốt lỏng.', 'Đo điện áp từng pha R/S/T. Kiểm tra cầu chì, aptomat và đầu cốt.'],
+  ['BT', 'FR', 'E.LF', 'Mất pha đầu ra', '输出缺相', 'Đứt một pha cáp ra motor; đầu cốt motor lỏng; cuộn dây motor đứt.', 'Đo thông mạch ba pha ra motor và điện trở ba cuộn dây xem có cân nhau không.'],
+  ['BT', 'FR', 'E.GF', 'Chạm đất đầu ra', '输出侧接地故障', 'Cáp ra motor chạm vỏ; motor ẩm hoặc cháy cách điện.', 'Tháo cáp ra, đo cách điện (megaohm) riêng cáp và riêng motor để khoanh vùng. Sấy hoặc thay motor nếu cách điện thấp.'],
+  ['BT', 'FR', 'E.OLT', 'Dừng do chống kẹt (stall prevention)', '失速防止停止', 'Tải quá nặng kéo dài, biến tần giữ dòng ở mức chống kẹt rồi ngắt.', 'Giảm tải, kiểm tra cơ khí. Xem lại mức chống kẹt Pr.22 và thời gian tăng/giảm tốc.'],
+  ['BT', 'FR', 'E.OHT', 'Rơle nhiệt ngoài tác động', '外部热继电器动作', 'Rơle nhiệt của motor nhảy; đấu dây chân OH bị hở.', 'Kiểm tra rơle nhiệt và dòng motor. Nếu không dùng chân OH thì phải đấu tắt theo hướng dẫn.'],
+  ['BT', 'FR', 'E.PTC', 'Nhiệt điện trở PTC tác động', 'PTC热敏电阻动作', 'Motor quá nhiệt; cảm biến PTC đứt hoặc đấu sai.', 'Đo nhiệt độ motor và thông mạch PTC. Kiểm tra quạt làm mát của motor.'],
+  ['BT', 'FR', 'E.BE', 'Lỗi transistor hãm', '制动晶体管异常', 'Transistor hãm hỏng do hãm liên tục; điện trở hãm sai trị số hoặc chập.', 'Cắt nguồn, đo điện trở hãm. Hỏng transistor hãm thì phải sửa hoặc thay biến tần.'],
+  ['BT', 'FR', 'E.PE', 'Lỗi bộ nhớ thông số', '参数存储异常', 'EEPROM hỏng do ghi thông số quá nhiều lần hoặc mất điện lúc đang ghi.', 'Thử reset về mặc định rồi nạp lại thông số. Vẫn báo lỗi thì thay bo điều khiển.'],
+  ['BT', 'FR', 'E.PUE', 'Mất kết nối bàn phím (PU)', '操作面板脱落', 'Bàn phím tháo ra khi Pr.75 đang đặt chặn; cáp PU lỏng.', 'Cắm lại bàn phím, kiểm tra cáp. Xem lại Pr.75 nếu cần tháo bàn phím khi chạy.'],
+  ['BT', 'FR', 'E.RET', 'Vượt số lần chạy lại', '重试次数超限', 'Lỗi gốc lặp lại nhiều lần, biến tần thử chạy lại hết số lần cho phép.', 'Xem lịch sử lỗi trong biến tần để tìm lỗi gốc rồi xử lý lỗi đó, đừng chỉ tăng số lần chạy lại.'],
+  ['BT', 'FR', 'E.CPU', 'Lỗi CPU', 'CPU异常', 'Nhiễu từ thiết bị khác; bo điều khiển hỏng.', 'Kiểm tra tiếp đất và chống nhiễu, tách cáp động lực khỏi cáp tín hiệu. Vẫn lỗi thì thay bo.'],
+  ['BT', 'FR', 'E.OPT', 'Lỗi card mở rộng', '选件异常', 'Card truyền thông hoặc card mở rộng cắm lỏng, hỏng, đặt sai thông số.', 'Cắt nguồn, cắm lại card. Kiểm tra thông số truyền thông và cáp mạng.'],
+  ['BT', 'FR', 'E.AIE', 'Lỗi đầu vào analog', '模拟量输入异常', 'Đặt đầu vào dòng/áp sai so với công tắc gạt; tín hiệu vượt dải.', 'Kiểm tra công tắc chọn V/I và thông số tương ứng; đo tín hiệu đưa vào.'],
+  ['BT', 'FR', 'E.SAF', 'Lỗi mạch an toàn', '安全回路异常', 'Chân an toàn S1/S2 hở; dây nối tắt an toàn bị tháo.', 'Kiểm tra mạch dừng khẩn và đấu nối chân an toàn theo sơ đồ.'],
+  ['BT', 'FR', 'OL', 'Cảnh báo chống kẹt quá dòng', '过电流失速防止中', 'Biến tần đang giữ dòng để chống kẹt — chưa ngắt nhưng sắp ngắt.', 'Giảm tải hoặc kéo dài thời gian tăng tốc trước khi thành E.OLT.'],
+  ['BT', 'FR', 'oL', 'Cảnh báo chống kẹt quá áp', '过电压失速防止中', 'Đang giảm tốc, áp DC bus dâng cao, biến tần tự kéo dài giảm tốc.', 'Kéo dài thời gian giảm tốc hoặc lắp điện trở hãm.'],
+  ['BT', 'FR', 'TH', 'Cảnh báo trước quá tải nhiệt', '热过载预报警', 'Đã đạt ngưỡng cảnh báo của rơle nhiệt điện tử, sắp thành E.THM / E.THT.', 'Giảm tải ngay, kiểm tra quạt motor và dòng thực tế.'],
+  ['BT', 'FR', 'RB', 'Cảnh báo điện trở hãm làm việc nhiều', '制动电阻预报警', 'Tỉ lệ thời gian hãm vượt mức cho phép của điện trở.', 'Giảm số lần dừng gấp, hoặc lắp điện trở hãm lớn hơn.'],
+  ['BT', 'FR', 'FN', 'Lỗi quạt làm mát', '风扇异常', 'Quạt kẹt bụi, hỏng, hoặc tốc độ giảm.', 'Vệ sinh hoặc thay quạt. Kiểm tra lưới lọc gió tủ điện.'],
+  ['BT', 'FR', 'PS', 'Dừng từ bàn phím', '操作面板停止', 'Người vận hành bấm STOP trên bàn phím khi đang chạy chế độ ngoài.', 'Reset lỗi rồi chạy lại từ đúng nguồn lệnh; xem Pr.75.'],
+  ['BT', 'FR', 'E.P24', 'Chập nguồn 24V ra', '24V输出短路', 'Chân 24V ra bị chạm; cảm biến đấu vào bị chập.', 'Tháo lần lượt các dây 24V để tìm điểm chạm.'],
+  ['BT', 'FR', 'E.CTE', 'Chập nguồn cổng PU', 'PU接口电源短路', 'Cáp truyền thông PU chạm hoặc sai chân.', 'Rút cáp PU, kiểm tra cáp và cổng; dùng đúng cáp của hãng.'],
+  ['BT', 'FR', 'Err', 'Lỗi thao tác / ghi thông số', '操作或参数写入错误', 'Ghi thông số khi đang chạy; thông số bị khoá; nhập trị số ngoài dải.', 'Dừng biến tần rồi ghi lại. Kiểm tra Pr.77 (khoá ghi thông số) và dải cho phép.'],
+  ['BT', 'FR', 'HOLD', 'Bàn phím đang khoá', '操作面板锁定', 'Chức năng khoá phím đang bật.', 'Giữ phím MODE khoảng 2 giây để mở khoá.'],
+  ['BT', 'FR', 'LOCd', 'Đang khoá bằng mật khẩu', '密码锁定中', 'Đã đặt mật khẩu ở Pr.297.', 'Nhập đúng mật khẩu ở Pr.296. Mất mật khẩu thì phải reset toàn bộ thông số.'],
+  // ----- Servo / driver Mitsubishi MR-J4 · MR-JE -----
+  ['SV', 'MR-J4', 'AL.10', 'Thấp áp', '欠电压', 'Điện áp nguồn tụt; mất pha; contactor đầu vào tiếp xúc kém.', 'Đo điện áp nguồn lúc đang tải, siết lại đầu cốt L1/L2/L3, kiểm tra cầu chì.'],
+  ['SV', 'MR-J4', 'AL.12', 'Lỗi bộ nhớ 1 (RAM)', '存储器异常1', 'Bo điều khiển hỏng; nhiễu mạnh.', 'Cắt nguồn và bật lại. Lặp lại thì thay bộ khuếch đại servo.'],
+  ['SV', 'MR-J4', 'AL.13', 'Lỗi đồng hồ', '时钟异常', 'Lỗi mạch định thời trên bo điều khiển.', 'Thử tắt bật nguồn; lặp lại thì thay bộ khuếch đại servo.'],
+  ['SV', 'MR-J4', 'AL.15', 'Lỗi bộ nhớ 2 (EEP-ROM)', '存储器异常2', 'EEPROM hỏng do ghi thông số quá nhiều lần hoặc mất điện lúc ghi.', 'Nạp lại thông số; vẫn lỗi thì thay bộ khuếch đại.'],
+  ['SV', 'MR-J4', 'AL.16', 'Lỗi truyền thông encoder lần đầu', '编码器初始通信异常1', 'Cáp encoder đứt, lỏng, cắm sai; encoder hỏng; nhiễu.', 'Cắm lại và đo thông mạch cáp encoder. Thử cáp khác. Tách cáp encoder khỏi cáp động lực.'],
+  ['SV', 'MR-J4', 'AL.17', 'Lỗi bo mạch', '电路板异常', 'Hỏng phần cứng bộ khuếch đại.', 'Thay bộ khuếch đại servo.'],
+  ['SV', 'MR-J4', 'AL.1A', 'Sai tổ hợp động cơ', '伺服电机组合错误', 'Lắp motor không đúng mã với bộ khuếch đại; thông số motor sai.', 'Đối chiếu mã motor và mã amplifier theo catalogue; đặt lại thông số cho đúng cặp.'],
+  ['SV', 'MR-J4', 'AL.20', 'Lỗi truyền thông encoder khi chạy', '编码器通信异常1', 'Cáp encoder chập chờn, đầu nối ẩm; nhiễu; encoder hỏng.', 'Kiểm tra đầu nối và gioăng chống ẩm, đi lại cáp xa cáp động lực, đo thông mạch.'],
+  ['SV', 'MR-J4', 'AL.24', 'Lỗi mạch chính (chạm đất)', '主回路异常（接地）', 'Cáp động lực ra motor chạm vỏ; motor cháy cách điện.', 'Cắt nguồn, chờ đèn CHARGE tắt. Tháo cáp U/V/W, đo cách điện riêng cáp và riêng motor.'],
+  ['SV', 'MR-J4', 'AL.25', 'Mất vị trí tuyệt đối', '绝对位置丢失', 'Pin encoder hết hoặc cáp pin tháo ra khi mất nguồn.', 'Thay pin, sau đó phải chạy lại gốc (home) và đặt lại vị trí tuyệt đối.'],
+  ['SV', 'MR-J4', 'AL.30', 'Lỗi hãm tái sinh', '回生异常', 'Hãm quá nhiều; điện trở hãm sai trị số, đứt hoặc chưa đấu; thông số điện trở hãm sai.', 'Đo điện trở hãm, kiểm tra đấu nối P/C. Đặt đúng thông số loại điện trở hãm. Giảm số lần dừng gấp.'],
+  ['SV', 'MR-J4', 'AL.31', 'Vượt tốc', '超速', 'Lệnh tốc độ vượt mức; chỉnh gain quá cao gây vọt lố; encoder sai tín hiệu.', 'Giảm lệnh tốc độ, chỉnh lại gain (auto tuning), kiểm tra encoder và tỉ số truyền.'],
+  ['SV', 'MR-J4', 'AL.32', 'Quá dòng', '过电流', 'Ngắn mạch đầu ra U/V/W; motor kẹt cơ khí; gain quá cao; IGBT hỏng.', 'Cắt nguồn, đo thông mạch và cách điện cáp ra. Quay tay trục xem có kẹt. Giảm gain rồi thử lại không tải.'],
+  ['SV', 'MR-J4', 'AL.33', 'Quá áp', '过电压', 'Điện áp lưới cao; thiếu điện trở hãm khi tải quán tính lớn; điện trở hãm đứt.', 'Đo điện áp lưới. Lắp hoặc thay điện trở hãm đúng trị số, kiểm tra đấu nối P/C.'],
+  ['SV', 'MR-J4', 'AL.34', 'Lỗi nhận dữ liệu SSCNET', 'SSCNET接收异常', 'Cáp quang SSCNET bẩn, gãy, cắm lỏng; nhiễu.', 'Lau đầu cáp quang bằng khăn chuyên dụng, cắm lại chắc, thay cáp nếu gãy gập.'],
+  ['SV', 'MR-J4', 'AL.35', 'Lỗi tần số xung lệnh', '指令频率异常', 'Tần số xung từ PLC vượt mức cho phép; nhiễu trên dây xung.', 'Giảm tần số xung hoặc đổi tỉ lệ điện tử. Dùng cáp xoắn có chống nhiễu, nối đất vỏ cáp.'],
+  ['SV', 'MR-J4', 'AL.37', 'Lỗi thông số', '参数异常', 'Thông số đặt ngoài dải hoặc mâu thuẫn nhau; EEPROM lỗi.', 'Xem số thông số báo kèm, đặt lại cho đúng dải. Cần thì reset về mặc định rồi nạp lại.'],
+  ['SV', 'MR-J4', 'AL.42', 'Lỗi điều khiển servo', '伺服控制异常', 'Sai lệch giữa lệnh và phản hồi quá lớn; đấu sai pha U/V/W; encoder lệch.', 'Kiểm tra thứ tự pha U/V/W, cáp encoder, và tải cơ khí có bị kẹt không.'],
+  ['SV', 'MR-J4', 'AL.45', 'Quá nhiệt linh kiện mạch chính', '主回路器件过热', 'Quạt hỏng, tản nhiệt bám bụi, nhiệt độ tủ cao, chu kỳ làm việc nặng.', 'Vệ sinh tản nhiệt, thay quạt, kiểm tra quạt hút tủ và khoảng cách lắp đặt.'],
+  ['SV', 'MR-J4', 'AL.46', 'Quá nhiệt động cơ servo', '伺服电机过热', 'Motor chạy quá tải lâu; môi trường nóng; cảm biến nhiệt trong motor lỗi.', 'Đo nhiệt độ vỏ motor, giảm tải hoặc tăng thời gian chu kỳ. Kiểm tra cáp encoder (mang tín hiệu nhiệt).'],
+  ['SV', 'MR-J4', 'AL.47', 'Lỗi quạt làm mát', '冷却风扇异常', 'Quạt kẹt, bám bụi hoặc hỏng.', 'Vệ sinh hoặc thay quạt của bộ khuếch đại.'],
+  ['SV', 'MR-J4', 'AL.50', 'Quá tải 1', '过载1', 'Chạy quá mô-men định mức kéo dài; kẹt cơ khí; phanh chưa nhả; gain thấp.', 'Quay tay trục kiểm tra kẹt, kiểm tra phanh điện từ đã nhả chưa, giảm tải hoặc chỉnh gain.'],
+  ['SV', 'MR-J4', 'AL.51', 'Quá tải 2 (dòng đỉnh kéo dài)', '过载2', 'Motor bị chặn cứng; đấu sai pha U/V/W; encoder sai.', 'Kiểm tra cơ khí có vật cản, đối chiếu lại thứ tự pha và cáp encoder.'],
+  ['SV', 'MR-J4', 'AL.52', 'Sai lệch vị trí quá lớn', '误差过大', 'Tải nặng hoặc kẹt; gain quá thấp; thời gian tăng tốc quá ngắn; phanh chưa nhả.', 'Kiểm tra cơ khí và phanh, tăng gain, kéo dài thời gian tăng tốc, kiểm tra giới hạn mô-men.'],
+  ['SV', 'MR-J4', 'AL.56', 'Lỗi dừng khẩn cấp', '强制停止异常', 'Mạch dừng khẩn hở trong lúc đang chạy; đấu chân EM2/EM1 sai.', 'Kiểm tra nút dừng khẩn, rơle an toàn và đấu nối chân dừng khẩn.'],
+  ['SV', 'MR-J4', 'AL.63', 'Lỗi thời gian STO', 'STO时序异常', 'Hai kênh tín hiệu STO lệch nhau quá lâu; dây một kênh hở.', 'Kiểm tra cả hai kênh STO và rơle an toàn, đo thời gian đóng cắt.'],
+  ['SV', 'MR-J4', 'AL.8A', 'Hết thời gian chờ truyền thông nối tiếp', '串行通信超时', 'Chủ (PLC/PC) ngừng gửi lệnh; cáp truyền thông lỏng.', 'Kiểm tra cáp và chương trình phía chủ, đối chiếu thông số truyền thông hai đầu.'],
+  ['SV', 'MR-J4', 'AL.8E', 'Lỗi truyền thông nối tiếp', '串行通信异常', 'Sai tốc độ baud, nhiễu, cáp hỏng.', 'Đặt lại thông số truyền thông, dùng cáp có chống nhiễu, nối đất vỏ cáp.'],
+  ['SV', 'MR-J4', 'AL.888', 'Lỗi watchdog', '看门狗异常', 'CPU bộ khuếch đại treo; nhiễu mạnh.', 'Tắt bật nguồn. Lặp lại thì kiểm tra tiếp đất, chống nhiễu, rồi thay bộ khuếch đại.'],
+  ['SV', 'MR-J4', 'AL.90', 'Cảnh báo chưa về gốc', '原点未完成警告', 'Chưa chạy về gốc sau khi cấp nguồn hoặc sau khi mất vị trí tuyệt đối.', 'Chạy lệnh về gốc (home) trước khi chạy tự động.'],
+  ['SV', 'MR-J4', 'AL.91', 'Cảnh báo quá nhiệt bộ khuếch đại', '伺服放大器过热警告', 'Sắp đạt ngưỡng AL.45 — tản nhiệt kém hoặc tủ nóng.', 'Vệ sinh tản nhiệt, kiểm tra quạt tủ trước khi thành lỗi dừng máy.'],
+  ['SV', 'MR-J4', 'AL.92', 'Cảnh báo đứt cáp pin', '电池电缆断线警告', 'Pin encoder tháo ra, cáp pin lỏng hoặc pin yếu.', 'Kiểm tra cáp pin và thay pin khi máy vẫn có nguồn, để không mất vị trí tuyệt đối.'],
+  ['SV', 'MR-J4', 'AL.9F', 'Cảnh báo pin yếu', '电池电压低警告', 'Pin giữ vị trí tuyệt đối sắp hết.', 'Thay pin ngay khi bộ khuếch đại đang có nguồn; thay lúc mất nguồn sẽ mất vị trí (AL.25).'],
+  ['SV', 'MR-J4', 'AL.E0', 'Cảnh báo hãm tái sinh nhiều', '回生过多警告', 'Điện trở hãm làm việc gần mức cho phép.', 'Giảm số lần dừng gấp hoặc lắp điện trở hãm lớn hơn trước khi thành AL.30.'],
+  ['SV', 'MR-J4', 'AL.E1', 'Cảnh báo quá tải 1', '过载警告1', 'Mô-men đang gần ngưỡng quá tải.', 'Giảm tải hoặc kiểm tra cơ khí trước khi thành AL.50.'],
+  ['SV', 'MR-J4', 'AL.E6', 'Cảnh báo dừng khẩn servo', '伺服强制停止警告', 'Chân dừng khẩn EM2/EM1 đang hở.', 'Nhả nút dừng khẩn và kiểm tra mạch an toàn.'],
+  ['SV', 'MR-J4', 'AL.E9', 'Cảnh báo chưa đóng mạch chính', '主回路未接通警告', 'Chưa cấp nguồn động lực L1/L2/L3 trong khi nguồn điều khiển đã có.', 'Kiểm tra contactor nguồn động lực và mạch điều khiển contactor đó.'],
+  ['SV', 'MR-J4', 'AL.EC', 'Cảnh báo quá tải 2', '过载警告2', 'Dòng đỉnh lặp lại nhiều lần trong thời gian ngắn.', 'Giảm tần suất tăng/giảm tốc, kiểm tra tải quán tính.'],
+  // ----- Biến tần Inovance MD (MD200 · MD280 · MD290 · MD310 · MD380 · MD500 · MD520) -----
+  ['BT', 'MD', 'Err01', 'Bảo vệ khối nghịch lưu', '逆变单元保护', 'Ngắn mạch đầu ra U/V/W; cáp ra chạm nhau hoặc chạm vỏ; mô-đun IGBT hỏng; thời gian tăng tốc quá ngắn.', 'Cắt nguồn, tháo cáp ra motor rồi đo thông mạch và cách điện. Chạy thử không tải; vẫn báo lỗi là hỏng mô-đun công suất.'],
+  ['BT', 'MD', 'Err02', 'Quá dòng khi tăng tốc', '加速过流', 'Thời gian tăng tốc quá ngắn; tải nặng hoặc kẹt; công suất biến tần nhỏ hơn tải; bù mô-men thủ công đặt cao.', 'Kéo dài thời gian tăng tốc (F0-17). Quay tay thử trục. Giảm bù mô-men. Nếu tải thật nặng thì đổi biến tần lớn hơn.'],
+  ['BT', 'MD', 'Err03', 'Quá dòng khi giảm tốc', '减速过流', 'Thời gian giảm tốc quá ngắn; tải quán tính lớn; thiếu điện trở hãm; phanh cơ khí bó.', 'Kéo dài thời gian giảm tốc (F0-18). Lắp hoặc kiểm tra điện trở hãm. Kiểm tra phanh cơ khí có nhả hết không.'],
+  ['BT', 'MD', 'Err04', 'Quá dòng khi chạy đều', '恒速过流', 'Tải tăng đột ngột; kẹt cơ khí; mất pha đầu ra; công suất biến tần nhỏ.', 'Kiểm tra tải và bạc đạn. Đo dòng ba pha xem có lệch. Kiểm tra cáp và đầu cốt ra motor.'],
+  ['BT', 'MD', 'Err05', 'Quá áp khi tăng tốc', '加速过压', 'Điện áp lưới cao; tải kéo ngược trong lúc tăng tốc.', 'Đo điện áp lưới. Kéo dài thời gian tăng tốc. Kiểm tra có nguồn ngoài kéo trục không.'],
+  ['BT', 'MD', 'Err06', 'Quá áp khi giảm tốc', '减速过压', 'Giảm tốc quá nhanh với tải quán tính lớn; thiếu điện trở hãm hoặc điện trở hãm đứt.', 'Kéo dài thời gian giảm tốc. Đo điện trở hãm, kiểm tra đấu nối P/PB (hoặc (+)/PB).'],
+  ['BT', 'MD', 'Err07', 'Quá áp khi chạy đều', '恒速过压', 'Tải kéo ngược (hạ hàng, băng tải xuống dốc); điện áp lưới dao động cao.', 'Lắp điện trở hãm hoặc bộ hãm. Kiểm tra điện áp lưới và máy biến áp.'],
+  ['BT', 'MD', 'Err08', 'Lỗi nguồn điều khiển', '控制电源故障', 'Điện áp vào vượt dải cho phép; nguồn switching trong biến tần hỏng.', 'Đo điện áp vào có đúng dải ghi trên nhãn không. Vẫn lỗi thì phải sửa bo nguồn.'],
+  ['BT', 'MD', 'Err09', 'Thấp áp', '欠压故障', 'Điện áp lưới tụt; mất pha đầu vào; contactor hoặc cầu chì tiếp xúc kém; mất điện tức thời.', 'Đo điện áp ba pha lúc đang tải. Siết đầu cốt R/S/T, kiểm tra cầu chì và contactor.'],
+  ['BT', 'MD', 'Err10', 'Quá tải biến tần', '变频器过载', 'Chạy quá dòng định mức biến tần kéo dài; chọn biến tần nhỏ hơn tải.', 'Giảm tải hoặc đổi biến tần công suất lớn hơn. Kiểm tra tải cơ khí có nặng bất thường không.'],
+  ['BT', 'MD', 'Err11', 'Quá tải động cơ', '电机过载', 'Motor chạy quá tải lâu; hệ số bảo vệ quá tải (F9-01) đặt sai; quạt làm mát motor hỏng.', 'Đo dòng thực tế. Đặt lại F9-01 theo dòng trên nhãn motor. Kiểm tra quạt và tải cơ khí.'],
+  ['BT', 'MD', 'Err12', 'Mất pha đầu vào', '输入缺相', 'Đứt một pha nguồn; cầu chì một pha đứt; đầu cốt R/S/T lỏng.', 'Đo điện áp từng pha. Kiểm tra cầu chì, aptomat, siết lại đầu cốt.'],
+  ['BT', 'MD', 'Err13', 'Mất pha đầu ra', '输出缺相', 'Đứt một pha cáp ra motor; đầu cốt motor lỏng; cuộn dây motor đứt; contactor đầu ra tiếp xúc kém.', 'Đo thông mạch ba pha ra motor và điện trở ba cuộn dây xem có cân nhau không.'],
+  ['BT', 'MD', 'Err14', 'Quá nhiệt mô-đun', '模块过热', 'Quạt làm mát hỏng hoặc bám bụi; nhiệt độ tủ cao; lắp sát tường thiếu khe thoát nhiệt.', 'Vệ sinh tản nhiệt và lưới gió, thay quạt. Kiểm tra quạt hút tủ và nhiệt độ trong tủ.'],
+  ['BT', 'MD', 'Err15', 'Lỗi thiết bị ngoài', '外部设备故障', 'Chân DI đặt chức năng "lỗi ngoài" đang bị kích; rơle nhiệt ngoài nhảy.', 'Kiểm tra thiết bị đấu vào chân DI đó và rơle nhiệt của motor.'],
+  ['BT', 'MD', 'Err16', 'Lỗi truyền thông', '通讯故障', 'Cáp 485 đứt hoặc đấu ngược A/B; sai tốc độ baud hoặc địa chỉ; chủ ngừng gửi lệnh; thiếu điện trở đầu cuối.', 'Kiểm tra cáp và đấu nối 485+/485−, đối chiếu thông số truyền thông hai đầu, bật điện trở đầu cuối ở hai đầu tuyến.'],
+  ['BT', 'MD', 'Err17', 'Lỗi contactor nạp', '接触器故障', 'Contactor nạp mềm không đóng; điện áp lưới thấp; bo nguồn hỏng.', 'Đo điện áp vào. Nghe xem contactor trong biến tần có đóng không khi cấp nguồn.'],
+  ['BT', 'MD', 'Err18', 'Lỗi mạch đo dòng', '电流检测故障', 'Cảm biến Hall hoặc mạch đo dòng hỏng; đầu nối trong máy lỏng.', 'Tắt bật nguồn thử. Lặp lại thì phải sửa bo, không tự xử lý ở xưởng được.'],
+  ['BT', 'MD', 'Err19', 'Lỗi tự học thông số motor', '电机自学习故障', 'Thông số motor nhập sai; tự học khi motor còn nối tải; hết thời gian tự học.', 'Nhập lại đúng thông số trên nhãn motor, tháo tải rồi chạy tự học lại.'],
+  ['BT', 'MD', 'Err20', 'Lỗi encoder / card PG', '码盘故障', 'Cáp encoder đứt, lỏng, đấu sai; chọn sai loại encoder; card PG hỏng.', 'Kiểm tra cáp và loại encoder đã đặt đúng chưa; đi cáp encoder tách khỏi cáp động lực.'],
+  ['BT', 'MD', 'Err21', 'Lỗi đọc ghi thông số', '参数读写异常', 'EEPROM hỏng do ghi thông số quá nhiều lần hoặc mất điện lúc đang ghi.', 'Khôi phục mặc định rồi nạp lại thông số. Vẫn lỗi thì thay bo điều khiển.'],
+  ['BT', 'MD', 'Err22', 'Lỗi phần cứng', '变频器硬件故障', 'Mạch bảo vệ quá áp hoặc quá dòng phần cứng tác động.', 'Xử lý theo lỗi quá áp / quá dòng tương ứng trước. Vẫn lỗi thì phải sửa bo.'],
+  ['BT', 'MD', 'Err23', 'Chạm đất đầu ra', '对地短路', 'Cáp ra motor chạm vỏ; motor ẩm hoặc cháy cách điện.', 'Tháo cáp ra, đo cách điện (megaohm) riêng cáp và riêng motor. Sấy hoặc thay motor nếu cách điện thấp.'],
+  ['BT', 'MD', 'Err26', 'Đến hạn tổng giờ chạy', '累计运行时间到达', 'Tổng giờ chạy đã đạt mức đặt ở thông số bảo dưỡng.', 'Làm bảo dưỡng rồi xoá mốc giờ tích luỹ trong thông số.'],
+  ['BT', 'MD', 'Err27', 'Lỗi tự đặt 1', '用户自定义故障1', 'Chân DI đặt chức năng lỗi tự định nghĩa 1 đang bị kích.', 'Kiểm tra thiết bị đấu vào chân DI đó theo sơ đồ của nhà máy.'],
+  ['BT', 'MD', 'Err28', 'Lỗi tự đặt 2', '用户自定义故障2', 'Chân DI đặt chức năng lỗi tự định nghĩa 2 đang bị kích.', 'Kiểm tra thiết bị đấu vào chân DI đó theo sơ đồ của nhà máy.'],
+  ['BT', 'MD', 'Err29', 'Đến hạn tổng giờ cấp nguồn', '累计上电时间到达', 'Tổng giờ cấp nguồn đã đạt mức đặt.', 'Xoá mốc giờ tích luỹ sau khi kiểm tra thiết bị.'],
+  ['BT', 'MD', 'Err30', 'Mất tải', '掉载故障', 'Dòng ra tụt dưới ngưỡng phát hiện mất tải: đứt dây đai, gãy khớp nối, motor quay không tải.', 'Kiểm tra khớp nối và dây đai. Nếu máy chạy không tải là bình thường thì tắt chức năng phát hiện mất tải.'],
+  ['BT', 'MD', 'Err31', 'Mất phản hồi PID khi chạy', '运行时PID反馈丢失', 'Cảm biến áp suất / lưu lượng hỏng hoặc đứt dây; tín hiệu dưới ngưỡng.', 'Đo tín hiệu cảm biến đưa về chân AI, kiểm tra nguồn cấp cho cảm biến.'],
+  ['BT', 'MD', 'Err40', 'Lỗi hạn dòng từng chu kỳ', '逐波限流故障', 'Tải quá nặng kéo dài, biến tần liên tục phải hạn dòng; công suất biến tần nhỏ hơn tải.', 'Giảm tải, kiểm tra cơ khí, hoặc đổi biến tần lớn hơn.'],
+  ['BT', 'MD', 'Err41', 'Lỗi chuyển motor khi đang chạy', '运行时切换电机故障', 'Đổi bộ thông số motor trong lúc biến tần đang chạy.', 'Dừng hẳn biến tần rồi mới chuyển sang bộ thông số motor khác.'],
+  ['BT', 'MD', 'Err42', 'Sai lệch tốc độ quá lớn', '速度偏差过大', 'Tải kẹt; thông số encoder sai; ngưỡng phát hiện sai lệch đặt quá nhỏ.', 'Kiểm tra cơ khí và encoder, đặt lại ngưỡng và thời gian phát hiện cho hợp tải.'],
+  ['BT', 'MD', 'Err43', 'Vượt tốc', '电机超速', 'Thông số encoder sai; ngưỡng vượt tốc đặt quá nhỏ; tải kéo motor vượt tốc.', 'Kiểm tra số xung encoder và tỉ số truyền, đặt lại ngưỡng vượt tốc.'],
+  ['BT', 'MD', 'Err45', 'Quá nhiệt động cơ', '电机过温', 'Motor quá nhiệt; cảm biến nhiệt trong motor đứt hoặc đấu sai chân AI.', 'Đo nhiệt độ vỏ motor, kiểm tra quạt làm mát và dây cảm biến nhiệt.'],
+  ['BT', 'MD', 'Err51', 'Lỗi vị trí ban đầu', '初始位置错误', 'Thông số motor đồng bộ không khớp; chưa chạy nhận dạng vị trí ban đầu.', 'Nhập lại thông số motor và chạy tự học lại theo hướng dẫn của dòng máy.'],
+  // ----- Servo / driver Inovance (SV660 · IS620 · SV620) -----
+  ['SV', 'SV660', 'Er.101', 'Lỗi thông số bên trong', '参数异常', 'Thông số vượt dải hoặc hỏng vùng nhớ sau khi nâng cấp phần mềm.', 'Khôi phục mặc định rồi nạp lại thông số. Vẫn lỗi thì thay bộ điều khiển.'],
+  ['SV', 'SV660', 'Er.102', 'Lỗi phần mềm / phần cứng không khớp', '逻辑配置故障', 'Phiên bản phần mềm và phần cứng không hợp nhau.', 'Liên hệ hãng để nạp đúng phiên bản; không tự xử lý ở xưởng.'],
+  ['SV', 'SV660', 'Er.104', 'Lỗi logic điều khiển', '逻辑错误', 'Nhiễu mạnh; bo điều khiển lỗi.', 'Kiểm tra tiếp đất và chống nhiễu, tách cáp động lực khỏi cáp tín hiệu. Vẫn lỗi thì thay bộ điều khiển.'],
+  ['SV', 'SV660', 'Er.105', 'Lỗi đọc ghi thông số', '内部程序异常', 'Ghi thông số quá nhiều lần; mất điện lúc đang ghi.', 'Khôi phục mặc định, nạp lại thông số rồi tắt bật nguồn.'],
+  ['SV', 'SV660', 'Er.120', 'Sai tổ hợp driver và động cơ', '产品匹配故障', 'Mã motor không hợp với mã driver; thông số motor đặt sai.', 'Đối chiếu mã motor và mã driver theo catalogue, đặt lại mã motor cho đúng.'],
+  ['SV', 'SV660', 'Er.121', 'Lệnh sai khi servo đang bật', '伺服ON指令无效', 'Gửi lệnh chạy thử hoặc lệnh nội bộ trong khi servo đang ở trạng thái bật.', 'Tắt servo (servo OFF) rồi mới gửi lệnh đó.'],
+  ['SV', 'SV660', 'Er.136', 'Lỗi đọc dữ liệu trong encoder', '编码器参数异常', 'Cáp encoder đứt hoặc chập chờn; bộ nhớ trong encoder hỏng.', 'Cắm lại và đo thông mạch cáp encoder; thử cáp khác. Vẫn lỗi thì thay motor hoặc encoder.'],
+  ['SV', 'SV660', 'Er.201', 'Quá dòng', '过流', 'Ngắn mạch đầu ra U/V/W; motor kẹt; gain quá cao; IGBT hỏng.', 'Cắt nguồn, đo thông mạch và cách điện cáp ra. Quay tay trục xem có kẹt. Giảm gain rồi thử lại không tải.'],
+  ['SV', 'SV660', 'Er.207', 'Dòng ra ba pha không cân', '三相电流不平衡', 'Một pha cáp ra đứt hoặc tiếp xúc kém; cuộn dây motor chạm chập.', 'Đo thông mạch ba pha U/V/W và điện trở ba cuộn dây motor.'],
+  ['SV', 'SV660', 'Er.208', 'Quá thời gian xử lý', '处理超时', 'Nhiễu mạnh; bo điều khiển lỗi.', 'Kiểm tra tiếp đất, chống nhiễu. Lặp lại thì thay bộ điều khiển.'],
+  ['SV', 'SV660', 'Er.210', 'Chạm đất đầu ra', '输出对地短路', 'Cáp ra motor chạm vỏ; motor cháy cách điện.', 'Tháo cáp U/V/W, đo cách điện riêng cáp và riêng motor.'],
+  ['SV', 'SV660', 'Er.220', 'Sai thứ tự pha động cơ', '电机相序错误', 'Đấu sai thứ tự U/V/W giữa driver và motor.', 'Đấu lại đúng thứ tự U–U, V–V, W–W theo nhãn trên motor.'],
+  ['SV', 'SV660', 'Er.234', 'Chạy ngược chiều lệnh', '飞车', 'Đấu sai pha hoặc sai chiều encoder; thông số chiều quay đặt sai.', 'Kiểm tra thứ tự pha và cáp encoder. Chạy thử không tải trước khi nối tải.'],
+  ['SV', 'SV660', 'Er.400', 'Quá áp mạch chính', '主回路过压', 'Điện áp lưới cao; thiếu điện trở hãm khi tải quán tính lớn; điện trở hãm đứt.', 'Đo điện áp lưới. Lắp hoặc thay điện trở hãm đúng trị số, kiểm tra đấu nối.'],
+  ['SV', 'SV660', 'Er.410', 'Thấp áp mạch chính', '主回路欠压', 'Điện áp nguồn tụt; mất pha; contactor tiếp xúc kém.', 'Đo điện áp nguồn lúc đang tải, siết lại đầu cốt, kiểm tra cầu chì và contactor.'],
+  ['SV', 'SV660', 'Er.420', 'Mất pha nguồn', '主回路缺相', 'Đứt một pha nguồn vào; cầu chì một pha đứt.', 'Đo điện áp từng pha vào driver, kiểm tra cầu chì và aptomat.'],
+  ['SV', 'SV660', 'Er.430', 'Thấp áp nguồn điều khiển', '控制电欠压', 'Nguồn điều khiển tụt áp hoặc chập chờn.', 'Đo nguồn cấp cho mạch điều khiển, kiểm tra đầu cốt và nguồn 24V nếu có.'],
+  ['SV', 'SV660', 'Er.500', 'Vượt tốc', '超速', 'Lệnh tốc độ vượt mức; gain quá cao gây vọt lố; encoder sai tín hiệu.', 'Giảm lệnh tốc độ, chỉnh lại gain, kiểm tra encoder và tỉ số truyền.'],
+  ['SV', 'SV660', 'Er.602', 'Lỗi tự chỉnh gain', '角度辨识失败', 'Chạy tự chỉnh khi tải quá nặng hoặc cơ khí bị kẹt.', 'Tháo bớt tải, kiểm tra cơ khí rồi chạy tự chỉnh lại.'],
+  ['SV', 'SV660', 'Er.605', 'Vượt tốc khi chạy nội bộ', '内部速度超限', 'Lệnh tốc độ nội bộ đặt vượt giới hạn của motor.', 'Đặt lại lệnh tốc độ trong giới hạn ghi trên nhãn motor.'],
+  ['SV', 'SV660', 'Er.620', 'Quá tải động cơ', '电机过载', 'Chạy quá mô-men định mức kéo dài; kẹt cơ khí; phanh chưa nhả; gain thấp.', 'Quay tay trục kiểm tra kẹt, kiểm tra phanh điện từ đã nhả chưa, giảm tải hoặc chỉnh gain.'],
+  ['SV', 'SV660', 'Er.625', 'Quá tải bộ điều khiển', '驱动器过载', 'Dòng đỉnh lặp lại nhiều lần trong thời gian ngắn.', 'Giảm tần suất tăng giảm tốc, kiểm tra tải quán tính, hoặc đổi driver lớn hơn.'],
+  ['SV', 'SV660', 'Er.630', 'Bảo vệ motor bị chặn cứng', '电机堵转过温保护', 'Trục bị chặn, motor không quay được mà vẫn có lệnh.', 'Cắt lệnh, kiểm tra vật cản cơ khí và phanh điện từ.'],
+  ['SV', 'SV660', 'Er.650', 'Quá nhiệt tản nhiệt', '散热器过热', 'Quạt hỏng, tản nhiệt bám bụi, nhiệt độ tủ cao.', 'Vệ sinh tản nhiệt, thay quạt, kiểm tra quạt hút tủ.'],
+  ['SV', 'SV660', 'Er.731', 'Pin encoder yếu', '编码器电池失效', 'Pin giữ vị trí tuyệt đối hết hoặc cáp pin lỏng.', 'Thay pin khi driver vẫn có nguồn; thay lúc mất nguồn sẽ mất vị trí tuyệt đối.'],
+  ['SV', 'SV660', 'Er.733', 'Tràn bộ đếm vòng encoder', '编码器多圈计数溢出', 'Số vòng tích luỹ vượt dải của encoder tuyệt đối.', 'Xoá bộ đếm vòng rồi chạy lại về gốc và đặt lại vị trí tuyệt đối.'],
+  ['SV', 'SV660', 'Er.740', 'Lỗi truyền thông encoder', '编码器通信异常', 'Cáp encoder đứt, lỏng, ẩm đầu nối; nhiễu từ cáp động lực.', 'Kiểm tra đầu nối và gioăng chống ẩm, đi cáp encoder tách khỏi cáp động lực, đo thông mạch.'],
+  ['SV', 'SV660', 'Er.A33', 'Lỗi dữ liệu encoder', '编码器数据异常', 'Encoder hỏng hoặc dữ liệu trong encoder sai.', 'Thử cáp khác; vẫn lỗi thì phải thay encoder hoặc motor.'],
+  ['SV', 'SV660', 'Er.B00', 'Sai lệch vị trí quá lớn', '位置偏差过大', 'Tải nặng hoặc kẹt; gain quá thấp; thời gian tăng tốc quá ngắn; phanh chưa nhả.', 'Kiểm tra cơ khí và phanh, tăng gain, kéo dài thời gian tăng tốc, kiểm tra giới hạn mô-men.'],
+  ['SV', 'SV660', 'Er.B01', 'Tần số xung lệnh quá cao', '指令脉冲频率过高', 'Tần số xung từ PLC vượt mức cho phép; nhiễu trên dây xung.', 'Giảm tần số xung hoặc đổi tỉ lệ điện tử. Dùng cáp xoắn có chống nhiễu, nối đất vỏ cáp.'],
+  ['SV', 'SV660', 'Er.D03', 'Lỗi truyền thông với bộ điều khiển', '通信异常', 'Cáp truyền thông lỏng hoặc đứt; sai thông số truyền thông; chủ ngừng gửi lệnh.', 'Kiểm tra cáp và thông số truyền thông hai đầu, kiểm tra chương trình phía PLC.'],
+  ['SV', 'SV660', 'Er.D09', 'Lỗi hành trình giới hạn', '限位异常', 'Chạm công tắc hành trình; đấu sai chân giới hạn dương/âm.', 'Chạy lùi khỏi công tắc hành trình, kiểm tra đấu nối hai chân giới hạn.'],
+  ['SV', 'SV660', 'Er.950', 'Cảnh báo dừng khẩn cấp', '正向超程警告', 'Chân dừng khẩn hoặc chân giới hạn đang hở.', 'Nhả nút dừng khẩn và kiểm tra mạch an toàn.'],
+  // ----- Mitsubishi MR-J4 · bổ sung -----
+  ['SV', 'MR-J4', 'AL.11', 'Lỗi bo mạch', '电路板异常', 'Bo điều khiển hoặc bo nguồn trong driver hỏng; nhiễu mạnh.', 'Cắt nguồn, bật lại. Lặp lại thì thay bộ khuếch đại servo.'],
+  ['SV', 'MR-J4', 'AL.14', 'Lỗi xử lý điều khiển', '控制处理异常', 'CPU xử lý quá thời gian do nhiễu; bo điều khiển hỏng.', 'Kiểm tra tiếp đất, tách cáp động lực khỏi cáp tín hiệu. Lặp lại thì thay driver.'],
+  ['SV', 'MR-J4', 'AL.19', 'Lỗi bộ nhớ 3 (Flash-ROM)', '存储器异常3', 'Bộ nhớ Flash trong driver hỏng.', 'Thay bộ khuếch đại servo.'],
+  ['SV', 'MR-J4', 'AL.1E', 'Lỗi giao tiếp encoder ban đầu 2', '编码器初始通信异常2', 'Encoder hỏng; cáp encoder bị nhiễu hoặc đứt chập chờn.', 'Kiểm tra cáp CN2 và tiếp đất vỏ cáp. Thay động cơ nếu encoder hỏng.'],
+  ['SV', 'MR-J4', 'AL.1F', 'Lỗi giao tiếp encoder ban đầu 3 (encoder không tương thích)', '编码器初始通信异常3', 'Ghép động cơ có encoder không hợp với driver.', 'Kiểm tra mã động cơ và driver có đúng cặp không (theo catalogue).'],
+  ['SV', 'MR-J4', 'AL.21', 'Lỗi dữ liệu encoder khi chạy', '编码器通常通信异常2', 'Encoder báo dữ liệu sai do nhiễu, rung mạnh hoặc encoder hỏng.', 'Kiểm tra cáp encoder, chống nhiễu, tiếp đất. Kiểm tra rung cơ khí. Thay động cơ nếu cần.'],
+  ['SV', 'MR-J4', 'AL.3A', 'Lỗi mạch hạn dòng khởi động', '浪涌电流抑制电路异常', 'Mạch nạp mềm (rơle, điện trở) trong driver hỏng; bật tắt nguồn quá dày.', 'Không đóng cắt nguồn liên tục. Lặp lại thì thay driver.'],
+  ['SV', 'MR-J4', 'AL.3E', 'Lỗi chế độ vận hành', '运行模式异常', 'Chế độ (Pr.PA01) không hợp với cách đấu / bộ điều khiển; đổi chế độ khi đang chạy.', 'Đặt lại PA01 đúng chế độ điều khiển, tắt bật lại nguồn.'],
+  ['SV', 'MR-J4', 'AL.E2', 'Cảnh báo động cơ quá nhiệt', '伺服电机过热警告', 'Nhiệt độ động cơ gần ngưỡng: tải nặng, môi trường nóng, quạt hỏng.', 'Giảm tải, kiểm tra thông gió quanh động cơ trước khi thành AL.46.'],
+  ['SV', 'MR-J4', 'AL.E3', 'Cảnh báo bộ đếm vị trí tuyệt đối', '绝对位置计数器警告', 'Bộ đếm vòng của encoder tuyệt đối sai do nhiễu.', 'Kiểm tra cáp encoder, chạy lại gốc.'],
+  ['SV', 'MR-J4', 'AL.E4', 'Cảnh báo thông số', '参数警告', 'Ghi thông số ngoài dải cho phép từ bộ điều khiển.', 'Kiểm tra giá trị thông số vừa ghi.'],
+  ['SV', 'MR-J4', 'AL.E8', 'Cảnh báo quạt làm mát giảm tốc', '冷却风扇转速降低警告', 'Quạt driver bám bụi, sắp hỏng.', 'Vệ sinh hoặc thay quạt trước khi thành AL.47.'],
+  ['SV', 'MR-J4', 'AL.F0', 'Cảnh báo chạy bền (tough drive)', '强韧驱动警告', 'Driver vừa tự xử lý sụt áp tức thời hoặc quá tải để không dừng máy.', 'Xem nguồn điện và tải; đây là dấu hiệu sớm của AL.10 / AL.50.'],
+  ['SV', 'MR-J4', 'AL.95', 'Cảnh báo STO', 'STO警告', 'Mạch an toàn STO đang hở; giắc CN8 bị rút.', 'Kiểm tra mạch dừng an toàn và giắc CN8.'],
+  ['SV', 'MR-J4', 'AL.96', 'Cảnh báo cài đặt gốc', '原点设定警告', 'Chạy về gốc không hoàn tất: chưa có xung Z, dừng giữa chừng.', 'Chạy lại gốc; kiểm tra cảm biến gốc và tốc độ về gốc.'],
+  ['SV', 'MR-J4', 'AL.99', 'Cảnh báo giới hạn hành trình', '行程限位警告', 'Chạm công tắc giới hạn LSP / LSN.', 'Chạy lùi khỏi giới hạn; kiểm tra công tắc và đấu nối.'],
+  // ----- Inovance SV660 · IS620 · bổ sung -----
+  ['SV', 'SV660', 'Er.108', 'Lỗi ghi bộ nhớ thông số', '参数存储故障', 'Ghi EEPROM thất bại; mất điện khi đang ghi.', 'Ghi lại thông số rồi tắt bật nguồn. Lặp lại thì thay driver.'],
+  ['SV', 'SV660', 'Er.130', 'Gán trùng chức năng DI', 'DI功能分配重复', 'Hai chân DI được gán cùng một chức năng.', 'Kiểm tra nhóm thông số H03, bỏ chức năng trùng.'],
+  ['SV', 'SV660', 'Er.131', 'Gán chức năng DO vượt giới hạn', 'DO功能分配超限', 'Gán chức năng DO không hợp lệ với chế độ hiện tại.', 'Kiểm tra nhóm thông số H04.'],
+  ['SV', 'SV660', 'Er.200', 'Quá dòng 1', '过流1', 'Chập pha U/V/W; cáp động cơ chạm đất; tăng tốc quá gắt; driver hỏng.', 'Đo cách điện cáp và động cơ. Giảm gia tốc. Thay driver nếu IGBT hỏng.'],
+  ['SV', 'SV660', 'Er.510', 'Quá tốc xung phản hồi ra', '脉冲输出过速', 'Tần số xung chia ra vượt giới hạn khi chạy nhanh.', 'Giảm số xung chia (H05-17) hoặc tốc độ.'],
+  ['SV', 'SV660', 'Er.610', 'Quá tải driver', '驱动器过载', 'Dòng vượt định mức driver kéo dài; tải kẹt; driver chọn nhỏ.', 'Kiểm tra tải cơ khí, phanh; giảm gia tốc; chọn driver lớn hơn.'],
+  ['SV', 'SV660', 'Er.640', 'IGBT quá nhiệt', 'IGBT过热', 'Quạt driver hỏng, tủ nóng, tải nặng liên tục.', 'Vệ sinh quạt và tản nhiệt, làm mát tủ, giảm tải.'],
+  ['SV', 'SV660', 'Er.735', 'Tràn bộ đếm vòng encoder', '编码器多圈计数溢出', 'Trục quay một chiều quá nhiều vòng ở chế độ tuyệt đối tuyến tính.', 'Đặt chế độ tuyệt đối quay vòng (H02-01) hoặc xoá bộ đếm vòng rồi chạy lại gốc.'],
+  ['SV', 'SV660', 'Er.A34', 'Lỗi kiểm tra giao tiếp encoder', '编码器通信校验异常', 'Nhiễu trên cáp encoder; cáp lỏng.', 'Kiểm tra giắc CN2, đi cáp encoder tách khỏi cáp động lực, tiếp đất vỏ.'],
+  ['SV', 'SV660', 'Er.A35', 'Mất xung Z', 'Z信号丢失', 'Encoder hỏng hoặc cáp đứt dây Z.', 'Kiểm tra cáp encoder; thay động cơ nếu encoder hỏng.'],
+  ['SV', 'SV660', 'Er.B03', 'Tỉ số bánh răng điện tử vượt giới hạn', '电子齿轮比超限', 'Đặt tỉ số bánh răng điện tử ngoài dải cho phép.', 'Đặt lại nhóm H05-07…H05-13 trong giới hạn.'],
+  ['SV', 'SV660', 'Er.900', 'Cảnh báo sai lệch vị trí lớn', '位置偏差过大警告', 'Động cơ không theo kịp lệnh: tải nặng, gia tốc gắt, độ cứng thấp.', 'Giảm gia tốc, tăng độ cứng (H09), kiểm tra tải.'],
+  ['SV', 'SV660', 'Er.909', 'Cảnh báo quá tải động cơ', '电机过载警告', 'Động cơ gần ngưỡng quá tải.', 'Giảm tải hoặc chu kỳ làm việc trước khi thành Er.620.'],
+  ['SV', 'SV660', 'Er.920', 'Quá tải điện trở hãm', '再生制动电阻过载', 'Hãm quá nhiều; điện trở hãm nhỏ; thông số điện trở sai.', 'Lắp điện trở hãm ngoài đúng công suất, đặt H02-25…H02-27.'],
+  ['SV', 'SV660', 'Er.922', 'Điện trở hãm ngoài quá nhỏ', '外接制动电阻过小', 'Trị số điện trở hãm ngoài thấp hơn mức tối thiểu.', 'Thay điện trở đúng trị số theo bảng của hãng.'],
+  ['SV', 'SV660', 'Er.939', 'Đứt cáp động lực động cơ', '电机动力线断线', 'Đứt một pha U/V/W; giắc lỏng.', 'Đo thông mạch ba pha, siết giắc.'],
+  ['SV', 'SV660', 'Er.941', 'Đổi thông số cần tắt bật nguồn', '变更参数需重新上电', 'Vừa sửa thông số chỉ có hiệu lực sau khi khởi động lại.', 'Tắt nguồn chờ màn hình tắt hẳn rồi bật lại.'],
+  ['SV', 'SV660', 'Er.942', 'Ghi EEPROM quá nhiều', 'EEPROM频繁写入', 'Bộ điều khiển ghi thông số qua truyền thông liên tục.', 'Sửa chương trình PLC: ghi vào RAM, không ghi EEPROM liên tục.'],
+  ['SV', 'SV660', 'Er.990', 'Cảnh báo mất pha nguồn vào', '输入缺相警告', 'Mất một pha nguồn; đầu cốt lỏng.', 'Đo điện áp ba pha L1/L2/L3, siết đầu cốt.'],
+  // ----- Biến tần Delta VFD (VFD-M · VFD-E · VFD-EL · C2000 · MS300) -----
+  ['BT', 'VFD', 'ocA', 'Quá dòng khi tăng tốc', '加速中过电流', 'Thời gian tăng tốc ngắn; tải kẹt; ngắn mạch đầu ra; công suất biến tần nhỏ.', 'Kéo dài thời gian tăng tốc, kiểm tra cơ khí và cách điện cáp ra động cơ.'],
+  ['BT', 'VFD', 'ocd', 'Quá dòng khi giảm tốc', '减速中过电流', 'Giảm tốc quá nhanh; tải quán tính lớn.', 'Kéo dài thời gian giảm tốc; lắp điện trở hãm.'],
+  ['BT', 'VFD', 'ocn', 'Quá dòng khi chạy đều', '恒速中过电流', 'Tải tăng đột ngột; mất pha ra; cáp chạm chập.', 'Kiểm tra tải và cáp; đo dòng ba pha.'],
+  ['BT', 'VFD', 'oc', 'Quá dòng (dòng cũ VFD-M/B)', '过电流', 'Như ocA/ocd/ocn ở dòng máy cũ.', 'Kiểm tra thời gian tăng/giảm tốc, tải, cáp và động cơ.'],
+  ['BT', 'VFD', 'ovA', 'Quá áp khi tăng tốc', '加速中过电压', 'Điện áp lưới cao; tải kéo ngược.', 'Đo điện áp lưới; lắp điện trở hãm.'],
+  ['BT', 'VFD', 'ovd', 'Quá áp khi giảm tốc', '减速中过电压', 'Giảm tốc quá nhanh, năng lượng trả về DC bus.', 'Kéo dài thời gian giảm tốc; lắp điện trở / bộ hãm.'],
+  ['BT', 'VFD', 'ovn', 'Quá áp khi chạy đều', '恒速中过电压', 'Tải kéo ngược; lưới dao động.', 'Lắp điện trở hãm; kiểm tra nguồn.'],
+  ['BT', 'VFD', 'ov', 'Quá áp (dòng cũ)', '过电压', 'Như ovA/ovd/ovn ở dòng máy cũ.', 'Kéo dài giảm tốc, kiểm tra điện áp lưới, điện trở hãm.'],
+  ['BT', 'VFD', 'Lv', 'Thấp áp', '低电压', 'Điện áp lưới tụt; mất pha; đầu cốt lỏng. Các dòng mới ghi LvA / Lvd / Lvn / LvS.', 'Đo điện áp ba pha lúc tải; siết đầu cốt, kiểm tra aptomat.'],
+  ['BT', 'VFD', 'oH1', 'Quá nhiệt IGBT / tản nhiệt', 'IGBT过热', 'Quạt hỏng, bụi bám tản nhiệt, tủ nóng.', 'Vệ sinh, thay quạt, làm mát tủ; kiểm tra tải.'],
+  ['BT', 'VFD', 'oH2', 'Quá nhiệt tụ / tản nhiệt (dòng lớn)', '电容/散热片过热', 'Thông gió kém, nhiệt độ môi trường cao.', 'Cải thiện thông gió tủ, vệ sinh lưới lọc.'],
+  ['BT', 'VFD', 'oL', 'Quá tải biến tần', '变频器过载', 'Dòng vượt 150% định mức quá 1 phút; biến tần chọn nhỏ.', 'Giảm tải hoặc tăng công suất biến tần.'],
+  ['BT', 'VFD', 'oL1', 'Quá tải động cơ (rơle nhiệt điện tử)', '电机过载', 'Động cơ quá tải; đặt dòng định mức động cơ sai; chạy tần số thấp lâu.', 'Đặt lại dòng định mức động cơ; kiểm tra tải, quạt động cơ. Dòng mới ghi EoL1.'],
+  ['BT', 'VFD', 'oL2', 'Quá mô-men', '过转矩', 'Tải vượt mức mô-men đã đặt; kẹt cơ khí.', 'Kiểm tra cơ khí; xem lại mức phát hiện quá mô-men.'],
+  ['BT', 'VFD', 'GFF', 'Chạm đất đầu ra', '接地故障', 'Cáp ra hoặc động cơ chạm vỏ; ẩm.', 'Tách cáp, đo cách điện riêng cáp và động cơ.'],
+  ['BT', 'VFD', 'PHL', 'Mất pha nguồn vào', '输入缺相', 'Mất một pha; cầu chì đứt; đầu cốt lỏng.', 'Đo ba pha R/S/T; thay cầu chì, siết đầu cốt.'],
+  ['BT', 'VFD', 'cF1', 'Lỗi ghi EEPROM', '内部EEPROM无法写入', 'EEPROM hỏng.', 'Reset thông số về mặc định (00-02); không được thì sửa / thay biến tần.'],
+  ['BT', 'VFD', 'cF2', 'Lỗi đọc EEPROM', '内部EEPROM无法读取', 'EEPROM hỏng; nhiễu.', 'Reset thông số; lặp lại thì thay bo.'],
+  ['BT', 'VFD', 'HPF', 'Lỗi bảo vệ phần cứng', '硬件保护故障', 'Mạch phát hiện dòng / áp / nhiệt trong máy hỏng.', 'Tắt bật nguồn; lặp lại thì đem sửa.'],
+  ['BT', 'VFD', 'bb', 'Khoá xung ngoài (base block)', '外部中断（B.B.）', 'Chân đa chức năng gán B.B. đang tác động.', 'Kiểm tra tín hiệu ngoài vào chân đó; đây không phải hỏng máy.'],
+  ['BT', 'VFD', 'EF', 'Lỗi ngoài', '外部故障', 'Chân đầu vào gán "lỗi ngoài" (EF) tác động.', 'Tìm thiết bị ngoài báo lỗi (rơle nhiệt, cảm biến); reset sau khi xử lý.'],
+  ['BT', 'VFD', 'cE10', 'Hết thời gian truyền thông Modbus', 'Modbus通信超时', 'Đứt cáp 485; PLC dừng gửi; sai tốc độ baud. cE01–cE04: sai mã lệnh / địa chỉ / dữ liệu.', 'Kiểm tra cáp 485 và điện trở đầu cuối, thông số địa chỉ, baud (09-xx).'],
+  ['BT', 'VFD', 'AUE', 'Lỗi tự dò thông số động cơ', '电机参数自学习错误', 'Nhập sai thông số nhãn động cơ; động cơ chưa nối; tải nặng khi tự dò.', 'Nhập đúng nhãn động cơ, tháo tải nếu dò quay, dò lại.'],
+  ['BT', 'VFD', 'codE', 'Lỗi bảo vệ phần mềm', '软件保护故障', 'Nhiễu hoặc lỗi chương trình trong biến tần.', 'Tắt bật nguồn, chống nhiễu; lặp lại thì đem sửa.'],
+  // ----- Servo Delta ASDA (A2 · B2 · B3) -----
+  ['SV', 'ASDA', 'AL001', 'Quá dòng', '过电流', 'Chập pha U/V/W; cáp chạm đất; IGBT hỏng; tăng tốc quá gắt.', 'Đo cách điện cáp, động cơ; giảm gia tốc; thay driver nếu hỏng.'],
+  ['SV', 'ASDA', 'AL002', 'Quá áp', '过电压', 'Điện áp nguồn cao; hãm nhiều không có điện trở hãm.', 'Đo nguồn; lắp điện trở hãm; kéo dài giảm tốc.'],
+  ['SV', 'ASDA', 'AL003', 'Thấp áp', '低电压', 'Nguồn tụt; mất pha; đầu cốt lỏng.', 'Đo điện áp R/S/T, siết đầu cốt.'],
+  ['SV', 'ASDA', 'AL004', 'Ghép sai động cơ', '电机组合错误', 'Động cơ không hợp với driver; encoder không đúng loại.', 'Kiểm tra mã động cơ và driver theo bảng ghép của hãng.'],
+  ['SV', 'ASDA', 'AL005', 'Lỗi hãm tái sinh', '回生错误', 'Điện trở hãm đứt hoặc chưa đấu; đặt P1-52/P1-53 sai.', 'Kiểm tra điện trở hãm và cầu nối, đặt đúng trị số, công suất.'],
+  ['SV', 'ASDA', 'AL006', 'Quá tải', '过负载', 'Tải nặng kéo dài; kẹt cơ khí; phanh chưa nhả.', 'Kiểm tra cơ khí và phanh; giảm tải, giảm gia tốc.'],
+  ['SV', 'ASDA', 'AL007', 'Quá tốc', '速度控制误差过大', 'Lệnh tốc độ quá cao; hệ số điều khiển không phù hợp; tải kéo ngược.', 'Kiểm tra lệnh tốc độ và giới hạn (P1-55); chỉnh lại độ cứng.'],
+  ['SV', 'ASDA', 'AL008', 'Lệnh xung bất thường', '异常脉冲控制命令', 'Tần số xung vào quá cao; nhiễu trên dây xung.', 'Kiểm tra tần số xung, dùng cáp xoắn có chống nhiễu.'],
+  ['SV', 'ASDA', 'AL009', 'Sai lệch vị trí quá lớn', '位置控制误差过大', 'Động cơ không theo kịp: tải nặng, gia tốc gắt, độ cứng thấp, kẹt.', 'Giảm gia tốc, tăng độ cứng, kiểm tra cơ khí; xem P2-35.'],
+  ['SV', 'ASDA', 'AL011', 'Lỗi encoder', '编码器异常', 'Cáp encoder lỏng / đứt / nhiễu; encoder hỏng.', 'Kiểm tra giắc CN2 và cáp; thay động cơ nếu encoder hỏng.'],
+  ['SV', 'ASDA', 'AL012', 'Lỗi hiệu chỉnh', '校正异常', 'Mạch đo dòng lệch khi khởi động; nhiễu.', 'Tắt bật nguồn; lặp lại thì đem sửa driver.'],
+  ['SV', 'ASDA', 'AL013', 'Dừng khẩn cấp', '紧急停止', 'Chân EMGS tác động; mạch dừng khẩn hở.', 'Nhả nút dừng khẩn, kiểm tra mạch an toàn.'],
+  ['SV', 'ASDA', 'AL014', 'Chạm giới hạn ngược', '反向极限异常', 'Chạm công tắc giới hạn chiều ngược (NL).', 'Chạy lùi khỏi giới hạn; kiểm tra công tắc.'],
+  ['SV', 'ASDA', 'AL015', 'Chạm giới hạn thuận', '正向极限异常', 'Chạm công tắc giới hạn chiều thuận (PL).', 'Chạy lùi khỏi giới hạn; kiểm tra công tắc.'],
+  ['SV', 'ASDA', 'AL016', 'IGBT quá nhiệt', 'IGBT过热', 'Tải nặng liên tục; quạt hỏng; tủ nóng.', 'Giảm tải, vệ sinh quạt, làm mát tủ.'],
+  ['SV', 'ASDA', 'AL017', 'Lỗi EEPROM', '存储器异常', 'Bộ nhớ thông số hỏng.', 'Reset thông số (P2-08 = 10), nạp lại; lặp lại thì thay driver.'],
+  ['SV', 'ASDA', 'AL018', 'Lỗi xung encoder ra', '检出器输出异常', 'Tần số xung chia ra vượt giới hạn.', 'Giảm số xung ra (P1-46) hoặc tốc độ.'],
+  ['SV', 'ASDA', 'AL019', 'Lỗi truyền thông nối tiếp', '串行通信异常', 'Cáp 485 / 232 lỗi; sai thông số truyền thông.', 'Kiểm tra cáp, địa chỉ, baud (P3-xx).'],
+  ['SV', 'ASDA', 'AL020', 'Hết thời gian truyền thông', '串行通信超时', 'Bộ điều khiển ngừng gửi dữ liệu quá thời gian P3-07.', 'Kiểm tra PLC và cáp; tăng P3-07 nếu cần.'],
+  ['SV', 'ASDA', 'AL022', 'Mất pha nguồn động lực', '主回路电源缺相', 'Mất một pha R/S/T.', 'Đo điện áp ba pha, siết đầu cốt.'],
+  ['SV', 'ASDA', 'AL023', 'Cảnh báo sớm quá tải', '预先过负载警告', 'Tải gần mức quá tải đặt ở P1-56.', 'Giảm tải trước khi thành AL006.'],
+  ['SV', 'ASDA', 'AL024', 'Lỗi từ trường ban đầu encoder', '编码器初始磁场错误', 'Encoder hỏng; nhiễu.', 'Kiểm tra cáp; thay động cơ nếu encoder hỏng.'],
+  ['SV', 'ASDA', 'AL025', 'Lỗi bên trong encoder', '编码器内部错误', 'Encoder hỏng.', 'Thay động cơ / encoder.'],
+  ['SV', 'ASDA', 'AL026', 'Lỗi dữ liệu encoder', '编码器数据错误', 'Nhiễu trên cáp encoder; encoder hỏng.', 'Chống nhiễu, tiếp đất vỏ cáp; thay động cơ nếu lặp lại.'],
+  ['SV', 'ASDA', 'AL030', 'Bảo vệ động cơ (kẹt)', '电机碰撞错误', 'Động cơ kẹt hoặc va chạm, mô-men vượt P1-57 trong thời gian P1-58.', 'Kiểm tra cơ khí, vật cản.'],
+  ['SV', 'ASDA', 'AL031', 'Sai / đứt dây U V W', 'U,V,W配线错误', 'Đấu sai thứ tự pha; đứt một pha.', 'Đấu đúng U–U, V–V, W–W; kiểm tra thông mạch.'],
+  // ----- Servo Panasonic MINAS A5 · A6 -----
+  ['SV', 'MINAS', 'Err11.0', 'Thấp áp nguồn điều khiển', '控制电源欠压', 'Nguồn L1C/L2C tụt hoặc mất.', 'Đo nguồn điều khiển, kiểm tra cầu chì và đầu cốt.'],
+  ['SV', 'MINAS', 'Err12.0', 'Quá áp', '过电压', 'Điện áp nguồn cao; hãm nhiều, điện trở hãm hỏng / thiếu.', 'Đo nguồn; kiểm tra điện trở hãm và Pr0.16/0.17.'],
+  ['SV', 'MINAS', 'Err13.0', 'Thấp áp nguồn động lực', '主电源欠压', 'Điện áp P-N tụt: lưới yếu, mất pha.', 'Đo nguồn L1/L2/L3, siết đầu cốt.'],
+  ['SV', 'MINAS', 'Err13.1', 'Mất nguồn động lực tức thời', '主电源欠压(AC断电)', 'Nguồn chính chớp mất.', 'Kiểm tra contactor, aptomat và lưới.'],
+  ['SV', 'MINAS', 'Err14.0', 'Quá dòng', '过电流', 'Chập U/V/W; cáp chạm đất; IGBT hỏng.', 'Đo cách điện cáp và động cơ; thay driver nếu hỏng.'],
+  ['SV', 'MINAS', 'Err14.1', 'Lỗi IPM', 'IPM异常', 'Mô-đun công suất báo lỗi: chập, quá nhiệt.', 'Kiểm tra cáp động cơ; thay driver nếu lặp lại.'],
+  ['SV', 'MINAS', 'Err15.0', 'Quá nhiệt driver', '过热', 'Tủ nóng; tải nặng liên tục; quạt hỏng.', 'Làm mát tủ, giảm tải, kiểm tra quạt.'],
+  ['SV', 'MINAS', 'Err16.0', 'Quá tải', '过载', 'Tải nặng kéo dài; kẹt cơ khí; phanh chưa nhả; độ cứng không hợp.', 'Kiểm tra cơ khí và phanh; giảm tải; chỉnh lại độ cứng.'],
+  ['SV', 'MINAS', 'Err18.0', 'Quá tải hãm tái sinh', '再生过载', 'Hãm quá nhiều; điện trở hãm nhỏ.', 'Lắp điện trở hãm ngoài; kéo dài giảm tốc; đặt Pr0.16.'],
+  ['SV', 'MINAS', 'Err21.0', 'Mất giao tiếp encoder', '编码器通信断线', 'Cáp encoder đứt / lỏng.', 'Kiểm tra giắc X6 và cáp encoder.'],
+  ['SV', 'MINAS', 'Err21.1', 'Lỗi giao tiếp encoder', '编码器通信异常', 'Nhiễu trên cáp encoder.', 'Đi cáp riêng, tiếp đất vỏ cáp.'],
+  ['SV', 'MINAS', 'Err23.0', 'Lỗi dữ liệu encoder', '编码器通信数据异常', 'Nhiễu; encoder hỏng.', 'Chống nhiễu; thay động cơ nếu lặp lại.'],
+  ['SV', 'MINAS', 'Err24.0', 'Sai lệch vị trí quá lớn', '位置偏差过大', 'Động cơ không theo kịp lệnh; kẹt; giới hạn mô-men thấp.', 'Kiểm tra cơ khí; giảm gia tốc; xem Pr0.14.'],
+  ['SV', 'MINAS', 'Err26.0', 'Quá tốc', '过速度', 'Tốc độ vượt Pr5.13; độ cứng cao gây dao động.', 'Kiểm tra lệnh tốc độ và độ cứng.'],
+  ['SV', 'MINAS', 'Err27.0', 'Tần số xung lệnh quá cao', '指令脉冲输入频率异常', 'Xung vào vượt giới hạn; nhiễu dây xung.', 'Kiểm tra tần số xung, dùng cáp chống nhiễu.'],
+  ['SV', 'MINAS', 'Err29.0', 'Tràn bộ đếm sai lệch', '偏差计数器溢出', 'Sai lệch vị trí vượt giới hạn bộ đếm.', 'Kiểm tra cơ khí, gia tốc, giới hạn mô-men.'],
+  ['SV', 'MINAS', 'Err36.0', 'Lỗi thông số EEPROM', 'EEPROM参数异常', 'Dữ liệu thông số hỏng.', 'Nạp lại thông số; lặp lại thì thay driver.'],
+  ['SV', 'MINAS', 'Err38.0', 'Chạm giới hạn hành trình', '驱动禁止输入保护', 'Cả hai chân cấm chạy POT/NOT cùng tác động, hoặc Pr5.04 đặt báo lỗi.', 'Kiểm tra công tắc giới hạn và Pr5.04.'],
+  ['SV', 'MINAS', 'Err40.0', 'Mất nguồn hệ tuyệt đối (pin)', '绝对式系统掉电', 'Pin encoder hết / tháo pin khi mất nguồn.', 'Thay pin, xoá encoder tuyệt đối, chạy lại gốc.'],
+  ['SV', 'MINAS', 'Err42.0', 'Quá tốc hệ tuyệt đối', '绝对式过速度', 'Trục bị quay nhanh khi chỉ có nguồn pin.', 'Xoá lỗi encoder, chạy lại gốc.'],
+  ['SV', 'MINAS', 'Err87.0', 'Đầu vào báo lỗi cưỡng bức', '强制报警输入', 'Chân E-STOP / báo lỗi ngoài tác động.', 'Kiểm tra mạch dừng khẩn.'],
+  // ----- Servo Yaskawa Σ-V · Σ-7 (SGDV · SGD7S) -----
+  ['SV', 'SGD7', 'A.020', 'Lỗi checksum thông số', '参数和校验异常', 'Dữ liệu thông số trong driver hỏng; mất điện khi ghi.', 'Khởi tạo lại thông số (Fn005) rồi nạp lại.'],
+  ['SV', 'SGD7', 'A.040', 'Lỗi đặt thông số', '参数设定异常', 'Thông số ngoài dải hoặc không hợp với động cơ.', 'Kiểm tra thông số vừa sửa.'],
+  ['SV', 'SGD7', 'A.050', 'Ghép sai động cơ / driver', '组合错误', 'Công suất động cơ không hợp với driver.', 'Đổi đúng cặp động cơ – driver.'],
+  ['SV', 'SGD7', 'A.0b0', 'Lệnh Servo ON không hợp lệ', '伺服ON指令无效', 'Gửi Servo ON khi đang chạy chức năng tiện ích.', 'Thoát chức năng tiện ích rồi bật Servo ON lại.'],
+  ['SV', 'SGD7', 'A.100', 'Quá dòng', '过电流', 'Chập pha; chạm đất; IGBT hỏng.', 'Đo cách điện cáp, động cơ; thay driver nếu hỏng.'],
+  ['SV', 'SGD7', 'A.300', 'Lỗi hãm tái sinh', '再生异常', 'Điện trở hãm đứt / chưa đấu; Pn600 đặt sai.', 'Kiểm tra điện trở hãm và cầu nối B2-B3, đặt Pn600.'],
+  ['SV', 'SGD7', 'A.320', 'Quá tải hãm tái sinh', '再生过载', 'Hãm quá nhiều so với điện trở.', 'Lắp điện trở hãm lớn hơn, kéo dài giảm tốc.'],
+  ['SV', 'SGD7', 'A.330', 'Sai đấu nguồn động lực', '主回路电源配线错误', 'Đấu nguồn AC / DC sai với Pn001.', 'Kiểm tra cách cấp nguồn và Pn001.'],
+  ['SV', 'SGD7', 'A.400', 'Quá áp', '过电压', 'Nguồn cao; hãm không đủ.', 'Đo nguồn; lắp / kiểm tra điện trở hãm.'],
+  ['SV', 'SGD7', 'A.410', 'Thấp áp', '欠电压', 'Nguồn tụt; mất pha; đầu cốt lỏng.', 'Đo nguồn L1/L2/L3, siết đầu cốt.'],
+  ['SV', 'SGD7', 'A.510', 'Quá tốc', '过速', 'Tốc độ vượt giới hạn; đấu sai pha U/V/W.', 'Kiểm tra lệnh tốc độ, thứ tự pha.'],
+  ['SV', 'SGD7', 'A.520', 'Báo rung', '振动警报', 'Hệ dao động do độ cứng quá cao / cơ khí lỏng.', 'Chạy tự dò (Fn200/Fn201), siết cơ khí.'],
+  ['SV', 'SGD7', 'A.710', 'Quá tải tức thời', '过载（瞬时最大负载）', 'Tải vượt mức tức thời: kẹt, va chạm.', 'Kiểm tra cơ khí và phanh.'],
+  ['SV', 'SGD7', 'A.720', 'Quá tải liên tục', '过载（连续最大负载）', 'Tải nặng kéo dài.', 'Giảm tải hoặc chu kỳ làm việc.'],
+  ['SV', 'SGD7', 'A.7A0', 'Tản nhiệt quá nhiệt', '散热片过热', 'Tủ nóng; quạt hỏng; tải nặng.', 'Làm mát tủ, kiểm tra quạt, giảm tải.'],
+  ['SV', 'SGD7', 'A.7Ab', 'Quạt trong driver dừng', '伺服单元内置风扇停止', 'Quạt hỏng hoặc kẹt.', 'Thay quạt.'],
+  ['SV', 'SGD7', 'A.810', 'Lỗi dự phòng encoder (pin)', '编码器备份警报', 'Mất nguồn pin encoder tuyệt đối.', 'Thay pin, thiết lập lại encoder (Fn008), chạy lại gốc.'],
+  ['SV', 'SGD7', 'A.830', 'Lỗi pin encoder tuyệt đối', '绝对值编码器电池异常', 'Pin yếu / hết.', 'Thay pin khi driver đang có nguồn để không mất vị trí.'],
+  ['SV', 'SGD7', 'A.840', 'Lỗi dữ liệu encoder', '编码器数据警报', 'Encoder hỏng; nhiễu.', 'Kiểm tra cáp; thay động cơ nếu lặp lại.'],
+  ['SV', 'SGD7', 'A.860', 'Encoder quá nhiệt', '编码器过热', 'Động cơ quá nóng.', 'Giảm tải, kiểm tra môi trường quanh động cơ.'],
+  ['SV', 'SGD7', 'A.C10', 'Phát hiện chạy vọt (servo overrun)', '防止失控检出', 'Đấu sai pha U/V/W; encoder sai.', 'Kiểm tra thứ tự pha và encoder.'],
+  ['SV', 'SGD7', 'A.C90', 'Lỗi giao tiếp encoder', '编码器通信异常', 'Cáp encoder đứt / lỏng / nhiễu.', 'Kiểm tra giắc CN2, cáp, tiếp đất.'],
+  ['SV', 'SGD7', 'A.d00', 'Sai lệch vị trí quá lớn', '位置偏差过大', 'Không theo kịp lệnh; kẹt; độ cứng thấp.', 'Kiểm tra cơ khí; giảm gia tốc; xem Pn520.'],
+  ['SV', 'SGD7', 'A.900', 'Cảnh báo sai lệch vị trí lớn', '位置偏差过大警告', 'Sai lệch đang tăng.', 'Kiểm tra tải trước khi thành A.d00.'],
+  ['SV', 'SGD7', 'A.910', 'Cảnh báo quá tải', '过载警告', 'Tải gần mức quá tải.', 'Giảm tải trước khi thành A.710/A.720.'],
+  ['SV', 'SGD7', 'A.930', 'Cảnh báo pin encoder yếu', '绝对值编码器电池警告', 'Pin sắp hết.', 'Thay pin khi driver đang có nguồn.'],
+  ['SV', 'SGD7', 'A.9A0', 'Cảnh báo chạm giới hạn hành trình', '超程警告', 'Chân P-OT / N-OT tác động.', 'Chạy lùi khỏi giới hạn, kiểm tra công tắc.'],
+  // ----- Biến tần Yaskawa V1000 · A1000 · GA500 -----
+  ['BT', 'V1000', 'oC', 'Quá dòng', '过电流', 'Tăng tốc ngắn; chập / chạm đất đầu ra; tải kẹt.', 'Kéo dài C1-01; đo cách điện cáp và động cơ; kiểm tra tải.'],
+  ['BT', 'V1000', 'ov', 'Quá áp DC bus', '主回路过电压', 'Giảm tốc nhanh; tải kéo ngược; lưới cao.', 'Kéo dài C1-02; lắp điện trở hãm; đo lưới.'],
+  ['BT', 'V1000', 'Uv1', 'Thấp áp DC bus', '主回路欠电压', 'Lưới tụt; mất pha; đầu cốt lỏng.', 'Đo nguồn ba pha, siết đầu cốt, kiểm tra aptomat.'],
+  ['BT', 'V1000', 'Uv2', 'Lỗi nguồn điều khiển', '控制电源电压异常', 'Nguồn trong máy hỏng; tải 24V ngoài quá lớn.', 'Tháo tải ngoài khỏi nguồn 24V của biến tần; lặp lại thì đem sửa.'],
+  ['BT', 'V1000', 'Uv3', 'Lỗi mạch nạp mềm', '浪涌防止回路故障', 'Rơle / mạch nạp mềm hỏng; bật tắt nguồn quá dày.', 'Không đóng cắt nguồn liên tục; đem sửa nếu lặp lại.'],
+  ['BT', 'V1000', 'oH', 'Quá nhiệt tản nhiệt', '散热片过热', 'Quạt hỏng; bụi bám; tủ nóng. oH1 là mức ngắt.', 'Vệ sinh, thay quạt, làm mát tủ.'],
+  ['BT', 'V1000', 'oL1', 'Quá tải động cơ', '电机过载', 'Động cơ quá tải; E2-01 đặt sai; chạy tần số thấp lâu.', 'Đặt E2-01 đúng nhãn; kiểm tra tải và quạt động cơ.'],
+  ['BT', 'V1000', 'oL2', 'Quá tải biến tần', '变频器过载', 'Dòng vượt định mức biến tần kéo dài.', 'Giảm tải hoặc tăng công suất biến tần.'],
+  ['BT', 'V1000', 'oL3', 'Quá mô-men', '过转矩检出1', 'Mô-men vượt L6-02; kẹt cơ khí.', 'Kiểm tra cơ khí; xem L6-01/L6-02.'],
+  ['BT', 'V1000', 'GF', 'Chạm đất', '接地', 'Cáp ra / động cơ chạm vỏ.', 'Tách cáp, đo cách điện.'],
+  ['BT', 'V1000', 'LF', 'Mất pha đầu ra', '输出缺相', 'Đứt dây ra động cơ; đầu cốt lỏng.', 'Đo thông mạch U/V/W tới động cơ.'],
+  ['BT', 'V1000', 'PF', 'Mất pha / dao động nguồn vào', '输入缺相', 'Mất pha; điện áp ba pha lệch nhiều; tụ DC già.', 'Đo ba pha R/S/T; kiểm tra đầu cốt.'],
+  ['BT', 'V1000', 'SC', 'Ngắn mạch / hỏng IGBT', '输出短路/IGBT故障', 'Chập đầu ra; IGBT hỏng.', 'Tháo cáp ra động cơ, đo cách điện; nếu vẫn lỗi khi không tải thì IGBT hỏng.'],
+  ['BT', 'V1000', 'rr', 'Lỗi transistor hãm', '制动晶体管故障', 'Transistor hãm hỏng; điện trở hãm chập.', 'Đo điện trở hãm; đem sửa nếu transistor hỏng.'],
+  ['BT', 'V1000', 'rH', 'Điện trở hãm quá nhiệt', '制动电阻过热', 'Hãm quá nhiều so với điện trở.', 'Lắp điện trở lớn hơn; giảm số lần dừng gấp.'],
+  ['BT', 'V1000', 'EF1–EF8', 'Lỗi ngoài ở chân S1–S8', '外部故障（S1~S8）', 'Thiết bị ngoài báo lỗi vào chân đa chức năng.', 'Tìm thiết bị ngoài báo lỗi; reset sau khi xử lý.'],
+  ['BT', 'V1000', 'CE', 'Lỗi truyền thông Modbus', 'MEMOBUS通信错误', 'Đứt cáp 485; sai địa chỉ / baud; PLC ngừng gửi.', 'Kiểm tra cáp, điện trở đầu cuối, H5-xx.'],
+  ['BT', 'V1000', 'bb', 'Khoá xung (baseblock)', '基极封锁', 'Chân baseblock ngoài tác động.', 'Kiểm tra tín hiệu ngoài; không phải hỏng máy.'],
+  ['BT', 'V1000', 'oS', 'Quá tốc', '过速', 'Tốc độ vượt F1-08 (khi có PG); tải kéo ngược.', 'Kiểm tra tải, thông số PG.'],
+  ['BT', 'V1000', 'CPF', 'Lỗi mạch điều khiển (CPF02…CPF26)', '控制回路故障', 'Bo điều khiển hỏng; nhiễu; bàn phím lỗi.', 'Tắt bật nguồn, chống nhiễu; lặp lại thì đem sửa.'],
+  // ----- PLC Mitsubishi MELSEC-Q (QnU: Q06UDV, Q06UDEH…), mã lỗi tự chẩn đoán (SD0) -----
+  // Theo QnUCPU User's Manual (Hardware Design, Maintenance and Inspection), Appendix 1 · tên tiếng Anh như trên GX Works2
+  ['PLC', 'Q', '1000', 'CPU chính bị dừng', '主CPU宕机', 'CPU chạy loạn hoặc hỏng do nhiễu hay lỗi phần cứng.', 'Thực hiện biện pháp chống nhiễu. Reset CPU rồi chạy lại; nếu lỗi lặp lại thì phần cứng hỏng, liên hệ đại lý Mitsubishi.', 'CPU模块因干扰或硬件故障而失控或损坏。', '采取抗干扰措施。复位CPU后重新运行；若仍重复出现，则为硬件故障，请联系三菱代理商。', 'MAIN CPU DOWN'],
+  ['PLC', 'Q', '1001', 'CPU chính bị dừng', '主CPU宕机', 'CPU chạy loạn do nhiễu hoặc hỏng; hoặc khi tắt kiểm tra dải thiết bị (SM237 ON), lệnh BMOV/FMOV/DFMOV truy cập ra ngoài dải.', 'Thực hiện biện pháp chống nhiễu. Kiểm tra lại thiết bị dùng trong BMOV/FMOV/DFMOV. Reset CPU rồi chạy lại; nếu lỗi lặp lại thì phần cứng hỏng, liên hệ đại lý Mitsubishi.', 'CPU因干扰失控或损坏；或在关闭软元件范围检查（SM237 ON）时，BMOV/FMOV/DFMOV访问超出范围。', '采取抗干扰措施。检查BMOV/FMOV/DFMOV使用的软元件。复位CPU后重新运行；若仍重复出现，则为硬件故障，请联系三菱代理商。', 'MAIN CPU DOWN'],
+  ['PLC', 'Q', '1009', 'CPU dừng do nguồn', '电源导致CPU停止', 'Điện áp nguồn cấp ngoài thông số, hoặc hỏng bộ nguồn, CPU, đế chính/đế mở rộng hay cáp mở rộng.', 'Đo và chỉnh điện áp nguồn cấp cho đúng. Reset CPU rồi chạy lại; nếu lỗi lặp lại thì phần cứng hỏng, liên hệ đại lý Mitsubishi.', '电源电压超出规格，或电源模块、CPU、主/扩展基板或扩展电缆故障。', '测量并修正供电电压。复位CPU后重新运行；若仍重复出现，则为硬件故障，请联系三菱代理商。', 'MAIN CPU DOWN'],
+  ['PLC', 'Q', '1010', 'Không thực hiện được lệnh END', 'END指令未执行', 'Chương trình chạy hết mà không gặp lệnh END, thường do nhiễu làm sai lệnh END.', 'Thực hiện biện pháp chống nhiễu. Reset CPU rồi chạy lại; nếu lỗi lặp lại thì phần cứng hỏng, liên hệ đại lý Mitsubishi.', '程序执行完毕仍未遇到END指令，多为干扰使END指令出错。', '采取抗干扰措施。复位CPU后重新运行；若仍重复出现，则为硬件故障，请联系三菱代理商。', 'END NOT EXECUTE'],
+  ['PLC', 'Q', '1101', 'Lỗi bộ nhớ chương trình', 'RAM错误（程序存储器）', 'Bộ nhớ chương trình bên trong CPU bị lỗi.', 'Thực hiện biện pháp chống nhiễu. Reset CPU rồi chạy lại; nếu lỗi lặp lại thì phần cứng hỏng, liên hệ đại lý Mitsubishi.', 'CPU内部的顺控程序存储器异常。', '采取抗干扰措施。复位CPU后重新运行；若仍重复出现，则为硬件故障，请联系三菱代理商。', 'RAM ERROR'],
+  ['PLC', 'Q', '1103', 'Lỗi bộ nhớ thiết bị', 'RAM错误（软元件存储器）', 'Bộ nhớ thiết bị (device) bị lỗi, hoặc dùng thanh ghi chỉ số (index) truy cập ra ngoài dải và ghi đè vùng hệ thống.', 'Thực hiện biện pháp chống nhiễu. Kiểm tra giá trị thanh ghi chỉ số nằm trong dải thiết bị. Reset CPU rồi chạy lại; nếu lỗi lặp lại thì phần cứng hỏng, liên hệ đại lý Mitsubishi.', '软元件存储器异常，或变址修饰访问超出范围而改写了系统区。', '采取抗干扰措施。确认变址寄存器的值在软元件范围内。复位CPU后重新运行；若仍重复出现，则为硬件故障，请联系三菱代理商。', 'RAM ERROR'],
+  ['PLC', 'Q', '1106', 'Bộ nhớ chương trình bị hỏng (pin)', 'RAM错误（电池耗尽）', 'Bộ nhớ chương trình bị hỏng dữ liệu, thường do pin CPU đã cạn.', 'Kiểm tra và thay pin nếu hết. Thực hiện biện pháp chống nhiễu. Format bộ nhớ chương trình, ghi lại toàn bộ file vào CPU rồi reset; lặp lại thì liên hệ Mitsubishi.', '程序存储器数据损坏，多因CPU电池耗尽。', '检查电池，耗尽则更换。采取抗干扰措施。格式化程序存储器，重新写入全部文件后复位；仍出现则联系三菱。', 'RAM ERROR'],
+  ['PLC', 'Q', '1300', 'Đứt cầu chì module ra', '保险丝熔断', 'Một module đầu ra (output) bị đứt cầu chì.', 'Xem đèn FUSE trên các module ra; dùng thông tin chung hoặc SD1300–SD1331 để tìm slot bị lỗi rồi thay cầu chì/module. Nếu có GOT nối bus thì kiểm tra cáp mở rộng và tiếp đất của GOT.', '某输出模块的保险丝熔断。', '查看各输出模块的FUSE灯；通过公共信息或SD1300～SD1331找到出错槽位，更换保险丝或模块。如有总线连接的GOT，检查其扩展电缆和接地。', 'FUSE BREAK OFF'],
+  ['PLC', 'Q', '1310', 'Lỗi ngắt I/O', 'I/O中断错误', 'Có yêu cầu ngắt nhưng không tìm thấy nguồn ngắt nào.', 'Reset CPU rồi chạy lại; nếu lỗi lặp lại thì phần cứng hỏng, liên hệ đại lý Mitsubishi. Có thể hỏng CPU, module I/O hoặc module chức năng; kiểm tra và thay module hỏng.', '检测到中断请求，但不存在中断源。', '复位CPU后重新运行；若仍重复出现，则为硬件故障，请联系三菱代理商。可能是CPU、I/O模块或智能模块故障，检查并更换故障模块。', 'I/O INT. ERROR'],
+  ['PLC', 'Q', '1401', 'Module chức năng không phản hồi (khởi động)', '智能模块无响应（初始化）', 'Module chức năng (intelligent) không phản hồi lúc khởi tạo; hoặc lắp module không hỗ trợ, hoặc mất điện thoáng qua khi bật nguồn/reset.', 'Kiểm tra nguồn điện, tháo module không hỗ trợ. Nếu toàn module hợp lệ thì có thể hỏng module, CPU hoặc đế; liên hệ Mitsubishi.', '初始化时智能功能模块无响应；或装有不支持的模块，或上电/复位时瞬时停电。', '检查电源，拆除不支持的模块。若模块均合规，则可能是模块、CPU或基板故障，联系三菱。', 'SP. UNIT DOWN'],
+  ['PLC', 'Q', '1402', 'Module chức năng không phản hồi khi truy cập', '智能模块无响应（访问时）', 'Chương trình truy cập module chức năng (FROM/TO…) nhưng module không phản hồi.', 'Reset CPU rồi chạy lại; nếu lỗi lặp lại thì phần cứng hỏng, liên hệ đại lý Mitsubishi. Có thể hỏng CPU, module I/O hoặc module chức năng.', '程序访问智能功能模块时模块无响应。', '复位CPU后重新运行；若仍重复出现，则为硬件故障，请联系三菱代理商。可能为CPU、I/O模块或智能模块故障。', 'SP. UNIT DOWN'],
+  ['PLC', 'Q', '1403', 'Module chức năng không phản hồi ở END', '智能模块无响应（END时）', 'Module chức năng không phản hồi khi xử lý END, module bị lỗi, hoặc module bị lỏng/tháo/lắp khi đang chạy.', 'Kiểm tra module có lắp chắc không, không tháo lắp khi đang chạy. Reset CPU rồi chạy lại; nếu lỗi lặp lại thì phần cứng hỏng, liên hệ đại lý Mitsubishi.', 'END处理时智能模块无响应、模块异常，或运行中模块松动、被拔出或插入。', '确认模块安装牢固，运行中不要插拔模块。复位CPU后重新运行；若仍重复出现，则为硬件故障，请联系三菱代理商。', 'SP. UNIT DOWN'],
+  ['PLC', 'Q', '1411', 'Lỗi bus điều khiển (khởi động)', '控制总线错误（初始化）', 'Lúc khởi tạo sau khi gán I/O, CPU không truy cập được module chức năng; địa chỉ I/O đầu nằm trong thông tin chung.', 'Reset CPU rồi chạy lại; nếu lỗi lặp lại thì phần cứng hỏng, liên hệ đại lý Mitsubishi. Nghi hỏng module, CPU hoặc đế.', 'I/O分配后的初始通信中CPU无法访问智能模块；起始I/O号存于公共信息。', '复位CPU后重新运行；若仍重复出现，则为硬件故障，请联系三菱代理商。可能为模块、CPU或基板故障。', 'CONTROL-BUS ERR.'],
+  ['PLC', 'Q', '1412', 'Lỗi bus điều khiển khi FROM/TO', '控制总线错误（FROM/TO）', 'Lệnh FROM/TO không thực hiện được do lỗi bus với module chức năng.', 'Reset CPU rồi chạy lại; nếu lỗi lặp lại thì phần cứng hỏng, liên hệ đại lý Mitsubishi. Nghi hỏng module, CPU hoặc đế.', '因与智能模块间的控制总线错误，FROM/TO指令无法执行。', '复位CPU后重新运行；若仍重复出现，则为硬件故障，请联系三菱代理商。可能为模块、CPU或基板故障。', 'CONTROL-BUS ERR.'],
+  ['PLC', 'Q', '1413', 'Lỗi bus hệ thống', '系统总线错误', 'Phát hiện lỗi bus hệ thống/tự chẩn đoán CPU; hoặc trong hệ nhiều CPU, cài đặt CPU điều khiển ở CPU khác không khớp CPU số 1.', 'Tháo/thay CPU không hỗ trợ hệ nhiều CPU; chỉnh cài đặt CPU điều khiển giống CPU số 1. Reset CPU rồi chạy lại; nếu lỗi lặp lại thì phần cứng hỏng, liên hệ đại lý Mitsubishi.', '系统总线或CPU自诊断异常；或多CPU系统中其他CPU的控制CPU设置与1号机不一致。', '拆除或更换不支持多CPU的CPU模块；使控制CPU设置与1号机一致。复位CPU后重新运行；若仍重复出现，则为硬件故障，请联系三菱代理商。', 'CONTROL-BUS ERR.'],
+  ['PLC', 'Q', '1430', 'Lỗi truyền tốc độ cao nhiều CPU (CPU này)', '多CPU高速通信错误（本机）', 'CPU này bị lỗi trong truyền tốc độ cao giữa các CPU (hệ nhiều CPU).', 'Reset CPU rồi chạy lại; nếu lỗi lặp lại thì phần cứng hỏng, liên hệ đại lý Mitsubishi.', '本机CPU在多CPU高速传送中出错。', '复位CPU后重新运行；若仍重复出现，则为硬件故障，请联系三菱代理商。', 'MULTI-C.BUS ERR.'],
+  ['PLC', 'Q', '1432', 'Quá thời gian giao tiếp với CPU khác', '多CPU通信超时', 'Quá thời gian chờ khi giao tiếp với CPU khác trong truyền tốc độ cao nhiều CPU.', 'Reset CPU rồi chạy lại; nếu lỗi lặp lại thì phần cứng hỏng, liên hệ đại lý Mitsubishi.', '多CPU高速传送中与其他CPU通信超时。', '复位CPU后重新运行；若仍重复出现，则为硬件故障，请联系三菱代理商。', 'MULTI-C.BUS ERR.'],
+  ['PLC', 'Q', '1433', 'Lỗi giao tiếp CPU khác khi đang chạy', '多CPU总线错误（运行中）', 'Lỗi giao tiếp với CPU khác trong truyền tốc độ cao nhiều CPU, phát hiện khi đang chạy (1434, 1435 cùng nội dung).', 'Thực hiện biện pháp chống nhiễu. Kiểm tra CPU lắp chắc trên đế chính. Reset CPU rồi chạy lại; nếu lỗi lặp lại thì phần cứng hỏng, liên hệ đại lý Mitsubishi.', '运行中检测到多CPU高速传送与其他CPU通信错误（1434、1435内容相同）。', '采取抗干扰措施。确认CPU在主基板上安装牢固。复位CPU后重新运行；若仍重复出现，则为硬件故障，请联系三菱代理商。', 'MULTI-C.BUS ERR.'],
+  ['PLC', 'Q', '1500', 'Mất điện thoáng qua', '瞬时停电', 'Mất điện thoáng qua hoặc nguồn bị tắt. CPU vẫn chạy tiếp.', 'Kiểm tra nguồn cấp.', '发生瞬时停电或电源被切断。CPU继续运行。', '检查电源。', 'AC/DC DOWN'],
+  ['PLC', 'Q', '1600', 'Pin CPU yếu', '电池电压低', 'Điện áp pin CPU thấp hơn mức cho phép, hoặc giắc pin chưa cắm/bị lỏng.', 'Thay pin, cắm chắc giắc pin. Nếu vẫn báo thì có thể phải thay CPU.', 'CPU电池电压低于规定值，或电池插头未接/松动。', '更换电池并插牢插头；仍报警则可能需更换CPU。', 'BATTERY ERROR'],
+  ['PLC', 'Q', '1601', 'Pin thẻ nhớ yếu', '存储卡电池电压低', 'Pin của thẻ nhớ thấp hơn mức cho phép.', 'Thay pin thẻ nhớ.', '存储卡电池电压低于规定值。', '更换存储卡电池。', 'BATTERY ERROR'],
+  ['PLC', 'Q', '1700', 'Quá thời gian bus', '总线超时错误', 'Lỗi tự chẩn đoán bus hệ thống hoặc CPU.', 'Reset CPU rồi chạy lại; nếu lỗi lặp lại thì phần cứng hỏng, liên hệ đại lý Mitsubishi.', '系统总线或CPU自诊断异常。', '复位CPU后重新运行；若仍重复出现，则为硬件故障，请联系三菱代理商。', 'BUS TIMEOUT ERR.'],
+  ['PLC', 'Q', '2000', 'Cấu hình module khác lúc bật nguồn', '模块校验错误', 'Cấu hình module I/O khác với lúc bật nguồn, thường do module bị lỏng hoặc bị tháo khi đang chạy.', 'Xem số slot ở thông tin chung (hoặc SD1400–SD1431) và kiểm tra module đó; nếu có GOT nối bus thì kiểm tra cáp mở rộng và tiếp đất.', 'I/O模块构成与上电时不同，多因运行中模块松动或被拔出。', '根据公共信息（或SD1400～SD1431）找到槽位并检查该模块；有总线连接GOT时检查扩展电缆和接地。', 'UNIT VERIFY ERR.'],
+  ['PLC', 'Q', '2001', 'Lắp module vào slot trống khi đang chạy', '模块校验错误（空槽插入）', 'Khi đang chạy, có module được lắp vào slot đã cài là trống.', 'Không lắp module vào slot cài trống khi hệ thống đang chạy.', '运行中在设置为空槽的位置装入了模块。', '系统运行时不要在空槽中安装模块。', 'UNIT VERIFY ERR.'],
+  ['PLC', 'Q', '2010', 'Lỗi bố trí đế', '基板配置错误', 'Dùng nhiều đế mở rộng hơn mức cho phép; hoặc GOT nối bus bị tắt nguồn khi CPU reset.', 'Giảm số đế mở rộng trong giới hạn; bật lại nguồn PLC và GOT.', '扩展基板数量超出允许值；或总线连接的GOT断电时CPU复位。', '将扩展基板数量控制在允许范围内；重新给PLC和GOT上电。', 'BASE LAY ERROR'],
+  ['PLC', 'Q', '2100', 'Gán I/O không khớp module thực', '模块配置错误（I/O分配）', 'Gán I/O trong PLC Parameter không khớp module lắp thực tế (I/O ↔ intelligent, slot CPU, số điểm thiếu, cài switch cho module không hỗ trợ).', 'Sửa I/O Assignment cho khớp module thực tế, xóa cài switch không hỗ trợ. Reset CPU rồi chạy lại; nếu lỗi lặp lại thì phần cứng hỏng, liên hệ đại lý Mitsubishi.', 'PLC参数中的I/O分配与实际模块不符（I/O与智能模块类型、CPU槽、点数不足、对不支持的模块设置开关）。', '修改I/O分配使之与实际模块一致，删除不支持的开关设置。复位CPU后重新运行；若仍重复出现，则为硬件故障，请联系三菱代理商。', 'SP.UNIT LAY ERR.'],
+  ['PLC', 'Q', '2106', 'Quá nhiều module mạng / trùng số trạm', '网络模块配置错误', 'Lắp quá số lượng module mạng cho phép (MELSECNET/H, CC-Link IE, Ethernet, CC-Link), hoặc trùng số mạng/số trạm trong MELSECNET/H.', 'Giảm số module mạng trong giới hạn của CPU; kiểm tra và sửa số mạng, số trạm.', '网络模块（MELSECNET/H、CC-Link IE、以太网、CC-Link）数量超限，或MELSECNET/H网络号/站号重复。', '将网络模块数量减到允许值以内；检查并修正网络号和站号。', 'SP.UNIT LAY ERR.'],
+  ['PLC', 'Q', '2112', 'Lệnh chuyên dụng chỉ định sai module', '智能模块指定错误', 'Lệnh chuyên dụng cho module chức năng/mạng chỉ định vị trí không phải module đó, hoặc số mạng không tồn tại.', 'Dùng phần mềm lập trình (GX Works2) đọc thông tin chung để biết vị trí bước lỗi, kiểm tra và sửa bước đó.', '智能模块或网络专用指令指定的位置不是对应模块，或网络号不存在。', '用编程软件（GX Works2）读取公共信息中的出错程序位置，检查并修改该步。', 'SP. UNIT ERROR'],
+  ['PLC', 'Q', '2125', 'Module không nhận dạng được', '无法识别的模块', 'Lắp module mà CPU không nhận dạng được, hoặc module chức năng không phản hồi.', 'Lắp module dùng được với CPU; nếu module hỏng hoặc lỗi lặp lại sau reset thì liên hệ Mitsubishi.', '安装了CPU无法识别的模块，或智能模块无响应。', '安装可用的模块；模块故障或复位后仍出现则联系三菱。', 'SP.UNIT LAY ERR.'],
+  ['PLC', 'Q', '2126', 'Bố trí CPU sai trong hệ nhiều CPU', '多CPU配置错误', 'Hệ nhiều CPU có slot trống chen giữa các CPU (PLC CPU, Motion CPU), hoặc module khác nằm bên trái CPU.', 'Dồn các CPU sát nhau từ trái, để slot trống ở bên phải; Motion CPU đặt bên phải PLC CPU.', '多CPU系统中CPU之间（PLC CPU、运动CPU）有空槽，或CPU左侧装有其他模块。', 'CPU从左侧连续排列，空槽放在右侧；运动CPU装在PLC CPU右侧。', 'SP.UNIT LAY ERR.'],
+  ['PLC', 'Q', '2150', 'Module không hỗ trợ nhiều CPU', '模块版本不支持多CPU', 'Module chức năng không hỗ trợ hệ nhiều CPU nhưng lại được cài CPU điều khiển khác CPU số 1.', 'Thay module hỗ trợ nhiều CPU (bản chức năng B), hoặc đặt CPU điều khiển là CPU số 1.', '不支持多CPU的智能模块被设置由1号机以外的CPU控制。', '更换支持多CPU的模块（功能版本B），或将其控制CPU设为1号机。', 'SP. UNIT VER. ERR.'],
+  ['PLC', 'Q', '2200', 'Không có file tham số', '缺少参数文件', 'Không có file tham số ở ổ được chọn làm ổ tham số hợp lệ (bộ nhớ chương trình, thẻ SD…), hoặc thẻ SD bị khóa bởi SM606.', 'Ghi file tham số vào đúng ổ, kiểm tra cài đặt ổ tham số; bỏ khóa SM606 nếu dùng thẻ SD.', '作为有效参数驱动器的存储器中没有参数文件，或SD卡被SM606强制禁用。', '将参数文件写入正确的驱动器并检查设置；使用SD卡时解除SM606禁用。', 'MISSING PARA.'],
+  ['PLC', 'Q', '2290', 'Quá thời gian khởi tạo', '初始化超时', 'Xử lý khởi tạo quá lâu nên trong hệ nhiều CPU, CPU này không trả lời được CPU khác và các CPU khác không khởi động được.', 'Rút ngắn thời gian xử lý khởi tạo (chương trình khởi tạo, tham số).', '初始处理时间过长，多CPU系统中本机无法响应其他CPU，导致其他CPU无法启动。', '缩短初始处理时间。', 'INIT.TIME OVER'],
+  ['PLC', 'Q', '2400', 'File trong tham số không tồn tại', '文件设置错误', 'File được chỉ định trong tham số không có trong CPU, hoặc file nằm trên thẻ SD đang bị khóa bởi SM606.', 'Đọc thông tin riêng để biết số tham số, kiểm tra tên ổ/tên file, sửa và tạo/ghi file vào CPU; bỏ khóa SM606 nếu cần.', '参数中指定的文件不存在，或文件位于被SM606禁用的SD卡上。', '读取个别信息确认参数号，检查驱动器名和文件名，修正后将文件写入CPU；必要时解除SM606。', 'FILE SET ERROR'],
+  ['PLC', 'Q', '2410', 'Lệnh gọi file không tồn tại', '文件操作错误', 'Chương trình/file được lệnh chỉ định (ECALL, PSCAN, POFF…) không có trong bộ nhớ hoặc chưa cài trong tham số.', 'Dùng phần mềm lập trình (GX Works2) đọc thông tin chung để biết vị trí bước lỗi, kiểm tra và sửa bước đó. Tạo/ghi file còn thiếu hoặc cài file trong tab PLC File.', '指令（ECALL、PSCAN、POFF等）指定的程序或文件不存在或未在参数中设置。', '用编程软件（GX Works2）读取公共信息中的出错程序位置，检查并修改该步。写入缺少的文件或在PLC文件标签中设置。', 'FILE OPE. ERROR'],
+  ['PLC', 'Q', '2500', 'Chương trình dùng thiết bị ngoài dải', '程序无法执行', 'Chương trình dùng thiết bị ngoài dải cài trong tab Device; hoặc đổi cài đặt thiết bị mà chỉ ghi tham số không ghi chương trình.', 'Đối chiếu thiết bị với tham số và sửa; sau khi đổi cài đặt thiết bị phải ghi cả tham số và chương trình.', '程序使用了超出软元件设置范围的软元件；或更改软元件设置后只写了参数没写程序。', '对照参数检查并修正软元件；更改软元件设置后同时写入参数和程序。', 'CAN\'T EXE. PRG.'],
+  ['PLC', 'Q', '2501', 'Nhiều file chương trình chưa khai báo', '程序文件未设置', 'Có nhiều file chương trình nhưng chưa khai báo tên trong tab Program của PLC Parameter, hoặc tên không khớp.', 'Khai báo tên chương trình trong tab Program, hoặc xóa file chương trình thừa.', '存在多个程序文件但PLC参数程序标签中未设置程序名，或名称不符。', '在程序标签中设置程序名，或删除多余的程序文件。', 'CAN\'T EXE. PRG.'],
+  ['PLC', 'Q', '2502', 'File chương trình không hợp lệ', '程序文件不正确', 'File chương trình sai hoặc nội dung không phải chương trình.', 'Kiểm tra đúng loại CPU/phiên bản khi tạo chương trình rồi ghi lại vào CPU.', '程序文件不正确，或内容不是程序。', '确认CPU型号和程序版本正确后重新写入CPU。', 'CAN\'T EXE. PRG.'],
+  ['PLC', 'Q', '3000', 'Tham số PLC ngoài dải', '参数错误', 'Giá trị trong PLC Parameter vượt dải CPU cho phép (thời gian timer, tiếp điểm RUN-PAUSE, con trỏ chung, slot trống, ngắt hệ thống…).', 'Đọc thông tin riêng để biết số tham số, sửa tham số, ghi vào CPU rồi tắt/bật nguồn hoặc reset; lặp lại thì có thể hỏng bộ nhớ, liên hệ Mitsubishi.', 'PLC参数中的设定值超出CPU允许范围（定时器时限、RUN-PAUSE触点、公共指针、空槽点数、系统中断等）。', '读取个别信息确认参数号，修正后写入CPU并重新上电或复位；仍出现则可能存储器故障，联系三菱。', 'PARAMETER ERROR'],
+  ['PLC', 'Q', '3001', 'Tham số bị hỏng', '参数损坏', 'Dữ liệu tham số bị hỏng.', 'Ghi lại tham số vào CPU rồi tắt/bật nguồn hoặc reset; lặp lại thì là lỗi phần cứng, liên hệ Mitsubishi.', '参数数据已损坏。', '重新写入参数后重新上电或复位；仍出现则为硬件故障，联系三菱。', 'PARAMETER ERROR'],
+  ['PLC', 'Q', '3009', 'Module A/QnA gán cho nhiều CPU', '参数错误（多CPU控制分配）', 'Trong hệ nhiều CPU, module dòng AnS/A/QnA được gán cho nhiều CPU điều khiển.', 'Sửa gán I/O để các module đó do một CPU điều khiển; sửa tham số ở tất cả CPU.', '多CPU系统中AnS/A/QnA系列模块被分配给多个控制CPU。', '修改I/O分配使其由一个CPU控制，并修改所有CPU的参数。', 'PARAMETER ERROR'],
+  ['PLC', 'Q', '3010', 'Số CPU không khớp tham số', '参数错误（CPU数量）', 'Trong hệ nhiều CPU, số CPU cài trong tham số khác số CPU thực tế.', 'Cho số CPU thực = số CPU cài trong Multiple CPU Setting trừ số slot PLC trống trong I/O Assignment.', '多CPU系统中参数设置的CPU数与实际不符。', '使实际CPU数=多CPU设置中的数量减去I/O分配中的PLC空槽数。', 'PARAMETER ERROR'],
+  ['PLC', 'Q', '3012', 'Cài đặt nhiều CPU khác CPU số 1', '参数错误（与1号机不一致）', 'Cài đặt Multiple CPU hoặc CPU điều khiển khác với CPU chuẩn (CPU số 1).', 'Sửa cài đặt Multiple CPU/CPU điều khiển trong tham số cho giống CPU số 1.', '多CPU设置或控制CPU设置与基准CPU（1号机）不一致。', '将多CPU设置和控制CPU设置改为与1号机一致。', 'PARAMETER ERROR'],
+  ['PLC', 'Q', '3013', 'Lỗi cài làm tươi tự động nhiều CPU', '参数错误（多CPU自动刷新）', 'Cài làm tươi tự động (auto refresh) giữa các CPU sai: tổng điểm gửi vượt mức tối đa, thiết bị không cho phép, số điểm lẻ hoặc số bắt đầu không là bội 16.', 'Sửa cửa sổ refresh trong Multiple CPU Setting: điểm gửi chẵn, bit bắt đầu bội 16, dùng thiết bị cho phép, tổng không vượt mức tối đa.', '多CPU间自动刷新设置错误：发送点数总和超过最大值、软元件不可用、点数为奇数或起始号不是16的倍数。', '在多CPU设置刷新窗口中修正：发送点数为偶数、位软元件起始号为16的倍数、使用允许的软元件、总数不超上限。', 'PARAMETER ERROR'],
+  ['PLC', 'Q', '3015', 'CPU kiểm tra khác tham số', '参数错误（CPU校验不符）', 'Trong hệ nhiều CPU, CPU được kiểm tra khác với CPU khai báo trong tham số.', 'Đọc thông tin riêng (số tham số/số CPU), kiểm tra và sửa tham số, cấu hình cho khớp.', '多CPU系统中实际校验的CPU与参数设置不一致。', '读取个别信息（参数号/CPU号），检查并修正参数和配置。', 'PARAMETER ERROR'],
+  ['PLC', 'Q', '3100', 'Tham số mạng không khớp module', '网络参数错误', 'Số module mạng hoặc địa chỉ I/O đầu thực tế khác tham số mạng (CC-Link IE, MELSECNET/H), hoặc có module mạng mà chưa cài tham số.', 'So tham số mạng với module lắp thực tế, sửa và ghi vào CPU; kiểm tra đế/cáp mở rộng, GOT nối bus; reset CPU, lặp lại thì liên hệ Mitsubishi.', '网络模块数量或起始I/O号与网络参数不符（CC-Link IE、MELSECNET/H），或装有网络模块但未设参数。', '对照实际模块修正网络参数并写入CPU；检查扩展基板/电缆和GOT连接；复位CPU，仍出现则联系三菱。', 'LINK PARA. ERROR'],
+  ['PLC', 'Q', '3101', 'Tham số mạng sai loại trạm', '网络参数错误（站类型）', 'Trạm số 0 lại cài tham số mạng PLC-PLC, hoặc trạm khác 0 lại cài tham số trạm chủ remote (MELSECNET/H).', 'Sửa loại module mạng hoặc số trạm trong tham số mạng cho đúng hệ thống.', '0号站设置了PLC间网络参数，或非0号站设置了远程主站参数（MELSECNET/H）。', '修正网络参数中的模块类型或站号，使之与系统一致。', 'LINK PARA. ERROR'],
+  ['PLC', 'Q', '3107', 'Tham số CC-Link sai', 'CC-Link参数错误', 'Tham số CC-Link cài sai, hoặc chế độ cài không được phiên bản module CC-Link hỗ trợ.', 'Kiểm tra và sửa tham số CC-Link.', 'CC-Link参数设置错误，或所设模式不被该CC-Link模块版本支持。', '检查并修正CC-Link参数。', 'LINK PARA. ERROR'],
+  ['PLC', 'Q', '3300', 'Tham số module chức năng sai địa chỉ', '智能模块参数错误', 'Địa chỉ I/O đầu trong tham số module chức năng (GX Configurator/GX Works2) khác địa chỉ thực.', 'Kiểm tra và sửa tham số module chức năng.', '智能模块参数中设定的起始I/O号与实际不符。', '检查并修正智能模块参数。', 'SP. PARA ERROR'],
+  ['PLC', 'Q', '4000', 'Mã lệnh không giải được', '指令代码错误', 'Chương trình có mã lệnh không giải mã được hoặc lệnh không dùng được trên CPU.', 'Dùng phần mềm lập trình (GX Works2) đọc thông tin chung để biết vị trí bước lỗi, kiểm tra và sửa bước đó.', '程序中含有无法解码或CPU不可用的指令。', '用编程软件（GX Works2）读取公共信息中的出错程序位置，检查并修改该步。', 'INSTRCT. CODE ERR'],
+  ['PLC', 'Q', '4002', 'Tên lệnh chuyên dụng sai', '专用指令名称错误', 'Tên lệnh chuyên dụng sai, hoặc module chỉ định không thực hiện được lệnh đó.', 'Dùng phần mềm lập trình (GX Works2) đọc thông tin chung để biết vị trí bước lỗi, kiểm tra và sửa bước đó.', '专用指令名称错误，或指定的模块无法执行该指令。', '用编程软件（GX Works2）读取公共信息中的出错程序位置，检查并修改该步。', 'INSTRCT. CODE ERR'],
+  ['PLC', 'Q', '4003', 'Số thiết bị của lệnh sai', '专用指令软元件数错误', 'Số lượng thiết bị khai báo cho lệnh chuyên dụng không đúng.', 'Dùng phần mềm lập trình (GX Works2) đọc thông tin chung để biết vị trí bước lỗi, kiểm tra và sửa bước đó.', '专用指令指定的软元件数量不正确。', '用编程软件（GX Works2）读取公共信息中的出错程序位置，检查并修改该步。', 'INSTRCT. CODE ERR'],
+  ['PLC', 'Q', '4010', 'Thiếu lệnh END', '缺少END指令', 'Chương trình không có lệnh END (FEND).', 'Dùng phần mềm lập trình (GX Works2) đọc thông tin chung để biết vị trí bước lỗi, kiểm tra và sửa bước đó.', '程序中没有END（FEND）指令。', '用编程软件（GX Works2）读取公共信息中的出错程序位置，检查并修改该步。', 'MISSING END INS.'],
+  ['PLC', 'Q', '4020', 'Quá số con trỏ', '指针设置错误', 'Số con trỏ (P) dùng trong chương trình vượt giới hạn, hoặc con trỏ cục bộ vượt số bắt đầu của con trỏ chung.', 'Dùng phần mềm lập trình (GX Works2) đọc thông tin chung để biết vị trí bước lỗi, kiểm tra và sửa bước đó.', '程序中使用的指针数超限，或局部指针超过公共指针起始号。', '用编程软件（GX Works2）读取公共信息中的出错程序位置，检查并修改该步。', 'CAN\'T SET(P)'],
+  ['PLC', 'Q', '4100', 'Lệnh không xử lý được dữ liệu', '运算错误', 'Lệnh chứa dữ liệu không xử lý được, hoặc lệnh truy cập thẻ ATA/SD bị lỗi.', 'Dùng phần mềm lập trình (GX Works2) đọc thông tin chung để biết vị trí bước lỗi, kiểm tra và sửa bước đó. Nếu liên quan thẻ nhớ: giảm nhiễu, tắt khóa ghi thẻ SD.', '指令中含有无法处理的数据，或指令访问ATA卡/SD卡失败。', '用编程软件（GX Works2）读取公共信息中的出错程序位置，检查并修改该步。涉及存储卡时：采取抗干扰措施，关闭SD卡写保护。', 'OPERATION ERROR'],
+  ['PLC', 'Q', '4101', 'Dữ liệu/thiết bị vượt dải', '运算错误（超出范围）', 'Toán hạng hoặc dữ liệu của lệnh vượt dải cho phép, vượt số điểm thiết bị, hoặc dùng file register chưa cài.', 'Dùng phần mềm lập trình (GX Works2) đọc thông tin chung để biết vị trí bước lỗi, kiểm tra và sửa bước đó.', '指令的操作数或数据超出允许范围、超过软元件点数，或使用了未设置的文件寄存器。', '用编程软件（GX Works2）读取公共信息中的出错程序位置，检查并修改该步。', 'OPERATION ERROR'],
+  ['PLC', 'Q', '4102', 'Số module/mạng/trạm sai trong lệnh', '运算错误（网络号/站号）', 'Số module, số mạng hoặc số trạm trong lệnh chuyên dụng sai, cài J\\ sai, hoặc chuỗi ký tự quá dài.', 'Sửa số module/mạng/trạm, cài J\\ hoặc độ dài chuỗi trong lệnh.', '专用指令中的模块号、网络号或站号错误，J\\设置错误，或字符串过长。', '修正指令中的模块号、网络号、站号、J\\设置或字符串长度。', 'OPERATION ERROR'],
+  ['PLC', 'Q', '4107', 'Quá 32 lệnh nhiều CPU cùng lúc', '运算错误（多CPU指令过多）', 'Một CPU thực hiện từ 33 lệnh chuyên dụng nhiều CPU trở lên cùng lúc.', 'Thêm khóa liên động bằng bit hoàn thành của lệnh chuyên dụng nhiều CPU.', '一个CPU同时执行了33条以上的多CPU专用指令。', '使用多CPU专用指令的完成位进行互锁。', 'OPERATION ERROR'],
+  ['PLC', 'Q', '4112', 'Chỉ định CPU không hợp lệ', '运算错误（CPU指定）', 'Lệnh chuyên dụng nhiều CPU chỉ định CPU mà lệnh không cho phép.', 'Dùng phần mềm lập trình (GX Works2) đọc thông tin chung để biết vị trí bước lỗi, kiểm tra và sửa bước đó.', '多CPU专用指令指定了不允许的CPU。', '用编程软件（GX Works2）读取公共信息中的出错程序位置，检查并修改该步。', 'OPERATION ERROR'],
+  ['PLC', 'Q', '4200', 'Thiếu NEXT', 'FOR-NEXT错误（缺NEXT）', 'Có lệnh FOR mà không thực hiện NEXT tương ứng, hoặc số NEXT ít hơn FOR.', 'Dùng phần mềm lập trình (GX Works2) đọc thông tin chung để biết vị trí bước lỗi, kiểm tra và sửa bước đó.', '执行FOR后没有执行对应的NEXT，或NEXT少于FOR。', '用编程软件（GX Works2）读取公共信息中的出错程序位置，检查并修改该步。', 'FOR-NEXT ERROR'],
+  ['PLC', 'Q', '4201', 'Thừa NEXT', 'FOR-NEXT错误（多NEXT）', 'Thực hiện NEXT mà không có FOR trước đó, hoặc số NEXT nhiều hơn FOR.', 'Dùng phần mềm lập trình (GX Works2) đọc thông tin chung để biết vị trí bước lỗi, kiểm tra và sửa bước đó.', '没有FOR就执行了NEXT，或NEXT多于FOR。', '用编程软件（GX Works2）读取公共信息中的出错程序位置，检查并修改该步。', 'FOR-NEXT ERROR'],
+  ['PLC', 'Q', '4210', 'Con trỏ không tồn tại', '无法执行（指针不存在）', 'Con trỏ (P) dùng trong lệnh CALL/CJ… không tồn tại.', 'Dùng phần mềm lập trình (GX Works2) đọc thông tin chung để biết vị trí bước lỗi, kiểm tra và sửa bước đó.', 'CALL/CJ等指令使用的指针不存在。', '用编程软件（GX Works2）读取公共信息中的出错程序位置，检查并修改该步。', 'CAN\'T EXECUTE(P)'],
+  ['PLC', 'Q', '4211', 'Chương trình con thiếu RET', '子程序缺少RET', 'Chương trình con được gọi không có lệnh RET.', 'Dùng phần mềm lập trình (GX Works2) đọc thông tin chung để biết vị trí bước lỗi, kiểm tra và sửa bước đó.', '被调用的子程序中没有RET指令。', '用编程软件（GX Works2）读取公共信息中的出错程序位置，检查并修改该步。', 'CAN\'T EXECUTE(P)'],
+  ['PLC', 'Q', '4221', 'Chương trình ngắt thiếu IRET', '中断程序缺少IRET', 'Chương trình ngắt đã chạy không có lệnh IRET.', 'Dùng phần mềm lập trình (GX Works2) đọc thông tin chung để biết vị trí bước lỗi, kiểm tra và sửa bước đó.', '执行的中断程序中没有IRET指令。', '用编程软件（GX Works2）读取公共信息中的出错程序位置，检查并修改该步。', 'CAN\'T EXECUTE(I)'],
+  ['PLC', 'Q', '4230', 'Số CHK và CHKEND không khớp', '指令格式错误', 'Số lệnh CHK và CHKEND không bằng nhau.', 'Dùng phần mềm lập trình (GX Works2) đọc thông tin chung để biết vị trí bước lỗi, kiểm tra và sửa bước đó.', 'CHK与CHKEND指令数量不一致。', '用编程软件（GX Works2）读取公共信息中的出错程序位置，检查并修改该步。', 'INST. FORMAT ERR.'],
+  ['PLC', 'Q', '4350', 'Lệnh truyền nhiều CPU chỉ định sai', '多CPU通信错误', 'Lệnh truyền tốc độ cao nhiều CPU chỉ định sai CPU đích (CPU không dùng được, chính CPU này, I/O ngoài 3E0H–3E3H), hoặc chưa bật \'Use multiple CPU high speed communication\'.', 'Dùng phần mềm lập trình (GX Works2) đọc thông tin chung để biết vị trí bước lỗi, kiểm tra và sửa bước đó.', '多CPU高速通信指令指定的目标CPU错误（不可用、本机、I/O不在3E0H～3E3H），或未启用多CPU高速通信。', '用编程软件（GX Works2）读取公共信息中的出错程序位置，检查并修改该步。', 'MULTI-COM. ERROR'],
+  ['PLC', 'Q', '5000', 'Quá thời gian giám sát (chương trình khởi tạo)', '看门狗错误（初始程序）', 'Thời gian quét của chương trình kiểu initial vượt thời gian giám sát cài trong tab PLC RAS.', 'Đọc thời gian đo được, rút ngắn thời gian quét hoặc tăng thời gian giám sát; kiểm tra vòng lặp vô tận do lệnh nhảy. Lặp lại thì liên hệ Mitsubishi.', '初始执行型程序的扫描时间超过PLC RAS中设定的监视时间。', '读取实测时间，缩短扫描时间或增大监视时间；检查跳转造成的死循环。仍出现则联系三菱。', 'WDT ERROR'],
+  ['PLC', 'Q', '5001', 'Quá thời gian giám sát (WDT)', '看门狗错误', 'Thời gian quét chương trình vượt giá trị WDT cài trong tab PLC RAS.', 'Đọc thời gian đo được, rút ngắn thời gian quét hoặc tăng WDT; kiểm tra vòng lặp vô tận do lệnh nhảy, giảm số lần chạy chương trình ngắt. Lặp lại thì liên hệ Mitsubishi.', '程序扫描时间超过PLC RAS中设定的WDT值。', '读取实测时间，缩短扫描时间或增大WDT值；检查跳转造成的死循环，减少中断程序执行次数。仍出现则联系三菱。', 'WDT ERROR'],
+  ['PLC', 'Q', '5002', 'Ngắt tốc độ cao chạy quá 100 ms', '看门狗错误（高速中断）', 'Một chương trình ngắt tốc độ cao chạy lâu hơn 100 ms.', 'Rút gọn chương trình ngắt; hủy sampling trace, data logging, đo thời gian quét trong chương trình ngắt.', '一个高速中断程序执行超过100ms。', '精简中断程序；取消中断程序中的采样跟踪、数据记录和扫描时间测量等。', 'WDT ERROR'],
+  ['PLC', 'Q', '5010', 'Vượt thời gian quét cố định', '程序超时（恒定扫描）', 'Thời gian quét vượt thời gian constant scan cài trong tab PLC RAS.', 'Xem lại thời gian constant scan; tăng thời gian dư bằng cách sửa \'Constant scanning\' và \'Low Speed Program Execution Time\'.', '扫描时间超过PLC RAS中设定的恒定扫描时间。', '重新检查恒定扫描时间，修改恒定扫描和低速程序执行时间以增加余量。', 'PRG. TIME OVER'],
+  ['PLC', 'Q', '5011', 'Chương trình tốc độ thấp quá thời gian', '程序超时（低速程序）', 'Thời gian quét của chương trình kiểu low speed vượt thời gian giám sát cài trong tab PLC RAS.', 'Đọc thời gian đo được và rút ngắn quét, hoặc tăng thời gian giám sát low speed.', '低速执行型程序的扫描时间超过PLC RAS中设定的监视时间。', '读取实测时间并缩短扫描时间，或增大低速执行监视时间。', 'PRG. TIME OVER'],
+  ['PLC', 'Q', '7000', 'CPU khác trong hệ nhiều CPU bị dừng', '多CPU宕机', 'Một CPU (cài \'dừng tất cả khi có lỗi dừng\') bị lỗi; lắp CPU không hỗ trợ; CPU số 2–4 bị tháo/reset khi đang chạy; hoặc mất điện thoáng qua lúc bật nguồn.', 'Đọc thông tin chung để biết CPU nào lỗi và xử lý lỗi đó; tháo CPU không hỗ trợ; không reset/tháo CPU số 2–4; kiểm tra nguồn.', '设为“停止错误时全部停止”的CPU发生错误；装了不支持的CPU；运行中拔出或复位2～4号机；或上电时瞬时停电。', '读取公共信息找出出错CPU并排除其错误；拆除不支持的CPU；不要复位或拔出2～4号机；检查电源。', 'MULTI CPU DOWN'],
+  ['PLC', 'Q', '7002', 'CPU đích không phản hồi lúc khởi tạo', '多CPU宕机（初始通信无响应）', 'Trong giao tiếp khởi tạo, CPU đích không phản hồi, hoặc lắp CPU không hỗ trợ hệ nhiều CPU.', 'Thay/tháo CPU không hỗ trợ. Reset CPU rồi chạy lại; nếu lỗi lặp lại thì phần cứng hỏng, liên hệ đại lý Mitsubishi.', '初始通信时目标CPU无响应，或装了不支持多CPU的CPU。', '更换或拆除不支持的CPU。复位CPU后重新运行；若仍重复出现，则为硬件故障，请联系三菱代理商。', 'MULTI CPU DOWN'],
+  ['PLC', 'Q', '7003', 'CPU đích không phản hồi', '多CPU宕机（无响应）', 'Ở giai đoạn giao tiếp khởi tạo, CPU đích không phản hồi.', 'Reset CPU rồi chạy lại; nếu lỗi lặp lại thì phần cứng hỏng, liên hệ đại lý Mitsubishi.', '初始通信阶段目标CPU无响应。', '复位CPU后重新运行；若仍重复出现，则为硬件故障，请联系三菱代理商。', 'MULTI CPU DOWN'],
+  ['PLC', 'Q', '7004', 'Lỗi dữ liệu giao tiếp giữa các CPU', '多CPU间数据错误', 'Có lỗi dữ liệu khi giao tiếp giữa các CPU trong hệ nhiều CPU.', 'Kiểm tra cấu hình hệ thống; nếu đúng thì nghi CPU hỏng, thay CPU hoặc liên hệ Mitsubishi.', '多CPU系统中CPU间通信发生数据错误。', '检查系统配置；配置无误则可能CPU故障，更换CPU或联系三菱。', 'MULTI CPU DOWN'],
+  ['PLC', 'Q', '7020', 'CPU khác báo lỗi', '其他CPU出错', 'Một CPU không cài \'dừng tất cả khi lỗi\' bị lỗi; CPU không lỗi phát hiện ra.', 'Đọc thông tin chung để biết CPU nào lỗi, kiểm tra và xử lý lỗi ở CPU đó (PLC CPU hoặc Motion CPU).', '未设为“停止错误时全部停止”的CPU发生错误，由其他正常CPU检测到。', '读取公共信息确认出错CPU，检查并排除该CPU（PLC CPU或运动CPU）的错误。', 'MULTI CPU ERROR'],
+  ['PLC', 'Q', '7030', 'Số CPU lắp nhiều hơn tham số', 'CPU配置错误（数量过多）', 'Số CPU lắp ở các slot CPU nhiều hơn số CPU cài trong Multiple CPU Setting.', 'Cho số CPU cài trong tham số bằng số CPU lắp thực; kiểm tra I/O Assignment cho khớp.', 'CPU槽中安装的CPU数多于多CPU设置中的数量。', '使参数中的CPU数与实际安装数一致，并使I/O分配与之相符。', 'CPU LAY ERROR'],
+  ['PLC', 'Q', '7031', 'Lỗi gán CPU', 'CPU配置错误（分配）', 'Có lỗi gán trong phạm vi số CPU cài ở Multiple CPU Setting.', 'Cho số CPU cài bằng số CPU lắp (tính cả slot CPU trống); I/O Assignment khớp cấu hình CPU thực.', '在多CPU设置的CPU数量范围内发生分配错误。', '使设置的CPU数与实际（含空CPU槽）一致，并使I/O分配与实际CPU配置相符。', 'CPU LAY ERROR'],
+  ['PLC', 'Q', '7035', 'CPU lắp sai slot', 'CPU安装位置错误', 'CPU được lắp vào slot không cho phép lắp CPU.', 'Lắp CPU vào slot hợp lệ và cắm chắc chắn.', 'CPU被安装在不允许安装CPU的槽位。', '将CPU安装到允许的槽位并插牢。', 'CPU LAY ERROR'],
+  ['PLC', 'Q', '7036', 'Số CPU (host) không khớp vị trí', 'CPU号与位置不符', 'Số CPU của máy này cài trong Multiple CPU Setting không khớp số CPU theo vị trí lắp.', 'Sửa số CPU host trong Multiple CPU Setting cho đúng vị trí lắp.', '多CPU设置中的本机CPU号与安装位置决定的CPU号不一致。', '将多CPU设置中的本机CPU号改为与安装位置一致。', 'CPU LAY ERROR'],
+  ['PLC', 'Q', '9000', 'Báo động (annunciator F)', '信号报警器（F）', 'Chương trình đã bật một annunciator F; **** là số F.', 'Đọc thông tin riêng để biết số F, tra chương trình xem F đó bật khi nào và xử lý nguyên nhân trên máy.', '程序将信号报警器F置ON；****为报警器编号。', '读取个别信息确认F编号，在程序中查明其置ON条件并排除设备原因。', 'F****'],
+  ['PLC', 'Q', '9010', 'Lệnh CHK phát hiện lỗi', 'CHK检测错误', 'Lệnh CHK phát hiện lỗi; các số trong thông báo cho biết tiếp điểm và cuộn dây liên quan. CPU vẫn chạy.', 'Đọc thông tin riêng để lấy số lỗi, kiểm tra phần chương trình và thiết bị tương ứng.', 'CHK指令检测到错误，信息中的数字表示相关触点和线圈。CPU继续运行。', '读取个别信息获取错误编号，检查对应程序及设备。', '<CHK>ERR ***-***']
+].map(([hang, dong, ma, vi, zh, nn, xl, nnZh, xlZh, en]) => {
+  const z = TT_LOI_ZH[dong + '|' + ma] || [];
+  return { hang, dong, ma, vi, zh, nn, xl, nnZh: nnZh || z[0] || '', xlZh: xlZh || z[1] || '', en: en || '', hsx: TT_HSX[dong] || 'KHAC' };
+});
+const mlChuan = (v) => String(v || '').toUpperCase().replace(/[\s.\-_]/g, '');
+// Mã đã bỏ số 0 đứng đầu mỗi cụm số: ERR02 → ERR2, AL001 → AL1, A.0B0 → AB0 (giữ nguyên chữ)
+const mlSo = (v) => mlChuan(v).replace(/(^|[^0-9])0+(?=\d)/g, '$1');
+const LOI_LOAI = { BT: ['Biến tần', '变频器'], SV: ['Servo', '伺服'], PLC: ['PLC', ''] };
+function loiTim(q, loc, loai) {
+  const k = String(q || '').trim().toLowerCase(), kc = mlChuan(q), ks = mlSo(q);
+  return TT_LOI.filter((x) => (loc === 'all' || loc === x.hsx) && (loai === 'all' || loai === x.hang))
+    .filter((x) => !k || mlChuan(x.ma).indexOf(kc) >= 0 || (ks && mlSo(x.ma).indexOf(ks) >= 0)
+      || (x.en && kc.length >= 3 && mlChuan(x.en).indexOf(kc) >= 0)
+      || [x.vi, x.zh, x.nn, x.xl, x.nnZh, x.xlZh, x.en, x.dong, TT_DONG_TEN[x.dong], TT_HANG_TEN[x.hsx]].some((v) => String(v || '').toLowerCase().indexOf(k) >= 0))
+    // Khớp đúng mã thì lên đầu
+    .sort((a, b) => (mlSo(b.ma) === ks) - (mlSo(a.ma) === ks));
+}
+// Ghi chú của bạn có nhắc mã lỗi này. Mã chỉ có số (PLC, vd 4101) phải đứng riêng và cùng ghi chú có chữ PLC/CPU
+function loiGhiChu(ma) {
+  const k = mlChuan(ma); if (k.length < 3) return [];
+  const so = /^\d+$/.test(k) ? new RegExp('(^|\\D)' + k + '(\\D|$)') : null;
+  const hop = (v) => so ? so.test(String(v || '')) && /PLC|CPU/i.test(String(v || '')) : mlChuan(v).indexOf(k) >= 0;
+  return (S.data.ghiChu || []).filter((x) => [x.tieuDe, x.noiDung].some(hop))
+    .sort((a, b) => String(b.capNhat || b.lucTao).localeCompare(String(a.capNhat || a.lucTao))).slice(0, 5);
+}
+function loiCard(x) {
+  const gc = loiGhiChu(x.ma), lo = LOI_LOAI[x.hang] || LOI_LOAI.SV;
+  const hai = (vi, zh) => `${esc(vi)}${zh ? `<span class="zh lzh">${esc(zh)}</span>` : ''}`;
+  return `<div class="card loic">
+    <div class="loih"><b class="mono loima">${esc(x.ma)}</b><span class="chip">${esc(TT_HANG_TEN[x.hsx] || '')} ${esc(TT_DONG_TEN[x.dong] || x.dong)}</span>
+      <span class="chip">${esc(lo[0])}${lo[1] ? ' ' + esc(lo[1]) : ''}</span>${x.en ? `<span class="chip mono">${esc(x.en)}</span>` : ''}</div>
+    <div class="loit"><b>${esc(x.vi)}</b> <span class="zh">${esc(x.zh)}</span></div>
+    <dl class="loidl"><dt>${L('Nguyên nhân thường gặp', '常见原因')}</dt><dd>${hai(x.nn, x.nnZh)}</dd>
+      <dt>${L('Cách xử lý', '处理方法')}</dt><dd>${hai(x.xl, x.xlZh)}</dd></dl>
+    ${gc.length ? `<div class="loigc"><b>${L('Ghi chú của bạn có mã này', '您的笔记中有此代码')}</b>${gc.map((g) => `<button class="lnk" data-act="noteView" data-id="${esc(g.id)}">${esc(String(g.lucTao || '').slice(8, 10) + '/' + String(g.lucTao || '').slice(5, 7))} · ${esc(g.tieuDe || '')}</button>`).join('')}</div>` : ''}
+    <button class="btn sm ghost" data-act="loiGhi" data-ma="${esc(x.ma)}" data-ten="${esc(x.vi)}">${IC.plus}${L('Ghi chú lần gặp lỗi này', '记录此故障')}</button></div>`;
+}
+function loiBody(st) {
+  // Chưa gõ gì và chưa lọc: chỉ hiện danh sách hãng, không đổ cả mấy trăm thẻ ra màn hình
+  if (!String(st.q || '').trim() && st.loc === 'all' && st.loai === 'all') {
+    return `<div class="card"><div class="muted">${L('Gõ mã lỗi hiện trên màn hình (vd 4101, AL.32, E.OC1) hoặc chọn hãng để xem cả bảng.', '输入设备显示的故障代码（如 4101、AL.32、E.OC1），或选择品牌查看全表。')}</div>
+      ${Object.keys(TT_HANG_TEN).map((h) => { const ds = TT_LOI.filter((x) => x.hsx === h);
+        return `<button class="row" data-act="loiLoc" data-v="${h}"><div class="main"><div class="nm">${esc(TT_HANG_TEN[h])}</div>
+          <div class="sub">${esc([...new Set(ds.map((x) => TT_DONG_TEN[x.dong] || x.dong))].join(' · '))}</div></div><span class="loin">${ds.length} ${L('mã', '个')}</span></button>`; }).join('')}</div>`;
+  }
+  const r = loiTim(st.q, st.loc, st.loai);
+  if (!r.length) return `<div class="card empty">${L('Không tìm thấy mã lỗi nào. Thử gõ ngắn hơn.', '未找到故障代码，请尝试更短的关键词。')}</div>`;
+  return (r.length > 100 ? `<div class="muted" style="margin:0 2px 8px">${L(r.length + ' mã, đang hiện 100 mã đầu. Gõ thêm để lọc.', '共' + r.length + '个，显示前100个')}</div>` : '') + r.slice(0, 100).map(loiCard).join('');
+}
+VIEWS.loi = {
+  html() {
+    const st = S.loi = S.loi || { q: '', loc: 'all', loai: 'all' };
+    const chips = (act, ds, cur) => `<div class="chips">${ds.map(([v, vi, zh]) => `<button class="${cur === v ? 'on' : ''}" data-act="${act}" data-v="${v}">${L(vi, zh)}</button>`).join('')}</div>`;
+    return `<div class="card loicanh">${L('Cắt nguồn và chờ đèn CHARGE tắt hẳn mới được mở tủ hay chạm vào đầu cốt.', '必须断电并等 CHARGE 指示灯完全熄灭后才能开柜或触碰端子。')}</div>
+      <div class="search">${IC.tim}<input id="loiQ" type="search" placeholder="Vd: 4101, AL.32, E.OC1, quá dòng" value="${esc(st.q)}" autocomplete="off"></div>
+      ${chips('loiLoc', [['all', 'Tất cả', '全部'], ['MIT', 'Mitsubishi', '三菱'], ['INV', 'Inovance', '汇川'], ['DEL', 'Delta', '台达'], ['PAN', 'Panasonic', '松下'], ['YAS', 'Yaskawa', '安川']], st.loc)}
+      ${chips('loiLoai', [['all', 'Mọi loại', '全部类型'], ['PLC', 'PLC', ''], ['SV', 'Servo', '伺服'], ['BT', 'Biến tần', '变频器']], st.loai)}
+      <div id="loiBody">${loiBody(st)}</div>
+      ${dongHoi('Bảng tra soạn theo tài liệu của hãng: PLC Mitsubishi MELSEC-Q dòng QnU (Q06UDV, Q06UDEH; manual Hardware Design, Maintenance and Inspection, phụ lục 1), Mitsubishi FR-E700/D700/A700/F700 và MR-J4/MR-JE; Inovance MD200/MD380/MD500 và SV660/IS620; Delta VFD và ASDA-A2/B2/B3; Panasonic MINAS A5/A6; Yaskawa Σ-V/Σ-7 và V1000/A1000. Nguyên nhân và cách xử lý có tiếng Trung cho các mã Mitsubishi; hãng khác chỉ có tiếng Việt. Mỗi đời máy có thể khác tên hoặc số thông số, đối chiếu manual đúng đời trước khi thao tác. Ghi chú có nhắc mã lỗi hiện ngay dưới mã đó.',
+        '参考表依据厂家资料编写：三菱 MELSEC-Q QnU PLC（Q06UDV、Q06UDEH；硬件设计·维护点检手册附录1）、三菱 FR-E700/D700/A700/F700 与 MR-J4/MR-JE；汇川、台达、松下、安川。三菱代码有中文原因与处理方法；其他品牌仅越南语。不同型号可能不同，操作前请核对对应型号手册。', 'margin-top:10px')}`;
+  },
+  after() {
+    const q = $('#loiQ');
+    if (q) q.addEventListener('input', () => { S.loi.q = q.value; S.daGo = true; $('#loiBody').innerHTML = loiBody(S.loi); });
+  }
+};
 VIEWS.home = {
   html() {
     if (laMT()) return gdHome();
@@ -7730,6 +8292,9 @@ const ACT = {
   khuDi: (b) => { closeSheet(); const f = ACT[b.dataset.a]; if (f) f(b); },
   khuCt: (b) => { S.ctm = b.dataset.m; try { localStorage.setItem('gctl_ctm', S.ctm); } catch (e) { /* bỏ qua */ } go('ct'); }, nhomChon: (b) => { S.nhom = b.dataset.n; render(); },
   noteNew: () => noteEdit(''),
+  loiLoc: (b) => { S.loi.loc = b.dataset.v; render(); },
+  loiLoai: (b) => { S.loi.loai = b.dataset.v; render(); },
+  loiGhi: (b) => { S.preNote = { tieuDe: 'Lỗi ' + b.dataset.ma + ' · ' + b.dataset.ten, the: 'mã lỗi' }; noteEdit(''); },
   fabMoi: () => fabMoi(), fabDi: (b) => { const a = b.dataset.a; closeSheet(); if (ACT[a]) ACT[a]({ dataset: {} }); },
   khForm: () => khForm(), khDoi: (b) => khDoi(Number(b.dataset.k)), mitLuu: (b) => mitLuu(b),
   hdNhap: () => { const f = $('#hdFile'); if (f) { f.value = ''; f.click(); } }, hdXoa: (b) => hdXoa(b.dataset.m),

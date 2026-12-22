@@ -1,4 +1,4 @@
-# Ghi chú & Tra cứu tài liệu · 笔记与资料查询 (v1.53.0)
+# Ghi chú & Tra cứu tài liệu · 笔记与资料查询 (v1.54.0)
 
 App riêng cho một người dùng: ghi chú ngay tại máy, tra cứu tài liệu (sổ tay, bản vẽ, quy trình), tra số dây điện theo bản vẽ, lưu thông số máy in theo từng chuyền và sản phẩm, tính DPI, tần số phun, delay, tra bảng chương trình PLC của từng chuyền, và tính tỉ số truyền servo theo biểu của từng chuyền.
 
@@ -13,9 +13,9 @@ App riêng cho một người dùng: ghi chú ngay tại máy, tra cứu tài li
 
 | File | Dùng để |
 |---|---|
-| `Code.gs-v1.53.0.txt` | Mã máy chủ, dán vào Apps Script của Google Sheet |
-| `app-v1.53.0.html` | App thật, gói trong một file (giống `docs/index.html`) |
-| `demo-v1.53.0.html` | Bản xem thử chạy hẳn trong trình duyệt, có máy chủ giả và dữ liệu mẫu `TEST-*` |
+| `Code.gs-v1.54.0.txt` | Mã máy chủ, dán vào Apps Script của Google Sheet |
+| `app-v1.54.0.html` | App thật, gói trong một file (giống `docs/index.html`) |
+| `demo-v1.54.0.html` | Bản xem thử chạy hẳn trong trình duyệt, có máy chủ giả và dữ liệu mẫu `TEST-*` |
 | `docs/` | Bộ PWA để đăng lên GitHub Pages: `index.html` (app thật), `demo.html` (bản xem thử), `sw.js`, `manifest.webmanifest`, `icons/` |
 | `docs/linh-kien/` | App riêng **Tra linh kiện điện tử** (tra linh kiện, bảng mạch, lắp ráp 3D, mô phỏng). File tĩnh, không dùng máy chủ; sửa trực tiếp trong thư mục này, dữ liệu ở `data.js` |
 | `src/` | Mã nguồn: `app.html`, `Code.gs`, `sw.js`, `config.json` (link máy chủ, phiên bản), `demo/`, `icons/` |
@@ -28,7 +28,7 @@ App riêng cho một người dùng: ghi chú ngay tại máy, tra cứu tài li
 
 ## Xem thử ngay
 
-Mở `docs/demo.html` (hoặc `demo-v1.53.0.html`) bằng trình duyệt và đăng nhập bằng PIN **111111**.
+Mở `docs/demo.html` (hoặc `demo-v1.54.0.html`) bằng trình duyệt và đăng nhập bằng PIN **111111**.
 
 - Muốn thử khi mất mạng: **Cài đặt → Giả lập mất mạng**.
 - Bản xem thử chỉ dịch được vài câu mẫu, ví dụ "Thay lọc mực", "Kiểm tra áp suất meniscus", "Mass chung", "Nối đất".
@@ -36,7 +36,7 @@ Mở `docs/demo.html` (hoặc `demo-v1.53.0.html`) bằng trình duyệt và đ�
 ## Cài đặt (lần đầu)
 
 1. Tạo **Google Sheet mới** (để trống), rồi vào **Tiện ích mở rộng → Apps Script**.
-2. Xoá mã có sẵn, dán toàn bộ `Code.gs-v1.53.0.txt`, rồi bấm **Lưu**.
+2. Xoá mã có sẵn, dán toàn bộ `Code.gs-v1.54.0.txt`, rồi bấm **Lưu**.
 3. Chọn hàm `caiDatBanDau` → **Chạy** → cấp quyền khi Google hỏi. Hàm này sẽ:
    - tạo các trang;
    - tạo 4 nhóm tài liệu;
@@ -122,6 +122,16 @@ Ký hiệu trong ngoặc là ô tương ứng trong file Excel.
 App làm đúng như file để số trùng với Excel. Lưu ý hai điểm của file:
 - Số PB2 có thể lẻ vì độ lệch PB2 không được làm tròn. App hiện cả số lẻ ("Tính ra") và số đã làm tròn ("Nhập máy").
 - Số ở DPI mới được nhân tỉ lệ từ số đã làm tròn, nên có thể lệch 1 chấm so với tính thẳng từ khoảng cách.
+
+## Điểm mới của v1.54.0: Tra lỗi mã lỗi PLC, servo, biến tần
+
+- **Chương trình → Tra lỗi** (máy tính: thanh bên, mục Tra lỗi): gõ mã lỗi hiện trên màn hình là ra tên lỗi, nguyên nhân thường gặp và cách xử lý.
+- Có 82 mã lỗi **PLC Mitsubishi MELSEC-Q** dòng QnU (Q06UDV, Q06UDEH…, cả lỗi hệ nhiều CPU khi chạy cùng Motion CPU), servo Mitsubishi MR-J4 · MR-JE, biến tần Mitsubishi FR, và bảng servo, biến tần của Inovance, Delta, Panasonic, Yaskawa (chép từ mục Tra lỗi của app Bảo dưỡng).
+- Mã PLC gõ số (vd 4101) hoặc tên tiếng Anh trên GX Works2 (vd OPERATION ERROR). Lọc theo hãng và theo loại PLC · Servo · Biến tần.
+- Các mã Mitsubishi có nguyên nhân và cách xử lý bằng **tiếng Việt và tiếng Trung**; hãng khác chỉ tiếng Việt.
+- Ghi chú nào có nhắc mã lỗi thì hiện ngay dưới mã đó. Nút **Ghi chú lần gặp lỗi này** mở ghi chú mới, điền sẵn mã và tên lỗi.
+- Nguồn mã PLC: QnUCPU User's Manual (Hardware Design, Maintenance and Inspection), phụ lục 1; lời giải thích viết lại ngắn.
+- **Cách cập nhật**: đăng lại app (thư mục `docs/`), bấm ↻ Cập nhật. Code.gs chỉ đổi số phiên bản, không cần dán lại.
 
 ## Điểm mới của v1.53.0: ghi lần sửa thông số driver và monitor
 
