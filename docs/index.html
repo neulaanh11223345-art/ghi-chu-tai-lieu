@@ -2003,7 +2003,7 @@ function noteEdit(id) {
   ANH_MOI = []; ANH_GIU = x ? (x.anh || []).slice() : [];
   const loai = x ? x.loai || '' : pre.loai || '', cvNote = (x && x.chuyen) || pre.chuyen || (dsCPLC().length ? chuyenChon() : '');
   sheet(x ? L(T.sua[0], T.sua[1]) : L(T.themGC[0], T.themGC[1]), `
-    <div class="seg" id="nLoai">${[['', 'Ghi chú', '笔记']].concat(Object.keys(GC_LOAI).map((k) => [k, GC_LOAI[k][0], GC_LOAI[k][1]])).map((v) => `<button class="${loai === v[0] ? 'on' : ''}" data-act="nLoai" data-v="${v[0]}">${L(v[1], v[2])}</button>`).join('')}</div>
+    <div class="seg" id="nLoai">${[['', 'Ghi chú', '笔记']].concat(Object.keys(GC_LOAI).map((k) => [k, k === 'DRV' || k === 'MON' ? GC_NGAN[k] : GC_LOAI[k][0], GC_LOAI[k][1]])).map((v) => `<button class="${loai === v[0] ? 'on' : ''}" data-act="nLoai" data-v="${v[0]}">${L(v[1], v[2])}</button>`).join('')}</div>
     <div class="card gcsua" id="nSuaBox"${loai ? '' : ' hidden'}>
       <div class="muted">${L('Ngày sửa', '修改日期')}</div>
       <div class="ngay">${esc(x ? String(x.lucTao).slice(0, 16) : gioMay().slice(0, 16))}</div>
@@ -4993,7 +4993,7 @@ function veSua() {
   const cv = chuyenChon(), ds = (DL().ghiChu || []).filter((x) => x.loai && x.chuyen === cv).sort((a, c) => String(c.lucTao).localeCompare(String(a.lucTao)));
   const dem = gcDem(ds);
   b.innerHTML = `<div class="muted" style="margin:0 0 6px;font-weight:600">${L('Ghi lần sửa', '记录修改')}</div>
-    <div class="sunut">${Object.keys(GC_LOAI).map((k, i) => `<button class="btn${i ? ' ghost' : ''}" data-act="noteSuaPLC" data-loai="${k}" data-cv="${esc(cv)}">${IC.plus}${L(GC_NGAN[k], GC_LOAI[k][1].replace(/^改/, ''))}</button>`).join('')}</div>
+    <div class="sunut">${Object.keys(GC_LOAI).map((k, i) => `<button class="btn${i ? ' ghost' : ''}" data-act="noteSuaPLC" data-loai="${k}" data-cv="${esc(cv)}">${IC.plus}${k === 'DRV' || k === 'MON' ? L(GC_NGAN[k], GC_LOAI[k][1].replace(/^改/, '')) : L(GC_NGAN[k], '')}</button>`).join('')}</div>
     ${ds.length ? `<div class="muted" style="margin:0 0 8px">${L(ds.length + ' lần sửa' + dem, '共' + ds.length + '次' + dem)}</div>
     <div class="sutl">${ds.map((x) => `<div class="sui ${x.loai.toLowerCase()}"><div class="sudate">${esc(String(x.lucTao).slice(0, 16))}</div>${rowGC(x, '', true)}</div>`).join('')}</div>`
     : `<div class="card empty">${L('Chưa ghi lần sửa nào cho chuyền này. Mỗi lần sửa chương trình PLC, màn HMI, thông số driver hay monitor, bấm nút ở trên để ghi lại — ngày sửa tự lấy lúc nhập.', '本线暂无修改记录。每次修改PLC程序、HMI画面、驱动器参数或监控数值后，点上方按钮记录——修改日期自动取录入时间。')}</div>`}`;
