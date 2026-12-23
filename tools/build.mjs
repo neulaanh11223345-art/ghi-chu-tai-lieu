@@ -2,7 +2,7 @@
 //   app-v{ver}.html   — app thật (gọi máy chủ Apps Script)
 //   demo-v{ver}.html  — bản xem thử (máy chủ giả chạy ngay trong trình duyệt)
 //   Code.gs-v{ver}.txt — dán vào Apps Script
-//   docs/             — bộ PWA để đăng lên GitHub Pages (index.html, demo.html, sw.js, manifest, icon)
+//   docs/             — bộ PWA để đăng lên GitHub Pages (index.html, demo.html, sw.js, manifest, icon, thư viện 3D)
 // Chạy: node tools/build.mjs
 import { readFileSync, writeFileSync, mkdirSync, copyFileSync, existsSync, readdirSync, renameSync } from 'node:fs';
 import { dirname, join } from 'node:path';
@@ -19,8 +19,10 @@ const code = rd('src/Code.gs');
 const m = /var PHIEN_BAN = '([^']+)'/.exec(code);
 if (!m || m[1] !== ver) throw new Error(`PHIEN_BAN trong Code.gs (${m && m[1]}) khác version trong config.json (${ver})`);
 
-const app = rd('src/app.html');
-if (!app.includes('/*@@CONFIG@@*/')) throw new Error('src/app.html thiếu /*@@CONFIG@@*/');
+const goc = rd('src/app.html');
+['/*@@CONFIG@@*/', '/*@@MAY3D@@*/'].forEach((k) => { if (!goc.includes(k)) throw new Error('src/app.html thiếu ' + k); });
+// Phần dựng hình 3D để riêng một file cho dễ sửa, ghép vào app ở đây
+const app = goc.replace('/*@@MAY3D@@*/', () => rd('src/may3d.js'));
 const shim = rd('src/demo/gas-shim.js');
 const extra = rd('src/demo/demo-extra.js');
 
@@ -62,9 +64,9 @@ wr('docs/manifest.webmanifest', JSON.stringify({
 }, null, 2) + '\n');
 // Bộ nhớ đệm của app đổi theo nội dung trang (sửa giao diện mà không đổi số phiên bản, iPhone vẫn nhận bản mới)
 wr('docs/sw.js', rd('src/sw.js').replace('@@VER@@', ver + '-' + createHash('sha1').update(live).digest('hex').slice(0, 8)));
-if (existsSync(join(ROOT, 'src/icons'))) {
-  mkdirSync(join(ROOT, 'docs/icons'), { recursive: true });
-  readdirSync(join(ROOT, 'src/icons')).forEach((f) => copyFileSync(join(ROOT, 'src/icons', f), join(ROOT, 'docs/icons', f)));
-}
+['icons', 'lib'].filter((t) => existsSync(join(ROOT, 'src', t))).forEach((t) => {
+  mkdirSync(join(ROOT, 'docs', t), { recursive: true });
+  readdirSync(join(ROOT, 'src', t)).forEach((f) => copyFileSync(join(ROOT, 'src', t, f), join(ROOT, 'docs', t, f)));
+});
 wr('docs/.nojekyll', '');
 console.log(`Đã tạo v${ver}: app ${(live.length / 1024).toFixed(0)} KB · demo ${(demo.length / 1024).toFixed(0)} KB · Code.gs ${(code.length / 1024).toFixed(0)} KB`);

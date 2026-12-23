@@ -1321,6 +1321,63 @@ table.hmt tr.off td{background:#F6F7F9;color:#8A94A6}table.hmt tr.off .hz{color:
 .loidl .lzh{display:block;color:var(--sub);font-size:13px;margin-top:2px}.loigc{background:var(--okbg);border-radius:10px;padding:8px 10px;margin:0 0 10px;font-size:13px}.loigc .lnk{display:block;text-align:left;margin-top:4px}
 .loin{font-size:13px;color:var(--sub);white-space:nowrap}
 @media (min-width:1024px){.loidl{grid-template-columns:200px 1fr}}
+/* ===== v1.55 Mô hình 3D ===== */
+.x3dtop{display:flex;align-items:center;gap:10px;margin:0 0 10px;min-width:0}.x3dtop>b{font-size:20px;flex:none}.x3dtop>.muted{min-width:0;line-height:1.25}.x3dtop>.muted .zh{font-size:12px}.x3dtop .btn{flex:none}
+.x3dtop .chips{padding:0;flex:1;min-width:0}
+.x3dso{display:grid;grid-template-columns:repeat(4,minmax(0,auto));margin-bottom:10px;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+.x3dso>div{padding:8px 8px 8px 10px;min-width:0;line-height:1.25}.x3dso>div+div{border-left:1px solid var(--line)}
+.x3dso span,.x3dso small{display:block;font-size:11.5px;color:var(--sub)}.x3dso>div>span>.zh{font-size:11px}.x3dso small .zh{display:none}
+.x3dso b{display:block;font-size:16px;overflow-wrap:anywhere;margin:1px 0}.x3dso b .vi{display:inline;font-size:inherit;color:inherit}.x3dso b .zh{display:none}.x3dso .chay b{color:var(--ok)}
+.chips.x3dbar{padding:0 0 10px}.x3dbar button{min-height:38px}.x3dbar button b{font-variant-numeric:tabular-nums}.x3dbar .on .muted{color:inherit;opacity:.75}
+.x3dwrap{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}.x3dwrap>*{min-width:0}
+.x3dcho{position:relative;height:46vh;min-height:290px;max-height:470px;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#ECEBE7}
+.x3dcho>.empty{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:20px;background:#ECEBE7}
+.x3dgoc,.x3dgoc canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.x3dgoc canvas{cursor:grab}.x3dgoc canvas:active{cursor:grabbing}
+.x3dnhan{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.x3dl,.x3dm{position:absolute;left:0;top:0;pointer-events:auto;border:0;white-space:nowrap;text-align:left;line-height:1.2;font-weight:600;box-shadow:0 1px 4px rgba(20,24,32,.28)}
+.x3dl>span>span,.x3dm>span>span,.x3dl small,.x3dm small{display:block}.x3dl small,.x3dm small{font-size:10.5px;font-weight:500}
+.x3dl{display:flex;align-items:center;gap:7px;background:#fff;color:var(--ink);border-radius:8px;padding:4px 9px 4px 4px;font-size:12px}.x3dl small{color:var(--sub)}
+.x3dl b{display:grid;place-items:center;min-width:24px;height:24px;padding:0 4px;border-radius:6px;background:var(--toi);color:#fff;font-size:13px;font-variant-numeric:tabular-nums}
+.x3dl.chay b,.x3ds.chay,.x3dcg .chay{background:#1E8E5A}.x3dl.dung b,.x3ds.dung,.x3dcg .dung{background:#8B9099}
+.x3dl.cho{padding:3px;background:rgba(255,255,255,.72)}.x3dl.cho b,.x3ds.cho,.x3dcg .cho{background:none;color:var(--sub);box-shadow:inset 0 0 0 1.5px currentColor}
+.x3dl.cho.chay b,.x3ds.cho.chay{color:#1E8E5A}
+.x3dm{background:var(--toi);color:#fff;border-radius:6px;padding:3px 7px;font-size:11.5px}.x3dm small{color:#C3C7CE}
+.x3dl.on{background:var(--ngocd);color:#fff}.x3dl.on small{color:#D5F1EC}.x3dl.on b{background:#fff;color:var(--ngocd);box-shadow:none}.x3dm.on{background:var(--ngocd)}.x3dm.on small{color:#D5F1EC}
+.x3dgoc.gon .x3dl{padding:3px;border-radius:9px}.x3dgoc.gon .x3dl>span{display:none}.x3dgoc.gon .x3dl.on>span:not(:empty){display:block;padding-right:6px}.x3dgoc.gon.xg .x3dl{padding:2px;border-radius:7px}.x3dgoc.gon.xg .x3dl b{min-width:21px;height:19px;padding:0 2px;border-radius:5px;font-size:11.5px}
+.x3dzoom{position:absolute;right:10px;bottom:10px;display:grid;gap:6px;z-index:2}
+.x3dzoom button{width:40px;height:40px;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--ink);font-size:20px;line-height:1;display:grid;place-items:center;padding:0}.x3dzoom svg{width:19px;height:19px}
+.x3dcc{display:grid;grid-template-columns:repeat(auto-fit,minmax(74px,1fr));gap:6px;margin-top:8px}
+.x3dcc button{border:1px solid var(--line);background:var(--card);color:var(--sub);border-radius:10px;min-height:44px;padding:4px 6px;font-size:13px;font-weight:600;line-height:1.2}
+.x3dcc .zh{font-size:11px;font-weight:500;color:inherit;opacity:.8}.x3dcc button.on{background:var(--ngoc2);border-color:var(--ngocd);color:var(--ngocd)}
+.x3dcg{display:flex;flex-wrap:wrap;gap:4px 16px;margin:9px 2px 0;font-size:12.5px;color:var(--sub)}.x3dcg span{display:inline}.x3dcg>span{display:inline-flex;align-items:center;gap:5px}.x3dcg .zh{font-size:11px;margin-left:4px}.x3dcg i{width:14px;height:14px;border-radius:4px;flex:none}
+.x3ddan{display:flex;flex-wrap:wrap;align-items:center;gap:0 6px;font-size:13px;margin:-4px 0 6px;color:var(--sub)}.x3ddan button{border:0;background:none;padding:6px 2px;color:var(--ngocd);font-weight:600}.x3ddan .zh{display:inline;margin-left:4px;color:inherit;font-weight:500}
+.x3dben h2{margin:0;font-size:19px;line-height:1.3}.x3dben h2 .zh{font-size:14px;font-weight:500}.x3dben h2 i{display:inline-block;width:14px;height:14px;border-radius:4px;margin-right:7px;vertical-align:-1px;border:1px solid rgba(0,0,0,.15)}
+.x3dben h2 .vi+.zh{margin-top:1px}.x3dt2{display:block;font-size:15px;font-weight:600;margin-top:2px}
+.x3dben h3{margin:18px 0 6px;font-size:13px;color:var(--sub);font-weight:600}.x3dben h3 .zh{display:inline;margin-left:6px;font-size:12px}
+.x3dma{display:inline-block;margin-top:8px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:700;font-size:15px;background:var(--bg);border-radius:8px;padding:5px 10px;overflow-wrap:anywhere;user-select:all}
+.x3dben dl{display:grid;grid-template-columns:fit-content(46%) minmax(0,1fr);gap:8px 14px;margin:12px 0 0;font-size:14px}
+.x3dben dt{color:var(--sub)}.x3dben dt .zh,.x3dben dd .zh{font-size:12px;font-weight:400}.x3dben dd{margin:0;font-weight:600;text-align:right;overflow-wrap:anywhere}.x3dben dd small{display:block;font-weight:400;font-size:12.5px;color:var(--sub)}
+.x3ddv,.x3ddv .vi{display:inline}.x3ddv .zh{display:none}
+.x3dthieu{margin:12px 0 0;padding:9px 11px;border-radius:10px;background:var(--warnbg);color:var(--warn);font-size:13.5px;line-height:1.45}.x3dthieu .zh{color:inherit}.x3dgc{margin:0 0 8px;font-size:13.5px;line-height:1.5}
+.x3dds{display:grid;gap:5px}
+.x3dds button{display:flex;align-items:center;gap:9px;width:100%;min-width:0;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:7px 10px;font-size:13.5px;font-weight:600;min-height:44px;text-align:left;line-height:1.25}
+.x3dds button>span{min-width:0;flex:1}.x3dds .zh{font-size:12px;font-weight:400}.x3dds em{font-style:normal;font-size:12px;font-weight:500;color:var(--sub);text-align:right;flex:none;max-width:52%;overflow-wrap:anywhere}.x3dds em.co{color:var(--ok);font-weight:700}.x3dds em.co .zh{color:inherit}
+.x3dds i:not(.chev){width:14px;height:14px;border-radius:4px;flex:none;border:1px solid rgba(0,0,0,.15)}.x3dds .chev{font-style:normal;color:var(--sub);flex:none}
+.x3dds small{display:block;font-size:12px;font-weight:400;color:var(--sub);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.x3dds button.on{border-color:var(--ngocd);background:var(--ngoc2)}
+.x3dapp em{font-size:13px;color:var(--ink);font-weight:600}.x3dapp em .muted{font-size:12.5px;font-weight:400}
+.x3ds{display:grid;place-items:center;min-width:32px;height:28px;padding:0 4px;border-radius:7px;background:var(--toi);color:#fff;font-size:14px;font-variant-numeric:tabular-nums;flex:none}
+.x3dds.hai{grid-template-columns:repeat(2,minmax(0,1fr))}
+#m3dBen>.tbxu:first-child{margin-top:0}
+@media (max-width:699px){.x3dtop>.muted{display:none}.x3dwrap.may .x3dcho{height:42vh}}
+@media (min-width:700px){.x3dt2.tren{display:none}}
+@media (hover:hover){.x3dds button:hover{border-color:var(--ngocd)}}
+@media (max-width:374px){.x3dso{grid-template-columns:repeat(2,minmax(0,1fr))}.x3dso>div:nth-child(3){border-left:0}.x3dso>div:nth-child(n+3){border-top:1px solid var(--line)}}
+@media (min-width:1024px){
+  .x3dso{grid-template-columns:repeat(4,minmax(0,1fr))}.x3dso>div{padding:10px 18px}.x3dso b{font-size:20px}.x3dcc{display:flex}.x3dcc button{padding:4px 18px}
+  .x3dcho{height:calc(100vh - 420px);min-height:400px;max-height:none}
+}
+@media (min-width:1180px){.x3dwrap{grid-template-columns:minmax(0,1fr) 350px;align-items:start}.x3dtrai{position:sticky;top:88px}}
 </style>
 </head>
 <body>
@@ -1328,7 +1385,7 @@ table.hmt tr.off td{background:#F6F7F9;color:#8A94A6}table.hmt tr.off .hz{color:
 <script>
 const API_URL = "";
 const MODE = "live";
-const APP_VER = "1.54.0";
+const APP_VER = "1.55.0";
 const DemoBackend = null;
 'use strict';
 // ============ Tiện ích chung ============
@@ -1380,7 +1437,7 @@ const T = {
   home: ['Trang chủ', '首页'], them: ['Thêm', '更多'], tongQuan: ['Tổng quan', '概览'], capNhat: ['Cập nhật', '更新'], dangCapNhat: ['Đang cập nhật…', '正在更新…'],
   daDongBo: ['Đã đồng bộ', '已同步'], lanCuoi: ['Cập nhật lúc', '更新于'], mucKhac: ['Các mục', '功能'], mach: ['Mạch điện', '电路'], bangNguon: ['Bảng nguồn', '电源一览'],
   themMach: ['Mạch', '回路'], dongTo: ['Số dòng → tờ', '行号 → 图页'], ungDung: ['Ứng dụng', '应用'],
-  soSanh: ['So sánh các chuyền', '产线对比'], mayin: ['Máy in', '喷码机'], ct: ['Chương trình', 'PLC程序'], tbct: ['Thiết bị · Mật khẩu', '设备·密码'], loi: ['Tra lỗi', '故障查询'], dangChay: ['Đang chạy', '运行中'], dsChuyen: ['Chuyền máy in', '喷码机产线'], dangGui: ['Đang gửi…', '发送中…'], daGui: ['Đã gửi hết', '已全部发送'], loiGui: ['gửi lỗi', '发送失败']
+  soSanh: ['So sánh các chuyền', '产线对比'], mayin: ['Máy in', '喷码机'], ct: ['Chương trình', 'PLC程序'], tbct: ['Thiết bị · Mật khẩu', '设备·密码'], loi: ['Tra lỗi', '故障查询'], m3d: ['Mô hình 3D', '3D模型'], dangChay: ['Đang chạy', '运行中'], dsChuyen: ['Chuyền máy in', '喷码机产线'], dangGui: ['Đang gửi…', '发送中…'], daGui: ['Đã gửi hết', '已全部发送'], loiGui: ['gửi lỗi', '发送失败']
 };
 const IC = {
   bell: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10.3 20a1.9 1.9 0 0 0 3.4 0"/></svg>',
@@ -1412,7 +1469,8 @@ const IC = {
   canh: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17v.5"/></svg>',
   logo: '<svg viewBox="0 0 40 40"><defs><linearGradient id="lg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2F6FDB"/><stop offset="1" stop-color="#1E3A5F"/></linearGradient></defs><rect x="2" y="2" width="36" height="36" rx="11" fill="url(#lg1)"/><path d="M12 11h11l5 5v13H12z" fill="#fff"/><path d="M23 11v5h5" fill="#C9D6EA"/><path d="M15.5 20h9M15.5 24h6" stroke="#2F6FDB" stroke-width="2" stroke-linecap="round"/><circle cx="27" cy="28" r="5" fill="#F59A3A" stroke="#fff" stroke-width="2"/></svg>'
 };
-IC.tbct = IC.khoa; IC.loi = IC.canh;
+IC.khoi = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3 4 7.5v9L12 21l8-4.5v-9z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/></svg>';
+IC.tbct = IC.khoa; IC.loi = IC.canh; IC.sx = IC.lich; IC.m3d = IC.khoi;
 
 // ============ Lưu trên máy: IndexedDB (hàng chờ kèm ảnh/tệp, bản sao dữ liệu, tài liệu xem khi mất mạng) ============
 const store = (() => {
@@ -1723,7 +1781,7 @@ const VIEWS = {};
 // Mỗi khu một màu (giống các khối trang chủ app Bảo dưỡng 2.92): k-ct xanh dương, k-sx chàm, k-mi xanh ngọc, k-tl cam.
 const KHU = {
   ct: { ten: ['Chương trình', 'PLC程序'], ic: 'ct', views: ['ct', 'tbct', 'loi'] },
-  sx: { ten: ['Sản xuất', '生产'], ic: 'lich', views: ['sx'] },
+  sx: { ten: ['Sản xuất', '生产'], ic: 'lich', views: ['sx', 'm3d'] },
   mi: { ten: ['Máy in', '喷码机'], ic: 'may', views: ['may', 'tinh', 'day', 'hd'] },
   tl: { ten: ['Tài liệu', '资料'], ic: 'tl', views: ['tl', 'gc'] }
 };
@@ -1774,11 +1832,11 @@ function render() {
   const v = VIEWS[S.view] || VIEWS.home, khu = khuCua(S.view), tab = tabCua(S.view), mt = laMT();
   // Điện thoại: tiêu đề là tên khu, hàng nút con của khu (Máy in, Tài liệu) ngay dưới. Máy tính: thanh bên đã có đủ các màn nên bỏ hàng nút con, tiêu đề là tên màn
   const tieuDe = S.view === 'them' ? ['Cài đặt', '设置'] : khu && !mt ? KHU[khu].ten : T[S.view] || T.home;
-  const seg = !mt && (khu === 'mi' || khu === 'tl' || khu === 'ct') ? khuSeg(khu) : '';
+  const seg = !mt && (khu === 'mi' || khu === 'tl' || khu === 'ct' || khu === 'sx') ? khuSeg(khu) : '';
   const cha = chaCua(S.view);
   app.innerHTML = `<header class="bar">${cha ? `<button class="back" data-act="goBack" aria-label="Quay lại · 返回">${IC.back}</button>` : `<span class="lgo">${IC.logo}</span>`}<h1>${IS_DEMO ? `<span class="demo">${T.demo[0]} · ${T.demo[1]}</span>` : ''}${L(tieuDe[0], tieuDe[1])}</h1>
     <span id="netInfo"></span><span class="gd-luc" id="gdLuc"></span><button class="barbtn timBtn${S.view === 'tim' ? ' on' : ''}" id="timBtn" data-act="goV" data-v="tim" aria-label="Tìm · 搜索" title="Tìm · 搜索">${IC.tim}</button><button class="barbtn chuong" id="chuongBtn" data-act="chuong" aria-label="Cần bổ sung · 需补充" title="Cần bổ sung · 需补充">${IC.bell}<span class="cbdg" hidden></span></button><button class="barbtn${S.dangCN ? ' quay' : ''}" id="capNhatBtn" data-act="capNhat" aria-label="Cập nhật · 更新" title="Cập nhật · 更新">${IC.cn}</button><button class="av" data-act="goCai" aria-label="Cài đặt · 设置" id="caiBtn">${esc(chuDau())}<i class="avdot" hidden></i></button>${mt ? gdMe() : ''}</header>
-    <main id="main" class="${khu ? 'k-' + khu : ''}${mt && S.view === 'home' ? ' gd-rong' : ''}">${seg}${v.html()}</main>
+    <main id="main" class="${khu ? 'k-' + khu : ''}${mt && (S.view === 'home' || S.view === 'm3d') ? ' gd-rong' : ''}">${seg}${v.html()}</main>
     <nav class="tabs">${TABS.map((k) => { const kk = k.slice(4), t = kk ? KHU[kk].ten : T.home, ic = kk ? KHU[kk].ic : 'home';
       return `<button class="tab${kk ? ' k-' + kk : ''}${tab === k ? ' on' : ''}" data-v="${k}" aria-label="${t[0]} · ${t[1]}"><span class="tic">${IC[ic]}${k === 'home' ? '<span class="bdg" hidden></span>' : ''}</span>${L(t[0], t[1])}</button>`; }).map((h, i) => i === 3 ? `<button class="tab-fab" id="tabFab" data-act="fabMoi" aria-label="Thêm mới · 新建" title="Thêm mới · 新建">${IC.plus}</button>` + h : h).join('')}</nav>${mt ? gdSide() : ''}`;
   renderBar();
@@ -2115,7 +2173,7 @@ function docForm(opt) {
     ${sua ? `<label class="f"><span class="l">${L(T.tenZh[0], T.tenZh[1])}</span><input class="i" id="dNameZh" value="${esc(sua.tenDich)}"></label>` : ''}
     <div class="grid2"><label class="f"><span class="l">${L(T.nhom[0], T.nhom[1])}</span><select class="i" id="dGroup">${S.data.nhom.map((n) => `<option value="${esc(n.id)}" ${(ref ? ref.nhom : S.nhom) === n.id ? 'selected' : ''}>${esc(n.ten)} · ${esc(n.tenZh)}</option>`).join('')}</select></label>
     <label class="f"><span class="l">${L(T.the[0], T.the[1])}</span><input class="i" id="dTags" value="${esc(ref ? (ref.the || []).join(', ') : '')}"></label></div>
-    ${!sua ? `<label class="f" id="dFileBox" ${kieu0 === 'LINK' ? 'hidden' : ''}><span class="l">${L(T.chonTep[0], T.chonTep[1])}</span><input class="i" type="file" id="dFile" accept=".pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.txt,.csv,image/*"></label>
+    ${!sua ? `<label class="f" id="dFileBox" ${kieu0 === 'LINK' ? 'hidden' : ''}><span class="l">${L(T.chonTep[0], T.chonTep[1])}</span><input class="i" type="file" id="dFile" accept=".pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.txt,.csv,.json,image/*"></label>
     <label class="f" id="dUrlBox" ${kieu0 === 'FILE' ? 'hidden' : ''}><span class="l">${L(T.url[0], T.url[1])}</span><input class="i" id="dUrl" inputmode="url" placeholder="https://drive.google.com/…"></label>` :
     (sua.kieu === 'LINK' ? `<label class="f"><span class="l">${L(T.url[0], T.url[1])}</span><input class="i" id="dUrl" value="${esc(sua.url)}"></label>` : '')}
     <div class="btns"><button class="btn wide" id="dSave" data-act="docSave" data-id="${esc(sua ? sua.id : '')}" data-matl="${esc(goc ? goc.maTL : '')}" data-kieu="${kieu0}">${L(T.luu[0], T.luu[1])}</button></div>`, (o) => {
@@ -2159,6 +2217,7 @@ async function layBlob(id) {
 async function moTL(id, trang) {
   const x = S.data.taiLieu.find((t) => t.id === id); if (!x) return;
   if (x.kieu === 'LINK') { window.open(x.url, '_blank', 'noopener'); return; }
+  if (m3dLaTl(x) && x.hienHanh) { closeSheet(); m3dMo(m3dMaTl(x)); return; }        // mô hình 3D đang hiệu lực: mở bằng màn 3D
   const vw = document.createElement('div'); vw.id = 'viewer';
   vw.innerHTML = `<div class="vb"><div class="t">${esc(x.ten)}${trang ? ' · ' + T.trang[0] + ' ' + trang : ''}</div><button data-act="viewClose">✕ ${T.dong[0]}</button></div><div class="nov">${TT('dangTai')}</div>`;
   document.body.appendChild(vw);
@@ -2169,6 +2228,7 @@ async function moTL(id, trang) {
     conMo.innerHTML = `<div class="vb"><div class="t">${esc(x.ten)} · v${x.phienBan}${trang ? ' · ' + T.trang[0] + ' ' + trang : ''}</div>
       <a href="${url}" download="${esc(v.tenTep || x.tenTep || 'tai-lieu')}">${T.moTL[0]} · ${T.moTL[1]}</a><button data-act="viewClose">✕</button></div>` +
       (laPdf ? `<iframe id="vFrame" src="${url}${trang ? '#page=' + trang : ''}" title="pdf"></iframe>` : laAnh ? `<img src="${url}" alt="">` :
+        m3dLaTl(x) ? `<div class="nov">${L('Mô hình 3D bản cũ. Bấm "Đặt hiệu lực" ở bản này để xem lại bằng màn 3D', '旧版3D模型，请先将此版本设为有效再查看')}</div>` :
         `<div class="nov">${L('Tệp Word/Excel: bấm "Mở" để mở bằng ứng dụng trên máy', 'Word/Excel文件：点击"打开"用本机应用打开')}</div>`);
   } catch (e) { const c = $('#viewer'); if (c) c.querySelector('.nov').innerHTML = errMsg(e); }
 }
@@ -4959,7 +5019,7 @@ function ctHero(cv, c) {
     : `<div class="cth-ten mo">${sps.length ? L('Chưa chọn sản phẩm', '未选择产品') : L('Chưa có danh mục sản phẩm', '无产品目录')}</div>
       <div class="cth-meta"><span>${sps.length ? L(sps.length + ' sản phẩm của chuyền này', '本线' + sps.length + '个产品') : L('Nhập danh mục từ file Excel để chọn sản phẩm', '请从Excel导入产品目录')}</span></div>`}
     ${cmmsDongBo(cv)}
-    <div class="cth-btns">${sps.length ? `<button class="btn cth-btn" data-act="spChon">${sp ? L('Đổi sản phẩm', '换产品') : L('Chọn sản phẩm', '选择产品')}</button>` : `<button class="btn cth-btn" data-act="spDanhMuc">${L('Nhập danh mục', '导入目录')}</button>`}</div>
+    <div class="cth-btns">${sps.length ? `<button class="btn cth-btn" data-act="spChon">${sp ? L('Đổi sản phẩm', '换产品') : L('Chọn sản phẩm', '选择产品')}</button>` : `<button class="btn cth-btn" data-act="spDanhMuc">${L('Nhập danh mục', '导入目录')}</button>`}${c && m3dTls().some((x) => m3dMaTl(x) === maCmms(c.ma).toUpperCase()) ? `<button class="btn cth-btn" data-act="m3dMo" data-ma="${esc(maCmms(c.ma).toUpperCase())}">${IC.khoi}${L('Xem 3D', '3D查看')}</button>` : ''}</div>
   </div>`;
 }
 function ctLinePick() {
@@ -7199,7 +7259,7 @@ function tbIn() {
 const GD_MENU = [
   [null, '', [['home', 'home', T.home], ['tim', 'tim', ['Tìm kiếm', '搜索']]]],
   [KHU.ct.ten, 'ct', [['ct', 'ct', T.ct], ['tbct', 'khoa', T.tbct], ['loi', 'canh', T.loi]]],
-  [KHU.sx.ten, 'sx', [['sx', 'lich', T.sx]]],
+  [KHU.sx.ten, 'sx', [['sx', 'lich', T.sx], ['m3d', 'khoi', T.m3d]]],
   [KHU.mi.ten, 'mi', [['may', 'may', T.may], ['tinh', 'tinh', T.tinh], ['day', 'day', T.day], ['hd', 'hd', T.hd]]],
   [KHU.tl.ten, 'tl', [['tl', 'tl', T.tl], ['gc', 'gc', T.gc]]],
   [null, '', [['them', 'cai', ['Cài đặt', '设置']]]]
@@ -7322,7 +7382,8 @@ function khuMuc(k) {
     return [{ act: 'sxCa', ic: 'lich', t: ['Chọn ca', '选班次'] }, { act: 'sxLines', ic: 'ct', t: ['Chuyền sản xuất', '生产线'] },
       { act: 'sxDoi', ic: 'cn', t: ['Đổi mã', '换料'], em: nDoi ? String(nDoi) : '' }, { act: 'khForm', ic: 'up', t: ['Nhập kế hoạch', '导入计划'] },
       { act: 'spDanhMuc', ic: 'xls', t: ['Danh mục sản phẩm', '产品目录'], so: String(spDs().length) },
-      { act: 'hmiTong', ic: 'may', t: ['Thông số HMI', 'HMI参数'], so: String(new Set((D.thongSoHMI || []).map((x) => x.chuyen + '|' + (x.sanPham || x.tenSP))).size) }];
+      { act: 'hmiTong', ic: 'may', t: ['Thông số HMI', 'HMI参数'], so: String(new Set((D.thongSoHMI || []).map((x) => x.chuyen + '|' + (x.sanPham || x.tenSP))).size) },
+      { act: 'goV', v: 'm3d', ic: 'khoi', t: T.m3d, so: new Set(m3dTls().map(m3dMaTl)).size + '/' + dsCPLC().length }];
   }
   if (k === 'mi') {
     const thieu = cvs.filter((c) => !coPhanCung(c)).length, lech = cvs.filter((c) => lechTinh(tinhMoiNhat(c.id)).length).length;
@@ -8068,7 +8129,7 @@ const TU_CN_MS = 5 * 60000;
 const dauDL = (d) => { try { return JSON.stringify(d, (k, v) => (k === 'gio' || k === 'toi' ? undefined : v)); } catch (e) { return String(Math.random()); } };
 const dangBan = () => {
   const a = document.activeElement;
-  return !!$('#ov') || !!S.daGo || !!(a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName) && a.closest('#main'));
+  return !!$('#ov') || !!S.daGo || X3D.dangKeo || !!(a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName) && a.closest('#main'));
 };
 function veLaiEm() {
   if (!S.tk || !S.data) return;
@@ -8521,6 +8582,825 @@ Object.assign(ACT, {
     } catch (e) { if (kq) kq.textContent = errMsg(e); else toast(errMsg(e), true); }
     el.disabled = false;
   }
+});
+
+// ============ v1.55 Mô hình 3D của các chuyền (khu Sản xuất → Mô hình 3D) ============
+// Hai tầng: toàn cảnh các xưởng với mọi chuyền, bấm một chuyền thì mở máy đó và xem tới từng cụm.
+// Hình và số của máy nằm trong file .json do người dùng nhập, lưu ở Tài liệu với thẻ "3D" + mã chuyền (Drive riêng tư, có phiên bản).
+// Số vận hành lấy từ dữ liệu app đang có. App chưa nối PLC nên chạy / dừng là theo KẾ HOẠCH CA, không phải số đo tức thời.
+// ===================== Mô hình 3D của chuyền · 产线3D模型 — phần dựng hình (v1.55) =====================
+// Đọc một file mô hình (.json) gồm các khối đơn giản (hộp, trụ, ống, dải vật liệu…) rồi vẽ bằng three.js. Không biết gì về dữ liệu app:
+// màn VIEWS.m3d trong app.html đưa vào qua X3D.doc() và X3D.dat(). tools/build.mjs ghép file này vào app ở chỗ /*@@MAY3D@@*/.
+// Repo để công khai nên Ở ĐÂY KHÔNG CÓ số liệu máy thật: mỗi máy là một file .json do người dùng nhập trong app (README, mục Mô hình 3D).
+// Cần window.THREE (three.js r147) và THREE.OrbitControls, để ở src/lib.
+//
+// Trục của máy, đơn vị mm: x dọc máy (nguyên liệu vào ở x = 0), y từ mặt sàn lên, z từ mặt tấm lưng ra phía người vận hành.
+const X3D = (function () {
+  const RAD = Math.PI / 180, MM = 0.001, bang = (o) => Object.assign(Object.create(null), o);
+  // Tên màu dùng trong file mô hình: thân máy một tông ghi, chi tiết nhỏ có màu riêng
+  const MAU = bang({
+    lung: '#CDD1D4', lung2: '#BFC4C8', cot: '#A3AAB0', noc: '#B6BCC1', be: '#81898F', nhom: '#DDE1E4', thep: '#A2A9AF', thep2: '#B9BFC4', den: '#3A4046', cao: '#474B50',
+    xanh: '#2C6BD1', vang: '#E3A41C', cam: '#E27A2B', trang: '#F3F5F6', tu: '#D9DDE0', dai: '#3F7F8A', curoa: '#2D3236', kinh: '#A9C9EE', coc: '#7FB4E8', luc: '#23A455', do: '#D93025'
+  });
+  const NHAN = '#13A594';
+  let T, R, scene, cam, ctl, goc, lopNhan, sun, hemi, may = null, xg = null, may3 = null, L = {}, nhD = [], nhC = {}, nhX = [], nen = null;
+  let D = {}, bay = null, chay = 0, cuoi = 0, pha = 0, ban = true, keo = false, bong = false, gon = false, khoa = '', gocNhin = '', chonGoi = null, coGL = null;
+  const it = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // ---------- File mô hình ----------
+  // { loai: 'mo-hinh-3d', phienBan: 1, chuyen: 'mã chuyền', ten: [vi, zh], dai, tong, cao (mm), buoc (một miếng dọc dải, mm), tam (z của tâm sản phẩm, mm),
+  //   thongSo: [[[vi, zh], giá trị, đơn vị, 1 = đưa lên đầu màn]], ghiChu: [[vi, zh]],
+  //   doan: [{ x0, x1, cao, ngan: [vi, zh], ten: [vi, zh] }],                      các đoạn máy từ đầu vào tới đầu ra
+  //   vl: { mã: { ten, mau: '#rrggbb', kho, uoc, x: [từ, đến], cuon, viec } },     vật liệu
+  //   cum: [{ id, loai, ngan, ten, ma, ts: [[[vi, zh], giá trị]], vl: [mã] }],     cụm máy bấm chọn được; loai là một khoá của X3D.LOAI
+  //   khoi: [[lệnh, …]] }                                                          hình khối, vẽ đúng thứ tự
+  // Lệnh:
+  //   ['cum', id]  các khối sau thuộc cụm này, '' là không thuộc cụm nào      ['nen', 1 | 0]  khung và tấm lưng: chạm vào thì chọn đoạn
+  //   ['h', x0, x1, y0, y1, z0, z1, màu, kính]                hộp             ['g', x, y, z0, z1, sx, sy, góc, màu, kính]  hộp xoay quanh tâm
+  //   ['t', x, y, z0, z1, d, màu]          trụ vuông góc tấm lưng              ['o', xa, ya, xb, yb, z, d, màu]  ống nằm trong mặt đứng
+  //   ['q', x, y, chiều, n, theo, [['h', dx, dy, z0, z1, sx, sy, góc, màu] | ['t', dx, dy, z0, z1, d, màu]]]
+  //        phần quay; chiều 1 ngược kim đồng hồ; n nhịp một vòng; theo [tên đoạn đường, góc miếng vào bánh]
+  //   ['c', x, y, d, rộng, vật liệu, chiều]  cuộn vật liệu (chiều 0: cuộn chờ)
+  //   ['d', [[x, y, r]], rộng | [z0, z1] | [z0, z1, z0', z1'], màu, { vl, kin, buoc, im, hoi, z }]  dải mềm ôm qua các lô:
+  //        r > 0 tâm lô bên trái hướng đi, r < 0 bên phải, 0 là điểm gãy; kin: vòng kín; im: đứng yên
+  //   ['s', [[x, y, r]], bước, [dài, dày, rộng], màu, { ten, dau, gap: [tên đoạn, x], theo, xoay: [đầu, cuối], noi, z }]  miếng chạy minh hoạ;
+  //        dau: bắt đầu luồng mới; gap: tới cuối đường thì gặp miếng của đoạn đó tại x; theo: là má kẹp của máy, chạy cùng nhịp đoạn có tên đó
+  const GIOI = { khoi: 60000, diem: 60000, mieng: 40000, cum: 800, doan: 60, vl: 60 }, MA = /^[a-z][a-z0-9_-]{0,39}$/i;
+  const hong = (vi, zh) => { throw new Error('File mô hình hỏng ở ' + vi + ' · 模型文件有误：' + zh); };
+  function kiem(j) {
+    if (!j || typeof j !== 'object' || j.loai !== 'mo-hinh-3d') throw new Error('Đây không phải file mô hình 3D · 不是3D模型文件');
+    if (j.phienBan !== 1) throw new Error('File mô hình cần bản app mới hơn · 模型文件需要更新的应用版本');
+    const so = (v, cho, a, b) => (typeof v === 'number' && v >= a && v <= b ? v : hong(cho, cho)), ds = (v, cho, n) => (Array.isArray(v) && v.length <= n ? v : hong(cho, cho));
+    const chu = (v, n) => (typeof v === 'string' ? v : typeof v === 'number' ? String(v) : '').slice(0, n || 120), hai = (v, n) => (Array.isArray(v) ? [chu(v[0], n), chu(v[1], n)] : [chu(v, n), '']), gt = (v) => (Array.isArray(v) ? hai(v, 400) : chu(v, 400));
+    const ts = (v, cho) => ds(v || [], cho, 60).filter(Array.isArray).map((r) => [hai(r[0]), gt(r[1]), hai(r[2]), r[3] ? 1 : 0]);
+    const m = { chuyen: chu(j.chuyen, 40).trim(), ten: hai(j.ten), dai: so(j.dai, 'dai', 500, 300000), cao: so(j.cao, 'cao', 200, 20000), buoc: so(j.buoc, 'buoc', 5, 5000), tam: so(j.tam === undefined ? 250 : j.tam, 'tam', -5000, 5000), thongSo: ts(j.thongSo, 'thongSo'), ghiChu: ds(j.ghiChu || [], 'ghiChu', 20).map((x) => hai(x, 1200)) };
+    m.tong = so(j.tong === undefined ? m.dai : j.tong, 'tong', m.dai, 400000);
+    m.doan = ds(j.doan, 'doan', GIOI.doan).map((d, i) => ({ x0: so(d && d.x0, 'doan ' + (i + 1), -1e5, 4e5), x1: so(d.x1, 'doan ' + (i + 1), d.x0 + 1, 4e5), cao: so(d.cao, 'doan ' + (i + 1), 1, 20000), ngan: hai(d.ngan), ten: hai(d.ten) }));
+    if (!m.doan.length) hong('doan', 'doan');
+    m.vl = bang(); const vls = Object.keys(j.vl || {}); if (vls.length > GIOI.vl) hong('vl', 'vl');
+    vls.forEach((id) => { const v = j.vl[id], cho = 'vl ' + id.slice(0, 40); if (!MA.test(id) || !v || !/^#[0-9a-f]{6}$/i.test(v.mau)) hong(cho, cho); m.vl[id] = { ten: hai(v.ten), mau: v.mau, kho: so(v.kho === undefined ? 0 : v.kho, cho, 0, 20000), uoc: v.uoc ? 1 : 0, x: v.x ? [so(v.x[0], cho, -1e5, 4e5), so(v.x[1], cho, -1e5, 4e5)] : [0, m.dai], cuon: gt(v.cuon), viec: hai(v.viec, 600) }; });
+    m.cum = bang();
+    ds(j.cum || [], 'cum', GIOI.cum).forEach((c, i) => { const cho = 'cum ' + (i + 1); if (!c || typeof c.id !== 'string' || !MA.test(c.id) || m.cum[c.id]) hong(cho, cho); m.cum[c.id] = { id: c.id, loai: LOAI[c.loai] ? c.loai : 'khac', ngan: hai(c.ngan), ten: hai(c.ten), ma: chu(c.ma, 60), ts: ts(c.ts, cho), vl: ds(c.vl || [], cho, GIOI.vl).filter((v) => m.vl[v]), x0: 1e9, x1: -1e9, y0: 1e9, y1: -1e9, z1: 0 }; });
+    m.khoi = ds(j.khoi, 'khoi', GIOI.khoi);
+    return m;
+  }
+  // Loại cụm: [tên Việt, tên Trung, thứ tự giữ chỗ khi nhãn chen nhau (nhỏ được trước), 1 = cụm phụ]
+  const LOAI = bang({
+    in: ['Máy in phun', '喷码机', 0], cat: ['Dao, ép, hàn', '切刀·压合站', 0], keo: ['Phun, quét keo', '喷胶·刮胶', 3], jp: ['Chỉnh lệch', '纠偏器', 3], cam: ['Camera', '相机', 3], banh: ['Bánh chuyển, trống', '转移轮·转鼓', 2], gap: ['Gấp, dán', '折叠·贴合', 1],
+    xa: ['Trục xả cuộn', '放卷轴', 1], noi: ['Nối cuộn', '接料机构', 5], tru: ['Giàn trữ', '储料架', 4], bang: ['Băng tải, băng hút', '输送带·吸附带', 5], loai: ['Loại phế', '剔废', 2], xep: ['Xếp chồng, băng ra', '理片·出料', 1],
+    lk: ['Lô kéo', '牵引辊', 8, 1], tay: ['Tay căng', '张力臂', 7, 1], hut: ['Miệng hút', '吸口', 9, 1], khi: ['Lọc khí', '气源处理', 9, 1], khac: ['Cụm khác', '其他', 5]
+  });
+
+  // Đoạn tiếp tuyến từ vòng a sang vòng b. r > 0: tâm nằm bên trái hướng đi (quấn ngược kim đồng hồ), r < 0: bên phải, r = 0: điểm gãy
+  function tiep(a, b) {
+    const dx = b[0] - a[0], dy = b[1] - a[1], d = Math.hypot(dx, dy), k = Math.max(-1, Math.min(1, (a[2] - b[2]) / (d || 1))), c = Math.sqrt(1 - k * k), ux = dx / (d || 1), uy = dy / (d || 1);
+    const tx = c * ux - k * uy, ty = c * uy + k * ux;
+    return [[a[0] + a[2] * ty, a[1] - a[2] * tx], [b[0] + b[2] * ty, b[1] - b[2] * tx]];
+  }
+  // Danh sách lô [x, y, ±r] → đường gấp khúc ôm qua các lô, mỗi điểm kèm quãng đường từ đầu dải. kin: vòng kín (dây đai)
+  function tuyen(ds, kin) {
+    const n = ds.length, m = kin ? n : n - 1, seg = [], p = [];
+    for (let i = 0; i < m; i++) seg.push(tiep(ds[i], ds[(i + 1) % n]));
+    const cung = (q, a, b) => {                                        // cung ôm lô q từ điểm a tới điểm b
+      if (!q[2]) return;
+      const g0 = Math.atan2(a[1] - q[1], a[0] - q[0]), r = Math.abs(q[2]); let g = Math.atan2(b[1] - q[1], b[0] - q[0]) - g0;
+      if (q[2] > 0) while (g < -1e-6) g += 2 * Math.PI; else while (g > 1e-6) g -= 2 * Math.PI;
+      if (Math.abs(g) > 6.2) return;
+      const k = Math.ceil(Math.abs(g) / 0.26);
+      for (let i = 1; i < k; i++) p.push([q[0] + r * Math.cos(g0 + g * i / k), q[1] + r * Math.sin(g0 + g * i / k)]);
+    };
+    seg.forEach((s, i) => { if (i) cung(ds[i], seg[i - 1][1], s[0]); p.push(s[0], s[1]); });
+    if (kin) { cung(ds[0], seg[n - 1][1], seg[0][0]); p.push(seg[0][0].slice()); }
+    const o = p.filter((q, i) => !i || Math.hypot(q[0] - p[i - 1][0], q[1] - p[i - 1][1]) > 0.5);
+    let s = 0; o.forEach((q, i) => { if (i) s += Math.hypot(q[0] - o[i - 1][0], q[1] - o[i - 1][1]); q[2] = s; });
+    return o;
+  }
+
+  // Chạy các lệnh của file → danh sách khối theo từng lưới vẽ. Lệnh lạ, số hỏng, màu lạ: báo lỗi kèm số thứ tự khối
+  function boDo(m) {
+    const o = Object.assign(m, { hop: [], kinh: [], tru: [], tang: [], cuon: [], qhop: [], qtru: [], banh: [], mem: [], sp: [], kep: [] }), ten = bang();
+    let cum = '', vl = '', nenO = 0, thu = 0, diem = 0;
+    const loi = () => hong('khối ' + (thu + 1), '第' + (thu + 1) + '块');
+    const so = (v) => (typeof v === 'number' && v > -1e6 && v < 1e6 ? v : loi()), sos = (b, a, n) => { for (let i = a; i < a + n; i++) so(b[i]); return b; };
+    const mau = (c) => (typeof c === 'string' && (MAU[c] || m.vl[c] || /^#[0-9a-f]{6}$/i.test(c)) ? c : loi());
+    const duong = (ds, it) => { if (!Array.isArray(ds) || ds.length < it || (diem += ds.length) > GIOI.diem) loi(); return ds.map((q) => (Array.isArray(q) ? [so(q[0]), so(q[1]), so(q[2] || 0)] : loi())); };
+    const doanCua = (x) => { const i = m.doan.findIndex((d) => x < d.x1); return i < 0 ? m.doan.length - 1 : i; };
+    const mo = (x0, x1, y0, y1, z1) => { const c = m.cum[cum]; if (!c) return; c.x0 = Math.min(c.x0, x0); c.x1 = Math.max(c.x1, x1); c.y0 = Math.min(c.y0, y0); c.y1 = Math.max(c.y1, y1); c.z1 = Math.max(c.z1, z1); };
+    const them = (ds, b, rx, ry) => { b.cum = cum; b.vl = vl; b.nen = nenO; b.d = doanCua(b.x); ds.push(b); mo(b.x - rx, b.x + rx, b.y - ry, b.y + ry, b.z + b.sz / 2); };
+    const LENH = bang({
+      nen: (b) => { nenO = b[1] ? 1 : 0; },
+      cum: (b) => { if (b[1] && !(typeof b[1] === 'string' && m.cum[b[1]])) loi(); cum = b[1] || ''; },
+      h: (b) => { const [, x0, x1, y0, y1, z0, z1] = sos(b, 1, 6); them(b[8] ? o.kinh : o.hop, { x: (x0 + x1) / 2, y: (y0 + y1) / 2, z: (z0 + z1) / 2, sx: x1 - x0, sy: y1 - y0, sz: z1 - z0, g: 0, c: mau(b[7]) }, (x1 - x0) / 2, (y1 - y0) / 2); },
+      g: (b) => { const [, x, y, z0, z1, sx, sy, g] = sos(b, 1, 7), c = Math.abs(Math.cos(g * RAD)), s = Math.abs(Math.sin(g * RAD)); them(b[9] ? o.kinh : o.hop, { x, y, z: (z0 + z1) / 2, sx, sy, sz: z1 - z0, g: g * RAD, c: mau(b[8]) }, (sx * c + sy * s) / 2, (sx * s + sy * c) / 2); },
+      // Trụ to vẽ nhiều cạnh hơn trụ nhỏ
+      t: (b) => { const [, x, y, z0, z1, d] = sos(b, 1, 5); them(d >= 130 ? o.tang : o.tru, { x, y, z: (z0 + z1) / 2, sx: d / 2, sy: d / 2, sz: z1 - z0, tr: 1, c: mau(b[6]) }, d / 2, d / 2); },
+      o: (b) => { const [, xa, ya, xb, yb, z, d] = sos(b, 1, 6), g = Math.atan2(yb - ya, xb - xa), l = Math.hypot(xb - xa, yb - ya), c = Math.abs(Math.cos(g)), s = Math.abs(Math.sin(g)); them(d >= 130 ? o.tang : o.tru, { x: (xa + xb) / 2, y: (ya + yb) / 2, z, sx: l, sy: d / 2, sz: d, g, tr: 2, c: mau(b[7]) }, (l * c + d * s) / 2, (l * s + d * c) / 2); },
+      q: (b) => {
+        const [, x, y, chieu, n] = sos(b, 1, 4); if (n <= 0 || !Array.isArray(b[6]) || (b[5] && !Array.isArray(b[5]))) loi(); if (b[5]) so(b[5][1]);
+        const i = o.banh.push({ x, y, chieu, n, theo: b[5] || null, thu }) - 1, chung = { i, cum, vl: '', d: doanCua(x) };
+        b[6].forEach((e) => { if (!Array.isArray(e)) loi();
+          if (e[0] === 'h') { const [, dx, dy, z0, z1, sx, sy, g] = sos(e, 1, 7); o.qhop.push(Object.assign({ x: dx, y: dy, z: (z0 + z1) / 2, sx, sy, sz: z1 - z0, g: g * RAD, c: mau(e[8]) }, chung)); }
+          else if (e[0] === 't') { const [, dx, dy, z0, z1, d] = sos(e, 1, 5); o.qtru.push(Object.assign({ x: dx, y: dy, z: (z0 + z1) / 2, sx: d / 2, sy: d / 2, sz: z1 - z0, tr: 1, c: mau(e[6]) }, chung)); } else loi(); });
+      },
+      c: (b) => { const [, x, y, d, w] = sos(b, 1, 4); if (!m.vl[b[5]] || !(d > 0)) loi(); vl = b[5]; them(o.cuon, { x, y, z: m.tam, sx: d / 2, sy: d / 2, sz: w, tr: 1, c: b[5], q: { chieu: so(b[6] || 0), r: d / 2 } }, d / 2, d / 2); vl = ''; },
+      d: (b) => {
+        const u = b[4] || {}, ds = duong(b[1], 2), hoi = so(u.hoi || 1.5), z = so(u.z || m.tam), r = Array.isArray(b[2]) ? sos(b[2], 0, b[2].length === 4 ? 4 : 2) : [z - so(b[2]) / 2, z + b[2] / 2], p = tuyen(ds.map((q) => [q[0], q[1], q[2] ? q[2] + Math.sign(q[2]) * hoi : 0]), u.kin);
+        if (u.vl && !m.vl[u.vl] || p.length < 2) loi();
+        o.mem.push({ p, r: r.length > 2 ? r : r.concat(r), c: mau(b[3]), cum, vl: u.vl || '', buoc: u.im ? 0 : Math.max(1, so(u.buoc || m.buoc)), d: doanCua(p[0][0]) });
+        if (!u.vl) p.forEach((q) => mo(q[0], q[0], q[1], q[1], r[1]));
+      },
+      s: (b) => {
+        const u = b[5] || {}, p = tuyen(duong(b[1], 2)), kt = Array.isArray(b[3]) ? sos(b[3], 0, 3) : loi(); if (!(so(b[2]) >= 1) || p.length < 2 || (u.ten && !MA.test(u.ten))) loi();
+        (u.theo ? o.kep : o.sp).push({ p, buoc: b[2], kt, c: mau(b[4]), z: so(u.z || m.tam), noi: so(u.noi || 0), xoay: u.xoay && sos(u.xoay, 0, 2), dau: !!u.dau, gap: u.gap, ten: u.ten, theo: u.theo, d: doanCua(p[0][0]), cum, vl: '', thu });
+      }
+    });
+    m.khoi.forEach((b, i) => { thu = i; const f = Array.isArray(b) && typeof b[0] === 'string' && LENH[b[0]]; if (!f) loi(); f(b); });
+    delete m.khoi;
+    Object.keys(m.cum).forEach((id) => { const c = m.cum[id]; if (c.x0 > c.x1) delete m.cum[id]; else c.d = doanCua((c.x0 + c.x1) / 2); });   // cụm khai mà không có khối nào thì bỏ
+    // Nối nhịp: miếng rời đoạn trước đúng lúc vào đoạn sau; má kẹp và bánh quay khớp với miếng nằm trên nó
+    const co = (t, x) => { thu = x.thu; return ten[t] || loi(); };
+    const toi = (s, x) => { const i = Math.max(1, s.p.findIndex((q) => q[0] >= x)), a = s.p[i - 1], b = s.p[i]; return a[2] + (b[2] - a[2]) * (x - a[0]) / ((b[0] - a[0]) || 1); };
+    let l = 0;
+    o.sp.forEach((s) => {
+      s.l = s.p[s.p.length - 1][2]; if (s.dau) l = 0; if (s.gap) { const t = co(s.gap[0], s); l = t.lech + toi(t, so(s.gap[1])) / t.buoc - s.l / s.buoc; }
+      s.lech = l; l += s.l / s.buoc; if (s.ten) ten[s.ten] = s;
+    });
+    o.kep.forEach((s) => { s.l = s.p[s.p.length - 1][2]; s.lech = co(s.theo, s).lech; });
+    let dem = 0; o.sp.concat(o.kep).forEach((s) => { thu = s.thu; s.n = Math.ceil(s.l / s.buoc) + 1; if ((dem += s.n) > GIOI.mieng) loi(); });
+    o.banh.forEach((w) => { w.g0 = w.theo ? w.theo[1] * RAD - (w.chieu * co(w.theo[0], w).lech + 0.5) * 2 * Math.PI / w.n : 0; });
+    return o;
+  }
+
+  // ---------- Khung cảnh ----------
+  function khoiTao() {
+    T = window.THREE; T.ColorManagement.legacyMode = false;
+    goc = document.createElement('div'); goc.className = 'x3dgoc';
+    R = new T.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+    R.outputEncoding = T.sRGBEncoding; R.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
+    R.shadowMap.enabled = true; R.shadowMap.type = T.PCFSoftShadowMap; R.shadowMap.autoUpdate = false;
+    goc.appendChild(R.domElement); R.domElement.setAttribute('aria-hidden', 'true');
+    lopNhan = document.createElement('div'); lopNhan.className = 'x3dnhan'; goc.appendChild(lopNhan);
+    scene = new T.Scene(); cam = new T.PerspectiveCamera(26, 1, 0.3, 160);
+    hemi = new T.HemisphereLight('#FFFFFF', '#8D97A3', 0.22); scene.add(hemi);
+    sun = new T.DirectionalLight('#FFF8EE', 0.4); sun.castShadow = true; sun.shadow.mapSize.set(4096, 1024); sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.012; scene.add(sun, sun.target);
+    scene.environment = moiTruong();
+    taoCtl();
+    // Chạm (không kéo, không chụm hai ngón) → chọn cụm / vật liệu / đoạn. Chọn ở sự kiện click là sự kiện cuối của một lần chạm:
+    // chọn sớm hơn thì nhãn vừa dời tới dưới ngón tay sẽ nhận luôn cú bấm đó
+    let d = null;
+    R.domElement.addEventListener('pointerdown', (e) => { d = e.isPrimary === false ? null : { x: e.clientX, y: e.clientY }; });
+    R.domElement.addEventListener('pointercancel', () => { d = null; keo = false; });
+    R.domElement.addEventListener('click', (e) => {
+      const b = d; d = null; if (!b || !R || Math.hypot(e.clientX - b.x, e.clientY - b.y) > 7) return;
+      const k = trung(e.clientX, e.clientY); if (chonGoi && k) chonGoi(k);
+    });
+    // Mất WebGL (iPhone thu hồi bộ nhớ khi app nằm nền): dựng lại từ đầu ở lần gắn sau
+    R.domElement.addEventListener('webglcontextlost', (e) => { e.preventDefault(); const cha = goc && goc.parentNode; huy(); if (cha) cha.dispatchEvent(new CustomEvent('x3dmat', { bubbles: true })); });
+    if (window.ResizeObserver) new ResizeObserver(() => { if (doCo()) { canh(false); ve(); } }).observe(goc);
+    document.addEventListener('visibilitychange', () => hen());
+  }
+  // Phòng sáng nhẹ để kim loại có ánh, dựng ngay trong máy nên không phải tải ảnh
+  function moiTruong() {
+    const s = new T.Scene(), g = new T.BoxGeometry(1, 1, 1), rac = [g];
+    const tam = (x, y, z, a, b, c, sang) => { const v = new T.MeshBasicMaterial({ color: new T.Color(sang, sang, sang), side: T.DoubleSide }), q = new T.Mesh(g, v); q.position.set(x, y, z); q.scale.set(a, b, c); s.add(q); rac.push(v); };
+    tam(0, 0, 0, 20, 12, 20, 0.62); tam(0, -5.8, 0, 19, 0.2, 19, 0.35); tam(-4, 5.6, 2, 3, 0.2, 14, 3.2); tam(4, 5.6, 2, 3, 0.2, 14, 3.2); tam(0, 1, 9.6, 14, 3, 0.2, 1.5);
+    const p = new T.PMREMGenerator(R), e = p.fromScene(s, 0.035).texture; p.dispose(); rac.forEach((x) => x.dispose()); return e;
+  }
+  function taoCtl() {
+    const cu = ctl && ctl.target; if (ctl) ctl.dispose();
+    ctl = new T.OrbitControls(cam, R.domElement); keo = false; if (cu) ctl.target.copy(cu);
+    ctl.enableDamping = false; ctl.maxPolarAngle = 1.565; ctl.screenSpacePanning = true; ctl.zoomSpeed = 1.2; cheDo();
+    ctl.addEventListener('change', () => { giu(); ban = true; hen(); });
+    ctl.addEventListener('start', () => { bay = null; keo = true; });
+    ctl.addEventListener('end', () => { keo = false; });
+    if (cu) ctl.update();
+  }
+  // Nhìn thẳng (toàn cảnh: nhìn từ trên): kéo là trượt như xem bản vẽ; bình thường kéo là xoay
+  // Ống kính dài (góc nhìn 8°) cho gần giống hình chiếu trên bản vẽ; đổi ống kính thì lùi máy quay để hình không giật.
+  function cheDo() {
+    if (!ctl) return; const p = !!D.thang, f = p ? 8 : 26, to = Math.max(1, (xg ? xg.rong : may ? may.tong : 0) / 30000);        // rộng hơn 30 m thì được lùi xa hơn
+    if (cam.fov !== f || cam._to !== to) { const k = Math.tan(cam.fov * RAD / 2) / Math.tan(f * RAD / 2); cam.position.sub(ctl.target).multiplyScalar(k).add(ctl.target); cam.fov = f; cam._to = to; cam.near = (p ? 2 : 0.3) * to; cam.far = (p ? 700 : 160) * to; cam.updateProjectionMatrix(); }
+    ctl.minDistance = p ? 4 : 1; ctl.maxDistance = (p ? 500 : 90) * to; ctl.enableRotate = !p; ctl.screenSpacePanning = !xg || p; ctl.mouseButtons.LEFT = p ? T.MOUSE.PAN : T.MOUSE.ROTATE; ctl.touches.ONE = p ? T.TOUCH.PAN : T.TOUCH.ROTATE;
+    if (L.thuoc) { const h = L.thuoc.geometry.parameters.height; nen.visible = !p; L.thuoc.rotation.x = p ? 0 : -Math.PI / 2; L.thuoc.position.set(may.dai / 2, p ? -h / 2 - 30 : 2, p ? 130 : 1450); }
+  }
+  // Không để kéo lạc ra ngoài máy / ngoài xưởng
+  function giu() {
+    const b = xg ? xg.bien : may && [-0.5, may.tong * MM + 0.5, 0, may.cao * MM + 0.2, -1, 1.2]; if (!b) return;
+    const t = ctl.target, v = new T.Vector3(Math.min(b[1], Math.max(b[0], t.x)), Math.min(b[3], Math.max(b[2], t.y)), Math.min(b[5], Math.max(b[4], t.z))).sub(t);
+    if (v.lengthSq() > 1e-9) { t.add(v); cam.position.add(v); }
+  }
+  function don() { if (may3) { scene.remove(may3); may3.traverse((m) => { if (m.geometry) m.geometry.dispose(); [].concat(m.material || []).forEach((v) => { if (v.map) v.map.dispose(); v.dispose(); }); if (m.isInstancedMesh) m.dispose(); }); may3 = null; } L = {}; }
+  function huy() { if (ctl) ctl.dispose(); if (R) R.dispose(); if (goc) goc.remove(); R = goc = scene = ctl = may3 = null; keo = false; khoa = gocNhin = ''; L = {}; nhD = []; nhC = {}; nhX = []; may = xg = null; }
+  function doCo() {
+    if (!goc || !goc.isConnected) return false;
+    const w = goc.clientWidth, h = goc.clientHeight; if (!w || !h) return false;
+    if (goc._w === w && goc._h === h) return false;
+    goc._w = w; goc._h = h; R.setSize(w, h); cam.aspect = w / h; cam.updateProjectionMatrix(); return true;
+  }
+
+  // ---------- Dựng lưới ----------
+  function luoiDai(ds) {
+    const P = [], N = [], U = [], I = [], kh = []; let n = 0;
+    ds.forEach((d) => {
+      const p = d.p, a = I.length / 3, v0 = n, dl = p[p.length - 1][2] || 1;
+      p.forEach((q, i) => {
+        const x = p[Math.max(0, i - 1)], y = p[Math.min(p.length - 1, i + 1)], l = Math.hypot(y[0] - x[0], y[1] - x[1]) || 1, nx = -(y[1] - x[1]) / l, ny = (y[0] - x[0]) / l;
+        [0, 1].forEach((j) => { P.push(q[0], q[1], d.r[j] + (d.r[j + 2] - d.r[j]) * q[2] / dl); N.push(nx, ny, 0); U.push(d.buoc ? q[2] / d.buoc : 0.4, j); }); if (i) I.push(n - 2, n - 1, n, n, n - 1, n + 1); n += 2;
+      });
+      kh.push({ a, b: I.length / 3, v0, v1: n, c: d.c, cum: d.cum, vl: d.vl, d: d.d });
+    });
+    const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(P, 3)); g.setAttribute('normal', new T.Float32BufferAttribute(N, 3)); g.setAttribute('uv', new T.Float32BufferAttribute(U, 2)); g.setAttribute('color', new T.Float32BufferAttribute(new Float32Array(n * 3), 3)); g.setIndex(I);
+    return { g, kh };
+  }
+  const Q = () => (Q.q = Q.q || { m: new T.Matrix4(), v: new T.Vector3(), s: new T.Vector3(), q: new T.Quaternion(), e: new T.Euler(), z: new T.Vector3(0, 0, 1) });
+  // Trụ chuẩn: bán kính 1, cao 1, trục z. tr = 2: trục nằm theo hướng g trong mặt đứng
+  function maTran(b, m) {
+    const q = Q();
+    if (b.tr === 2) { q.e.set(0, Math.PI / 2, 0); q.q.setFromAxisAngle(q.z, b.g).multiply(new T.Quaternion().setFromEuler(q.e)); q.s.set(b.sy, b.sy, b.sx); }
+    else { q.q.setFromAxisAngle(q.z, b.g || 0); q.s.set(b.sx, b.sy, b.sz); }
+    return m.compose(q.v.set(b.x, b.y, b.z), q.q, q.s);
+  }
+  function vanMay(rong, cao, ve2) { const c = document.createElement('canvas'); c.width = rong; c.height = cao; ve2(c.getContext('2d'), rong, cao); const t = new T.CanvasTexture(c); t.encoding = T.sRGBEncoding; t.anisotropy = 8; return t; }
+  function tao(ten, ds, geo, mat, u = {}) {
+    if (!ds.length) { geo.dispose(); return; }
+    const x = new T.InstancedMesh(geo, mat, ds.length), a = new T.Matrix4(), c = new T.Color('#fff'); x.frustumCulled = false; x.userData.ds = ds;
+    ds.forEach((b, i) => { x.setMatrixAt(i, maTran(b, a)); x.setColorAt(i, c); }); x.castShadow = !u.khongBong; x.receiveShadow = !u.trong; if (u.trong) x.renderOrder = 3;
+    L[ten] = x; may3.add(x);
+  }
+  const hop = () => new T.BoxGeometry(1, 1, 1), tru = (n) => new T.CylinderGeometry(1, 1, 1, n).rotateX(Math.PI / 2), vat = (r, k, u) => new T.MeshStandardMaterial(Object.assign({ roughness: r, metalness: k, envMapIntensity: 0.62 }, u));
+  // Nắng chiếu từ hướng h tới tâm t; bóng đổ phủ vừa vùng đang dựng (nửa rộng, nửa cao theo phương nhìn của nắng). Đơn vị m
+  function nang(t, h, rong, cao, lech) {
+    sun.target.position.set(t[0], t[1], t[2]); sun.position.set(t[0] + h[0], t[1] + h[1], t[2] + h[2]); sun.shadow.normalBias = lech;
+    Object.assign(sun.shadow.camera, { left: -rong, right: rong, top: cao, bottom: -cao, near: 1, far: Math.hypot(h[0], h[1], h[2]) * 2 + 1 }); sun.shadow.camera.updateProjectionMatrix();
+  }
+  function dung() {
+    don(); const m = may; may3 = new T.Group(); may3.scale.setScalar(MM); scene.add(may3);
+    tao('hop', m.hop, hop(), vat(0.55, 0.15)); tao('tru', m.tru, tru(18), vat(0.36, 0.42)); tao('tang', m.tang, tru(48), vat(0.4, 0.35));
+    tao('kinh', m.kinh, hop(), vat(0.15, 0, { transparent: true, opacity: 0.32, depthWrite: false }), { trong: 1, khongBong: 1 });
+    // Cuộn vật liệu: mặt bên có vân các lớp quấn
+    const van = vanMay(256, 256, (g, w) => { g.fillStyle = '#fff'; g.fillRect(0, 0, w, w); for (let r = 14; r < 128; r += 3) { g.strokeStyle = `rgba(60,70,90,${0.07 + 0.09 * ((r * 7) % 5) / 5})`; g.beginPath(); g.arc(128, 128, r, 0, 7); g.stroke(); } g.strokeStyle = 'rgba(60,70,90,.5)'; g.beginPath(); g.moveTo(128, 128); g.lineTo(128, 2); g.stroke(); });
+    tao('cuon', m.cuon, tru(72), [vat(0.9, 0), vat(0.9, 0, { map: van }), vat(0.9, 0, { map: van })]);
+    tao('qhop', m.qhop, hop(), vat(0.5, 0.2), { khongBong: 1 }); tao('qtru', m.qtru, tru(14), vat(0.5, 0.2), { khongBong: 1 });
+    // Mọi dải mềm (vật liệu, băng tải, dây đai) chung một lưới; màu theo đỉnh, vân chạy dọc dải mỗi bước sản phẩm một vạch
+    const { g, kh } = luoiDai(m.mem);
+    const vach = vanMay(64, 8, (c, w, h) => { c.fillStyle = '#fff'; c.fillRect(0, 0, w, h); c.fillStyle = 'rgba(30,45,70,.38)'; c.fillRect(0, 0, 5, h); }); vach.wrapS = T.RepeatWrapping;
+    const dai = new T.Mesh(g, new T.MeshStandardMaterial({ map: vach, vertexColors: true, side: T.DoubleSide, roughness: 0.75, metalness: 0 })); dai.castShadow = dai.receiveShadow = true; dai.frustumCulled = false; dai.userData.kh = kh; L.dai = dai; may3.add(dai);
+    // Sản phẩm: miếng bo góc
+    const s = new T.Shape(), e = 0.22; s.moveTo(-0.5 + e, -0.5); s.lineTo(0.5 - e, -0.5); s.quadraticCurveTo(0.5, -0.5, 0.5, -0.5 + e); s.lineTo(0.5, 0.5 - e); s.quadraticCurveTo(0.5, 0.5, 0.5 - e, 0.5); s.lineTo(-0.5 + e, 0.5); s.quadraticCurveTo(-0.5, 0.5, -0.5, 0.5 - e); s.lineTo(-0.5, -0.5 + e); s.quadraticCurveTo(-0.5, -0.5, -0.5 + e, -0.5);
+    const gs = new T.ExtrudeGeometry(s, { depth: 1, bevelEnabled: false, curveSegments: 4 }).translate(0, 0, -0.5).rotateX(Math.PI / 2);
+    [['sp', m.sp], ['kep', m.kep]].forEach(([ten, ds]) => {
+      const dem = []; ds.forEach((x) => { for (let j = 0; j < x.n; j++) dem.push(x); });
+      const x = new T.InstancedMesh(gs, new T.MeshStandardMaterial({ roughness: 0.8, metalness: 0 }), Math.max(1, dem.length)), c = new T.Color(); x.frustumCulled = false; x.userData.ds = dem; x.userData.sp = ds; x.receiveShadow = true;
+      dem.forEach((q, j) => x.setColorAt(j, c.set('#fff'))); if (!dem.length) { x.setColorAt(0, c.set('#fff')); x.count = 0; } L[ten] = x; may3.add(x);
+    });
+    // Nền xưởng nhạt dần ra mép, và thước kích thước từng đoạn vẽ trên sàn như trên bản vẽ
+    const nhoa = vanMay(512, 160, (c, w, h) => { c.fillStyle = '#fff'; c.fillRect(0, 0, w, h); c.globalCompositeOperation = 'destination-in'; [[0, 0, w, 0, 0.075], [0, 0, 0, h, 0.24]].forEach(([x0, y0, x1, y1, m2]) => { const g2 = c.createLinearGradient(x0, y0, x1, y1); [[0, 0], [m2, 1], [1 - m2, 1], [1, 0]].forEach(([p, o]) => g2.addColorStop(p, `rgba(0,0,0,${o})`)); c.fillStyle = g2; c.fillRect(0, 0, w, h); }); });
+    const W = m.tong + 5000, san = new T.Mesh(new T.PlaneGeometry(W, 9000), vat(0.95, 0, { envMapIntensity: 0.3, transparent: true, depthWrite: false, map: nhoa })); san.rotation.x = -Math.PI / 2; san.position.set(m.tong / 2, -2, 0); san.receiveShadow = true; nen = san; may3.add(san);
+    const k = 4096 / (m.dai + 800), thuoc = vanMay(4096, 128, (c) => {
+      c.strokeStyle = c.fillStyle = '#fff'; c.lineWidth = 4; c.font = '700 50px ui-monospace,SFMono-Regular,Menlo,monospace'; c.textAlign = 'center'; c.textBaseline = 'middle';
+      m.doan.forEach((d) => {
+        const a = (d.x0 + 400) * k, b = (d.x1 + 400) * k; c.beginPath(); c.moveTo(a, 0); c.lineTo(a, 70); c.moveTo(b, 0); c.lineTo(b, 70); c.moveTo(a, 34); c.lineTo(b, 34); c.stroke();
+        [[a, 1], [b, -1]].forEach(([x, s2]) => { c.beginPath(); c.moveTo(x, 34); c.lineTo(x + s2 * 22, 24); c.lineTo(x + s2 * 22, 44); c.fill(); }); c.fillText(String(d.x1 - d.x0), (a + b) / 2, 92);
+      });
+    });
+    const th = new T.Mesh(new T.PlaneGeometry(m.dai + 800, (m.dai + 800) / 32), new T.MeshBasicMaterial({ map: thuoc, transparent: true, depthWrite: false })); th.rotation.x = -Math.PI / 2; th.position.set(m.dai / 2, 2, 1450); L.thuoc = th; may3.add(th);
+    const X = m.tong * MM, Y = m.cao * MM; nang([X / 2, Y / 2, 0], [-3, 7, 15], X / 2 + 1.5, Y / 2 + 1.18, 0.012);
+    taoNhan(); bong = true;
+  }
+
+  // ---------- Toàn cảnh xưởng ----------
+  // d.khu: [{ ten: [vi, zh], x0, x1, z0, z1 }] sàn từng xưởng; d.may: [{ ma, khoa, x, z, dai, so, nhan: [vi, zh], tt: 1 chạy | 0 dừng | null }]; mm, x là đầu vào của máy.
+  // Máy nào đã đọc file mô hình (khoa) thì vẽ bản rút gọn, đứng yên; chưa có thì vẽ khối chờ có viền.
+  const CHO = { cao: 2200, z0: -350, z1: 750 };
+  function dungXuong() {
+    don(); may3 = new T.Group(); may3.scale.setScalar(MM); scene.add(may3);
+    const o = { hop: [], tru: [], tang: [], cuon: [] }, cho = [], de = [], cham = [], vien = [];
+    xg.may.forEach((x, k) => {
+      const m = nap.get(x.khoa), chuyen = (b) => Object.assign({}, b, { x: b.x + x.x, z: b.z + x.z, k, m });
+      // Nhìn từ xa không thấy chi tiết nhỏ: chỉ lấy khối đủ to
+      if (m) {
+        const to = (b) => (b.tr ? Math.max(b.sx, b.sz) > 260 && b.sy > 32 : [b.sx, b.sy, b.sz].sort((p, q) => q - p)[0] > 300 && [b.sx, b.sy, b.sz].sort((p, q) => q - p)[1] > 70);
+        Object.keys(o).forEach((t) => m[t].forEach((b) => { if (t === 'cuon' || to(b)) o[t].push(chuyen(b)); }));
+        m.qhop.concat(m.qtru).forEach((e) => { if (Math.max(e.sx, e.sy) > (e.tr ? 60 : 200)) o[e.tr ? 'tru' : 'hop'].push(chuyen(Object.assign({}, e, { x: e.x + m.banh[e.i].x, y: e.y + m.banh[e.i].y }))); });
+        const { g, kh } = luoiDai(m.mem), v = new T.Mesh(g, new T.MeshStandardMaterial({ vertexColors: true, side: T.DoubleSide, roughness: 0.8, metalness: 0 })); v.position.set(x.x, 0, x.z); v.castShadow = true; v.frustumCulled = false; v.userData = { kh, k, m }; (L.dais = L.dais || []).push(v); may3.add(v);
+      } else {
+        const b = { x: x.x + x.dai / 2, y: CHO.cao / 2, z: x.z + (CHO.z0 + CHO.z1) / 2, sx: x.dai, sy: CHO.cao, sz: CHO.z1 - CHO.z0, g: 0, c: 'lung2', k }; cho.push(b);
+        const X = [x.x, x.x + x.dai], Y = [0, CHO.cao], Z = [x.z + CHO.z0, x.z + CHO.z1];
+        [0, 1].forEach((i) => [0, 1].forEach((j) => { vien.push(X[0], Y[i], Z[j], X[1], Y[i], Z[j], X[i], Y[0], Z[j], X[i], Y[1], Z[j], X[i], Y[j], Z[0], X[i], Y[j], Z[1]); }));
+      }
+      de.push({ x: x.x + x.dai / 2, y: 8, z: x.z + 200, sx: x.dai + 900, sy: 16, sz: 2700, g: 0, k });
+      cham.push({ x: x.x + x.dai / 2, y: 1300, z: x.z + 200, sx: x.dai + 900, sy: 2600, sz: 2700, g: 0, k });
+    });
+    tao('hop', o.hop, hop(), vat(0.55, 0.15)); tao('tru', o.tru, tru(10), vat(0.36, 0.42)); tao('tang', o.tang, tru(20), vat(0.4, 0.35)); tao('cuon', o.cuon, tru(24), vat(0.9, 0));
+    tao('cho', cho, hop(), vat(0.9, 0, { transparent: true, opacity: 0.42, depthWrite: false }), { trong: 1, khongBong: 1 }); tao('de', de, hop(), vat(0.95, 0, { envMapIntensity: 0.3 }), { khongBong: 1 });
+    tao('cham', cham, hop(), new T.MeshBasicMaterial(), { khongBong: 1 }); if (L.cham) L.cham.visible = false;          // khối vô hình để bắt điểm chạm cho dễ
+    if (vien.length) { const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(vien, 3)); L.vien = new T.LineSegments(g, new T.LineBasicMaterial({ color: '#8A9096' })); L.vien.frustumCulled = false; may3.add(L.vien); }
+    // Sàn từng xưởng, tên xưởng viết ngay trên sàn
+    L.san = xg.khu.map((x) => {
+      const w = x.x1 - x.x0, h = x.z1 - x.z0, s = new T.Mesh(new T.PlaneGeometry(w, h), vat(0.95, 0, { envMapIntensity: 0.3 })); s.rotation.x = -Math.PI / 2; s.position.set((x.x0 + x.x1) / 2, -12, (x.z0 + x.z1) / 2); s.receiveShadow = true; may3.add(s);
+      const cao = 2300, t = vanMay(2048, Math.max(64, Math.round(2048 * cao / w)), (c, a, b) => { c.fillStyle = '#fff'; c.textBaseline = 'middle'; c.font = `700 ${Math.round(b * 0.62)}px system-ui,sans-serif`; c.fillText(x.ten[0], b * 0.3, b / 2); const l = c.measureText(x.ten[0]).width; c.font = `500 ${Math.round(b * 0.5)}px system-ui,sans-serif`; if (x.ten[1]) c.fillText(x.ten[1], b * 0.3 + l + b * 0.35, b / 2); });
+      const chu = new T.Mesh(new T.PlaneGeometry(w, cao), new T.MeshBasicMaterial({ map: t, transparent: true, depthWrite: false })); chu.rotation.x = -Math.PI / 2; chu.position.set((x.x0 + x.x1) / 2, 4, x.z1 - cao / 2 - 250); may3.add(chu); return { s, chu };
+    });
+    const b = xg.bien, xa = (b[5] - b[4]) / 2 + 20; nang([(b[0] + b[1]) / 2, 0, (b[4] + b[5]) / 2], [-xa * 0.25, xa, xa * 0.6], (b[1] - b[0]) / 2 + 3, (b[5] - b[4]) / 2 + 5, 0.05); bong = true;
+  }
+  function nhanXuong() {
+    lopNhan.textContent = '';
+    nhX = xg.may.map((x) => { const e = nutNhan('x3dl' + (x.tt === 1 ? ' chay' : x.tt === 0 ? ' dung' : '') + (nap.has(x.khoa) ? '' : ' cho'), x.nhan, x.so, () => chonGoi && chonGoi({ may: x.ma })); const cao = (nap.has(x.khoa) ? nap.get(x.khoa).cao : CHO.cao) * MM + 0.2;
+      return { el: e, ma: x.ma, ps: [0.05, 0.2, 0.35, 0.5, 0.65, 0.8, 0.95].map((k) => new T.Vector3((x.x + x.dai * k) * MM, cao, (x.z + 200) * MM)) }; });
+  }
+  function toXuong() {
+    const bg = new T.Color(D.toi ? '#22262E' : '#ECEBE7'), mo2 = new T.Color(D.toi ? '#3A404B' : '#D5D4CF'), a = new T.Color(), chon = xg.may.findIndex((x) => x.ma === D.chon);
+    scene.background = bg; hemi.intensity = D.toi ? 0.12 : 0.22; sun.intensity = D.toi ? 0.34 : 0.4;
+    // Đang chọn một máy: các máy khác nhạt đi. Máy dừng ca này cũng nhạt hơn máy chạy
+    const mau = (c, m, k) => { a.set(MAU[c] || (m && (m.vl[c] || {}).mau) || c); if (D.toi) a.multiplyScalar(0.82); if (chon >= 0 ? k !== chon : xg.may[k].tt === 0) a.lerp(mo2, chon >= 0 ? 0.6 : 0.42); return a; };
+    ['hop', 'tru', 'tang', 'cuon', 'cho'].forEach((n) => { const x = L[n]; if (!x) return; x.userData.ds.forEach((b, i) => x.setColorAt(i, mau(b.c, b.m, b.k))); x.instanceColor.needsUpdate = true; });
+    (L.dais || []).forEach((x) => { const v = x.geometry.attributes.color, u = x.userData; u.kh.forEach((d) => { mau(d.c, u.m, u.k); for (let i = d.v0; i < d.v1; i++) v.setXYZ(i, a.r, a.g, a.b); }); v.needsUpdate = true; });
+    if (L.de) { L.de.userData.ds.forEach((b, i) => { const t = xg.may[b.k].tt; L.de.setColorAt(i, a.set(b.k === chon ? NHAN : t === 1 ? (D.toi ? '#2C5B4B' : '#A9D9C4') : D.toi ? '#3A404B' : '#C9C7C0')); }); L.de.instanceColor.needsUpdate = true; }
+    L.san.forEach((x, i) => { x.s.material.color.set(D.toi ? '#2B303A' : '#DFDDD7'); x.chu.material.color.set(D.toi ? '#9AA2AF' : '#6B7079'); x.chu.material.opacity = D.xem === undefined || D.xem === i ? 1 : 0.35; });
+    nhX.forEach((x) => x.el.classList.toggle('on', x.ma === D.chon)); lopNhan.classList.toggle('toi', !!D.toi); ban = true;
+  }
+
+  // ---------- Nhãn chữ ----------
+  // Nhãn hai dòng: chữ Việt, dưới là chữ Trung. Chữ trong file đưa vào bằng textContent nên không chạy được mã HTML
+  function nutNhan(cls, chu, so, f) {
+    const the = (cha, loai, t) => { const e = document.createElement(loai); if (t) e.textContent = t; cha.appendChild(e); return e; };
+    const b = the(lopNhan, 'button'); b.type = 'button'; b.className = cls; if (so) the(b, 'b', so);
+    if (chu[0]) { const t = the(b, 'span'); the(t, 'span', chu[0]); if (chu[1] && chu[1] !== chu[0]) the(t, 'small', chu[1]).lang = 'zh-CN'; } b.addEventListener('click', f); return b;
+  }
+  function taoNhan() {
+    lopNhan.textContent = ''; nhD = []; nhC = {}; nhX = [];
+    may.doan.forEach((d, i) => nhD.push({ el: nutNhan('x3dl', d.ngan, String(i + 1), () => chonGoi && chonGoi({ doan: i })), p: new T.Vector3((d.x0 + d.x1) / 2 * MM, (d.cao + 90) * MM, 0) }));
+    Object.values(may.cum).forEach((c) => { nhC[c.id] = { el: nutNhan('x3dm', c.ngan, '', () => chonGoi && chonGoi({ cum: c.id })), p: new T.Vector3((c.x0 + c.x1) / 2 * MM, (c.y1 + 12) * MM, Math.min(c.z1, 420) * MM), uu: LOAI[c.loai][2], d: c.d, id: c.id, loai: c.loai, vl: c.vl }; });
+  }
+  function datNhan() {
+    const w = goc._w, h = goc._h, v = new T.Vector3(), px = h / (2 * Math.tan(cam.fov * RAD / 2) * cam.position.distanceTo(ctl.target)), sau = cam.position.z < 0;   // px: số điểm ảnh cho 1 m
+    // Chỗ đã có chữ: nút bấm app đặt trên hình, rồi tới từng nhãn
+    const da = [...goc.parentNode.children].filter((e) => e !== goc).map((e) => ({ x: e.offsetLeft + e.offsetWidth / 2, y: e.offsetTop + e.offsetHeight, w: e.offsetWidth, h: e.offsetHeight }));
+    goc.classList.toggle('xg', !!xg); goc.classList.toggle('gon', gon || w < 600 || (!xg && !!D.thang && px < 60));     // chật: nhãn đoạn chỉ còn số
+    const dat = (x, muon, ghim, yen) => {                              // trả về true: muốn hiện mà hết chỗ. yen: không đẩy lên, chật thì thôi
+      let hien = muon, het = false; if (hien) { v.copy(x.p).project(cam); hien = v.z < 1 && Math.abs(v.x) < 1 && Math.abs(v.y) < 1.06; }
+      if (hien) {
+        x.w = x.el.offsetWidth || x.w || 60; x.h = x.el.offsetHeight || x.h || 20;
+        const nx = Math.min(w - x.w / 2 - 2, Math.max(x.w / 2 + 2, (v.x + 1) / 2 * w)); let y = Math.max(x.h + 2, (1 - v.y) / 2 * h);
+        const dung2 = () => da.find((q) => Math.abs(q.x - nx) < (q.w + x.w) / 2 + 3 && y > q.y - q.h - 2 && y - x.h - 2 < q.y);
+        // Nhãn chồng nhau: đẩy lên một chút, vẫn chồng thì ẩn (phóng to sẽ hiện)
+        for (let i = 0; i < 3 && !yen; i++) { const b = dung2(); if (!b) break; y = b.y - b.h - 3; }
+        if ((dung2() || y < x.h) && !ghim) { hien = false; het = true; } else { da.push({ x: nx, y, w: x.w, h: x.h }); x.el.style.transform = `translate(${nx.toFixed(1)}px,${y.toFixed(1)}px) translate(-50%,-100%)`; }
+      }
+      x.el.style.visibility = hien ? 'visible' : 'hidden'; return het;
+    };
+    // Toàn cảnh: máy đang chọn trước, rồi máy gần người xem trước. Chỗ đầu máy đã có nhãn khác thì dời dọc theo máy, luôn nằm ngay trên máy của nó
+    if (xg) { nhX.slice().sort((p, q) => (q.ma === D.chon) - (p.ma === D.chon) || q.ps[0].z - p.ps[0].z || p.ps[0].x - q.ps[0].x).forEach((x) => { const c = x.ma === D.chon; x.ps.some((p) => { x.p = p; dat(x, D.nhan || c, c, 1); return x.el.style.visibility === 'visible'; }); }); return; }
+    const c = D.chon || {}, gan = px > 105 && !sau;
+    if (c.cum && nhC[c.cum]) dat(nhC[c.cum], true, true);
+    // Nhãn đoạn: không đủ chỗ cho tên của mọi đoạn thì tất cả chuyển sang số, giữ vậy tới lần canh góc nhìn sau để khỏi nhấp nháy khi xoay
+    const n0 = da.length, datDoan = () => nhD.filter((x, i) => dat(x, D.nhan && px < 330 && !(gan && c.doan === i) && !c.cum && !c.loai && !c.vl)).length;
+    if (datDoan() && !bay && !goc.classList.contains('gon')) { gon = true; goc.classList.add('gon'); da.length = n0; datDoan(); }
+    Object.values(nhC).filter((x) => x.id !== c.cum).sort((a, b) => a.uu - b.uu || a.p.x - b.p.x).forEach((x) => dat(x, D.nhan && !c.cum && (c.loai ? c.loai === x.loai : c.vl ? x.vl.includes(c.vl) && (x.uu < 7 || px > 380) : gan && (x.uu < 7 || px > 380) && (c.doan === undefined || c.doan === x.d))));
+  }
+
+  // ---------- Màu theo lựa chọn ----------
+  function to() {
+    const c = D.chon || {}, bg = new T.Color(D.toi ? '#22262E' : '#ECEBE7'), mo2 = new T.Color(D.toi ? '#3A404B' : '#DAD9D5'), nh = new T.Color(NHAN), a = new T.Color(), hs = {};
+    scene.background = bg; nen.material.color.set(D.toi ? '#2B303A' : '#CFCDC7'); L.thuoc.material.color.set(D.toi ? '#9AA2AF' : '#5B616C'); hemi.intensity = D.toi ? 0.12 : 0.22; sun.intensity = D.toi ? 0.34 : 0.4;
+    const noi = (k) => { a.getHSL(hs); if (hs.s < 0.25) a.lerp(nh, k); return a; };      // phần có màu giữ màu thật, phần xám ngả màu nhấn
+    const mau = (x) => {
+      a.set(MAU[x.c] || (may.vl[x.c] || {}).mau || x.c); if (D.toi) a.multiplyScalar(0.82);
+      if (c.cum || c.loai) { if (x.cum && may.cum[x.cum] && (c.cum ? x.cum === c.cum : may.cum[x.cum].loai === c.loai)) noi(c.cum ? 0.4 : 0.55); else a.lerp(mo2, x.vl ? 0.55 : 0.68); }
+      else if (c.vl) { if (!x.vl) a.lerp(mo2, 0.62); else if (x.vl !== c.vl) a.lerp(mo2, 0.72); }
+      else if (c.doan !== undefined && x.d !== c.doan && !x.vl) a.lerp(mo2, 0.6);
+      return a;
+    };
+    ['hop', 'tru', 'tang', 'kinh', 'cuon', 'qhop', 'qtru', 'sp', 'kep'].forEach((k) => { const x = L[k]; if (!x) return; x.userData.ds.forEach((b, i) => x.setColorAt(i, mau(b))); x.instanceColor.needsUpdate = true; });
+    const v = L.dai.geometry.attributes.color, an = !D.vatLieu;
+    L.dai.userData.kh.forEach((x) => { mau(x); for (let i = x.v0; i < x.v1; i++) v.setXYZ(i, a.r, a.g, a.b); }); v.needsUpdate = true;
+    // Tắt lớp vật liệu: bỏ phần dải vật liệu, vẫn giữ băng tải và dây đai
+    if (L.dai.userData.an !== an) { const g = L.dai.geometry, i0 = L.dai.userData.i0 = L.dai.userData.i0 || g.index.array.slice(), i1 = i0.slice(); if (an) L.dai.userData.kh.forEach((x) => { if (x.vl) i1.fill(0, x.a * 3, x.b * 3); }); g.index.array.set(i1); g.index.needsUpdate = true; L.dai.userData.an = an; bong = true; }
+    L.sp.visible = !an; lopNhan.classList.toggle('toi', !!D.toi); duongDi(c.vl);
+    nhD.forEach((x, i) => x.el.classList.toggle('on', c.doan === i && !c.cum)); Object.values(nhC).forEach((x) => x.el.classList.toggle('on', c.cum === x.id));
+    ban = true;
+  }
+
+  // Đường đi của vật liệu đang chọn: dải mỏng nằm trong mặt đứng, vẽ đè lên mọi thứ, mũi tên theo chiều chạy
+  function duongDi(id) {
+    if (L.duong) { may3.remove(L.duong); L.duong.geometry.dispose(); L.duong.material.map.dispose(); L.duong.material.dispose(); L.duong = null; } if (!id) return;
+    const P = [], U = [], I = [], C = [], c = new T.Color(may.vl[id].mau), w = 17; let n = 0; c.offsetHSL(0, 0.12, D.toi ? 0 : -0.16);
+    may.mem.filter((d) => d.vl === id).forEach((d) => d.p.forEach((q, i) => {
+      const x = d.p[Math.max(0, i - 1)], y = d.p[Math.min(d.p.length - 1, i + 1)], l = Math.hypot(y[0] - x[0], y[1] - x[1]) || 1, nx = -(y[1] - x[1]) / l * w, ny = (y[0] - x[0]) / l * w;
+      [-1, 1].forEach((s, j) => { P.push(q[0] + s * nx, q[1] + s * ny, Math.max(d.r[1], d.r[3]) + 6); U.push(q[2] / 150, j); C.push(c.r, c.g, c.b); }); if (i) I.push(n - 2, n - 1, n, n, n - 1, n + 1); n += 2;
+    }));
+    const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(P, 3)); g.setAttribute('uv', new T.Float32BufferAttribute(U, 2)); g.setAttribute('color', new T.Float32BufferAttribute(C, 3)); g.setIndex(I);
+    const mui = vanMay(64, 32, (k) => { k.fillStyle = '#fff'; k.fillRect(0, 0, 64, 32); k.strokeStyle = 'rgba(10,20,40,.75)'; k.lineWidth = 6; k.beginPath(); k.moveTo(24, 5); k.lineTo(38, 16); k.lineTo(24, 27); k.stroke(); }); mui.wrapS = T.RepeatWrapping;
+    L.duong = new T.Mesh(g, new T.MeshBasicMaterial({ map: mui, vertexColors: true, side: T.DoubleSide, depthTest: false, transparent: true, opacity: 0.92 })); L.duong.renderOrder = 5; L.duong.frustumCulled = false; may3.add(L.duong);
+  }
+
+  // ---------- Chạm vào hình ----------
+  function trung(cx, cy) {
+    const r = R.domElement.getBoundingClientRect(), ray = new T.Raycaster(); ray.setFromCamera(new T.Vector2((cx - r.left) / r.width * 2 - 1, 1 - (cy - r.top) / r.height * 2), cam);
+    if (xg) { const q = L.cham && ray.intersectObject(L.cham)[0]; return q ? { may: xg.may[L.cham.userData.ds[q.instanceId].k].ma } : null; }
+    const h = ray.intersectObjects(['hop', 'tru', 'tang', 'cuon', 'qhop', 'dai'].map((k) => L[k]).filter(Boolean)).map((x) => {
+      if (x.object === L.dai) return L.dai.userData.kh.find((q) => x.faceIndex >= q.a && x.faceIndex < q.b && !(D.vatLieu === false && q.vl)); return x.object.userData.ds[x.instanceId];
+    }).filter(Boolean);
+    if (!h.length) return null;
+    // Con lăn, giá đỡ lẻ đứng trước cụm một chút thì vẫn lấy cụm ngay sau nó; tấm lưng, khung → chọn đoạn
+    const b = h[0], sau = h.slice(1, 4).find((x) => x.cum);
+    if (b.cum) return { cum: b.cum }; if (b.vl) return { vl: b.vl }; if (b.nen) return { doan: b.d };
+    return sau ? { cum: sau.cum } : { doan: b.d };
+  }
+
+  // ---------- Máy quay ----------
+  // Đặt máy quay vừa khít các điểm ds (mm) khi nhìn từ phương vị az, độ cao el; chừa mép [trên, phải, dưới, trái] điểm ảnh
+  function khung(ds, az, el, le, san) {
+    const h = new T.Vector3(Math.sin(az) * Math.cos(el), Math.sin(el), Math.cos(az) * Math.cos(el)), r = new T.Vector3(Math.cos(az), 0, -Math.sin(az)), u = h.clone().cross(r);
+    const tv = Math.tan(cam.fov * RAD / 2), th = tv * cam.aspect, W = goc._w || 800, H = goc._h || 500, t = [tv * (1 - 2 * le[0] / H), th * (1 - 2 * le[1] / W), tv * (1 - 2 * le[2] / H), th * (1 - 2 * le[3] / W)].map((x) => Math.max(0.02, x)), m = [-1e9, -1e9, -1e9, -1e9];
+    ds.forEach((q) => { const p = new T.Vector3(q[0], q[1], q[2]).multiplyScalar(MM), x = p.dot(r), y = p.dot(u), s = p.dot(h); [y, x, -y, -x].forEach((v, i) => { m[i] = Math.max(m[i], v + t[i] * s); }); });
+    const d = Math.max((m[0] + m[2]) / (t[0] + t[2]), (m[1] + m[3]) / (t[1] + t[3])), giua = (i) => (m[i] - t[i] * d + t[i + 2] * d - m[i + 2]) / 2;
+    const vt = r.multiplyScalar(giua(1)).add(u.multiplyScalar(giua(0))).addScaledVector(h, d);
+    return { vt, tam: vt.clone().addScaledVector(h, san ? -(vt.y - 0.8) / h.y : -(vt.z - may.tam * MM) / h.z) };   // tâm nhìn: chỗ tia giữa chạm mặt phẳng tâm sản phẩm (toàn cảnh: mặt ngang cách sàn 0,8 m)
+  }
+  const goc8 = (x0, x1, y0, y1, z0, z1) => { const o = []; [x0, x1].forEach((x) => [y0, y1].forEach((y) => [z0, z1].forEach((z) => o.push([x, y, z])))); return o; };
+  function canhXuong() {
+    const x = xg.may.find((m) => m.ma === D.chon), k = D.xem !== undefined && xg.khu[D.xem], b = xg.bien, doc = cam.aspect < 1.15;
+    if (x) return khung(goc8(x.x - 900, x.x + x.dai + 900, 0, 2800, x.z - 1800, x.z + 2600), D.thang ? 0 : -24 * RAD, (D.thang ? 89.9 : 30) * RAD, D.le, 1);
+    const ds = k ? goc8(k.x0, k.x1, 0, 1500, k.z0, k.z1) : goc8(b[0] / MM, b[1] / MM, 0, 1500, b[4] / MM, b[5] / MM);
+    return khung(ds, D.thang ? 0 : (doc ? -20 : -26) * RAD, (D.thang ? 89.9 : doc ? 50 : 40) * RAD, D.le, 1);
+  }
+  function canh(muot) {
+    if (xg) { bayToi(canhXuong(), muot); return; }
+    if (!may) return; gon = false;
+    const c = D.chon || {}, doc = cam.aspect < 1, th = D.thang; let b, az, el;
+    const cu = c.cum && may.cum[c.cum], day = th ? -520 : 0, sau = may.tam + 170, X = may.tong;
+    if (cu) { const x = (cu.x0 + cu.x1) / 2, y = (cu.y0 + cu.y1) / 2, w = Math.max(cu.x1 - cu.x0, 700) * 0.62 + 150, h = Math.max(cu.y1 - cu.y0, 600) * 0.6 + 120; b = goc8(x - w, x + w, Math.max(0, y - h), y + h, 0, sau); az = -20; el = 12; }
+    else if (c.vl && may.vl[c.vl]) { const [p, q] = may.vl[c.vl].x; b = goc8(p - 100, q + 100, 0, may.cao, 0, sau); az = doc ? -42 : -14; el = 9; }
+    else if (c.doan !== undefined) { const d = may.doan[c.doan]; b = goc8(d.x0 - 40, d.x1 + 40, day, d.cao, 0, sau); az = -16; el = 9; }
+    else if (th && doc) b = goc8(-100, Math.min(X, 5000) + 100, day, may.cao, 0, sau);        // điện thoại, nhìn thẳng: 5 m đầu máy, rồi kéo ngang
+    else {
+      // Cả máy: chiều cao chung lấy theo đoạn thấp nhất, đoạn nào cao hơn thì tính riêng
+      const thap = Math.min(...may.doan.map((d) => d.cao)); b = goc8(0, X, 0, thap + 50, -100, sau); may.doan.forEach((d) => { if (d.cao > thap) b.push(...goc8(d.x0, d.x1, 0, d.cao, -100, sau)); });
+      b.push(...(th ? [[0, day, 0]] : [[0, 0, 1700], [may.dai, 0, 1700]])); az = -Math.min(60, Math.max(30, 74 - cam.aspect * 20)); el = doc ? 18 : 16;
+      if (X < 12000) az = Math.max(az, -34);                                                  // máy ngắn thì không cần nhìn xéo nhiều
+    }
+    if (th) az = el = 0;
+    bayToi(khung(b, az * RAD, el * RAD, D.le || [46, 14, 14, 14]), muot);
+  }
+  function bayToi(k, muot) {
+    if (!muot || it) { bay = null; cam.position.copy(k.vt); ctl.target.copy(k.tam); ctl.update(); ban = true; hen(); return; }
+    bay = { t: 0, v0: cam.position.clone(), t0: ctl.target.clone(), v1: k.vt, t1: k.tam }; hen();
+  }
+
+  // ---------- Vẽ và chuyển động (chậm hơn thật nhiều lần để nhìn kịp; pha tính bằng số sản phẩm) ----------
+  function dong() {
+    const q = Q(), a = new T.Matrix4(), b = new T.Matrix4();
+    ['qhop', 'qtru'].forEach((k) => {
+      const x = L[k]; if (!x) return;
+      x.userData.ds.forEach((e, i) => { const w = may.banh[e.i]; a.makeRotationZ(w.g0 + w.chieu * 2 * Math.PI * pha / w.n).setPosition(w.x, w.y, 0); x.setMatrixAt(i, a.multiply(maTran(e, b))); }); x.instanceMatrix.needsUpdate = true;
+    });
+    if (L.cuon) { L.cuon.userData.ds.forEach((e, i) => { e.g = e.q.chieu * pha * may.buoc / e.q.r; L.cuon.setMatrixAt(i, maTran(e, b)); }); L.cuon.instanceMatrix.needsUpdate = true; }
+    L.dai.material.map.offset.x = -(pha % 1); if (L.duong) L.duong.material.map.offset.x = -(pha * 1.5 % 1);
+    const vx = new T.Vector3(), vy = new T.Vector3(), vz = new T.Vector3(0, 0, 1);
+    ['sp', 'kep'].forEach((ten) => {
+      const luoi = L[ten]; let i = 0;
+      luoi.userData.sp.forEach((s) => {
+        const f = ((pha - s.lech) % 1 + 1) % 1; let j = 1;
+        for (let n = 0; n < s.n; n++) {
+          const u = (n + f) * s.buoc;
+          if (u > s.l) { b.makeScale(0, 0, 0); luoi.setMatrixAt(i++, b); continue; }
+          while (j < s.p.length - 1 && s.p[j][2] < u) j++;
+          const p0 = s.p[j - 1], p1 = s.p[j], t = (u - p0[2]) / ((p1[2] - p0[2]) || 1), l = Math.hypot(p1[0] - p0[0], p1[1] - p0[1]) || 1;
+          vx.set((p1[0] - p0[0]) / l, (p1[1] - p0[1]) / l, 0); vy.set(-vx.y, vx.x, 0); b.makeBasis(vx, vy, vz);
+          if (s.xoay) b.multiply(a.makeRotationY((s.xoay[0] + (s.xoay[1] - s.xoay[0]) * Math.min(1, Math.max(0, (u / s.l - 0.12) / 0.76))) * RAD));
+          q.v.set(p0[0] + (p1[0] - p0[0]) * t + vy.x * s.noi, p0[1] + (p1[1] - p0[1]) * t + vy.y * s.noi, s.z); b.scale(q.s.set(s.kt[0], s.kt[1], s.kt[2])).setPosition(q.v); luoi.setMatrixAt(i++, b);
+        }
+      });
+      luoi.instanceMatrix.needsUpdate = true;
+    });
+  }
+  function ve() { if (!may3) return; if (!xg) dong(); if (bong) { R.shadowMap.needsUpdate = true; bong = false; } R.render(scene, cam); if (ban) datNhan(); ban = false; }
+  function hen() { if (!chay && goc && goc.isConnected && !document.hidden) chay = requestAnimationFrame(vong); }
+  function vong(t) {
+    chay = 0;
+    if (!goc || !goc.isConnected || document.hidden) return;      // rời màn thì tự dừng, không tốn pin
+    if (bay) {
+      bay.t = Math.min(1, bay.t + Math.min(50, t - (bay.luc || t)) / 700); bay.luc = t; const b = bay, e = 1 - Math.pow(1 - b.t, 3);
+      cam.position.lerpVectors(b.v0, b.v1, e); ctl.target.lerpVectors(b.t0, b.t1, e); ctl.update(); ban = true; if (b.t >= 1) bay = null;
+    }
+    const cd = !!D.chay;
+    if (ban || (cd && t - cuoi > 30)) { if (cd) pha = (pha + Math.min(100, t - cuoi) / 1000 * 1.6) % 27720; cuoi = t; ve(); }
+    if (bay || cd) hen();
+  }
+
+  const nap = new Map();
+  return {
+    LOAI,
+    // Trình duyệt có WebGL không. Thử một lần rồi trả ngữ cảnh lại ngay, vì trình duyệt chỉ cho mở ít ngữ cảnh cùng lúc
+    hoTro() {
+      if (R) return true;
+      if (coGL === null) { try { const c = document.createElement('canvas'), g = c.getContext('webgl2') || c.getContext('webgl'), x = g && g.getExtension('WEBGL_lose_context'); coGL = !!g; if (x) x.loseContext(); } catch (e) { coGL = false; } }
+      return coGL;
+    },
+    // Đọc và kiểm tra một file mô hình (đã JSON.parse); khoaMay: tên để gọi lại (mã phiên bản tài liệu). File hỏng thì ném lỗi có chữ hai thứ tiếng. Không cần WebGL
+    doc(khoaMay, j) { const m = boDo(kiem(j)); if (khoaMay) nap.set(khoaMay, m); return m; },
+    may: (khoaMay) => nap.get(khoaMay) || null,
+    quen(khoaMay) { nap.delete(khoaMay); },
+    // Gắn vào ô chứa. d: { ma: khoaMay, chon: { doan | cum | vl | loai }, nhan, vatLieu, thang, chay, toi, khiChon, le }
+    dat(cho, d) {
+      const m = nap.get(d.ma); if (!m) return;
+      if (!R) khoiTao();
+      const g = JSON.stringify([d.ma, d.chon, !!d.thang]), dau = khoa !== d.ma || may !== m, doiGoc = gocNhin !== g;
+      D = d; chonGoi = d.khiChon; xg = null;
+      if (goc.parentNode !== cho) { if (keo) taoCtl(); cho.appendChild(goc); }
+      if (dau) { may = m; dung(); khoa = d.ma; }
+      cheDo(); const co = doCo(); to(); gocNhin = g;
+      if (dau || co || doiGoc) canh(!dau && !co);
+      ve(); hen();
+    },
+    // Toàn cảnh. d: { khu, may (xem dungXuong), chon: mã máy, xem: số thứ tự xưởng muốn nhìn gần, nhan, thang: nhìn từ trên, toi, khiChon, le }
+    xuong(cho, d) {
+      if (!R) khoiTao();
+      const k = 'xuong|' + JSON.stringify([d.khu, d.may.map((x) => [x.ma, nap.has(x.khoa) ? x.khoa : '', x.x, x.z, x.dai])]), g = JSON.stringify([d.chon, d.xem, !!d.thang]), dau = khoa !== k, tu = !!xg, doiGoc = gocNhin !== g;
+      const m = (a, f, c) => a.reduce((o, x) => Math[f](o, c(x)), f === 'min' ? 1e9 : -1e9), cu = xg && String(xg.bien);
+      D = d; chonGoi = d.khiChon; may = null; xg = { khu: d.khu, may: d.may }; xg.bien = [m(d.khu, 'min', (x) => x.x0) * MM, m(d.khu, 'max', (x) => x.x1) * MM, 0, 3, m(d.khu, 'min', (x) => x.z0) * MM, m(d.khu, 'max', (x) => x.z1) * MM]; xg.rong = Math.max(xg.bien[1] - xg.bien[0], xg.bien[5] - xg.bien[4]) / MM;
+      if (goc.parentNode !== cho) { if (keo) taoCtl(); cho.appendChild(goc); }
+      if (dau) { dungXuong(); khoa = k; }
+      nhanXuong(); cheDo(); const co = doCo(); toXuong(); gocNhin = g;
+      const doiSan = cu !== String(xg.bien); if (doiSan || co || doiGoc) canh(tu && !co && !doiSan);     // máy vừa tải xong mà sàn không đổi thì giữ góc nhìn đang xem
+      ve(); hen();
+    },
+    canhLai() { canh(true); },
+    thu(k) { if (!R) return; const v = cam.position.clone().sub(ctl.target).multiplyScalar(k); bay = null; cam.position.copy(ctl.target).add(v); ctl.update(); ban = true; hen(); },
+    // Đang giữ tay trên hình: app hoãn vẽ lại màn cho tới lần sau
+    get dangKeo() { return keo; },
+    get soLenh() { return R ? R.info.render.calls : 0; },
+    // Cho kiểm thử
+    _: { get cam() { return cam; }, get ctl() { return ctl; }, get R() { return R; }, get scene() { return scene; }, get L() { return L; }, get xg() { return xg; }, trung }
+  };
+})();
+
+const M3D_THE = '3D', M3D_SAI = 'Đây không phải file mô hình 3D · 不是3D模型文件';
+const m3dS = () => (S.m3 = S.m3 || { mo: '', chon: {}, cv: '', xem: null, bat: {}, dang: {}, loi: {} });   // mo: máy đang mở, cv: chuyền đang chọn ở toàn cảnh, xem: xưởng đang xem gần
+const m3dHai = (t) => { const a = String(t || '').split(/\s*·\s*/); return [a[0], a.slice(1).join(' · ')]; };
+const m3dTx = (v) => (Array.isArray(v) ? L(esc(v[0]), v[1] !== v[0] ? esc(v[1] || '') : '') : esc(v));
+const m3dM = (mm, n) => (mm / 1000).toFixed(n === undefined ? 1 : n).replace('.', ',');
+const m3dLaTl = (x) => !!x && x.kieu === 'FILE' && /\.json$/i.test(x.tenTep || '') && (x.the || []).indexOf(M3D_THE) >= 0;
+const m3dMaTl = (x) => maCmms((x.the || []).find((t) => t !== M3D_THE)).toUpperCase();
+const m3dTls = () => (DL().taiLieu || []).filter((x) => x.hienHanh && m3dLaTl(x)).sort((a, b) => String(a.lucTao + a.id).localeCompare(String(b.lucTao + b.id)));
+
+// Mọi chuyền trong sổ chuyền của app, kèm xưởng (app Bảo dưỡng), file mô hình nếu đã nhập, chạy / dừng theo ca đang làm. tt: 1 chạy, 0 dừng, null chưa có kế hoạch
+function m3dDs() {
+  const { cvInfo } = tbCmmsMap(), tl = {}, caD = khNap() ? khBaCa().find((o) => khKhoa(o) === khCaDang()) : null, theo = caD && caD.kh ? caD.kh.theo || {} : null;
+  m3dTls().forEach((x) => { tl[m3dMaTl(x) || x.ten] = x; });                                        // hai tài liệu cùng chuyền: lấy bản tải lên sau
+  const ds = dsCPLC().map((c) => ({ ma: maCmms(c.ma).toUpperCase(), so: c.ma, c }));
+  Object.keys(tl).forEach((ma) => { if (!ds.some((x) => x.ma === ma)) ds.push({ ma, so: ma, c: null }); });
+  ds.forEach((x) => {
+    const i = cvInfo[x.ma] || {}, vt = String(i.viTri || '').trim();
+    x.ten = [i.ten || '', i.tenZh || '']; x.xu = /^xưởng sản xuất(\s|$)/i.test(vt) ? '' : vt;       // "Xưởng sản xuất" chung chung: chưa biết xưởng nào
+    x.tl = tl[x.ma] || null; x.m = x.tl && X3D.may(x.tl.id); x.tt = theo && x.c ? ((theo[x.ma] || []).length ? 1 : 0) : null; x.ca = caD;
+  });
+  return ds.sort((a, b) => a.ma.localeCompare(b.ma, 'vi', { numeric: true }));
+}
+function m3dXuong(ds) {
+  const o = {}; ds.forEach((x) => (o[x.xu] = o[x.xu] || []).push(x));
+  return Object.keys(o).sort((a, b) => !a - !b || a.localeCompare(b, 'vi', { numeric: true })).map((k) => ({ k, ten: k ? m3dHai(k) : ['Chưa rõ xưởng', '未分车间'], ds: o[k] }));
+}
+// Chưa có mặt bằng nên xếp TẠM: mỗi xưởng một sàn, các chuyền song song theo số, đầu vào bên trái. Màn ngang thì hai xưởng cạnh nhau, màn dọc thì xếp trên dưới. mm
+function m3dXep(xs, doc) {
+  const HANG = 4300, LE = 2400, GIUA = 3500, dai = (x) => (x.m ? x.m.tong : 24000), rong = Math.max(...xs.map((g) => Math.max(...g.ds.map(dai)))) + LE * 2;
+  const cot = doc ? 1 : Math.max(1, xs.filter((g) => g.k).length), z = Array(cot).fill(0), khu = [], may = [];
+  xs.forEach((g, i) => {
+    const c = g.k && i < cot ? i : z.indexOf(Math.min(...z)), x0 = c * (rong + GIUA), z0 = z[c] ? z[c] + GIUA : 0, z1 = z0 + 1900 + (g.ds.length - 1) * HANG + 4600;
+    khu.push({ ten: g.ten, x0, x1: x0 + rong, z0, z1 }); z[c] = z1;
+    g.ds.forEach((x, j) => may.push({ ma: x.ma, khoa: x.m ? x.tl.id : '', x: x0 + LE, z: z0 + 1900 + j * HANG, dai: dai(x), so: x.so, nhan: x.m ? m3dNgan(x) : ['', ''], tt: x.tt }));
+  });
+  return { khu, may };
+}
+const m3dTtChu = (tt) => (tt === null ? ['Chưa có kế hoạch ca', '无班次计划'] : tt ? ['Chạy', '开机'] : ['Dừng', '停机']);
+const m3dNgan = (x) => (x.tt === null ? ['Đã dựng 3D', '已建模'] : m3dTtChu(x.tt));
+
+// Đọc file mô hình: bản đã giữ trên máy, chưa có thì tải từ Drive qua máy chủ rồi giữ lại. Lần sau mở ngay, mất mạng vẫn xem được
+async function m3dNap(tl) {
+  const s = m3dS(); if (X3D.may(tl.id) || s.dang[tl.id]) return;
+  s.dang[tl.id] = 1; delete s.loi[tl.id];
+  try {
+    let v = await store.get('m3d:' + tl.maTL, null); const cu = v && v.id === tl.id;
+    if (!cu) v = { id: tl.id, t: (await (await layBlob(tl.id)).blob.text()).replace(/^\uFEFF/, '') };
+    X3D.doc(tl.id, JSON.parse(v.t)); if (!cu) await store.set('m3d:' + tl.maTL, v).catch(() => null);
+  } catch (e) { s.loi[tl.id] = e instanceof SyntaxError ? M3D_SAI : e instanceof Error ? esc(e.message) : errMsg(e); }
+  delete s.dang[tl.id]; if (S.view !== 'm3d') return;
+  clearTimeout(m3dHen); m3dHen = setTimeout(m3dVe, 60); m3dNapHet();        // nhiều máy tải xong sát nhau thì vẽ lại một lượt
+}
+let m3dHen = 0;
+// Mỗi lúc tải tối đa 3 file, máy đang mở được tải trước
+function m3dNapHet() {
+  const s = m3dS(), mo = (x) => (m3dMaTl(x) === s.mo ? 1 : 0), dang = Object.keys(s.dang).length;
+  m3dTls().filter((x) => !X3D.may(x.id) && !s.loi[x.id] && !s.dang[x.id]).sort((a, b) => mo(b) - mo(a)).slice(0, Math.max(0, 3 - dang)).forEach(m3dNap);
+}
+// three.js nằm trong thư mục lib của app, chỉ tải khi mở màn này; tải một lần rồi thì mất mạng vẫn dùng được
+let m3dTai = null;
+function m3dThuVien() {
+  const js = (u) => new Promise((ok, hong) => { const e = document.createElement('script'); e.src = u; e.onload = ok; e.onerror = () => { e.remove(); hong(new Error(u)); }; document.head.appendChild(e); });
+  const bo = (g) => (window.THREE ? Promise.resolve() : js(g + 'three.min.js')).then(() => js(g + 'OrbitControls.js'));
+  return (m3dTai = m3dTai || bo('./lib/').catch(() => bo('./docs/lib/')).catch((e) => { m3dTai = null; throw e; }));
+}
+
+// ---- Các mảnh của màn ----
+const m3dNut = (chon, trong, cls) => `<button${cls ? ` class="${cls}"` : ''} data-act="m3dChon" ${Object.keys(chon).map((k) => `data-${k}="${esc(chon[k])}"`).join(' ')}>${trong}</button>`;
+const m3dDl = (ds) => `<dl>${ds.filter((r) => r && r[1]).map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl>`;
+const m3dO = (k, v, dv, cls) => `<div${cls ? ` class="${cls}"` : ''}><span>${m3dTx(k)}</span><b>${v}</b><small>${dv ? m3dTx(dv) : ''}</small></div>`;
+const m3dDoanN = (i) => L('Đoạn ' + (i + 1), '第' + (i + 1) + '段');
+const m3dSo = (x) => `<b class="x3ds${x.tt ? ' chay' : x.tt === 0 ? ' dung' : ''}${x.tl ? '' : ' cho'}">${esc(x.so)}</b>`;
+function m3dTinh() {
+  const s = m3dS(), ds = m3dDs(), x = ds.find((y) => y.ma === s.mo && y.tl) || null, xs = m3dXuong(ds), c = s.chon;
+  if (!x) { s.mo = ''; s.chon = {}; } else if (x.m && ((c.cum && !x.m.cum[c.cum]) || (c.vl && !x.m.vl[c.vl]) || (c.doan !== undefined && !x.m.doan[c.doan]))) s.chon = {};
+  if (s.cv && !ds.some((y) => y.ma === s.cv)) s.cv = ''; if (s.xem !== null && !xs.some((g) => g.k === s.xem)) s.xem = null;
+  // Chuyển động mặc định theo kế hoạch ca: chuyền dừng thì mô hình đứng yên. Máy đặt "giảm chuyển động" thì tắt
+  const b = s.bat, bat = { nhan: b.nhan !== false, vl: b.vl !== false, thang: !!b.thang, tren: !!b.tren, dong: b.dong !== undefined ? b.dong : !(x && x.tt === 0) && !matchMedia('(prefers-reduced-motion: reduce)').matches };
+  return { s, ds, xs, x, bat };
+}
+function m3dDauHtml(t) {
+  const { s, ds, xs, x } = t;
+  if (!x) {
+    const co = ds.filter((y) => y.tl).length, kh = ds.some((y) => y.tt !== null), chay = ds.filter((y) => y.tt).length;
+    return `<div class="x3dso">${m3dO(['Dây chuyền', '产线'], ds.length, xs.filter((g) => g.k).length ? [xs.filter((g) => g.k).length + ' xưởng', xs.filter((g) => g.k).length + '个车间'] : null)}
+      ${m3dO(['Đã dựng 3D', '已建模'], co, ['theo bản vẽ máy', '按图纸'], co ? 'chay' : '')}${m3dO(['Chờ bản vẽ', '待图纸'], ds.length - co, null)}${m3dO(['Ca này chạy', '本班开机'], kh ? chay + '/' + ds.length : '—', kh ? ['theo kế hoạch ca', '按班次计划'] : ['chưa có kế hoạch ca', '无班次计划'])}</div>
+      ${xs.length > 1 ? `<div class="chips x3dbar">${[{ k: null, ten: ['Tất cả', '全部'], ds }].concat(xs).map((g) => `<button class="${s.xem === g.k ? 'on' : ''}" data-act="m3dXem"${g.k === null ? '' : ` data-x="${esc(g.k)}"`}>${m3dTx(g.ten)} <span class="muted">${g.ds.length}</span></button>`).join('')}</div>` : ''}`;
+  }
+  const co = ds.filter((y) => y.tl), m = x.m, doan = m && s.chon.cum ? m.cum[s.chon.cum].d : s.chon.doan;
+  return `<div class="x3dtop"><button class="btn sm ghost" data-act="m3dXuong">${IC.back}${L('Toàn cảnh', '全景')}</button><b>${esc(x.ma)}</b>${co.length > 1 ? `<div class="chips">${co.map((y) => `<button class="${y === x ? 'on' : ''}" data-act="m3dMo" data-ma="${esc(y.ma)}">${esc(y.so)}</button>`).join('')}</div>` : `<span class="muted">${m ? m3dTx(m.ten) : ''}</span>`}</div>
+    <div class="x3dso">${m3dO(['Trạng thái', '状态'], x.tt === null ? '—' : m3dTx(m3dTtChu(x.tt)), x.tt === null ? m3dTtChu(null) : ['theo kế hoạch ca', '按班次计划'], x.tt ? 'chay' : '')}${m ? m.thongSo.filter((r) => r[3]).slice(0, 3).map((r) => m3dO(r[0], m3dTx(r[1]), r[2])).join('') : ''}</div>
+    ${m ? `<div class="chips x3dbar" id="m3dDoan">${m3dNut({}, L('Toàn máy', '整机'), doan === undefined && !s.chon.vl && !s.chon.loai ? 'on' : '')}${m.doan.map((d, i) => m3dNut({ doan: i }, `<b>${i + 1}</b> ${m3dTx(d.ngan)}`, doan === i ? 'on' : '')).join('')}</div>` : ''}`;
+}
+const m3dBatHtml = (t) => (t.x ? [['thang', 'Nhìn thẳng', '正视'], ['nhan', 'Nhãn tên', '标签'], ['vl', 'Vật liệu', '材料'], ['dong', 'Chuyển động', '动画']] : [['tren', 'Nhìn từ trên', '俯视'], ['nhan', 'Nhãn tên', '标签']])
+  .map(([k, vi, zh]) => `<button class="${t.bat[k] ? 'on' : ''}" data-act="m3dBat" data-k="${k}" aria-pressed="${t.bat[k]}">${L(vi, zh)}</button>`).join('');
+const m3dGhiHtml = (t) => (t.x ? dongHoi('Mô hình dựng theo bản vẽ tổng thể của máy: vị trí, kích thước dọc máy và chiều cao lấy từ bản vẽ. Phần bản vẽ không ghi thì là ước lượng, xem mục Ghi chú của mô hình. Sản phẩm chạy trên hình chỉ minh hoạ, chậm hơn thật nhiều lần. Chạy / dừng lấy theo kế hoạch ca, không phải số đo từ máy. Kéo để xoay, chụm hai ngón hoặc lăn chuột để phóng, bấm vào cụm máy, cuộn vật liệu hoặc tấm lưng để xem thông số.',
+  '模型按设备总图建立：沿机长方向的位置、尺寸和高度取自图纸；图纸未标注的部分为估算，见模型备注。画面中的产品运动仅为示意，比实际慢很多。开/停按班次计划，非实时测量。拖动旋转，双指或滚轮缩放，点击机构、料卷或背板查看参数。', 'margin:8px 2px 0')
+  : `<div class="x3dcg"><span><i class="chay"></i>${L('Chạy', '开机')}</span><span><i class="dung"></i>${L('Dừng', '停机')}</span><span><i class="cho"></i>${L('Chờ bản vẽ', '待图纸')}</span></div>
+    <p class="muted" style="margin:6px 2px 0">${L('Vị trí trong xưởng đang xếp tạm theo số chuyền, chưa theo mặt bằng. Chuyền chưa có bản vẽ hiện là khối mờ, chiều dài tạm.', '车间内位置按产线号临时排列，非实际布局；无图纸的产线以透明方块表示，长度为暂定。')}</p>
+    ${!t.xs.some((g) => g.k) && TB_MAY.loi ? `<div class="x3dthieu">${L('Chưa chia được các chuyền theo xưởng.', '产线暂未按车间分组。')}<div style="margin-top:4px">${TB_MAY.loi}</div></div>` : ''}`);
+
+// Số vận hành app đang có của một chuyền; bấm dòng nào thì mở đúng màn đó
+function m3dAppHtml(x) {
+  const c = x.c; if (!c) return '';
+  const ch = spChay(c.id), sp = ch && ch.sp, d = hmiDang(c.id), h = d && hmiMoi(c.id, d), toc = h && (h.duLieu || {}).tocDo, inp = dsChuyen().find((y) => maCmms(y.ma).toUpperCase() === x.ma), tb = tbDs().filter((y) => y.chuyen === x.ma);
+  const sua = (DL().ghiChu || []).filter((y) => y.loai && y.chuyen === c.id).sort((a, b) => String(b.lucTao).localeCompare(String(a.lucTao)))[0], n = (vi, zh) => `<span class="muted">${L(vi, zh)}</span>`;
+  const dong = (act, du, vi, zh, v) => `<button data-act="${act}" ${du}><span>${L(vi, zh)}</span><em>${v}</em><i class="chev">›</i></button>`;
+  return `<h3>${L('Số liệu trong app', 'APP数据')}</h3><div class="x3dds x3dapp">
+    ${dong('homeLine', `data-cv="${esc(c.id)}"`, 'Sản phẩm đang chạy', '当前产品', sp ? esc(sp.ten) : n('chưa chọn', '未选择'))}
+    ${dong('hmiMo', `data-cv="${esc(c.id)}" data-k="${esc(d ? hmiKey(d) : '')}"`, 'Thông số HMI', 'HMI参数', h ? (toc ? esc(toc) : L('đã lưu', '已保存')) : n('chưa lưu', '未保存'))}
+    ${inp ? dong('lineView', `data-id="${esc(inp.id)}"`, 'Máy in phun', '喷码机', L('xem thông số', '查看参数')) : ''}
+    ${dong('m3dDi', `data-m="tb" data-ma="${esc(x.ma)}"`, 'PLC, HMI, mật khẩu', 'PLC、HMI、密码', tb.length ? L(tb.length + ' thiết bị', tb.length + '台') : n('chưa có', '无'))}
+    ${dong('m3dDi', `data-m="sua" data-ma="${esc(x.ma)}"`, 'Lần sửa chương trình gần nhất', '最近程序修改', sua ? esc(String(sua.lucTao).slice(0, 10).split('-').reverse().join('/')) + `<small>${esc(GC_NGAN[sua.loai] || sua.loai)}</small>` : n('chưa ghi', '无记录'))}</div>`;
+}
+const m3dCaDong = (x) => (x.tt === null ? null : [L('Kế hoạch ca', '班次计划'), m3dTx(m3dTtChu(x.tt)) + `<small>${khNhanL(x.ca)}</small>`]);
+const m3dNutNhap = (ma, cls) => `<button class="btn ${cls || 'ghost'}" data-act="m3dForm" data-ma="${esc(ma || '')}">${IC.up}${L('Nhập file mô hình', '导入模型文件')}</button>`;
+
+// Bảng bên của toàn cảnh: chuyền đang chọn, rồi danh sách mọi chuyền chia theo xưởng
+function m3dBenXuong(t) {
+  const { s, ds, xs } = t, x = ds.find((y) => y.ma === s.cv), nhom = s.xem === null ? xs : xs.filter((g) => g.k === s.xem);
+  const the = x ? `<div class="card x3dben"><h2>${esc(x.ma)}</h2>${x.ten[0] || x.ten[1] ? `<div class="muted">${m3dTx(x.ten)}</div>` : ''}
+      ${m3dDl([[L('Vị trí', '位置'), x.xu ? m3dTx(m3dHai(x.xu)) : L('Chưa rõ xưởng', '未分车间')], m3dCaDong(x), x.m && [L('Kích thước máy', '整机尺寸'), L(`dài ${m3dM(x.m.tong)} m, cao ${m3dM(x.m.cao, 2)} m`, `长${m3dM(x.m.tong)}米，高${m3dM(x.m.cao, 2)}米`)]])}
+      ${x.xu || !tbMayCmms() ? '' : `<p class="muted" style="margin:10px 0 0">${L('Sửa mục Vị trí của chuyền này bên app Bảo dưỡng thì màn này tự xếp đúng xưởng.', '在保养APP中修改本产线的“位置”，此处会自动归入对应车间。')}</p>`}
+      ${x.tl ? `<div class="btns"><button class="btn wide" data-act="m3dMo" data-ma="${esc(x.ma)}">${IC.khoi}${L('Mở mô hình 3D', '打开3D模型')}</button></div>`
+      : `<p class="x3dthieu">${L('Chờ bản vẽ. Cần bản vẽ tổng thể (PDF) của đúng máy này để dựng, xong thì nhập file mô hình vào đây.', '待图纸。需要本机的总图（PDF）建模，完成后在此导入模型文件。')}</p><div class="btns">${m3dNutNhap(x.ma, 'ghost wide')}</div>`}
+      ${m3dAppHtml(x)}</div>` : '';
+  return `${the}${nhom.map((g) => `<div class="tbxu"><div class="tbxu-h"><b>${m3dTx(g.ten)}</b><span class="tbtien">${g.ds.filter((y) => y.tl).length}/${g.ds.length} ${L('đã dựng', '已建模')}</span></div>
+      <div class="x3dds">${g.ds.map((y) => { const ch = y.c && spChay(y.c.id), p = ch && ch.sp ? esc(spNgan(ch.sp.ten, 60)) : esc(spNgan(y.ten[0], 60));
+    return `<button class="${y.ma === s.cv ? 'on' : ''}" data-act="m3dCv" data-ma="${esc(y.ma)}">${m3dSo(y)}<span><b>${esc(y.ma)}</b>${p ? `<small>${p}</small>` : ''}</span><em class="${y.tl ? 'co' : ''}">${y.tl ? L('Đã dựng 3D', '已建模') : L('Chờ bản vẽ', '待图纸')}</em></button>`; }).join('')}</div></div>`).join('')}
+    <div class="btns" style="margin-top:14px">${m3dNutNhap('', 'ghost wide')}</div>`;
+}
+// Bảng bên của một máy: toàn máy / đoạn / cụm / vật liệu / loại cụm
+function m3dBenMay(t) {
+  const { x, s, ds } = t, m = x.m, c = s.chon; if (!m) return '';
+  const tat = Object.values(m.cum).sort((a, b) => a.x0 + a.x1 - b.x0 - b.x1), phu = (y) => X3D.LOAI[y.loai][3], h3 = (vi, zh) => `<h3>${L(vi, zh)}</h3>`;
+  const the = (h, ...dan) => `<div class="card x3dben">${dan.length ? `<div class="x3ddan">${m3dNut({}, L('Toàn máy', '整机'))}${dan.filter(Boolean).map((y) => `<span>›</span>${y}`).join('')}</div>` : ''}${h}</div>`;
+  const dong = (y, doan) => m3dNut({ cum: y.id }, `<span>${m3dTx(y.ten)}</span>${y.ma || doan ? `<em>${doan ? 'Đoạn ' + (y.d + 1) : ''}${doan && y.ma ? '<br>' : ''}${esc(y.ma)}</em>` : ''}`);
+  const vls = (ds) => `<div class="x3dds">${ds.map(([k, v]) => m3dNut({ vl: k }, `<i style="background:${v.mau}"></i><span>${m3dTx(v.ten)}</span>${v.kho ? `<em>${v.uoc ? '≈ ' : ''}${v.kho} mm</em>` : ''}`)).join('')}</div>`, vl = Object.entries(m.vl);
+  const tu = (a, b) => L(`${m3dM(a)} → ${m3dM(b)} m`, '');
+  if (c.cum) {
+    const y = m.cum[c.cum];
+    return the(`<h2>${m3dTx(y.ten)}</h2>${y.ma ? `<span class="x3dma">${esc(y.ma)}</span>` : ''}
+      ${m3dDl(y.ts.map(([k, v, dv]) => [m3dTx(k), m3dTx(v) + (dv[0] ? ' ' + esc(dv[0]) : '')]).concat([[L('Vị trí trên máy', '在机位置'), L(`${m3dM((y.x0 + y.x1) / 2)} m từ đầu vào, cao ${m3dM((y.y0 + y.y1) / 2)} m`, `距入料端${m3dM((y.x0 + y.x1) / 2)}米，高${m3dM((y.y0 + y.y1) / 2)}米`)]]))}
+      ${/\d/.test(y.ma) ? `<p class="muted" style="margin:12px 0 0">${L('Mã cụm trên bản vẽ. Đối chiếu tem máy trước khi đặt hàng.', '图纸上的部件号，订购前请核对机上铭牌。')}</p>` : ''}${y.vl.length ? h3('Vật liệu đi qua', '经过的材料') + vls(y.vl.map((k) => [k, m.vl[k]])) : ''}`, m3dNut({ doan: y.d }, m3dDoanN(y.d)));
+  }
+  if (c.vl) {
+    const v = m.vl[c.vl], qua = tat.filter((y) => y.vl.includes(c.vl));
+    return the(`<h2><i style="background:${v.mau}"></i>${m3dTx(v.ten)}</h2>${v.viec[0] ? `<p style="margin:8px 0 0;font-size:14px">${m3dTx(v.viec)}</p>` : ''}
+      ${m3dDl([v.kho && [L('Khổ', '幅宽'), v.uoc ? L('khoảng ' + v.kho + ' mm (ước lượng)', '约' + v.kho + 'mm（估算）') : v.kho + ' mm'], [L('Cuộn', '料卷'), m3dTx(v.cuon)], [L('Tính từ đầu vào', '距入料端'), tu(v.x[0], v.x[1])]])}
+      ${qua.length ? h3('Đi qua các cụm', '经过的机构') + `<div class="x3dds">${qua.map((y) => dong(y, 1)).join('')}</div>` : ''}`, '');
+  }
+  if (c.loai) return the(`<h2>${m3dTx(X3D.LOAI[c.loai].slice(0, 2))}</h2><div class="x3dds" style="margin-top:12px">${tat.filter((y) => y.loai === c.loai).map((y) => dong(y, 1)).join('')}</div>`, '');
+  if (c.doan !== undefined) {
+    const d = m.doan[c.doan], trong = tat.filter((y) => y.d === c.doan), ch = trong.filter((y) => !phu(y)), ph = trong.filter(phu), qua = vl.filter(([, v]) => v.x[0] < d.x1 && v.x[1] > d.x0);
+    return the(`<h2>${m3dDoanN(c.doan)}<span class="x3dt2">${m3dTx(d.ten)}</span></h2>
+      ${m3dDl([[L('Dài', '长度'), m3dM(d.x1 - d.x0, 2) + ' m'], [L('Cao', '高度'), m3dM(d.cao, 2) + ' m'], [L('Tính từ đầu vào', '距入料端'), tu(d.x0, d.x1)]])}
+      ${ch.length ? h3('Cụm máy trong đoạn', '本段机构') + `<div class="x3dds">${ch.map((y) => dong(y)).join('')}</div>` : ''}${ph.length ? h3('Con lăn kéo, hút, khí', '牵引、吸口、气源') + `<div class="x3dds">${ph.map((y) => dong(y)).join('')}</div>` : ''}
+      ${qua.length ? h3('Vật liệu qua đoạn này', '经过本段的材料') + vls(qua) : ''}`, '');
+  }
+  const dem = {}; tat.forEach((y) => { dem[y.loai] = (dem[y.loai] || 0) + 1; });
+  return the(`<h2>${L('Toàn máy', '整机')}<span class="x3dt2${ds.filter((y) => y.tl).length > 1 ? '' : ' tren'}">${m3dTx(m.ten)}</span></h2>
+    ${m3dDl([m3dCaDong(x)].concat(m.thongSo.map(([k, v, dv]) => [m3dTx(k), m3dTx(v) + (dv[0] ? ` <span class="x3ddv">${m3dTx(dv)}</span>` : '')])).concat([[L('Kích thước máy', '整机尺寸'), L(`dài ${m3dM(m.tong)} m, cao ${m3dM(m.cao, 2)} m`, `长${m3dM(m.tong)}米，高${m3dM(m.cao, 2)}米`)]]))}
+    ${m3dAppHtml(x)}${vl.length ? h3('Vật liệu chạy trên máy', '机上材料') + vls(vl) : ''}
+    ${h3('Tìm cụm trên máy', '按类型查找')}<div class="x3dds hai" id="m3dLoai">${Object.keys(X3D.LOAI).filter((k) => dem[k]).map((k) => m3dNut({ loai: k }, `<span>${m3dTx(X3D.LOAI[k].slice(0, 2))}</span><em>${dem[k]}</em>`)).join('')}</div>
+    ${m.ghiChu.length ? h3('Ghi chú của mô hình', '模型备注') + m.ghiChu.map((g) => `<p class="x3dgc">${m3dTx(g)}</p>`).join('') : ''}
+    <div class="btns" style="margin-top:14px">${m3dNutNhap(x.ma, 'ghost wide')}</div>`);
+}
+
+// ---- Vẽ màn và gắn hình ----
+// Bấm chọn chỉ thay từng mảnh chữ, khung hình giữ nguyên nên không nháy và không mất chỗ đang cuộn
+function m3dVe() {
+  if (S.view !== 'm3d' || !$('#m3dDau')) return;
+  const t = m3dTinh(); $('#m3dDau').innerHTML = m3dDauHtml(t); $('#m3dCC').innerHTML = m3dBatHtml(t); $('#m3dGhi').innerHTML = m3dGhiHtml(t); $('#m3dBen').innerHTML = t.x ? m3dBenMay(t) : m3dBenXuong(t);
+  $('.x3dwrap').classList.toggle('may', !!t.x); m3dGan(t);
+}
+function m3dGan(t) {
+  const cho = $('#x3dCho'); if (!cho) return; t = t || m3dTinh();
+  $$('#main .x3dbar .on, #main .x3dtop .on').forEach((e) => { const h = e.parentNode; h.scrollLeft = e.offsetLeft - h.offsetLeft - h.clientWidth / 2 + e.offsetWidth / 2; });
+  const { s, x, xs, bat } = t, bao = (h, lai) => { let e = $('.empty', cho); if (!h) { if (e) e.remove(); return; } if (!e) { e = document.createElement('div'); e.className = 'empty'; cho.appendChild(e); } e.innerHTML = `<div>${h}</div>${lai ? `<button class="btn sm" data-act="m3dLai">${L('Thử lại', '重试')}</button>` : ''}`; };
+  const khong = () => bao(L('Trình duyệt này không hiện được hình 3D. Vẫn xem được thông số.', '此浏览器无法显示3D，仍可查看参数。'));
+  if (!X3D.hoTro()) { khong(); return; }
+  if (!(window.THREE && window.THREE.OrbitControls)) {
+    bao(L('Đang tải phần 3D…', '正在加载3D…'));
+    m3dThuVien().then(() => m3dGan(), () => { if (S.view === 'm3d' && $('#x3dCho')) bao(L('Không tải được phần 3D. Lần đầu mở cần có mạng.', '3D加载失败，首次打开需要联网。'), 1); }); return;
+  }
+  if (x && !x.m) { const l = s.loi[x.tl.id]; if (!l) m3dNap(x.tl); bao(l || L('Đang tải mô hình ' + esc(x.ma) + '…', '正在加载模型…'), !!l); return; }
+  bao('');
+  const chung = { nhan: bat.nhan, toi: false, le: laMT() ? [64, 20, 20, 20] : [40, 10, 10, 10] };
+  try {
+    if (x) X3D.dat(cho, Object.assign(chung, { ma: x.tl.id, chon: s.chon, thang: bat.thang, vatLieu: bat.vl, chay: bat.dong, khiChon: m3dChon }));
+    else {
+      const k = m3dXep(xs, cho.clientWidth < cho.clientHeight * 1.2), i = xs.findIndex((g) => g.k === s.xem);
+      X3D.xuong(cho, Object.assign(chung, { khu: k.khu, may: k.may, chon: s.cv, xem: s.xem === null ? undefined : i, thang: bat.tren, khiChon: (o) => (o.may === m3dS().cv && t.ds.some((y) => y.ma === o.may && y.tl) ? m3dMo(o.may) : m3dCv(o.may)) }));
+    }
+  } catch (e) { console.warn(e); khong(); }
+}
+// Đang cuộn xuống dưới mà chọn trong bảng: đưa khung hình về đầu màn để thấy chỗ vừa chọn
+function m3dCuon() { const w = $('.x3dwrap'), b = $('header.bar'); if (!w || !b) return; const d = w.getBoundingClientRect().top - b.offsetHeight - 8; if (d < -4) window.scrollTo(0, window.scrollY + d); }
+function m3dChon(o) { const s = m3dS(); if (JSON.stringify(o) === JSON.stringify(s.chon)) return; s.chon = o; m3dVe(); }
+function m3dCv(ma) { const s = m3dS(), x = m3dDs().find((y) => y.ma === ma); s.cv = ma; if (s.xem !== null && x && x.xu !== s.xem) s.xem = x.xu; m3dVe(); }
+function m3dMo(ma) { Object.assign(m3dS(), { mo: ma, chon: {}, cv: ma }); if (S.view === 'm3d' && $('#m3dDau')) { m3dVe(); window.scrollTo(0, 0); } else go('m3d'); }
+VIEWS.m3d = {
+  html() {
+    const t = m3dTinh();
+    return `<div id="m3dDau">${m3dDauHtml(t)}</div>
+      <div class="x3dwrap${t.x ? ' may' : ''}"><div class="x3dtrai"><div class="x3dcho" id="x3dCho"><div class="x3dzoom"><button data-act="m3dZoom" data-k="0.75" aria-label="Phóng to · 放大">+</button><button data-act="m3dZoom" data-k="1.33" aria-label="Thu nhỏ · 缩小">−</button><button data-act="m3dZoom" data-k="0" aria-label="Về góc nhìn đầu · 重置视角">${IC.home}</button></div></div>
+        <div class="x3dcc" id="m3dCC">${m3dBatHtml(t)}</div><div id="m3dGhi">${m3dGhiHtml(t)}</div></div>
+      <div id="m3dBen">${t.x ? m3dBenMay(t) : m3dBenXuong(t)}</div></div>`;
+  },
+  after() {
+    m3dGan(); m3dNapHet();
+    // Xưởng của từng chuyền lấy từ app Bảo dưỡng, mỗi lần mở app hỏi một lượt
+    if (!S.m3hoi && !tbServerCu() && navigator.onLine !== false && !S.offline) { S.m3hoi = 1; tbNapMay().then(() => m3dVe()); }
+  }
+};
+
+// ---- Nhập file mô hình: đọc và kiểm ngay trên máy, đúng mới cho lưu. Chuyền đã có mô hình thì thành phiên bản mới ----
+function m3dForm(ma) {
+  S.m3up = null;
+  sheet(L('Nhập mô hình 3D', '导入3D模型'), `<div class="card"><p class="muted" style="margin:0 0 10px">${L('File mô hình (.json) dựng từ bản vẽ của máy, mỗi chuyền một file. File được lưu trong Tài liệu, nằm ở Google Drive riêng của bạn.', '由设备图纸生成的模型文件（.json），每条产线一个。文件保存在“资料”中，存放于您的私有Google Drive。')}</p>
+    <label class="f"><span class="l">${L('Chọn file mô hình', '选择模型文件')}</span><input class="i" type="file" id="m3dTep" accept=".json,application/json,text/plain,application/octet-stream"></label>
+    <div id="m3dTom"></div><div id="m3dErr" style="color:var(--bad)" role="alert"></div></div>
+    <div class="btns"><button class="btn wide" id="m3dLuuNut" data-act="m3dLuu" disabled>${L('Lưu vào app', '保存到APP')}</button></div>`, (o) => $('#m3dTep', o).addEventListener('change', () => m3dDocTep(ma)));
+}
+async function m3dDocTep(ma) {
+  const f = $('#m3dTep').files[0], err = $('#m3dErr'), tom = $('#m3dTom'); S.m3up = null; $('#m3dLuuNut').disabled = true; err.innerHTML = tom.innerHTML = ''; if (!f) return;
+  try {
+    if (f.size > 8 * 1048576) throw new Error('File quá 8 MB · 文件超过8MB');
+    const chu = (await f.text()).replace(/^\uFEFF/, ''), m = X3D.doc('', JSON.parse(chu)); if (!$('#m3dTep') || $('#m3dTep').files[0] !== f) return;      // đã chọn file khác trong lúc đọc
+    const ds = m3dDs(), cua = maCmms(m.chuyen).toUpperCase(), chon = ds.some((x) => x.ma === cua) || !ma ? cua : ma, ma2 = ds.map((x) => x.ma).concat(chon && !ds.some((x) => x.ma === chon) ? [chon] : []);
+    S.m3up = { chu, ten: m.ten, op: newOp() };
+    tom.innerHTML = `<div class="x3dben">${m3dDl([[L('Máy', '设备'), m3dTx(m.ten)], [L('Kích thước', '尺寸'), L(`dài ${m3dM(m.tong)} m, cao ${m3dM(m.cao, 2)} m`, `长${m3dM(m.tong)}米，高${m3dM(m.cao, 2)}米`)],
+      [L('Nội dung', '内容'), L(`${m.doan.length} đoạn, ${Object.keys(m.cum).length} cụm, ${Object.keys(m.vl).length} vật liệu`, `${m.doan.length}段，${Object.keys(m.cum).length}个机构，${Object.keys(m.vl).length}种材料`)]])}</div>
+      <label class="f" style="margin:14px 0 0"><span class="l">${L('Gắn vào chuyền', '所属产线')}</span><select class="i" id="m3dMaSel">${chon ? '' : '<option value="">—</option>'}${ma2.map((v) => `<option${v === chon ? ' selected' : ''}>${esc(v)}</option>`).join('')}</select></label><p class="muted" id="m3dMoi" style="margin:8px 0 0"></p>`;
+    const doi = () => { const v = $('#m3dMaSel').value; $('#m3dMoi').innerHTML = m3dTls().some((x) => m3dMaTl(x) === v) ? L('Chuyền này đã có mô hình. Lưu xong bản này thay bản cũ, bản cũ vẫn giữ trong Tài liệu.', '该产线已有模型，保存后替换为此版本，旧版本仍保留在资料中。') : ''; $('#m3dLuuNut').disabled = !v; };
+    $('#m3dMaSel').addEventListener('change', doi); doi();
+  } catch (e) { if ($('#m3dErr')) $('#m3dErr').innerHTML = m3dTx(m3dHai(e instanceof SyntaxError ? M3D_SAI : e.message)); }
+}
+async function m3dLuu(nut) {
+  const u = S.m3up, ma = u && $('#m3dMaSel').value; if (!ma || nut.disabled) return;
+  const cu = m3dTls().filter((x) => m3dMaTl(x) === ma).pop(), nh = DL().nhom || [], ng = nh.find((n) => /PLC/i.test(n.ten)) || nh.find((n) => /^khác/i.test(n.ten)) || nh[nh.length - 1] || {};
+  const p = { ten: 'Mô hình 3D ' + ma, tenDich: ma + ' 3D模型', nhom: cu ? cu.nhom : ng.id, the: [M3D_THE, ma], tenTep: `mo-hinh-3d-${ma}.json`, mime: 'application/json', b64: await docBase64(new Blob([u.chu])) }; if (cu) p.maTL = cu.maTL;
+  nut.disabled = true; nut.innerHTML = TT('dangGui');
+  try {
+    // Gửi lại (mất mạng giữa chừng) vẫn dùng mã thao tác cũ nên máy chủ không tạo hai bản
+    const d = await api('docUpload', p, { opId: u.op + '-' + ma, timeout: 180 }), x = d.taiLieu; gopKetQua('docUpload', d);
+    await store.set('m3d:' + x.maTL, { id: x.id, t: u.chu }).catch(() => null); if (cu) X3D.quen(cu.id); X3D.doc(x.id, JSON.parse(u.chu)); S.m3up = null; delete m3dS().loi[x.id];
+    closeSheet(); tt('daLuu'); m3dMo(ma);
+  } catch (e) {
+    if (e && e.code === 'MANG') setOffline(true); const b = $('#m3dErr'); if (!b) { toast(errMsg(e), true); return; }
+    b.innerHTML = errMsg(e); nut.disabled = false; nut.innerHTML = L('Thử lưu lại', '重新保存');
+  }
+}
+
+// iPhone thu hồi bộ nhớ hình khi app nằm nền: dựng lại
+document.addEventListener('x3dmat', () => setTimeout(() => m3dVe(), 300));
+Object.assign(ACT, {
+  m3dMo: (b) => { closeSheet(); m3dMo(b.dataset.ma); }, m3dXuong: () => { Object.assign(m3dS(), { mo: '', chon: {}, cv: '' }); m3dVe(); window.scrollTo(0, 0); },
+  m3dCv: (b) => { m3dCv(b.dataset.ma); m3dCuon(); }, m3dXem: (b) => { Object.assign(m3dS(), { xem: 'x' in b.dataset ? b.dataset.x : null, cv: '' }); m3dVe(); },
+  m3dChon: (b) => { const s = b.dataset, o = {}; ['cum', 'vl', 'loai'].forEach((k) => { if (s[k]) o[k] = s[k]; }); if (s.doan) o.doan = +s.doan; m3dChon(o); m3dCuon(); },
+  m3dBat: (b) => { const k = b.dataset.k; m3dS().bat[k] = !m3dTinh().bat[k]; m3dVe(); },
+  m3dZoom: (b) => { const k = +b.dataset.k; if (k) X3D.thu(k); else X3D.canhLai(); },
+  m3dLai: () => { m3dS().loi = {}; m3dGan(); m3dNapHet(); },
+  m3dForm: (b) => m3dForm(b.dataset.ma || ''), m3dLuu: (b) => m3dLuu(b),
+  m3dDi: (b) => { const ma = b.dataset.ma, c = dsCPLC().find((y) => maCmms(y.ma).toUpperCase() === ma); if (b.dataset.m === 'tb') { S.tbCv = ma; S.tbTab = 'tb'; go('tbct'); return; } if (c) { S.pcv = c.id; try { localStorage.setItem('gctl_pcv', c.id); } catch (e) { /* bỏ qua */ } } ACT.khuCt({ dataset: { m: 'sua' } }); }
 });
 
 // ============ Khởi động ============
