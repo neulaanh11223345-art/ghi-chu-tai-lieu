@@ -1,2 +1,4 @@
 node_modules/
 shots/
+# File mô hình 3D thật (có số đo của bản vẽ) chỉ nhập qua app, không để trong repo công khai
+mo-hinh-3d-*.json
