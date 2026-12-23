@@ -1378,20 +1378,28 @@ table.hmt tr.off td{background:#F6F7F9;color:#8A94A6}table.hmt tr.off .hz{color:
   .x3dcho{height:calc(100vh - 420px);min-height:400px;max-height:none}
 }
 @media (min-width:1180px){.x3dwrap{grid-template-columns:minmax(0,1fr) 350px;align-items:start}.x3dtrai{position:sticky;top:88px}}
-.x3dkin{position:absolute;right:10px;top:10px;z-index:2;display:flex;align-items:center;gap:7px;min-height:38px;padding:4px 11px 4px 9px;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--ink);font-size:12.5px;font-weight:600;line-height:1.15;text-align:left}.x3dkin svg{width:18px;height:18px;flex:none}.x3dkin .zh{font-size:10.5px;font-weight:500}
+.x3dnut{position:absolute;right:10px;top:10px;z-index:4;display:flex;gap:6px}.x3dnut button,.x3dlui,.x3dten button{display:flex;align-items:center;gap:7px;min-height:38px;padding:4px 11px 4px 9px;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--ink);font-size:12.5px;font-weight:600;line-height:1.15;text-align:left}.x3dnut svg,.x3dlui svg,.x3dten svg{width:18px;height:18px;flex:none}.x3dnut .zh,.x3dten .zh{font-size:10.5px;font-weight:500}
+.x3dnut .x3dchu,.x3dlui,.x3dten{display:none}.kin .x3dnut .x3dchu{display:flex}.x3dnut .x3dchu.on{background:var(--ngoc2);border-color:var(--ngocd);color:var(--ngocd)}.x3dchu.on .zh{color:inherit}
 .m3dmb{border:1px solid var(--line);border-radius:12px;padding:10px 12px 2px;margin:0 0 12px}.m3dmb .f{margin-bottom:10px}
-/* Kín màn hình: khung 3D phủ kín app. Thanh nút nằm đè lên hình; bảng thông số đứng bên phải (máy tính) hoặc bên dưới (điện thoại) */
-.x3dman.kin{position:fixed;inset:0;z-index:30;background:var(--bg);display:flex;flex-direction:column;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}body:has(.x3dman.kin){overflow:hidden}
+/* Kín màn hình: khung 3D phủ kín app, mở ra chỉ còn hình (.hinh). Bấm Chú thích thì hiện thêm thanh chọn, nhãn và bảng thông số: bảng đứng bên phải (máy tính, điện thoại nằm ngang) hoặc bên dưới.
+   --at, --ar, --ab, --al: phần mép màn hình bị tai thỏ, góc bo che, tính theo khung (trên, phải, dưới, trái) */
+.x3dman.kin{--at:env(safe-area-inset-top);--ar:env(safe-area-inset-right);--ab:env(safe-area-inset-bottom);--al:env(safe-area-inset-left);position:fixed;inset:0;z-index:30;background:var(--bg);display:flex;flex-direction:column;padding:var(--at) var(--ar) var(--ab) var(--al)}body:has(.x3dman.kin){overflow:hidden}
 .kin>#m3dDau{flex:none;padding:8px 10px 0}.kin .x3dso,.kin #m3dGhi{display:none}.kin .x3dtop{margin-bottom:8px}.kin .chips.x3dbar{padding-bottom:8px}
 .x3dman.kin .x3dwrap{flex:1;min-height:0;display:flex;flex-direction:column;align-items:stretch;gap:0}.kin .x3dtrai{position:relative;top:0;flex:1;min-height:0;min-width:0}
 .x3dman.kin .x3dwrap .x3dcho{position:absolute;inset:0;height:auto;min-height:0;max-height:none;border:0;border-radius:0}
 .kin .x3dcc{position:absolute;left:10px;right:62px;bottom:10px;z-index:3;margin:0;display:flex;flex-wrap:wrap;gap:6px;pointer-events:none}.kin .x3dcc button{pointer-events:auto;padding:4px 10px;box-shadow:0 1px 4px rgba(20,24,32,.18)}
 .kin #m3dBen{flex:none;overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;max-height:38%;padding:10px;border-top:1px solid var(--line);background:var(--bg)}.kin.khongts #m3dBen,.kin #m3dBen>.tbxu,.kin #m3dBen>.btns,.kin #m3dBen:not(:has(>.card)){display:none}.kin #m3dBen>.card{margin:0}
 /* Điện thoại nằm ngang: đầu màn gom một hàng, bảng thông số đứng bên phải. .xoay: khung tự xoay một góc vuông khi máy không cho xoay màn hình */
-.x3dman.kin.xoay{inset:auto;left:0;top:0;width:100vh;width:100dvh;height:100vw;transform-origin:0 0;transform:translateX(100vw) rotate(90deg);padding:env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left) env(safe-area-inset-top)}
+.x3dman.kin.xoay{inset:auto;left:0;top:0;width:100vh;width:100dvh;height:100vw;transform-origin:0 0;transform:translateX(100vw) rotate(90deg);--at:env(safe-area-inset-right);--ar:env(safe-area-inset-bottom);--ab:env(safe-area-inset-left);--al:env(safe-area-inset-top)}
 .ngang>#m3dDau{display:flex;align-items:center;gap:10px;padding:6px 10px}.ngang .x3dtop{flex:none;margin:0;max-width:45%}.ngang .chips.x3dbar{flex:1;min-width:0;margin:0;padding:0}
-.x3dman.ngang .x3dwrap{flex-direction:row}.ngang #m3dBen{width:min(300px,40%);max-height:none;border-top:0;border-left:1px solid var(--line)}
+.x3dman.ngang .x3dwrap{flex-direction:row}.ngang #m3dBen{width:min(300px,40%);max-height:none;border-top:0;border-left:1px solid var(--line)}.ngang .x3dcc{gap:4px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}.ngang .x3dcc::-webkit-scrollbar{display:none}.ngang .x3dcc button{flex:none;padding:3px 7px;font-size:12px;min-height:40px}.ngang .x3dcc .zh{font-size:10.5px}
 @media (min-width:900px){.x3dman.kin .x3dwrap{flex-direction:row}.kin #m3dBen,.kin #m3dBen:not(:has(>.card)){display:block;width:350px;max-height:none;border-top:0;border-left:1px solid var(--line)}.kin.khongts #m3dBen{display:none!important}.kin #m3dBen>.tbxu{display:block}.kin #m3dBen>.btns{display:flex}.kin #m3dBen>.card+.tbxu{margin-top:14px}}
+/* Chỉ còn hình: hình tràn ra hết màn, các nút thu nhỏ vào góc và trong bớt */
+.x3dman.kin.hinh{padding:0}.kin.hinh>#m3dDau,.kin.hinh .x3dcc,.x3dman.kin.hinh #m3dBen{display:none!important}
+.hinh .x3dnut{top:calc(8px + var(--at));right:calc(8px + var(--ar))}.hinh .x3dzoom{right:calc(8px + var(--ar));bottom:calc(8px + var(--ab))}
+.hinh .may .x3dlui{display:flex;position:absolute;z-index:4;left:calc(8px + var(--al));top:calc(8px + var(--at));padding:0 9px}
+.hinh .x3dten{display:block;position:absolute;z-index:2;left:calc(8px + var(--al));bottom:calc(8px + var(--ab));max-width:calc(100% - 76px - var(--al) - var(--ar))}.x3dten:empty{display:none}.x3dten button{padding:5px 8px 5px 12px;font-size:13.5px}.x3dten .zh{font-size:11.5px}.x3dten i{width:14px;height:14px;border-radius:4px;flex:none;border:1px solid rgba(0,0,0,.15)}.x3dten svg{transform:rotate(180deg);opacity:.6}
+.hinh .x3dnut button,.hinh .x3dlui,.hinh .x3dten button,.hinh .x3dzoom button{background:rgba(255,255,255,.8);border-color:rgba(20,24,32,.08);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
 </style>
 </head>
 <body>
@@ -1480,6 +1488,7 @@ const IC = {
   canh: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17v.5"/></svg>',
   logo: '<svg viewBox="0 0 40 40"><defs><linearGradient id="lg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2F6FDB"/><stop offset="1" stop-color="#1E3A5F"/></linearGradient></defs><rect x="2" y="2" width="36" height="36" rx="11" fill="url(#lg1)"/><path d="M12 11h11l5 5v13H12z" fill="#fff"/><path d="M23 11v5h5" fill="#C9D6EA"/><path d="M15.5 20h9M15.5 24h6" stroke="#2F6FDB" stroke-width="2" stroke-linecap="round"/><circle cx="27" cy="28" r="5" fill="#F59A3A" stroke="#fff" stroke-width="2"/></svg>'
 };
+IC.chu = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H11l-4 4v-4H4z"/><path d="M8 9h8M8 12h5"/></svg>';
 IC.khoi = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3 4 7.5v9L12 21l8-4.5v-9z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/></svg>';
 IC.tbct = IC.khoa; IC.loi = IC.canh; IC.sx = IC.lich; IC.m3d = IC.khoi;
 IC.kin = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>';
@@ -8605,7 +8614,8 @@ Object.assign(ACT, {
 // Số vận hành lấy từ dữ liệu app đang có. App chưa nối PLC nên chạy / dừng là theo KẾ HOẠCH CA, không phải số đo tức thời.
 /*@@MAY3D@@*/
 const M3D_THE = '3D', M3D_SAI = 'Đây không phải file mô hình 3D · 不是3D模型文件';
-const m3dS = () => (S.m3 = S.m3 || { mo: '', chon: {}, cv: '', xem: null, bat: {}, dang: {}, loi: {} });   // mo: máy đang mở, cv: chuyền đang chọn ở toàn cảnh, xem: xưởng đang xem gần
+const m3dS = () => (S.m3 = S.m3 || { mo: '', chon: {}, cv: '', xem: null, bat: {}, dang: {}, loi: {} });   // mo: máy đang mở, cv: chuyền đang chọn ở toàn cảnh, xem: xưởng đang xem gần, kin: kín màn hình, chu: kín màn hình có hiện chú thích
+const m3dHinh = () => { const s = m3dS(); return !!s.kin && !s.chu; };           // kín màn hình và chỉ còn hình
 const m3dHai = (t) => { const a = String(t || '').split(/\s*·\s*/); return [a[0], a.slice(1).join(' · ')]; };
 const m3dTx = (v) => (Array.isArray(v) ? L(esc(v[0]), v[1] !== v[0] ? esc(v[1] || '') : '') : esc(v));
 const m3dXa = (m, x) => (m.chieu < 0 ? m.dai - x : x);           // khoảng cách từ đầu vào của máy
@@ -8734,6 +8744,14 @@ function m3dDauHtml(t) {
 const m3dBatHtml = (t) => (t.x ? [['thang', 'Nhìn thẳng', '正视'], ['nhan', 'Nhãn tên', '标签'], ['vl', 'Vật liệu', '材料'], ['dong', 'Chuyển động', '动画']].concat(t.x.m && t.x.m.ngoai ? [['ngoai', 'Khung ngoài', '外框']] : []) : [['tren', 'Nhìn từ trên', '俯视'], ['nhan', 'Nhãn tên', '标签']])
   .concat(t.s.kin ? [['ts', 'Thông số', '参数']] : []).map(([k, vi, zh]) => `<button class="${t.bat[k] ? 'on' : ''}" data-act="m3dBat" data-k="${k}" aria-pressed="${t.bat[k]}">${L(vi, zh)}</button>`).join('');
 const m3dKinHtml = (s) => (s.kin ? IC.thu + `<span>${L('Thu về', '退出全屏')}</span>` : IC.kin + `<span>${L('Kín màn hình', '全屏')}</span>`);
+// Các nút đè lên hình. Kín màn hình có thêm nút Chú thích; lúc chỉ còn hình thì có nút lùi về toàn cảnh và tên của chỗ vừa chạm
+const m3dNutHtml = (t) => `<button class="x3dchu${t.s.chu ? ' on' : ''}" data-act="m3dChu" aria-pressed="${!!t.s.chu}">${IC.chu}<span>${L('Chú thích', '说明')}</span></button><button class="x3dkin" data-act="m3dKin">${m3dKinHtml(t.s)}</button>`;
+function m3dTenHtml(t) {
+  const { s, x, ds } = t, c = s.chon; if (!m3dHinh()) return '';
+  const nut = (act, trong) => `<button data-act="${act}" data-k="1"${act === 'm3dMo' ? ` data-ma="${esc(s.cv)}"` : ''}>${trong}${IC.back}</button>`;
+  if (x) { const y = !x.m ? null : c.cum ? x.m.cum[c.cum] : c.vl ? x.m.vl[c.vl] : null; return y ? nut('m3dChu', (c.vl ? `<i style="background:${y.mau}"></i>` : '') + `<span>${m3dTx(y.ten)}</span>`) : ''; }
+  const y = ds.find((z) => z.ma === s.cv); return y ? nut(y.tl ? 'm3dMo' : 'm3dChu', `<b>${esc(y.ma)}</b><span>${y.tl ? L('Mở mô hình 3D', '打开3D模型') : L('Chờ bản vẽ', '待图纸')}</span>`) : '';
+}
 const m3dGhiHtml = (t) => (t.x ? dongHoi('Mô hình dựng theo bản vẽ tổng thể của máy: vị trí, kích thước dọc máy và chiều cao lấy từ bản vẽ. Phần bản vẽ không ghi thì là ước lượng, xem mục Ghi chú của mô hình. Sản phẩm chạy trên hình chỉ minh hoạ, chậm hơn thật nhiều lần. Chạy / dừng lấy theo kế hoạch ca, không phải số đo từ máy. Kéo để xoay, chụm hai ngón hoặc lăn chuột để phóng, bấm vào cụm máy, cuộn vật liệu hoặc tấm lưng để xem thông số.',
   '模型按设备总图建立：沿机长方向的位置、尺寸和高度取自图纸；图纸未标注的部分为估算，见模型备注。画面中的产品运动仅为示意，比实际慢很多。开/停按班次计划，非实时测量。拖动旋转，双指或滚轮缩放，点击机构、料卷或背板查看参数。', 'margin:8px 2px 0')
   : `<div class="x3dcg"><span><i class="chay"></i>${L('Chạy', '开机')}</span><span><i class="dung"></i>${L('Dừng', '停机')}</span><span><i class="cho"></i>${L('Chờ bản vẽ', '待图纸')}</span><span><i class="ten">→</i>${L('Chiều chạy máy', '运行方向')}</span></div>
@@ -8813,7 +8831,7 @@ function m3dBenMay(t) {
 function m3dVe() {
   if (S.view !== 'm3d' || !$('#m3dDau')) return;
   const t = m3dTinh(); $('#m3dDau').innerHTML = m3dDauHtml(t); $('#m3dCC').innerHTML = m3dBatHtml(t); $('#m3dGhi').innerHTML = m3dGhiHtml(t); $('#m3dBen').innerHTML = t.x ? m3dBenMay(t) : m3dBenXuong(t);
-  $('.x3dwrap').classList.toggle('may', !!t.x); const e = $('#x3dMan').classList; Object.entries(m3dLop(t)).forEach(([k, v]) => e.toggle(k, v)); $('.x3dkin').innerHTML = m3dKinHtml(t.s); m3dGan(t);
+  $('.x3dwrap').classList.toggle('may', !!t.x); const e = $('#x3dMan').classList; Object.entries(m3dLop(t)).forEach(([k, v]) => e.toggle(k, v)); $('.x3dnut').innerHTML = m3dNutHtml(t); $('#m3dTen').innerHTML = m3dTenHtml(t); m3dGan(t);
 }
 function m3dGan(t) {
   const cho = $('#x3dCho'); if (!cho) return; t = t || m3dTinh();
@@ -8827,33 +8845,35 @@ function m3dGan(t) {
   }
   if (x && !x.m) { const l = s.loi[x.tl.id]; if (!l) m3dNap(x.tl); bao(l || L('Đang tải mô hình ' + esc(x.ma) + '…', '正在加载模型…'), !!l); return; }
   bao('');
-  const chung = { nhan: bat.nhan, toi: false, xoay: m3dXoay(), le: s.kin ? (laMT() ? [66, 24, 78, 24] : m3dLop(t).ngang ? [44, 14, 52, 14] : [58, 10, 66, 10]) : laMT() ? [64, 20, 20, 20] : [54, 10, 10, 10] };          // chừa chỗ cho nhãn, nút góc trên và thanh nút đè lên hình
+  const hinh = m3dHinh(), kieu = hinh && getComputedStyle($('#x3dMan')), mep = (k) => (laMT() ? 24 : 12) + (parseFloat(kieu.getPropertyValue(k)) || 0);
+  const chung = { nhan: bat.nhan, hinh, toi: false, xoay: m3dXoay(), le: hinh ? ['--at', '--ar', '--ab', '--al'].map(mep) : s.kin ? (laMT() ? [66, 24, 78, 24] : m3dLop(t).ngang ? [44, 14, 52, 14] : [58, 10, 66, 10]) : laMT() ? [64, 20, 20, 20] : [54, 10, 10, 10] };          // chừa chỗ cho nhãn, nút góc trên và thanh nút đè lên hình
   try {
     if (x) X3D.dat(cho, Object.assign(chung, { ma: x.tl.id, chon: s.chon, thang: bat.thang, vatLieu: bat.vl, chay: bat.dong, ngoai: bat.ngoai, khiChon: m3dChon }));
     else {
       const tl = m3dMbTl(); if (tl && M3D_MB_NHO.id !== tl.id && !s.loi[tl.id]) { m3dNap(tl); bao(L('Đang tải vị trí máy…', '正在加载设备排位…')); return; }        // chờ mặt bằng rồi mới xếp, khỏi nhảy chỗ
       const k = m3dXep(xs, m3dMb()), i = xs.findIndex((g) => g.k === s.xem);
-      X3D.xuong(cho, Object.assign(chung, { khu: k.khu, may: k.may, doc: k.doc, chon: s.cv, xem: s.xem === null ? undefined : i, thang: bat.tren, khiChon: (o) => (o.may === m3dS().cv && t.ds.some((y) => y.ma === o.may && y.tl) ? m3dMo(o.may) : m3dCv(o.may)) }));
+      X3D.xuong(cho, Object.assign(chung, { khu: k.khu, may: k.may, doc: k.doc, chon: s.cv, xem: s.xem === null ? undefined : i, thang: bat.tren, khiChon: (o) => (o.may && o.may === m3dS().cv && t.ds.some((y) => y.ma === o.may && y.tl) ? m3dMo(o.may) : m3dCv(o.may || '')) }));
     }
   } catch (e) { console.warn(e); khong(); }
 }
 // Đang cuộn xuống dưới mà chọn trong bảng: đưa khung hình về đầu màn để thấy chỗ vừa chọn
 function m3dCuon() { if (m3dS().kin) return; const w = $('.x3dwrap'), b = $('header.bar'); if (!w || !b) return; const d = w.getBoundingClientRect().top - b.offsetHeight - 8; if (d < -4) window.scrollTo(0, window.scrollY + d); }
-function m3dChon(o) { const s = m3dS(); if (JSON.stringify(o) === JSON.stringify(s.chon)) return; s.chon = o; if (s.kin && Object.keys(o).length) s.bat.ts = true; m3dVe(); }
-function m3dCv(ma) { const s = m3dS(), x = m3dDs().find((y) => y.ma === ma); s.cv = ma; if (s.kin) s.bat.ts = true; if (s.xem !== null && x && x.xu !== s.xem) s.xem = x.xu; m3dVe(); }
+// Lúc chỉ còn hình: chạm vào cụm thì chỉ hiện tên ở góc, chạm vào tấm lưng hay ra ngoài máy thì thôi chọn; máy quay đứng yên
+function m3dChon(o) { const s = m3dS(), h = m3dHinh(); if (h && o.doan !== undefined) o = {}; if (JSON.stringify(o) === JSON.stringify(s.chon)) return; s.chon = o; if (s.kin && !h && Object.keys(o).length) s.bat.ts = true; m3dVe(); }
+function m3dCv(ma) { const s = m3dS(), x = m3dDs().find((y) => y.ma === ma); s.cv = ma; if (s.kin && !m3dHinh()) s.bat.ts = true; if (s.xem !== null && x && x.xu !== s.xem) s.xem = x.xu; m3dVe(); }
 function m3dMo(ma) { Object.assign(m3dS(), { mo: ma, chon: {}, cv: ma }); if (S.view === 'm3d' && $('#m3dDau')) { m3dVe(); window.scrollTo(0, 0); } else go('m3d'); }
 // Kín màn hình: khung 3D phủ kín app. Trình duyệt nào cho phép thì phủ kín cả màn hình máy (iPhone không cho, vẫn phủ kín app).
 // Điện thoại thì xem nằm ngang: Android cho app khoá màn hình theo hướng ngang; máy không cho (iPhone) thì xoay cả khung một góc vuông,
 // cầm ngang máy là xem được. Cầm ngang mà máy tự xoay màn hình thì bỏ góc xoay của khung (m3dHuong)
 const m3dDt = () => Math.min(innerWidth, innerHeight) < 600 && (navigator.maxTouchPoints > 0 || 'ontouchstart' in window);
 const m3dXoay = () => { const s = m3dS(); return !!s.kin && !s.choKhoa && m3dDt() && innerHeight > innerWidth; };
-const m3dLop = (t) => ({ kin: !!t.s.kin, khongts: !t.bat.ts, xoay: m3dXoay(), ngang: !!t.s.kin && m3dDt() && (innerWidth > innerHeight || m3dXoay()) });
+const m3dLop = (t) => ({ kin: !!t.s.kin, hinh: m3dHinh(), khongts: !t.bat.ts, xoay: m3dXoay(), ngang: !!t.s.kin && m3dDt() && (innerWidth > innerHeight || m3dXoay()) });
 function m3dKin(v) {
   const s = m3dS(), d = document, r = d.documentElement, that = d.fullscreenElement || d.webkitFullscreenElement, hg = window.screen && screen.orientation; if (!!s.kin === !!v) return; s.kin = v ? 1 : 0;
   const f = v ? (that ? null : r.requestFullscreen || r.webkitRequestFullscreen) : that && s.that ? d.exitFullscreen || d.webkitExitFullscreen : null; let x = null; s.that = 0; s.choKhoa = 0;
   if (f) try { x = f.call(v ? r : d); if (v) s.that = 1; if (x && x.catch) x = x.catch(() => { s.that = 0; }); } catch (e) { s.that = 0; }
+  s.chu = 0;                                                            // mở ra chỉ còn hình, bấm Chú thích thì các bảng và nhãn mới hiện
   if (v && m3dDt()) {
-    s.bat.ts = Object.keys(s.chon).length > 0;                         // hình chiếm hết màn, bấm vào cụm nào thì bảng thông số mới mở
     if (hg && hg.lock) {
       const xong = () => { if (s.choKhoa) { s.choKhoa = 0; if (s.kin) m3dVe(); } }; s.choKhoa = 1;          // chờ máy trả lời rồi mới quyết có phải xoay khung không, khỏi xoay hai lần
       Promise.resolve(x).then(() => hg.lock('landscape')).then(() => setTimeout(xong, 400), xong); setTimeout(xong, 1500);
@@ -8869,7 +8889,7 @@ VIEWS.m3d = {
   html() {
     const t = m3dTinh();
     return `<div class="${['x3dman'].concat(Object.entries(m3dLop(t)).filter((x) => x[1]).map((x) => x[0])).join(' ')}" id="x3dMan"><div id="m3dDau">${m3dDauHtml(t)}</div>
-      <div class="x3dwrap${t.x ? ' may' : ''}"><div class="x3dtrai"><div class="x3dcho" id="x3dCho"><button class="x3dkin" data-act="m3dKin">${m3dKinHtml(t.s)}</button><div class="x3dzoom"><button data-act="m3dZoom" data-k="0.75" aria-label="Phóng to · 放大">+</button><button data-act="m3dZoom" data-k="1.33" aria-label="Thu nhỏ · 缩小">−</button><button data-act="m3dZoom" data-k="0" aria-label="Về góc nhìn đầu · 重置视角">${IC.home}</button></div></div>
+      <div class="x3dwrap${t.x ? ' may' : ''}"><div class="x3dtrai"><div class="x3dcho" id="x3dCho"><button class="x3dlui" data-act="m3dXuong" aria-label="Toàn cảnh · 全景">${IC.back}</button><div class="x3dnut">${m3dNutHtml(t)}</div><div class="x3dten" id="m3dTen">${m3dTenHtml(t)}</div><div class="x3dzoom"><button data-act="m3dZoom" data-k="0.75" aria-label="Phóng to · 放大">+</button><button data-act="m3dZoom" data-k="1.33" aria-label="Thu nhỏ · 缩小">−</button><button data-act="m3dZoom" data-k="0" aria-label="Về góc nhìn đầu · 重置视角">${IC.home}</button></div></div>
         <div class="x3dcc" id="m3dCC">${m3dBatHtml(t)}</div><div id="m3dGhi">${m3dGhiHtml(t)}</div></div>
       <div id="m3dBen">${t.x ? m3dBenMay(t) : m3dBenXuong(t)}</div></div></div>`;
   },
@@ -8968,7 +8988,9 @@ Object.assign(ACT, {
   m3dChon: (b) => { const s = b.dataset, o = {}; ['cum', 'vl', 'loai'].forEach((k) => { if (s[k]) o[k] = s[k]; }); if (s.doan) o.doan = +s.doan; m3dChon(o); m3dCuon(); },
   m3dBat: (b) => { const k = b.dataset.k; m3dS().bat[k] = !m3dTinh().bat[k]; m3dVe(); },
   m3dKin: () => m3dKin(!m3dS().kin),
-  m3dZoom: (b) => { const k = +b.dataset.k; if (k) X3D.thu(k); else X3D.canhLai(); },
+  // Bật tắt chú thích lúc kín màn hình. Bấm vào tên của chỗ vừa chạm (data-k) thì mở chú thích và đưa hình tới đúng chỗ đó
+  m3dChu: (b) => { const s = m3dS(), toi = !!b.dataset.k; s.chu = toi || !s.chu ? 1 : 0; if (s.chu) s.bat.ts = true; m3dVe(); if (toi) X3D.canhLai(); },
+  m3dZoom: (b) => { const k = +b.dataset.k; if (k) { X3D.thu(k); return; } if (m3dHinh()) { Object.assign(m3dS(), { chon: {}, cv: '' }); m3dVe(); } X3D.canhLai(); },        // chỉ còn hình: nút nhà đưa về cả máy
   m3dLai: () => { m3dS().loi = {}; m3dGan(); m3dNapHet(); },
   m3dForm: (b) => m3dForm(b.dataset.ma || ''), m3dLuu: (b) => m3dLuu(b), m3dMbForm: () => m3dMbForm(), m3dMbLuu: (b) => m3dMbLuu(b),
   m3dDi: (b) => { const ma = b.dataset.ma, c = dsCPLC().find((y) => maCmms(y.ma).toUpperCase() === ma); if (b.dataset.m === 'tb') { S.tbCv = ma; S.tbTab = 'tb'; go('tbct'); return; } if (c) { S.pcv = c.id; try { localStorage.setItem('gctl_pcv', c.id); } catch (e) { /* bỏ qua */ } } ACT.khuCt({ dataset: { m: 'sua' } }); }

@@ -1,4 +1,4 @@
-# Ghi chú & Tra cứu tài liệu · 笔记与资料查询 (v1.57.0)
+# Ghi chú & Tra cứu tài liệu · 笔记与资料查询 (v1.58.0)
 
 App riêng cho một người dùng: ghi chú ngay tại máy, tra cứu tài liệu (sổ tay, bản vẽ, quy trình), tra số dây điện theo bản vẽ, lưu thông số máy in theo từng chuyền và sản phẩm, tính DPI, tần số phun, delay, tra bảng chương trình PLC của từng chuyền, và tính tỉ số truyền servo theo biểu của từng chuyền.
 
@@ -13,9 +13,9 @@ App riêng cho một người dùng: ghi chú ngay tại máy, tra cứu tài li
 
 | File | Dùng để |
 |---|---|
-| `Code.gs-v1.57.0.txt` | Mã máy chủ, dán vào Apps Script của Google Sheet |
-| `app-v1.57.0.html` | App thật, gói trong một file (giống `docs/index.html`) |
-| `demo-v1.57.0.html` | Bản xem thử chạy hẳn trong trình duyệt, có máy chủ giả và dữ liệu mẫu `TEST-*` |
+| `Code.gs-v1.58.0.txt` | Mã máy chủ, dán vào Apps Script của Google Sheet |
+| `app-v1.58.0.html` | App thật, gói trong một file (giống `docs/index.html`) |
+| `demo-v1.58.0.html` | Bản xem thử chạy hẳn trong trình duyệt, có máy chủ giả và dữ liệu mẫu `TEST-*` |
 | `docs/` | Bộ PWA để đăng lên GitHub Pages: `index.html` (app thật), `demo.html` (bản xem thử), `sw.js`, `manifest.webmanifest`, `icons/`, `lib/` (three.js r147 cho màn Mô hình 3D, giấy phép MIT) |
 | `docs/linh-kien/` | App riêng **Tra linh kiện điện tử** (tra linh kiện, bảng mạch, lắp ráp 3D, mô phỏng). File tĩnh, không dùng máy chủ; sửa trực tiếp trong thư mục này, dữ liệu ở `data.js` |
 | `src/` | Mã nguồn: `app.html`, `may3d.js` (phần dựng hình 3D, lệnh ghép đưa vào app), `Code.gs`, `sw.js`, `config.json` (link máy chủ, phiên bản), `demo/`, `icons/`, `lib/` |
@@ -28,7 +28,7 @@ App riêng cho một người dùng: ghi chú ngay tại máy, tra cứu tài li
 
 ## Xem thử ngay
 
-Mở `docs/demo.html` (hoặc `demo-v1.57.0.html`) bằng trình duyệt và đăng nhập bằng PIN **111111**.
+Mở `docs/demo.html` (hoặc `demo-v1.58.0.html`) bằng trình duyệt và đăng nhập bằng PIN **111111**.
 
 - Muốn thử khi mất mạng: **Cài đặt → Giả lập mất mạng**.
 - Bản xem thử chỉ dịch được vài câu mẫu, ví dụ "Thay lọc mực", "Kiểm tra áp suất meniscus", "Mass chung", "Nối đất".
@@ -36,7 +36,7 @@ Mở `docs/demo.html` (hoặc `demo-v1.57.0.html`) bằng trình duyệt và đ�
 ## Cài đặt (lần đầu)
 
 1. Tạo **Google Sheet mới** (để trống), rồi vào **Tiện ích mở rộng → Apps Script**.
-2. Xoá mã có sẵn, dán toàn bộ `Code.gs-v1.57.0.txt`, rồi bấm **Lưu**.
+2. Xoá mã có sẵn, dán toàn bộ `Code.gs-v1.58.0.txt`, rồi bấm **Lưu**.
 3. Chọn hàm `caiDatBanDau` → **Chạy** → cấp quyền khi Google hỏi. Hàm này sẽ:
    - tạo các trang;
    - tạo 4 nhóm tài liệu;
@@ -113,7 +113,7 @@ Mỗi chuyền một file mô hình `.json`, dựng từ bản vẽ tổng thể
 3. Bấm **Lưu vào app**. File nằm trong **Tài liệu** (Google Drive riêng) với thẻ `3D` và mã chuyền. Nhập lại cho cùng một chuyền thì thành phiên bản mới, bản cũ vẫn giữ.
 
 - Chỗ đứng của máy: bấm **Xếp vị trí máy** ở cuối bảng bên của toàn cảnh, ghi số chuyền theo đúng thứ tự trong xưởng, từ đầu dãy (`01 > 02 > 03`), chọn đầu dãy nằm phía nào, đầu máy nào quay vào lối đi giữa. App lưu thành một file trong **Tài liệu** với thẻ `Mặt bằng 3D`. Chưa ghi thì chuyền xếp vào xưởng theo mục **Vị trí** bên app Bảo dưỡng, theo số chuyền.
-- **Kín màn hình**: khung 3D phủ kín màn. Trên điện thoại hình nằm ngang để xem rõ hơn; máy không cho app xoay màn hình (iPhone) thì app xoay khung hình, cầm ngang máy là xem được. Bấm **Thu về** hoặc phím Esc để trở lại.
+- **Kín màn hình**: khung 3D phủ kín màn. Trên điện thoại hình nằm ngang để xem rõ hơn; máy không cho app xoay màn hình (iPhone) thì app xoay khung hình, cầm ngang máy là xem được. Mở ra chỉ còn hình: chạm vào cụm nào thì tên cụm đó hiện nhỏ ở góc dưới. Bấm **Chú thích** thì hiện thêm thanh chọn đoạn, nhãn tên và bảng thông số, bấm lại là ẩn. Bấm **Thu về** hoặc phím Esc để trở lại.
 - Chạy / dừng lấy theo **kế hoạch ca đang làm**, không phải số đo từ máy.
 - Muốn tự viết file: cách ghi nằm ở đầu `src/may3d.js`, ví dụ đủ các lệnh là hàm `moHinhMau` trong `src/demo/demo-extra.js`.
 - File mô hình thật có số đo của bản vẽ nên **không đưa vào repo này** (`.gitignore` đã chặn `mo-hinh-3d-*.json` và `mat-bang-*.json`).
@@ -137,6 +137,14 @@ Ký hiệu trong ngoặc là ô tương ứng trong file Excel.
 App làm đúng như file để số trùng với Excel. Lưu ý hai điểm của file:
 - Số PB2 có thể lẻ vì độ lệch PB2 không được làm tròn. App hiện cả số lẻ ("Tính ra") và số đã làm tròn ("Nhập máy").
 - Số ở DPI mới được nhân tỉ lệ từ số đã làm tròn, nên có thể lệch 1 chấm so với tính thẳng từ khoảng cách.
+
+## Điểm mới của v1.58.0: Kín màn hình chỉ còn hình
+
+- Bấm **Kín màn hình** là hình 3D tràn hết màn, không còn thanh chọn, nhãn, thước hay bảng thông số che hình. Máy hiện đủ màu thật, không làm mờ phần nào.
+- Nút **Chú thích** bật tắt toàn bộ phần chữ: thanh chọn đoạn, nhãn tên, các nút lớp và bảng thông số. Bật tắt thì hình vẫn đứng đúng chỗ đang xem.
+- Lúc chỉ còn hình, chạm vào một cụm thì tên cụm hiện nhỏ ở góc dưới; bấm vào tên đó mới mở bảng thông số của cụm.
+- Đã tự xoay, phóng tới một chỗ rồi thì mở kín màn hình hoặc thu về vẫn giữ nguyên chỗ đó.
+- **Cách cập nhật**: đăng lại app (thư mục `docs/`), bấm ↻ Cập nhật. Code.gs chỉ đổi số phiên bản, không cần dán lại.
 
 ## Điểm mới của v1.57.0: Mô hình 3D dựng được đủ chi tiết của bản vẽ
 
@@ -376,5 +384,5 @@ Nâng cấp: đăng lại `app-v1.43.0.html` (hoặc thư mục `docs/`). Máy c
 ```
 npm test        # 65 bài kiểm thử máy chủ (chạy Code.gs trong máy chủ giả) + 5 bài công thức Resolution Aid + 14 bài mô hình 3D và vị trí máy
 npm run e2e     # build + Playwright bấm 46 bước trên docs/demo.html, không được có lỗi JavaScript
-npm run e2e3d   # build + Playwright bấm 14 bước trên màn Mô hình 3D, vẽ WebGL thật
+npm run e2e3d   # build + Playwright bấm 14 bước trên màn Mô hình 3D, vẽ WebGL thật; chạy riêng từng phần: node tests/e2e-3d.mjs - 2
 ```
