@@ -1,4 +1,4 @@
-// v1.55: kiểm thử phần đọc file mô hình 3D (src/may3d.js) và cách xếp các chuyền trong toàn cảnh. Chạy trong vm, không cần trình duyệt hay three.js.
+// v1.55, v1.56: kiểm thử phần đọc file mô hình 3D (src/may3d.js) và cách xếp các chuyền trong toàn cảnh. Chạy trong vm, không cần trình duyệt hay three.js.
 // File mô hình là file người dùng nhập vào nên phải chịu được mọi thứ sai: báo lỗi rõ hai thứ tiếng, không treo, không vẽ ra số hỏng.
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -21,9 +21,10 @@ test('mô hình 3D: đọc máy mẫu ra đủ đoạn, cụm, vật liệu; m�
   const m = X3D.doc('TEST-1', mau());
   assert.equal(X3D.may('TEST-1'), m); X3D.quen('TEST-1'); assert.equal(X3D.may('TEST-1'), null);
   assert.equal(m.doan.length, 4); assert.equal(Object.keys(m.vl).join(), 'mang,giay'); assert.equal(m.dai, 9600);
-  const dem = { hop: 1, tru: 1, tang: 1, cuon: 2, kinh: 1, qhop: 1, qtru: 1, mem: 3, sp: 1, kep: 1, banh: 1 };
+  const dem = { khoi: 150, cuon: 2, mem: 4, sp: 2, kep: 1, banh: 3, ong: 1, tem: 4 };
   Object.keys(dem).forEach((k) => assert.ok(m[k].length >= dem[k], k + ': ' + m[k].length));
-  ['hop', 'tru', 'tang', 'cuon', 'kinh', 'qhop', 'qtru'].forEach((k) => m[k].forEach((b, i) => ['x', 'y', 'z', 'sx', 'sy', 'sz'].forEach((f) => assert.ok(Number.isFinite(b[f]), `${k}[${i}].${f} = ${b[f]}`))));
+  ['khoi', 'cuon'].forEach((k) => m[k].forEach((b, i) => ['x', 'y', 'z', 'sx', 'sy', 'sz'].forEach((f) => assert.ok(Number.isFinite(b[f]), `${k}[${i}].${f} = ${b[f]}`))));
+  assert.ok(m.khoi.some((b) => b.h === 'hop') && m.khoi.some((b) => /^tru\d+$/.test(b.h)) && m.khoi.some((b) => b.trong) && m.khoi.some((b) => b.i !== undefined) && m.luoi.size >= 3); assert.ok(m.ngoai >= 12, 'có khung ngoài');
   m.mem.concat(m.sp, m.kep).forEach((d) => d.p.forEach((q) => assert.ok(q.every(Number.isFinite), 'điểm hỏng ' + q)));
   // Mỗi cụm có chỗ đứng thật trên máy (để đặt nhãn và đưa máy quay tới)
   Object.values(m.cum).forEach((c) => { assert.ok(c.x1 > c.x0 && c.y1 > c.y0 && c.x0 > -500 && c.x1 < m.tong + 500, c.id + ' ' + [c.x0, c.x1, c.y0, c.y1]); assert.ok(c.d >= 0 && c.d < 4); assert.ok(X3D.LOAI[c.loai]); });
@@ -31,7 +32,7 @@ test('mô hình 3D: đọc máy mẫu ra đủ đoạn, cụm, vật liệu; m�
 
 test('mô hình 3D: không phải file mô hình, file của bản app mới hơn thì báo rõ hai thứ tiếng', () => {
   [null, undefined, 5, 'x', [], {}, { loai: 'khac' }, { loai: ['mo-hinh-3d'] }].forEach((j) => assert.match(loi(j), /^Đây không phải file mô hình 3D · 不是3D模型文件$/));
-  assert.match(sua((j) => { j.phienBan = 2; }), /cần bản app mới hơn · /); assert.match(sua((j) => { delete j.phienBan; }), /cần bản app mới hơn/);
+  assert.match(sua((j) => { j.phienBan = 3; }), /cần bản app mới hơn · /); assert.match(sua((j) => { delete j.phienBan; }), /cần bản app mới hơn/);
 });
 
 test('mô hình 3D: số hỏng, thiếu phần, quá lớn đều bị chặn, câu báo lỗi chỉ đúng chỗ', () => {
@@ -54,7 +55,7 @@ test('mô hình 3D: khối sai báo đúng số thứ tự; tên lệnh, tên m�
   ].forEach((k) => assert.match(kh(k), /hỏng ở khối 2 · 模型文件有误：第2块/, JSON.stringify(k)));
   // Bước chạy nhỏ xíu trên đường rất dài: không được sinh ra hàng triệu miếng làm treo máy
   assert.match(kh(['s', [[0, 0, 0], [9e5, 0, 0]], 1, [1, 1, 1], 'thep']), /hỏng ở khối 2/);
-  assert.match(nho({ khoi: Array(700).fill(['d', Array(100).fill([0, 0, 0]).map((q, i) => [i * 10, 0, 0]), 50, 'thep']) }), /hỏng ở khối 60\d/);
+  assert.match(nho({ khoi: Array(1300).fill(['d', Array(100).fill([0, 0, 0]).map((q, i) => [i * 10, 0, 0]), 50, 'thep']) }), /hỏng ở khối 120\d/);
 });
 
 test('mô hình 3D: chữ trong file giữ nguyên là chữ, cắt bớt nếu quá dài; phần tuỳ chọn thiếu vẫn đọc được', () => {
@@ -82,4 +83,55 @@ test('mô hình 3D: xếp các chuyền theo xưởng, không chồng nhau, chuy
     assert.equal(may.find((x) => x.ma === 'TEST04').dai, 31000); assert.equal(may.find((x) => x.ma === 'TEST04').khoa, 'T4'); assert.equal(may.find((x) => x.ma === 'TEST01').khoa, '');
   });
   assert.equal(c2.F.m3dXep(c2.F.m3dXuong(ds.slice(0, 1)), false).may.length, 1);
+});
+
+// ---- v1.56: phần dựng tới từng chi tiết (phienBan 2) ----
+const HAI = { phienBan: 2, son: { ghi1: ['#8C949A', 0.45, 0.3] }, hinh: { tam: { v: [[0, 0], [100, 0], [100, 50, 10], [0, 50]], lo: [[[20, 25, 10]], [[60, 25, 40, 8, 0]]] } }, nhan: { n1: { kt: [40, 20], ve: [['o', 0, 0, 40, 20, 'trang', 2], ['chu', 20, 10, 8, '<b>TEST</b>', 'den']] } },
+  mau: { a: [['t', 10, 0, 0, 5, 8, 'thep'], ['p', 'tam', 0, 0, 5, 8, 0, 'ghi1']], b: [['i', 'a', 100, 0, 90, 20], ['l', 0, 0, [[0, 30], [10, 30], [10, 12], [40, 12]], 'nhom'], ['m', [[0, 0, 0], [50, 0, 20], [50, 80, 20]], 6, 'den'], ['n', 'n1', 0, 30, 12]] } };
+const hai = (them) => Object.assign(JSON.parse(JSON.stringify(NHO)), JSON.parse(JSON.stringify(HAI)), them);
+
+test('mô hình 3D: bộ chi tiết lồng nhau đặt đúng chỗ, đúng góc; tấm cắt, chi tiết tiện dùng chung hình', () => {
+  const m = X3D.doc('', hai({ khoi: [['i', 'b', 500, 300, 90, 10], ['i', 'b', 700, 300]] })), gan = (a, b, t) => a.forEach((v, i) => assert.ok(Math.abs(v - b[i]) < 1e-6, `${t}: ${a} khác ${b}`));
+  assert.equal(m.khoi.length, 6); assert.equal(m.luoi.size, 2, 'mỗi hình một lưới, đặt bao nhiêu chỗ cũng vậy');
+  // b xoay 90° tại (500, 300): a nằm ở (500, 400), xoay tiếp thành 180°, nên trụ lệch 10 mm sang trái; z cộng dồn 10 + 20
+  const [tr, tam, tien] = m.khoi; gan([tr.x, tr.y, tr.z], [490, 400, 32.5], 'trụ'); gan([tam.x, tam.y, tam.z, tam.g], [500, 400, 35, Math.PI], 'tấm'); gan([tien.x, tien.y, tien.z, tien.day], [500, 300, 10, 40], 'tiện');
+  gan(m.ong[0].p[1], [500, 350, 30], 'ống'); gan([m.tem[0].x, m.tem[0].y, m.tem[0].z, m.tem[0].g], [470, 300, 22, Math.PI / 2], 'nhãn');
+  const { vg } = m.luoi.get(tam.h); assert.equal(vg.length, 3); vg.forEach((q) => q.forEach((p) => assert.ok(p.every(Number.isFinite))));
+});
+
+test('mô hình 3D: phần của phienBan 2 ghi sai đều bị chặn, mẫu gọi chính nó không treo', () => {
+  const k2 = (them, ...k) => loi(hai(Object.assign({ khoi: k.length ? k : [['i', 'b', 500, 300]] }, them)));
+  assert.equal(k2({}), '');
+  [['son', { a: ['red', 0, 0] }], ['son', { a: ['#ffffff', 2, 0] }], ['son', JSON.parse('{"__proto__":["#ffffff",0,0]}')], ['mau', { a: 5 }], ['hinh', { a: { v: [[0, 0], [1, 1]] } }], ['hinh', { a: { v: [[0, 0], [100, 0], [100, 'x']] } }], ['hinh', { a: { v: [[0, 0, -5]] } }], ['hinh', { a: { v: [[0, 0], [100, 0], [0, 50]], lo: [[5]] } }],
+    ['nhan', { a: { kt: [0, 5], ve: [] } }], ['nhan', { a: { kt: [5, 5], ve: [['constructor', 1]] } }], ['nhan', { a: { kt: [5, 5], ve: [['o', 0, 0, 5, 5, 'url(x)']] } }], ['nhan', { a: { kt: [5, 5], ve: [['chu', 0, 0, 5, { a: 1 }, 'den']] } }]
+  ].forEach(([ten, v]) => assert.match(k2({ [ten]: v }, ['nen', 0]), new RegExp('hỏng ở ' + ten), ten + ' ' + JSON.stringify(v)));
+  [['i', 'khongco', 0, 0], ['i', '__proto__', 0, 0], ['i', 'b', 0, NaN], ['p', 'khongco', 0, 0, 0, 5, 0, 'thep'], ['p', 'tam', 0, 0, 5, 5, 0, 'thep'], ['p', 'tam', 0, 0, 5, 0, 0, 'thep'], ['l', 0, 0, [[0, 5]], 'thep'], ['l', 0, 0, [[0, 0], [5, 0]], 'thep'], ['l', 0, 0, [[0, -5], [5, 5]], 'thep'], ['m', [[0, 0, 0]], 5, 'den'], ['m', [[0, 0, 0], [1, 1, 1]], 0, 'den'], ['n', 'khongco', 0, 0, 0],
+    ['c', 0, 0, 100, [0], 'thep', 1], ['d', [[0, 0, 0], [100, 0, 0]], [0, 50], 'thep', { xoan: [0] }], ['q', 0, 0, 1, 2, null, [['m', [[0, 0, 0], [1, 1, 1]], 5, 'den']]]
+  ].forEach((k) => assert.match(k2({}, ['nen', 0], k), /hỏng ở khối 2/, JSON.stringify(k)));
+  const vong = hai({ khoi: [['i', 'x', 0, 0]] }); vong.mau.x = [['i', 'y', 0, 0]]; vong.mau.y = [['i', 'x', 0, 0]]; assert.match(loi(vong), /hỏng ở khối 1 \(mẫu x › y/);
+  // Mẫu lồng nhau nhân lên rất nhanh: phải dừng ở giới hạn chứ không chạy mãi
+  const no = hai({ khoi: Array(200).fill(['i', 'c', 0, 0]) }); no.mau.c = Array(40).fill(['i', 'd', 0, 0]); no.mau.d = Array(40).fill(['t', 0, 0, 0, 5, 5, 'thep']); assert.match(loi(no), /hỏng ở khối 38 /);
+});
+
+test('mô hình 3D: khung ngoài để riêng, dải vặn, máy chạy phải sang trái', () => {
+  const m = X3D.doc('', hai({ cum: [{ id: 'c1', loai: 'cat', ngan: ['a', 'b'], ten: ['a', 'b'] }], khoi: [['cum', 'c1'], ['h', 100, 200, 0, 50, 0, 50, 'thep'], ['nen', 2], ['h', 0, 1000, 0, 900, 700, 750, 'nhom'], ['nen', 0], ['d', [[100, 500, 0], [600, 500, 0]], [200, 260], 'vang', { xoan: [0, 90] }]] }));
+  assert.equal(m.ngoai, 1); assert.equal(m.khoi[1].lop, 3); assert.equal(m.cum.c1.z1, 260, 'khung ngoài không tính vào chỗ đứng của cụm'); assert.equal(m.mem[0].p.length, 25); assert.ok(Math.abs(m.mem[0].xoan[1] - Math.PI / 2) < 1e-9);
+  assert.equal(m.chieu, 1); const j = JSON.parse(JSON.stringify(NHO)); j.chieu = -1; j.doan = [{ x0: 600, x1: 1000, cao: 900, ngan: ['a', 'b'], ten: ['a', 'b'] }, { x0: 0, x1: 600, cao: 900, ngan: ['a', 'b'], ten: ['a', 'b'] }]; j.khoi = [['h', 700, 800, 0, 50, 0, 50, 'thep'], ['h', 100, 200, 0, 50, 0, 50, 'thep']];
+  const n = X3D.doc('', j); assert.equal(n.chieu, -1); assert.equal(n.khoi.map((b) => b.d).join(), '0,1'); assert.match(loi(Object.assign({}, j, { chieu: 2 })), /hỏng ở chieu/); assert.match(loi(Object.assign({}, j, { chieu: '-1' })), /hỏng ở chieu/);
+});
+
+test('mô hình 3D: đọc file vị trí máy; xếp hai xưởng đối diện đúng thứ tự, đúng đầu dãy, đúng chiều chạy', () => {
+  const c2 = vm.createContext({}), khuc = (a, b) => { const i = app.indexOf(a), k = app.indexOf(b, i); assert.ok(i > 0 && k > i, a); return app.slice(i, k); };
+  const dong = (a) => app.split('\n').find((x) => x.startsWith(a)) + '\n';
+  vm.runInContext(dong('const maCmms = ') + dong('const m3dMbTen = ') + khuc('const m3dHai = ', 'const m3dTx = ') + khuc('function m3dMbDoc', '\n}\n') + '\n}\n' + khuc('function m3dXuong(ds)', '// Đọc file mô hình: bản đã giữ trên máy') + ';globalThis.F={m3dMbDoc,m3dMbTen,m3dXuong,m3dXep};', c2);
+  const F = c2.F, mb = (them) => F.m3dMbDoc(Object.assign({ loai: 'mat-bang-3d', phienBan: 1, xuong: [{ ten: ['TEST A', 'TEST 甲'], may: ['T3', 'T1', 'T2'] }, { ten: ['TEST B', 'TEST 乙'], may: ['T6', 'T4', 'T5'] }], dauDay: 'xa', dauGiua: 'vao' }, them));
+  [null, 5, [], {}, { loai: 'mo-hinh-3d' }].forEach((j) => assert.throws(() => F.m3dMbDoc(j)));
+  assert.throws(() => mb({ phienBan: 2 })); assert.throws(() => mb({ xuong: [] })); assert.throws(() => mb({ xuong: [{ ten: ['A'], may: ['T1', 'T1'] }] }), /File vị trí máy hỏng · /); assert.throws(() => mb({ xuong: [{ ten: ['A'], may: [{}] }] }));
+  // Gắn chỗ đứng vào từng máy như m3dDs của app làm: [tên xưởng, thứ tự xưởng, thứ tự máy]
+  const xep = (b) => F.m3dXep(F.m3dXuong(['T1', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7'].map((ma, i) => { const k = b.xuong.findIndex((g) => g.may.includes(ma)), cho = k < 0 ? null : [F.m3dMbTen(b.xuong[k]), k, b.xuong[k].may.indexOf(ma)]; return { ma, so: String(i + 1), xu: cho ? cho[0] : '', cho, tt: null, m: null, tl: null }; })), b), z = (r, ma) => r.may.find((x) => x.ma === ma);
+  const a = xep(mb({}));
+  assert.ok(z(a, 'T3').z < z(a, 'T1').z && z(a, 'T1').z < z(a, 'T2').z, 'máy đầu dãy ở phía xa'); assert.ok(z(a, 'T6').z < z(a, 'T4').z && z(a, 'T4').z < z(a, 'T5').z); assert.ok(z(a, 'T3').x + z(a, 'T3').dai < z(a, 'T6').x, 'xưởng thứ nhất bên trái, xưởng thứ hai bên phải');
+  assert.equal(z(a, 'T3').di, -z(a, 'T6').di, 'hai xưởng quay mặt vào nhau'); assert.ok(a.may.some((x) => x.ma === 'T7'), 'máy chưa khai vị trí vẫn có mặt');
+  const g = xep(mb({ dauDay: 'gan' })); assert.ok(z(g, 'T3').z > z(g, 'T1').z && z(g, 'T1').z > z(g, 'T2').z); const d = xep(mb({ doiBen: true })); assert.ok(z(d, 'T3').x > z(d, 'T6').x); const r = xep(mb({ dauGiua: 'ra' })); assert.equal(z(r, 'T3').di, -z(a, 'T3').di);
+  [a, g, d, r].forEach((k) => k.may.forEach((x, i) => k.may.slice(i + 1).forEach((y) => assert.ok(x.x + x.dai < y.x || y.x + y.dai < x.x || Math.abs(x.z - y.z) >= 2700, x.ma + ' chồng ' + y.ma))));
 });
