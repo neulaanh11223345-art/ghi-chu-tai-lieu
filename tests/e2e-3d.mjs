@@ -1,7 +1,8 @@
-// v1.55 – v1.57: kiểm thử màn Mô hình 3D trên bản xem thử (docs/demo.html) bằng Playwright, có vẽ WebGL thật.
+// v1.55 – v1.58: kiểm thử màn Mô hình 3D trên bản xem thử (docs/demo.html) bằng Playwright, có vẽ WebGL thật.
 // Bấm như người dùng: toàn cảnh xưởng → chọn chuyền → mở máy → chọn đoạn, cụm, vật liệu → nhập file mô hình → bản mới → mở từ Tài liệu.
 // Dữ liệu là máy mẫu TEST tự nghĩ ra (moHinhMau trong src/demo/demo-extra.js).
-// Chạy: node tools/build.mjs && node tests/e2e-3d.mjs [thư-mục-ảnh]
+// Chạy: node tools/build.mjs && node tests/e2e-3d.mjs [thư-mục-ảnh] [phần]. Phần: 1 xem máy và nhập file, 2 kín màn hình trên điện thoại, 3 máy tính, 4 không có WebGL;
+// ghi liền nhiều số (vd 34) thì chạy các phần đó, bỏ trống thì chạy hết. Bốn phần không phụ thuộc nhau nên mở nhiều cửa sổ chạy cùng lúc được. Không cần ảnh thì ghi - ở chỗ thư mục
 import assert from 'node:assert/strict';
 import { dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -9,7 +10,7 @@ import { mkdirSync, readFileSync } from 'node:fs';
 import vm from 'node:vm';
 
 const pw = await import('playwright').catch(() => import('/opt/node22/lib/node_modules/playwright/index.mjs'));
-const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..'), URL_DEMO = pathToFileURL(join(ROOT, 'docs/demo.html')).href, SHOTS = process.argv[2] || '';
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..'), URL_DEMO = pathToFileURL(join(ROOT, 'docs/demo.html')).href, SHOTS = process.argv[2] === '-' ? '' : process.argv[2] || '', PHAN = process.argv[3] || '1234';
 if (SHOTS) mkdirSync(SHOTS, { recursive: true });
 const extra = readFileSync(join(ROOT, 'src/demo/demo-extra.js'), 'utf8'), vmc = vm.createContext({});
 vm.runInContext(extra.slice(extra.indexOf('function moHinhMau()'), extra.indexOf('(function napMau()')) + ';globalThis.chu = moHinhMau();', vmc);
@@ -33,7 +34,8 @@ const tamCum = (p, ma, id) => p.evaluate(([m, i]) => { const c = X3D.may(m3dDs()
 const yen = async (p) => { let cu = '', n = 0; for (let i = 0; i < 60; i++) { const m = await p.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(() => r(X3D._.cam.position.toArray().map((v) => v.toFixed(3)).join()))))); n = m === cu ? n + 1 : 0; if (n > 1) return; cu = m; await p.waitForTimeout(80); } };
 let buoc = 0; const ok = (t) => console.log(`✓ ${++buoc}. ${t}`), anh = async (p, n) => { if (SHOTS) await p.screenshot({ path: join(SHOTS, n + '.png') }); };
 
-try {
+const lam = [];
+lam[1] = async () => {
   const p = await moTrang(390, 844, true), chu = (s) => p.textContent(s);
   // 1. Vào từ khu Sản xuất: toàn cảnh có đủ 16 chuyền, chia theo xưởng của app Bảo dưỡng; chuyền chưa có bản vẽ hiện chỗ chờ
   await p.click('.tabs .tab[data-v="khu:sx"]'); await p.click('.seg.khu-seg button[data-v="m3d"]'); await xong3d(p, 'xuong');
@@ -113,21 +115,42 @@ try {
   assert.match(await chu('#m3dGhi'), /đúng thứ tự đã khai/); await p.evaluate(() => { layBlob = () => Promise.reject(new Error('không được tải lại · x')); M3D_MB_NHO.id = ''; M3D_MB_NHO.v = null; m3dVe(); }); await p.waitForFunction(() => m3dMb() && X3D._.xg && !document.querySelector('#x3dCho .empty')); assert.deepEqual(await vt(), v);
   await anh(p, '9-xuong-dung-cho'); ok('Khung ngoài; xếp vị trí máy: ghi tay có kiểm tra, nhập file, mở lại từ bộ nhớ');
 
+  await p.context().close();
+};
+lam[2] = async () => {
+  const p = await moTrang(390, 844, true), chu = (s) => p.textContent(s);
+  await p.evaluate(() => go('m3d')); await xong3d(p, 'xuong'); await yen(p);
   // 11. Kín màn hình trên điện thoại: nằm ngang. Máy không cho khoá hướng (iPhone) thì khung tự xoay, chạm vẫn trúng; cầm ngang thật thì thôi xoay
   const lop = () => p.evaluate(() => [...document.querySelector('#x3dMan').classList].filter((x) => x !== 'x3dman' && x !== 'khongts').sort().join(' ')), hopMan = () => p.evaluate(() => { const r = document.querySelector('#x3dMan').getBoundingClientRect(); return [r.left, r.top, r.width, r.height].map(Math.round); });
   await p.evaluate(() => { Object.defineProperty(document.documentElement, 'requestFullscreen', { value: undefined, configurable: true }); document.documentElement.webkitRequestFullscreen = undefined; Object.defineProperty(screen, 'orientation', { value: {}, configurable: true }); m3dS().cv = ''; m3dVe(); });
-  await p.click('.x3dkin'); await p.waitForTimeout(300); await yen(p); assert.equal(await lop(), 'kin ngang xoay'); assert.deepEqual(await hopMan(), [0, 0, 390, 844]); assert.ok(await p.evaluate(() => X3D._.cam.aspect) > 1.5); await anh(p, '10-kin-ngang');
-  const cham = await p.evaluate(() => { const g = document.querySelector('.x3dgoc'), m = X3D._.xg.may.find((x) => x.ma === 'VKY12'), u = new THREE.Vector3((m.x + m.dai / 2) / 1000, 1.2, m.z / 1000).project(X3D._.cam), r = g.getBoundingClientRect(); return [r.right - (1 - u.y) / 2 * g.clientHeight, r.top + (u.x + 1) / 2 * g.clientWidth]; });
-  await p.touchscreen.tap(...cham); await p.waitForFunction(() => m3dS().cv === 'VKY12'); assert.match(await chu('#m3dBen .x3dben h2'), /VKY12/); await yen(p);
-  await p.setViewportSize({ width: 844, height: 390 }); await p.waitForTimeout(250); assert.equal(await lop(), 'kin ngang'); await p.setViewportSize({ width: 390, height: 844 }); await p.waitForTimeout(250); assert.equal(await lop(), 'kin ngang xoay');
+  await p.click('.x3dkin'); await p.waitForTimeout(300); await yen(p); assert.equal(await lop(), 'hinh kin ngang xoay'); assert.deepEqual(await hopMan(), [0, 0, 390, 844]); assert.ok(await p.evaluate(() => X3D._.cam.aspect) > 2, 'mở ra chỉ còn hình, hình chiếm hết màn'); await anh(p, '10-kin-ngang');
+  const an = () => p.evaluate(() => ['#m3dDau', '#m3dCC', '#m3dBen'].map((s) => document.querySelector(s).offsetHeight === 0).join()); assert.equal(await an(), 'true,true,true', 'thanh chọn, nút lớp và bảng thông số đều ẩn');
+  // Chỗ chạm: giữa thân một chuyền chưa có bản vẽ, không bị máy khác hay nhãn che
+  const [ma0, ...cham] = await p.evaluate(() => { const g = document.querySelector('.x3dgoc'), r = g.getBoundingClientRect(); for (const m of X3D._.xg.may) { if (X3D.may(m.khoa)) continue; const u = new THREE.Vector3((m.x + m.dai / 2) / 1000, 1.2, m.z / 1000).project(X3D._.cam), x = (u.x + 1) / 2 * g.clientWidth, y = (1 - u.y) / 2 * g.clientHeight, t = X3D._.trung(r.top + x, innerWidth - r.right + y), e = document.elementFromPoint(r.right - y, r.top + x); if (t && t.may === m.ma && e && e.tagName === 'CANVAS') return [m.ma, r.right - y, r.top + x]; } return []; }); assert.ok(ma0);
+  const goc3 = () => p.evaluate(() => X3D._.cam.position.toArray().concat(X3D._.ctl.target.toArray()).map((v) => Math.round(v * 1000))), g0 = await goc3();
+  await p.touchscreen.tap(...cham); await p.waitForFunction((m) => m3dS().cv === m, ma0); await yen(p); assert.equal(await chu('#m3dTen'), ma0 + 'Chờ bản vẽ待图纸'); assert.deepEqual(await goc3(), g0, 'chạm lúc chỉ còn hình: máy quay đứng yên'); assert.equal(await an(), 'true,true,true');
+  // Bấm vào tên: chú thích mở ra đúng máy đó. Tắt chú thích thì lại chỉ còn hình
+  await p.click('#m3dTen button'); assert.equal(await lop(), 'kin ngang xoay'); assert.equal(await an(), 'false,false,false'); assert.equal((await chu('#m3dBen .x3dben h2')).trim(), ma0); assert.equal(await p.getAttribute('.x3dchu', 'aria-pressed'), 'true'); await yen(p); await anh(p, '10-chu-thich'); await p.click('.x3dchu'); assert.equal(await lop(), 'hinh kin ngang xoay'); await yen(p);
+  await p.setViewportSize({ width: 844, height: 390 }); await p.waitForTimeout(250); assert.equal(await lop(), 'hinh kin ngang'); await p.setViewportSize({ width: 390, height: 844 }); await p.waitForTimeout(250); assert.equal(await lop(), 'hinh kin ngang xoay');
   await p.evaluate(() => m3dForm('')); assert.equal(await lop(), '', 'mở bảng nhập thì thôi kín màn hình'); await p.evaluate(() => closeSheet()); await p.click('.x3dkin'); await p.click('.x3dkin'); assert.equal(await lop(), ''); await p.click('.x3dkin'); await p.evaluate(() => go('home')); assert.equal(await p.evaluate(() => m3dS().kin), 0);
   // Máy cho khoá hướng (Android): chỉ khoá, không xoay thêm khung; thu về thì mở khoá
   await p.exposeFunction('_xoayMay', (n) => p.setViewportSize(n ? { width: 844, height: 390 } : { width: 390, height: 844 }));
   await p.evaluate(() => { window._nk = []; window._lop = []; Object.defineProperty(screen, 'orientation', { value: { lock: async (h) => { _nk.push(h); await _xoayMay(1); }, unlock: () => { _nk.push('mo'); _xoayMay(0); } }, configurable: true }); go('m3d'); }); await xong3d(p, 'xuong');
-  await p.evaluate(() => new MutationObserver(() => _lop.push(document.querySelector('#x3dMan').className)).observe(document.querySelector('#x3dMan'), { attributes: true })); await p.click('.x3dkin'); await p.waitForFunction(() => document.querySelector('#x3dMan').classList.contains('ngang')); await p.waitForTimeout(600); assert.equal(await lop(), 'kin ngang'); assert.ok(!(await p.evaluate(() => _lop.some((x) => /xoay/.test(x)))), 'không xoay khung lần nào');
-  await p.click('.x3dkin'); await p.waitForFunction(() => innerHeight > innerWidth); assert.deepEqual(await p.evaluate(() => _nk), ['landscape', 'mo']); assert.equal(await lop(), ''); ok('Kín màn hình trên điện thoại: nằm ngang, chạm vẫn trúng, thu về thì đứng lại');
+  await p.evaluate(() => new MutationObserver(() => _lop.push(document.querySelector('#x3dMan').className)).observe(document.querySelector('#x3dMan'), { attributes: true })); await p.click('.x3dkin'); await p.waitForFunction(() => document.querySelector('#x3dMan').classList.contains('ngang')); await p.waitForTimeout(600); assert.equal(await lop(), 'hinh kin ngang'); assert.ok(!(await p.evaluate(() => _lop.some((x) => /xoay/.test(x)))), 'không xoay khung lần nào');
+  await p.click('.x3dkin'); await p.waitForFunction(() => innerHeight > innerWidth); assert.deepEqual(await p.evaluate(() => _nk), ['landscape', 'mo']); assert.equal(await lop(), '');
+  // Một máy: chỉ còn hình thì không nhãn, không thước; chạm cụm chỉ hiện tên, chạm ra ngoài thì thôi. Tự phóng rồi bật tắt chú thích, thu về: vẫn nhìn đúng chỗ đó
+  await p.evaluate(() => { Object.defineProperty(screen, 'orientation', { value: {}, configurable: true }); m3dMo('VKY06'); }); await xong3d(p, 'may'); await yen(p); await p.click('.x3dkin'); await p.waitForTimeout(300); await yen(p);
+  assert.equal(await lop(), 'hinh kin ngang xoay'); assert.equal((await hienNhan(p, '.x3dl, .x3dm')).length, 0); assert.equal(await p.evaluate(() => X3D._.L.thuoc.visible), false); await anh(p, '12-chi-hinh');
+  const chamK = async (x, y, z) => { const v = await p.evaluate((q) => { const g = document.querySelector('.x3dgoc'), u = new THREE.Vector3(...q).multiplyScalar(0.001).project(X3D._.cam), r = g.getBoundingClientRect(); return [r.right - (1 - u.y) / 2 * g.clientHeight, r.top + (u.x + 1) / 2 * g.clientWidth]; }, [x, y, z]); await p.touchscreen.tap(...v); };
+  const g1 = await goc3(); await chamK(...(await tamCum(p, 'VKY06', 'xa1'))); await p.waitForFunction(() => /TEST trục xả màng/.test(document.querySelector('#m3dTen').textContent)); await yen(p); assert.deepEqual(await goc3(), g1); assert.equal(await an(), 'true,true,true'); await anh(p, '12-cham-cum');
+  await chamK(4000, -900, 2600); await p.waitForFunction(() => !document.querySelector('#m3dTen').textContent); await p.click('.x3dzoom [data-k="0.75"]'); await p.click('.x3dzoom [data-k="0.75"]'); await yen(p); const g2 = await goc3();
+  await p.click('.x3dchu'); await yen(p); assert.deepEqual(await goc3(), g2, 'bật chú thích: vẫn nhìn đúng chỗ đã phóng'); assert.equal(await lop(), 'kin ngang xoay'); assert.equal(await p.evaluate(() => X3D._.L.thuoc.visible), true); const hang = await p.$$eval('#m3dCC button', (a) => new Set(a.map((x) => x.offsetTop)).size); assert.equal(hang, 1, 'nút lớp gọn một hàng'); await anh(p, '12-chu-thich');
+  await p.click('.x3dchu'); await p.click('.x3dkin'); await yen(p); assert.deepEqual(await goc3(), g2, 'thu về: vẫn nhìn đúng chỗ đã phóng'); await p.click('.x3dkin'); await p.click('.x3dzoom [data-k="0"]'); await yen(p); assert.ok((await goc3()).some((v, i) => Math.abs(v - g2[i]) > 50)); await p.click('.x3dlui'); await xong3d(p, 'xuong'); assert.equal(await lop(), 'hinh kin ngang xoay'); await p.click('.x3dkin');
+  ok('Kín màn hình trên điện thoại: nằm ngang, chỉ còn hình; chú thích bật tắt được, chạm vẫn trúng, thu về thì đứng lại');
   await p.context().close();
 
+};
+lam[3] = async () => {
   // 12. Màn hình máy tính: mục ở thanh bên; không cỡ màn nào bị tràn ngang; nhãn không đè lên nhau
   const q = await moTrang(1440, 900); await q.click('.side [data-v="m3d"], aside [data-v="m3d"], nav [data-v="m3d"]'); await xong3d(q, 'xuong');
   for (const [w, h] of [[360, 740], [375, 667], [768, 1024], [1024, 768], [1180, 820], [1340, 768], [1920, 1080]]) {
@@ -142,8 +165,8 @@ try {
   await anh(q, '6-1920'); ok('Bảy cỡ màn hình: không tràn ngang, nhãn không đè nhau, chữ không bị cắt');
 
   // 13. Kín màn hình trên máy tính: không xoay, có bảng bên; phím Esc thoát
-  await q.setViewportSize({ width: 1440, height: 900 }); await q.evaluate(() => m3dMo('VKY06')); await xong3d(q, 'may'); await q.click('.x3dkin'); await q.waitForTimeout(300); await yen(q); const kinQ = () => q.evaluate(() => [...document.querySelector('#x3dMan').classList].filter((x) => x !== 'x3dman' && x !== 'khongts').join(' '));
-  assert.equal(await kinQ(), 'kin'); assert.ok(await q.evaluate(() => { const r = document.querySelector('.x3dgoc').getBoundingClientRect(), b = document.querySelector('#m3dBen').getBoundingClientRect(); return r.width > 1000 && r.height > 700 && b.left >= r.right - 1 && b.width > 300; })); await anh(q, '11-kin-may-tinh'); await q.keyboard.press('Escape'); await q.waitForFunction(() => !document.querySelector('#x3dMan').classList.contains('kin')); ok('Kín màn hình trên máy tính, Esc thì thu về');
+  await q.setViewportSize({ width: 1440, height: 900 }); await q.evaluate(() => m3dMo('VKY06')); await xong3d(q, 'may'); await q.click('.x3dkin'); await q.waitForTimeout(300); await yen(q); assert.deepEqual(await q.evaluate(() => [document.querySelector('.x3dgoc').clientWidth, document.querySelector('.x3dgoc').clientHeight, document.querySelector('#m3dBen').offsetWidth]), [1440, 900, 0], 'chỉ còn hình'); await anh(q, '11-chi-hinh'); await q.click('.x3dchu'); await yen(q); const kinQ = () => q.evaluate(() => [...document.querySelector('#x3dMan').classList].filter((x) => x !== 'x3dman' && x !== 'khongts').join(' '));
+  assert.equal(await kinQ(), 'kin'); assert.ok(await q.evaluate(() => { const r = document.querySelector('.x3dgoc').getBoundingClientRect(), b = document.querySelector('#m3dBen').getBoundingClientRect(); return r.width > 1000 && r.height > 700 && b.left >= r.right - 1 && b.width > 300; })); await anh(q, '11-kin-may-tinh'); await q.keyboard.press('Escape'); await q.waitForFunction(() => !document.querySelector('#x3dMan').classList.contains('kin')); ok('Kín màn hình trên máy tính: chỉ còn hình, bật chú thích thì có bảng bên, Esc thì thu về');
 
   // 14. iPhone thu hồi bộ nhớ hình (mất WebGL): tự dựng lại. Chưa nối app Bảo dưỡng: vẫn đủ 16 chuyền, báo vì sao chưa chia được theo xưởng
   await q.evaluate(() => { window._R = X3D._.R; X3D._.R.forceContextLoss(); }); await q.waitForFunction(() => X3D._.R && X3D._.R !== window._R && !document.querySelector('#x3dCho .empty') && X3D.soLenh > 0);
@@ -152,9 +175,14 @@ try {
   await q.waitForFunction(() => /Chưa nối app Bảo dưỡng/.test(document.querySelector('#m3dGhi').textContent)); assert.equal(await q.locator('#m3dBen .x3dds button').count(), 16); assert.equal(await q.locator('.x3dbar').count(), 0);
   await q.context().close(); ok('Mất WebGL thì tự dựng lại; chưa nối app Bảo dưỡng vẫn xem được');
 
+};
+lam[4] = async () => {
   // 15. Máy không có WebGL: báo rõ, vẫn xem được thông số
   const k = await moTrang(390, 844, true, () => { const g = HTMLCanvasElement.prototype.getContext; HTMLCanvasElement.prototype.getContext = function (l, ...a) { return /webgl/.test(l) ? null : g.call(this, l, ...a); }; });
   await k.evaluate(() => m3dMo('VKY06')); await k.waitForFunction(() => /không hiện được hình 3D/.test(document.querySelector('#x3dCho').textContent) && /TEST 500/.test(document.querySelector('.x3dso').textContent)); await k.click('#m3dDoan [data-doan="0"]'); assert.match(await k.textContent('#m3dBen'), /Đoạn 1[\s\S]*TEST trục xả màng/); ok('Không có WebGL: báo rõ, vẫn xem được thông số');
+};
 
+try {
+  for (const k of PHAN) await lam[k]();
   assert.deepEqual(errs, []); console.log('Không có lỗi JavaScript.');
 } catch (e) { console.error('✗ Hỏng ở bước', buoc + 1, '\n', e); if (errs.length) console.error('Lỗi JS:', errs.join('\n')); process.exitCode = 1; } finally { await browser.close(); }

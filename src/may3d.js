@@ -15,7 +15,7 @@ const X3D = (function () {
   });
   const NHAN = '#13A594';
   let T, R, scene, cam, ctl, goc, lopNhan, sun, hemi, may = null, xg = null, may3 = null, L = {}, nhD = [], nhC = {}, nhX = [], nen = null;
-  let D = {}, bay = null, chay = 0, cuoi = 0, pha = 0, ban = true, keo = false, bong = false, gon = false, khoa = '', gocNhin = '', chonGoi = null, coGL = null, xoay90 = false;
+  let D = {}, bay = null, chay = 0, cuoi = 0, pha = 0, ban = true, keo = false, bong = false, gon = false, tuTay = false, khoa = '', gocNhin = '', chonGoi = null, coGL = null, xoay90 = false;
   const it = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   // ---------- File mô hình ----------
@@ -281,11 +281,11 @@ const X3D = (function () {
     R.domElement.addEventListener('pointercancel', () => { d = null; keo = false; });
     R.domElement.addEventListener('click', (e) => {
       const b = d; d = null; if (!b || !R || Math.hypot(e.clientX - b.x, e.clientY - b.y) > 7) return;
-      const k = trung(e.clientX, e.clientY); if (chonGoi && k) chonGoi(k);
+      const k = trung(e.clientX, e.clientY); if (chonGoi && (k || D.hinh)) chonGoi(k || {});
     });
     // Mất WebGL (iPhone thu hồi bộ nhớ khi app nằm nền): dựng lại từ đầu ở lần gắn sau
     R.domElement.addEventListener('webglcontextlost', (e) => { e.preventDefault(); const cha = goc && goc.parentNode; huy(); if (cha) cha.dispatchEvent(new CustomEvent('x3dmat', { bubbles: true })); });
-    if (window.ResizeObserver) new ResizeObserver(() => { if (doCo()) { canh(false); ve(); } }).observe(goc);
+    if (window.ResizeObserver) new ResizeObserver(() => { if (doCo()) { if (!tuTay) canh(false); ban = true; ve(); } }).observe(goc);
     document.addEventListener('visibilitychange', () => hen());
   }
   // Phòng sáng nhẹ để kim loại có ánh, dựng ngay trong máy nên không phải tải ảnh
@@ -299,7 +299,7 @@ const X3D = (function () {
     const cu = ctl && ctl.target; if (ctl) ctl.dispose();
     ctl = new T.OrbitControls(cam, R.domElement); keo = false; if (cu) ctl.target.copy(cu);
     toc(); ctl.enableDamping = false; ctl.maxPolarAngle = 1.565; ctl.screenSpacePanning = true; ctl.zoomSpeed = 1.2; cheDo();
-    ctl.addEventListener('change', () => { giu(); ban = true; hen(); });
+    ctl.addEventListener('change', () => { giu(); if (keo) tuTay = true; ban = true; hen(); });
     ctl.addEventListener('start', () => { bay = null; keo = true; });
     ctl.addEventListener('end', () => { keo = false; });
     if (cu) ctl.update();
@@ -310,7 +310,7 @@ const X3D = (function () {
     if (!ctl) return; const p = !!D.thang, f = p ? 8 : 26, to = Math.max(1, (xg ? xg.rong : may ? may.tong : 0) / 30000);        // rộng hơn 30 m thì được lùi xa hơn
     if (cam.fov !== f || cam._to !== to) { const k = Math.tan(cam.fov * RAD / 2) / Math.tan(f * RAD / 2); cam.position.sub(ctl.target).multiplyScalar(k).add(ctl.target); cam.fov = f; cam._to = to; cam.far = (p ? 700 : 160) * to; cam.updateProjectionMatrix(); }
     ctl.minDistance = p ? 1.2 : 0.4; ctl.maxDistance = (p ? 500 : 90) * to; ctl.enableRotate = !p; ctl.screenSpacePanning = !xg || p; ctl.mouseButtons.LEFT = p ? T.MOUSE.PAN : T.MOUSE.ROTATE; ctl.touches.ONE = p ? T.TOUCH.PAN : T.TOUCH.ROTATE;
-    if (L.thuoc) { const h = L.thuoc.geometry.parameters.height; nen.visible = !p; L.thuoc.rotation.x = p ? 0 : -Math.PI / 2; L.thuoc.position.set(may.dai / 2, p ? -h / 2 - 30 : 2, p ? 130 : 1450); }
+    if (L.thuoc) { const h = L.thuoc.geometry.parameters.height; nen.visible = !p; L.thuoc.rotation.x = p ? 0 : -Math.PI / 2; L.thuoc.position.set(may.dai / 2, p ? -h / 2 - 30 : 2, p ? 130 : 1450); L.thuoc.visible = !D.hinh; }
   }
   // Không để kéo lạc ra ngoài máy / ngoài xưởng
   function giu() {
@@ -319,7 +319,7 @@ const X3D = (function () {
     if (v.lengthSq() > 1e-9) { t.add(v); cam.position.add(v); }
   }
   function don() { if (may3) { scene.remove(may3); may3.traverse((m) => { if (m.geometry) m.geometry.dispose(); [].concat(m.material || []).forEach((v) => { if (v.map) v.map.dispose(); v.dispose(); }); if (m.isInstancedMesh) m.dispose(); }); may3 = null; } L = {}; }
-  function huy() { if (ctl) ctl.dispose(); if (R) R.dispose(); if (goc) goc.remove(); R = goc = scene = ctl = may3 = null; keo = false; khoa = gocNhin = ''; L = {}; nhD = []; nhC = {}; nhX = []; may = xg = null; }
+  function huy() { if (ctl) ctl.dispose(); if (R) R.dispose(); if (goc) goc.remove(); R = goc = scene = ctl = may3 = null; keo = false; khoa = gocNhin = ''; L = {}; nhD = []; nhC = {}; nhX = []; may = xg = null; tuTay = false; }
   const toc = () => { if (ctl && goc) ctl.rotateSpeed = Math.min(1, Math.max(0.42, (goc._h || 700) / 760)); };       // khung thấp (điện thoại nằm ngang) thì xoay chậm lại cho dễ dừng đúng chỗ
   function doCo() {
     if (!goc || !goc.isConnected) return false;
@@ -675,8 +675,9 @@ const X3D = (function () {
   function toXuong() {
     const bg = new T.Color(D.toi ? '#22262E' : '#ECEBE7'), mo2 = new T.Color(D.toi ? '#3A404B' : '#D5D4CF'), a = new T.Color(), chon = xg.may.findIndex((x) => x.ma === D.chon);
     scene.background = bg; hemi.intensity = D.toi ? 0.12 : 0.22; sun.intensity = D.toi ? 0.34 : 0.4;
-    // Đang chọn một máy: các máy khác nhạt đi. Máy dừng ca này cũng nhạt hơn máy chạy
-    const mau = (c, m, k) => { a.set(sac(c, m)[0]); if (D.toi) a.multiplyScalar(0.82); if (chon >= 0 ? k !== chon : xg.may[k].tt === 0) a.lerp(mo2, chon >= 0 ? 0.6 : 0.42); return a; };
+    // Đang chọn một máy: các máy khác nhạt đi (lúc chỉ còn hình thì không). Máy dừng ca này cũng nhạt hơn máy chạy
+    const mo = chon >= 0 && !D.hinh;
+    const mau = (c, m, k) => { a.set(sac(c, m)[0]); if (D.toi) a.multiplyScalar(0.82); if (mo ? k !== chon : xg.may[k].tt === 0) a.lerp(mo2, mo ? 0.6 : 0.42); return a; };
     L.luoi.concat(L.cuon || [], L.cho || []).forEach((x) => { x.userData.ds.forEach((b, i) => x.setColorAt(i, mau(b.c, b.m, b.k))); x.instanceColor.needsUpdate = true; });
     (L.dais || []).forEach((x) => { const v = x.geometry.attributes.color, u = x.userData; u.kh.forEach((d) => { mau(d.c, u.m, u.k); for (let i = d.v0; i < d.v1; i++) v.setXYZ(i, a.r, a.g, a.b); }); v.needsUpdate = true; });
     if (L.de) { L.de.userData.ds.forEach((b, i) => { const t = xg.may[b.k].tt; L.de.setColorAt(i, a.set(b.k === chon ? NHAN : t === 1 ? (D.toi ? '#2C5B4B' : '#A9D9C4') : D.toi ? '#3A404B' : '#C9C7C0')); }); L.de.instanceColor.needsUpdate = true; }
@@ -701,7 +702,8 @@ const X3D = (function () {
     const w = goc._w, h = goc._h, v = new T.Vector3(), px = h / (2 * Math.tan(cam.fov * RAD / 2) * cam.position.distanceTo(ctl.target)), sau = cam.position.z < 0;   // px: số điểm ảnh cho 1 m
     // Chỗ đã có chữ: nút bấm app đặt trên hình, rồi tới từng nhãn
     const da = [...goc.parentNode.children].filter((e) => e !== goc).map((e) => ({ x: e.offsetLeft + e.offsetWidth / 2, y: e.offsetTop + e.offsetHeight, w: e.offsetWidth, h: e.offsetHeight }));
-    goc.classList.toggle('xg', !!xg); goc.classList.toggle('gon', gon || w < 600 || (xg ? px * 4.3 < 46 : !!D.thang && px < 60));     // chật: nhãn đoạn chỉ còn số
+    if (D.hinh && !xg) { nhD.concat(Object.values(nhC)).forEach((x) => { x.el.style.visibility = 'hidden'; }); return; }        // chỉ còn hình
+    goc.classList.toggle('xg', !!xg); goc.classList.toggle('gon', gon || w < 600 || (xg ? px * 4.3 < 46 || !!D.hinh : !!D.thang && px < 60));     // chật: nhãn đoạn chỉ còn số
     const dat = (x, muon, ghim, yen) => {                              // trả về true: muốn hiện mà hết chỗ. yen: không đẩy lên, chật thì thôi
       let hien = muon, het = false; if (hien) { v.copy(x.p).project(cam); hien = v.z < 1 && Math.abs(v.x) < 1 && Math.abs(v.y) < 1.06; }
       if (hien) {
@@ -710,6 +712,7 @@ const X3D = (function () {
         const dung2 = () => da.find((q) => Math.abs(q.x - nx) < (q.w + x.w) / 2 + 3 && y > q.y - q.h - 2 && y - x.h - 2 < q.y);
         // Nhãn chồng nhau: đẩy lên một chút, vẫn chồng thì ẩn (phóng to sẽ hiện)
         for (let i = 0; i < 3 && !yen; i++) { const b = dung2(); if (!b) break; y = b.y - b.h - 3; }
+        if (ghim && y < x.h + 2) { y = x.h + 2; for (let i = 0; i < 3; i++) { const b = dung2(); if (!b) break; y = b.y + x.h + 4; } }        // nhãn của cụm đang chọn luôn phải đọc được: hết chỗ phía trên thì xuống dưới nút
         if ((dung2() || y < x.h) && !ghim) { hien = false; het = true; } else { da.push({ x: nx, y, w: x.w, h: x.h }); x.el.style.transform = `translate(${nx.toFixed(1)}px,${y.toFixed(1)}px) translate(-50%,-100%)`; }
       }
       x.el.style.visibility = hien ? 'visible' : 'hidden'; return het;
@@ -731,7 +734,8 @@ const X3D = (function () {
     const noi = (k) => { a.getHSL(hs); if (hs.s < 0.25) a.lerp(nh, k); return a; };      // phần có màu giữ màu thật, phần xám ngả màu nhấn
     const mau = (x) => {
       const h = sac(x.c, may)[0]; if (!nho.has(h)) nho.set(h, new T.Color(h)); a.copy(nho.get(h)); if (D.toi) a.multiplyScalar(0.82);
-      if (c.cum || c.loai) { if (x.cum && may.cum[x.cum] && (c.cum ? x.cum === c.cum : may.cum[x.cum].loai === c.loai)) noi(c.cum ? 0.4 : 0.55); else a.lerp(mo2, x.vl ? 0.55 : 0.68); }
+      if (D.hinh) { if (c.cum && x.cum === c.cum) noi(0.6); }                                  // chỉ còn hình: không làm mờ phần nào, cụm vừa chạm ngả màu nhấn
+      else if (c.cum || c.loai) { if (x.cum && may.cum[x.cum] && (c.cum ? x.cum === c.cum : may.cum[x.cum].loai === c.loai)) noi(c.cum ? 0.4 : 0.55); else a.lerp(mo2, x.vl ? 0.55 : 0.68); }
       else if (c.vl) { if (!x.vl) a.lerp(mo2, 0.62); else if (x.vl !== c.vl) a.lerp(mo2, 0.72); }
       else if (c.doan !== undefined && x.d !== c.doan && !x.vl) a.lerp(mo2, 0.6);
       return a;
@@ -741,7 +745,7 @@ const X3D = (function () {
     const an = !D.vatLieu;
     // Tắt lớp vật liệu: bỏ phần dải vật liệu, vẫn giữ băng tải và dây đai
     if (L.dai.userData.an !== an) { const g = L.dai.geometry, i0 = L.dai.userData.i0 = L.dai.userData.i0 || g.index.array.slice(), i1 = i0.slice(); if (an) L.dai.userData.kh.forEach((x) => { if (x.vl) i1.fill(0, x.a * 3, x.b * 3); }); g.index.array.set(i1); g.index.needsUpdate = true; L.dai.userData.an = an; bong = true; }
-    L.sp.visible = !an; lopNhan.classList.toggle('toi', !!D.toi); duongDi(c.vl);
+    L.sp.visible = !an; lopNhan.classList.toggle('toi', !!D.toi); duongDi(D.hinh ? '' : c.vl);
     nhD.forEach((x, i) => x.el.classList.toggle('on', c.doan === i && !c.cum)); Object.values(nhC).forEach((x) => x.el.classList.toggle('on', c.cum === x.id));
     ban = true;
   }
@@ -796,10 +800,11 @@ const X3D = (function () {
     const nhin = [42, 46, 50, 54, 58, 62].map((el) => khung(ds, (goc - (doc ? 4 * Math.sign(goc) : 9)) * RAD, el * RAD, D.le, 1)), xa = nhin.map((q) => q.vt.distanceTo(q.tam)), gan = Math.min(...xa); return nhin.filter((q, i) => xa[i] < gan * 1.03).pop();
   }
   function canh(muot) {
+    tuTay = false;
     if (xg) { bayToi(canhXuong(), muot); return; }
     if (!may) return; gon = false;
     const c = D.chon || {}, doc = cam.aspect < 1, th = D.thang; let b, az, el;
-    const cu = c.cum && may.cum[c.cum], day = th ? -520 : 0, sau = may.tam + 170, X = may.tong;
+    const cu = c.cum && may.cum[c.cum], day = th && !D.hinh ? -520 : 0, sau = may.tam + 170, X = may.tong;
     if (cu) { const x = (cu.x0 + cu.x1) / 2, y = (cu.y0 + cu.y1) / 2, w = Math.max(cu.x1 - cu.x0, 700) * 0.62 + 150, h = Math.max(cu.y1 - cu.y0, 600) * 0.6 + 120; b = goc8(x - w, x + w, Math.max(0, y - h), y + h, 0, sau); az = -20; el = 12; }
     else if (c.vl && may.vl[c.vl]) { const [p, q] = may.vl[c.vl].x; b = goc8(p - 100, q + 100, 0, may.cao, 0, sau); az = doc ? -42 : -14; el = 9; }
     else if (c.doan !== undefined) { const d = may.doan[c.doan]; b = goc8(d.x0 - 40, d.x1 + 40, day, d.cao, 0, sau); az = -16; el = 9; }
@@ -873,7 +878,8 @@ const X3D = (function () {
     doc(khoaMay, j) { const m = boDo(kiem(j)); if (khoaMay) nap.set(khoaMay, m); return m; },
     may: (khoaMay) => nap.get(khoaMay) || null, lui,
     quen(khoaMay) { nap.delete(khoaMay); },
-    // Gắn vào ô chứa. d: { ma: khoaMay, chon: { doan | cum | vl | loai }, nhan, vatLieu, thang, chay, toi, khiChon, le, xoay }; xoay: khung đang bị CSS xoay 90° theo chiều kim đồng hồ
+    // Gắn vào ô chứa. d: { ma: khoaMay, chon: { doan | cum | vl | loai }, nhan, vatLieu, thang, chay, toi, khiChon, le, xoay, hinh }; xoay: khung đang bị CSS xoay 90° theo chiều kim đồng hồ;
+    // hinh: chỉ còn hình, không nhãn, không thước, không làm mờ; chọn cụm thì máy quay đứng yên. Đổi cỡ khung mà người xem đã tự xoay, phóng thì giữ nguyên chỗ đang nhìn
     dat(cho, d) {
       const m = nap.get(d.ma); if (!m) return;
       if (!R) khoiTao();
@@ -882,7 +888,7 @@ const X3D = (function () {
       if (goc.parentNode !== cho) { if (keo) taoCtl(); cho.appendChild(goc); }
       if (dau) { may = m; dung(); khoa = d.ma; }
       cheDo(); const co = doCo(); to(); gocNhin = g;
-      if (dau || co || doiGoc) canh(!dau && !co);
+      if (dau || (co && !tuTay) || (doiGoc && !d.hinh)) canh(!dau && !co);
       ve(); hen();
     },
     // Toàn cảnh. d: { khu, may (xem dungXuong), chon: mã máy, xem: số thứ tự xưởng muốn nhìn gần, nhan, thang: nhìn từ trên, toi, khiChon, le }
@@ -894,11 +900,11 @@ const X3D = (function () {
       if (goc.parentNode !== cho) { if (keo) taoCtl(); cho.appendChild(goc); }
       if (dau) { dungXuong(); khoa = k; }
       nhanXuong(); cheDo(); const co = doCo(); toXuong(); gocNhin = g;
-      const doiSan = cu !== String(xg.bien); if (doiSan || co || doiGoc) canh(tu && !co && !doiSan);     // máy vừa tải xong mà sàn không đổi thì giữ góc nhìn đang xem
+      const doiSan = cu !== String(xg.bien); if (doiSan || (co && !tuTay) || (doiGoc && !d.hinh)) canh(tu && !co && !doiSan);     // máy vừa tải xong mà sàn không đổi thì giữ góc nhìn đang xem
       ve(); hen();
     },
     canhLai() { canh(true); },
-    thu(k) { if (!R) return; const v = cam.position.clone().sub(ctl.target).multiplyScalar(k); bay = null; cam.position.copy(ctl.target).add(v); ctl.update(); ban = true; hen(); },
+    thu(k) { if (!R) return; const v = cam.position.clone().sub(ctl.target).multiplyScalar(k); bay = null; tuTay = true; cam.position.copy(ctl.target).add(v); ctl.update(); ban = true; hen(); },
     // Đang giữ tay trên hình: app hoãn vẽ lại màn cho tới lần sau
     get dangKeo() { return keo; },
     get soLenh() { return R ? R.info.render.calls : 0; },
