@@ -48,7 +48,7 @@ function moHinhMau() {
   function k() { K.push([].slice.call(arguments)); }
   function cum(id, loai, vi, zh, vl, ts) { C.push({ id: id, loai: loai, ngan: [vi, zh], ten: ['TEST ' + vi.toLowerCase(), 'TEST ' + zh], ma: 'TEST-3D-' + id, vl: vl || [], ts: ts || [] }); k('cum', id); }
   function lo(x, y, d, c) { if (d === 90) k('i', 'goi', x, y); else k('t', x, y, 0, 60, d * 0.45, 'be'); k('t', x, y, 60, 440, d, c || 'thep2'); }      // con lăn cong-xon, gối đỡ ở tấm lưng
-  // Chi tiết dùng lại, tấm cắt theo biên dạng, nhãn dán: phần có từ phienBan 2 của file mô hình
+  // Chi tiết dùng lại, tấm cắt theo biên dạng, nhãn dán: phần có từ phienBan 2 của file mô hình (lệnh e, y ở dưới: từ phienBan 3)
   var bon = [[29, 29], [-29, 29], [-29, -29], [29, -29]].map(function (q) { return ['t', q[0], q[1], 12, 18, 8, 'thep']; });
   var MAU = { goi: [['l', 0, 0, [[0, 84], [12, 84], [12, 58], [60, 58]], 'ghi']].concat(bon), dong: [['t', 0, 0, 0, 26, 46, 'den'], ['n', 'dong', 0, 0, 26.6]],
     loc: [['p', 'bich', 0, 0, 0, 14, 0, 'nhom'], ['i', 'dong', 0, 16, 0, 14], ['t', 0, -72, 14, 60, 54, 'coc']] };
@@ -86,10 +86,13 @@ function moHinhMau() {
   cum('loai1', 'loai', 'Loại phế', '剔废', []); k('h', 7450, 7600, 620, 760, 60, 420, 'cam'); k('o', 7525, 760, 7525, 1300, 240, 50, 'nhom');
   cum('xep1', 'xep', 'Xếp chồng', '理片机', []); k('h', 8880, 9500, 620, 1180, 40, 430, 'tu'); k('h', 8900, 9480, 680, 1120, 430, 436, 'kinh', 1); k('t', 9190, 900, 60, 420, 360, 'nhom');
   cum('khi1', 'khi', 'Lọc khí', '气源处理', []); [180, 260, 340].forEach(function (x) { k('i', 'loc', x, 700); }); k('m', [[340, 744, 20], [420, 860, 60], [700, 1000, 40], [1240, 1640, 30]], 9, 'xanh');
+  // Giá cuộn để sẵn đứng sau máy, vuông góc với máy: cả bộ nằm trong lệnh quay quanh trục đứng. Miếng nổi trên mặt hộp máy in: một miếng đặc, một khung có lỗ
+  cum('xa3', 'xa', 'Giá cuộn ngoài', '外置放卷架', ['giay']); k('y', 3400, -420, 90, [['h', 0, 60, 0, 1240, 0, 60, 'cot'], ['h', 640, 700, 0, 1240, 0, 60, 'cot'], ['h', 0, 700, 1240, 1300, 0, 60, 'noc'], ['t', 350, 900, 60, 420, 76, 'thep'], ['c', 350, 900, 560, [120, 340], 'giay', 0], ['e', 'nhom', 60, 66, [[60, 700, 580, 0, 0, 60, -580, 0]]]]);
+  k('cum', 'in1'); k('e', 'thep2', 420, 428, [[4335, 1075, 60, 0, 0, 60, -30, 20, -30, 0], [[4420, 1085, 120, 0, 0, 190, -120, 0], [4438, 1103, 84, 0, 0, 154, -84, 0]]]);
   k('cum', ''); k('h', 2700, 4900, 1240, 1800, 470, 474, 'kinh', 1); k('n', 'bang', 1300, 1960, 0.6);
   k('d', [[7760, 1380, 0], [8460, 1380, 0]], [180, 260], 'vang', { xoan: [0, 90], im: 1 });                              // dải bị vặn một góc vuông
   k('nen', 2); doan.forEach(function (d) { [d[0] + 30, d[1] - 30].forEach(function (x) { k('h', x - 25, x + 25, 0, d[2] - 40, 760, 810, 'nhom'); }); k('h', d[0], d[1], d[2] - 90, d[2] - 40, 760, 810, 'nhom'); k('h', d[0] + 60, d[1] - 60, 300, d[2] - 100, 782, 787, 'kinh', 1); }); k('nen', 0);      // khung che phía ngoài, bật tắt bằng nút
-  return JSON.stringify({ loai: 'mo-hinh-3d', phienBan: 2, son: { ghi: ['#8C949A', 0.45, 0.3] }, mau: MAU, hinh: HINH, nhan: NHAN, chuyen: 'VKY06', ten: ['TEST máy mẫu', 'TEST 样机'], dai: 9600, tong: 9600, cao: 2150, buoc: 300, tam: 250,
+  return JSON.stringify({ loai: 'mo-hinh-3d', phienBan: 3, son: { ghi: ['#8C949A', 0.45, 0.3] }, mau: MAU, hinh: HINH, nhan: NHAN, chuyen: 'VKY06', ten: ['TEST máy mẫu', 'TEST 样机'], dai: 9600, tong: 9600, cao: 2150, buoc: 300, tam: 250,
     thongSo: [[['Tốc độ mẫu', '样例速度'], 'TEST 500', ['miếng/phút', '片/分钟'], 1], [['Khí nén mẫu', '样例用气'], 'TEST 3', ['m³/phút', 'm³/分钟'], 1], [['Cỡ mẫu', '样例规格'], 'TEST 230', ['mm', 'mm'], 1], [['Bản vẽ', '图纸'], 'TEST-3D-01', ['', '']]],
     ghiChu: [['TEST: máy mẫu tự nghĩ ra để xem thử màn này, không theo máy thật nào.', 'TEST：虚构样机，仅供试用。']],
     doan: doan.map(function (d) { return { x0: d[0], x1: d[1], cao: d[2], ngan: [d[3], d[4]], ten: ['TEST ' + d[3].toLowerCase(), 'TEST ' + d[4]] }; }),

@@ -8655,17 +8655,21 @@ function m3dXuong(ds) {
   return Object.keys(o).sort((a, b) => !a - !b || xep(a) - xep(b) || a.localeCompare(b, 'vi', { numeric: true })).map((k) => ({ k, ten: k ? m3dHai(k) : ['Chưa rõ xưởng', '未分车间'], ds: o[k].slice().sort((a, b) => thu(a) - thu(b)) }));
 }
 // Chỗ đứng của từng máy trên hình: hai xưởng đối diện nhau qua lối đi giữa, các máy trong xưởng song song.
-// Nhìn từ trên xuống: xưởng thứ nhất bên trái, máy đầu dãy ở trên cùng (cả hai đổi được trong bảng "Xếp vị trí máy"). Xưởng lẻ và nhóm chưa rõ xưởng nằm sàn riêng phía sau. Khoảng cách là số tạm. mm
+// Nhìn từ trên xuống: xưởng thứ nhất bên trái, máy đầu dãy ở trên cùng (cả hai đổi được trong bảng "Xếp vị trí máy"). Xưởng lẻ và nhóm chưa rõ xưởng nằm sàn riêng phía sau. Khoảng cách là số tạm, máy có khung đứng phía sau thì rộng thêm cho khỏi chồng lên máy bên cạnh. mm
 function m3dXep(xs, mb) {
-  const HANG = 4300, LE = 2600, HAI = 3100, GIUA = 4600, gan = !!mb && mb.dauDay === 'gan', vao = !(mb && mb.dauGiua === 'ra'), dai = (x) => (x.m ? x.m.tong : 24000), co = xs.filter((g) => g.k), khoi = [], khu = [], may = []; let z1 = 0;
+  const HANG = 4300, LE = 2600, HAI = 3100, GIUA = 4600, gan = !!mb && mb.dauDay === 'gan', vao = !(mb && mb.dauGiua === 'ra'), dai = (x) => (x.m ? x.m.tong : 24000), lui = (x) => X3D.lui(x.m), co = xs.filter((g) => g.k), khoi = [], khu = [], may = []; let z1 = 0;
   for (let i = 0; i < co.length; i += 2) khoi.push(co.slice(i, i + 2)); xs.filter((g) => !g.k).forEach((g) => khoi.push([g]));
   khoi.forEach((cap) => {
-    const n = Math.max(...cap.map((g) => g.ds.length)), z0 = z1 - LE - HANG * n - 300;
+    const sau = Math.max(...cap.map((g) => g.ds.reduce((t, x) => t + HANG + lui(x), 0))), z0 = z1 - LE - sau - 300;
     cap.forEach((g, i) => {
-      const r = Math.max(...g.ds.map(dai)) + HAI * 2, le = cap.length < 2, trai = !le && (i === 0) !== !!(mb && mb.doiBen), x0 = le ? -r / 2 : trai ? -GIUA / 2 - r : GIUA / 2;
+      const r = Math.max(...g.ds.map(dai)) + HAI * 2, le = cap.length < 2, trai = !le && (i === 0) !== !!(mb && mb.doiBen), x0 = le ? -r / 2 : trai ? -GIUA / 2 - r : GIUA / 2, h = gan ? -1 : 1; let z = z1 - LE - (gan ? 0 : sau);
       khu[xs.indexOf(g)] = { ten: g.ten, x0, x1: x0 + r, z0, z1 };
-      // Đầu máy phía lối đi thẳng hàng với nhau. di: chiều chạy trên hình (1 sang phải); máy quay nửa vòng khi chiều đó ngược với chiều chạy trên bản vẽ của máy
-      g.ds.forEach((x, k) => { const di = !le && trai === vao ? -1 : 1; may.push({ ma: x.ma, khoa: x.m ? x.tl.id : '', x: trai ? x0 + r - HAI - dai(x) : x0 + HAI, z: z1 - LE - HANG * ((gan ? k : n - 1 - k) + 0.5), dai: dai(x), di, nguoc: di !== (x.m && x.m.chieu < 0 ? -1 : 1), so: x.so, nhan: x.m ? m3dNgan(x) : ['', ''], tt: x.tt }); });
+      // Đầu máy phía lối đi thẳng hàng với nhau. di: chiều chạy trên hình (1 sang phải); máy quay nửa vòng khi chiều đó ngược với chiều chạy trên bản vẽ của máy.
+      // z đi từ đầu dãy tới cuối dãy; chỗ thêm của máy nằm ở phía lưng nó: phía xa người xem, máy quay nửa vòng thì phía gần
+      g.ds.forEach((x) => {
+        const di = !le && trai === vao ? -1 : 1, nguoc = di !== (x.m && x.m.chieu < 0 ? -1 : 1), them = lui(x);
+        may.push({ ma: x.ma, khoa: x.m ? x.tl.id : '', x: trai ? x0 + r - HAI - dai(x) : x0 + HAI, z: z + h * (HANG / 2 + (nguoc === gan ? them : 0)), dai: dai(x), di, nguoc, so: x.so, nhan: x.m ? m3dNgan(x) : ['', ''], tt: x.tt }); z += h * (HANG + them);
+      });
     });
     z1 = z0 - GIUA;
   });

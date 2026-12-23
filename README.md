@@ -1,4 +1,4 @@
-# Ghi chú & Tra cứu tài liệu · 笔记与资料查询 (v1.56.0)
+# Ghi chú & Tra cứu tài liệu · 笔记与资料查询 (v1.57.0)
 
 App riêng cho một người dùng: ghi chú ngay tại máy, tra cứu tài liệu (sổ tay, bản vẽ, quy trình), tra số dây điện theo bản vẽ, lưu thông số máy in theo từng chuyền và sản phẩm, tính DPI, tần số phun, delay, tra bảng chương trình PLC của từng chuyền, và tính tỉ số truyền servo theo biểu của từng chuyền.
 
@@ -13,9 +13,9 @@ App riêng cho một người dùng: ghi chú ngay tại máy, tra cứu tài li
 
 | File | Dùng để |
 |---|---|
-| `Code.gs-v1.56.0.txt` | Mã máy chủ, dán vào Apps Script của Google Sheet |
-| `app-v1.56.0.html` | App thật, gói trong một file (giống `docs/index.html`) |
-| `demo-v1.56.0.html` | Bản xem thử chạy hẳn trong trình duyệt, có máy chủ giả và dữ liệu mẫu `TEST-*` |
+| `Code.gs-v1.57.0.txt` | Mã máy chủ, dán vào Apps Script của Google Sheet |
+| `app-v1.57.0.html` | App thật, gói trong một file (giống `docs/index.html`) |
+| `demo-v1.57.0.html` | Bản xem thử chạy hẳn trong trình duyệt, có máy chủ giả và dữ liệu mẫu `TEST-*` |
 | `docs/` | Bộ PWA để đăng lên GitHub Pages: `index.html` (app thật), `demo.html` (bản xem thử), `sw.js`, `manifest.webmanifest`, `icons/`, `lib/` (three.js r147 cho màn Mô hình 3D, giấy phép MIT) |
 | `docs/linh-kien/` | App riêng **Tra linh kiện điện tử** (tra linh kiện, bảng mạch, lắp ráp 3D, mô phỏng). File tĩnh, không dùng máy chủ; sửa trực tiếp trong thư mục này, dữ liệu ở `data.js` |
 | `src/` | Mã nguồn: `app.html`, `may3d.js` (phần dựng hình 3D, lệnh ghép đưa vào app), `Code.gs`, `sw.js`, `config.json` (link máy chủ, phiên bản), `demo/`, `icons/`, `lib/` |
@@ -28,7 +28,7 @@ App riêng cho một người dùng: ghi chú ngay tại máy, tra cứu tài li
 
 ## Xem thử ngay
 
-Mở `docs/demo.html` (hoặc `demo-v1.56.0.html`) bằng trình duyệt và đăng nhập bằng PIN **111111**.
+Mở `docs/demo.html` (hoặc `demo-v1.57.0.html`) bằng trình duyệt và đăng nhập bằng PIN **111111**.
 
 - Muốn thử khi mất mạng: **Cài đặt → Giả lập mất mạng**.
 - Bản xem thử chỉ dịch được vài câu mẫu, ví dụ "Thay lọc mực", "Kiểm tra áp suất meniscus", "Mass chung", "Nối đất".
@@ -36,7 +36,7 @@ Mở `docs/demo.html` (hoặc `demo-v1.56.0.html`) bằng trình duyệt và đ�
 ## Cài đặt (lần đầu)
 
 1. Tạo **Google Sheet mới** (để trống), rồi vào **Tiện ích mở rộng → Apps Script**.
-2. Xoá mã có sẵn, dán toàn bộ `Code.gs-v1.56.0.txt`, rồi bấm **Lưu**.
+2. Xoá mã có sẵn, dán toàn bộ `Code.gs-v1.57.0.txt`, rồi bấm **Lưu**.
 3. Chọn hàm `caiDatBanDau` → **Chạy** → cấp quyền khi Google hỏi. Hàm này sẽ:
    - tạo các trang;
    - tạo 4 nhóm tài liệu;
@@ -137,6 +137,13 @@ Ký hiệu trong ngoặc là ô tương ứng trong file Excel.
 App làm đúng như file để số trùng với Excel. Lưu ý hai điểm của file:
 - Số PB2 có thể lẻ vì độ lệch PB2 không được làm tròn. App hiện cả số lẻ ("Tính ra") và số đã làm tròn ("Nhập máy").
 - Số ở DPI mới được nhân tỉ lệ từ số đã làm tròn, nên có thể lệch 1 chấm so với tính thẳng từ khoảng cách.
+
+## Điểm mới của v1.57.0: Mô hình 3D dựng được đủ chi tiết của bản vẽ
+
+- Một máy giờ dựng được vài nghìn chi tiết, đúng hình trên bản vẽ: dao, lô ép, băng tải, giá đỡ, tay đòn. Hình vẫn nhẹ để xem trên điện thoại: nhìn cả máy thì app vẽ bản gọn, lại gần thì tự đổi sang bản đủ nét. Chạm vào cụm ở mức nào cũng ra đúng thông số của cụm đó.
+- Phần đứng vuông góc với máy (khung cuộn ngoài) hiện đúng hướng. Trong toàn cảnh, máy có khung đứng phía sau thì được chừa thêm chỗ, không chồng lên máy bên cạnh.
+- File mô hình của các bản trước vẫn đọc được. File mới (`phienBan: 3`) cần app từ v1.57.0.
+- **Cách cập nhật**: đăng lại app (thư mục `docs/`), bấm ↻ Cập nhật. Code.gs chỉ đổi số phiên bản, không cần dán lại.
 
 ## Điểm mới của v1.56.0: Vị trí máy trong xưởng, xem 3D kín màn hình
 
@@ -367,7 +374,7 @@ Nâng cấp: đăng lại `app-v1.43.0.html` (hoặc thư mục `docs/`). Máy c
 ## Kiểm thử
 
 ```
-npm test        # 65 bài kiểm thử máy chủ (chạy Code.gs trong máy chủ giả) + 5 bài công thức Resolution Aid + 10 bài mô hình 3D và vị trí máy
+npm test        # 65 bài kiểm thử máy chủ (chạy Code.gs trong máy chủ giả) + 5 bài công thức Resolution Aid + 14 bài mô hình 3D và vị trí máy
 npm run e2e     # build + Playwright bấm 46 bước trên docs/demo.html, không được có lỗi JavaScript
-npm run e2e3d   # build + Playwright bấm 13 bước trên màn Mô hình 3D, vẽ WebGL thật
+npm run e2e3d   # build + Playwright bấm 14 bước trên màn Mô hình 3D, vẽ WebGL thật
 ```
