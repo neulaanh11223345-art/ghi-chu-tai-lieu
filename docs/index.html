@@ -1407,7 +1407,7 @@ table.hmt tr.off td{background:#F6F7F9;color:#8A94A6}table.hmt tr.off .hz{color:
 <script>
 const API_URL = "";
 const MODE = "live";
-const APP_VER = "1.60.0";
+const APP_VER = "1.61.0";
 const DemoBackend = null;
 'use strict';
 // ============ Tiện ích chung ============
@@ -8615,7 +8615,7 @@ Object.assign(ACT, {
 // Hai tầng: toàn cảnh các xưởng với mọi chuyền, bấm một chuyền thì mở máy đó và xem tới từng cụm.
 // Hình và số của máy nằm trong file .json do người dùng nhập, lưu ở Tài liệu với thẻ "3D" + mã chuyền (Drive riêng tư, có phiên bản).
 // Số vận hành lấy từ dữ liệu app đang có. App chưa nối PLC nên chạy / dừng là theo KẾ HOẠCH CA, không phải số đo tức thời.
-// ===================== Mô hình 3D của chuyền · 产线3D模型 — phần dựng hình (v1.55, chi tiết hơn từ v1.56, v1.57; mặt sau và đường ống gió từ v1.59) =====================
+// ===================== Mô hình 3D của chuyền · 产线3D模型 — phần dựng hình (v1.55, chi tiết hơn từ v1.56, v1.57; mặt sau và đường ống gió từ v1.59; đồ đứng trước máy từ v1.61) =====================
 // Đọc một file mô hình (.json) gồm các khối đơn giản (hộp, trụ, tấm cắt, ống, nhãn, dải vật liệu…) rồi vẽ bằng three.js. Không biết gì về dữ liệu app:
 // màn VIEWS.m3d trong app.html đưa vào qua X3D.doc() và X3D.dat(). tools/build.mjs ghép file này vào app ở chỗ /*@@MAY3D@@*/.
 // Repo để công khai nên Ở ĐÂY KHÔNG CÓ số liệu máy thật: mỗi máy là một file .json do người dùng nhập trong app (README, mục Mô hình 3D).
@@ -8672,7 +8672,7 @@ const X3D = (function () {
   //   ['nen', 3]  phần nằm ngoài khuôn máy, như đường ống gió và quạt đặt ở tầng khác: bật tắt bằng nút "Ống gió", không vào toàn cảnh, không tính vào khổ máy. Không dùng q, c, d, s ở phần này
   //   Cụm loại 'dc' (mô tơ, dây đai) nằm hẳn sau mặt tấm lưng (z ≤ 0): có ít nhất một cụm như vậy thì app hiện nút "Mặt sau". Khi đó cụm loại khác lùi sâu quá 200 mm cũng tính là cụm phía sau:
   //   nhãn hiện khi đứng ở phía sau, chọn cụm đó thì máy quay ra sau. Đứng lùi ra ngoài cả khung máy (khối 'nen' 1) là đồ đứng rời, tạm ẩn lúc soi một đoạn từ phía sau
-  const GIOI = { khoi: 60000, diem: 120000, o: 120000, net: 600000, mieng: 40000, cum: 800, doan: 60, vl: 60, son: 80, bo: 600, hinh: 4000, nhan: 300, luoi: 5000, sau: 5 }, MA = /^[a-z][a-z0-9_-]{0,39}$/i;
+  const GIOI = { khoi: 60000, diem: 120000, o: 120000, net: 600000, mieng: 40000, cum: 800, doan: 60, vl: 60, son: 80, bo: 600, hinh: 4000, nhan: 300, luoi: 5000, sau: 5 }, MA = /^[a-z][a-z0-9_-]{0,39}$/i, TRUOC = 1200;          // TRUOC: cụm nào cách mặt tấm lưng ra phía trước hơn bấy nhiêu mm là đồ đứng rời trước máy
   const hong = (vi, zh) => { throw new Error('File mô hình hỏng ở ' + vi + ' · 模型文件有误：' + zh); };
   const hopRong = () => ({ x0: 1e9, x1: -1e9, y0: 1e9, y1: -1e9, z0: 1e9, z1: -1e9 });       // khoảng trống, gặp khối nào thì nới ra theo khối đó
   function kiem(j) {
@@ -8773,7 +8773,7 @@ const X3D = (function () {
 
   // Chạy các lệnh của file → danh sách khối theo từng lưới vẽ. Lệnh lạ, số hỏng, màu lạ: báo lỗi kèm số thứ tự khối
   // khoi: mọi khối đặc { h: hình, x, y, z, sx, sy, sz, g, tr, c: màu, lop, trong, i }. h: 'hop', 'tru' + số cạnh, hoặc khoá của m.luoi (tấm cắt, chi tiết tiện).
-  // lop: 0 to, 1 vừa, 2 nhỏ (nhìn xa thì khỏi vẽ), 3 khung ngoài, 4 đường ống gió. roi: thuộc cụm đứng rời sau khung máy (tủ điện, máy keo, giá cuộn). i: bánh quay mà khối đó nằm trên
+  // lop: 0 to, 1 vừa, 2 nhỏ (nhìn xa thì khỏi vẽ), 3 khung ngoài, 4 đường ống gió. roi: thuộc cụm đứng rời, 1 sau khung máy (tủ điện, máy keo, giá cuộn), 2 trước máy (khung cuộn ngoài). i: bánh quay mà khối đó nằm trên
   function boDo(m) {
     const lenh = m.khoi, o = Object.assign(m, { khoi: [], cuon: [], banh: [], mem: [], ong: [], tem: [], net: [], sp: [], kep: [], luoi: new Map(), ngoai: 0, sau: 0, khung: 0, gio: [], lung: 0 }), ten = bang(), oGio = new Map();       // sau: máy lùi ra sau mặt tấm lưng bao nhiêu mm, khung: riêng khung máy; gio: hộp bao [x0, x1, y0, y1, z0, z1] của đường ống gió, mỗi 2 m dọc máy một hộp; lung: số trục truyền động ở mặt sau máy
     let cum = '', vl = '', nenO = 0, thu = 0, diem = 0, dem = 0, soO = 0, net = 0, sau = '', quay = -1, F = null, H = { x: 0, y: 0, z: 0, g: 0, c: 1, s: 0 };
@@ -8870,8 +8870,9 @@ const X3D = (function () {
     Object.keys(m.cum).forEach((id) => { const c = m.cum[id]; if (c.x0 > c.x1) { delete m.cum[id]; return; } c.d = doanCua((c.x0 + c.x1) / 2); c.gio = c.gio || 0; });   // cụm khai mà không có khối nào thì bỏ
     // Cụm phía sau (sau): nằm hẳn sau mặt tấm lưng. Đứng ngoài cả khung máy là đồ đứng rời (roi); thứ chỉ gắn chìm trong tấm lưng (camera, đồng hồ khí) vẫn là cụm mặt trước
     const lung = Object.values(m.cum).filter((c) => !c.gio && c.z1 <= 0); o.lung = lung.filter((c) => c.loai === 'dc').length;
-    Object.values(m.cum).forEach((c) => { const q = lung.includes(c); c.roi = q && o.khung && c.z0 + c.z1 < -2 * o.khung ? 1 : 0; c.sau = c.roi || (q && o.lung && (c.loai === 'dc' || c.z0 < -200)) ? 1 : 0; });
-    [o.khoi, o.net, o.ong, o.tem, o.cuon, o.mem].forEach((ds) => ds.forEach((b) => { const c = m.cum[b.cum]; if (c && c.roi && !(b.nen > 1)) b.roi = 1; }));
+    // Cụm đứng cách hẳn mặt trước của máy (khung cuộn ngoài, tủ kéo ra trước) cũng là đồ đứng rời, thuộc phía trước
+    Object.values(m.cum).forEach((c) => { const q = lung.includes(c); c.roi = q && o.khung && c.z0 + c.z1 < -2 * o.khung ? 1 : !c.gio && c.z0 > TRUOC ? 2 : 0; c.sau = c.roi === 1 || (q && o.lung && (c.loai === 'dc' || c.z0 < -200)) ? 1 : 0; });
+    [o.khoi, o.net, o.ong, o.tem, o.cuon, o.mem].forEach((ds) => ds.forEach((b) => { const c = m.cum[b.cum]; if (c && c.roi && b.nen !== 3) b.roi = c.roi; }));
     o.truoc = Math.max(0, ...Object.values(m.cum).map((c) => (c.gio ? 0 : c.z1)));
     o.gio = [...oGio.values()].map((q) => [q.x0, q.x1, q.y0, q.y1, q.z0, q.z1]); o.khoGio = o.gio.length ? [0, 1, 2, 3, 4, 5].map((i) => Math[i % 2 ? 'max' : 'min'](...o.gio.map((q) => q[i]))) : null; o.kho = o.khoGio ? [Math.min(0, o.khoGio[0]), Math.max(m.tong, o.khoGio[1])] : [0, m.tong];
     // Nối nhịp: miếng rời đoạn trước đúng lúc vào đoạn sau; má kẹp và bánh quay khớp với miếng nằm trên nó
@@ -9063,10 +9064,17 @@ const X3D = (function () {
     if (k === 'hop') return hopVat(); if (x) return x.vg ? luoiTam(x.vg, x.day, tho) : luoiTien(tho ? rutDuong(x.tien, 0.8) : x.tien, n(x.canh)); return truVat(n(+k.slice(3)), k[2] === 'u', tho);
   }
   // Dây và ống mềm: đường cong qua các điểm, mọi dây chung một lưới
+  // Đường tâm của ống cong: chỗ uốn thì chia dày, chỗ thẳng chỉ cần hai đầu, nên ống nào cũng tròn đều mà lưới nhẹ
+  function tamOng(p, goc1) {
+    if (p.length < 3) return { duong: new T.LineCurve3(p[0], p[1]), n: 1 };
+    const c = new T.CatmullRomCurve3(p, false, 'centripetal'), k = (p.length - 1) * 12, q = Array.from({ length: k + 1 }, (_, i) => [c.getPoint(i / k), c.getTangent(i / k)]), s = [q[0]];
+    for (let i = 1; i < k; i++) if (s[s.length - 1][1].angleTo(q[i + 1][1]) > goc1) s.push(q[i]); s.push(q[k]);
+    const n = s.length - 1, o = Object.create(T.Curve.prototype); o.getPointAt = (u, v) => v.copy(s[Math.round(u * n)][0]); o.getTangentAt = (u, v) => v.copy(s[Math.round(u * n)][1]); return { duong: o, n };
+  }
   function luoiOng(ds) {
     const P = [], N = [], I = [], kh = [];
     ds.forEach((d) => {
-      const p = d.p.map((q) => new T.Vector3(q[0], q[1], q[2])), n = d.dk < 14 ? 7 : d.dk < 100 ? 12 : 28, g = new T.TubeGeometry(p.length > 2 ? new T.CatmullRomCurve3(p, false, 'centripetal') : new T.LineCurve3(p[0], p[1]), p.length > 2 ? Math.min(90, p.length * 7) : 1, d.dk / 2, n, false), v0 = P.length / 3, a = I.length / 3;
+      const n = d.dk < 14 ? 7 : d.dk < 100 ? 12 : 28, t = tamOng(d.p.map((q) => new T.Vector3(q[0], q[1], q[2])), d.dk < 14 ? 0.3 : 0.17), g = new T.TubeGeometry(t.duong, t.n, d.dk / 2, n, false), v0 = P.length / 3, a = I.length / 3;
       const x = g.attributes.position.array, y = g.attributes.normal.array, z = g.index.array; for (let i = 0; i < x.length; i++) { P.push(x[i]); N.push(y[i]); } for (let i = 0; i < z.length; i++) I.push(z[i] + v0); g.dispose(); xoayF(d.F, P, N, v0);
       kh.push({ a, b: I.length / 3, v0, v1: P.length / 3, c: d.c, cum: d.cum, vl: '', d: d.d });
     });
@@ -9185,7 +9193,7 @@ const X3D = (function () {
   function dungKhoi(ds, m) {
     const nhom = new Map(), le = [], gio = [], net = new Map(), tho = new Map(), dac = chat(), kinh = chat({ transparent: true, opacity: 0.32, depthWrite: false }), yen = (b) => m && b.i === undefined && !b.trong && b.lop < 3, mucGan = (b) => (yen(b) && b.lop < 2 ? 0 : undefined); L.luoi = []; L.gop = [];
     const lay = (kho, t) => (b) => { if (!kho.has(b.h)) kho.set(b.h, hinhCua(b.h, m || b.m, t)); return kho.get(b.h); }, layNet = lay(net), layTho = lay(tho, 1);
-    ds.forEach((b) => { const k = b.h + '|' + b.lop + '|' + b.trong + (b.i === undefined ? '' : '|q') + (b.roi ? '|r' : ''); if (!nhom.has(k)) nhom.set(k, []); nhom.get(k).push(b); });
+    ds.forEach((b) => { const k = b.h + '|' + b.lop + '|' + b.trong + (b.i === undefined ? '' : '|q') + '|' + (b.roi || 0); if (!nhom.has(k)) nhom.set(k, []); nhom.get(k).push(b); });
     const lap = (g, cat) => {
       // Các ô của cùng một hình dùng chung mảng đỉnh, mỗi ô chỉ có thêm màu và hình cầu bao riêng
       const b = g[0], a = layNet(b), geo = new T.BufferGeometry(), ch = new Float32Array(g.length * 2); geo.setIndex(a.index); Object.keys(a.attributes).forEach((t) => geo.setAttribute(t, a.attributes[t]));
@@ -9219,17 +9227,17 @@ const X3D = (function () {
     don(); const m = may; may3 = new T.Group(); may3.scale.setScalar(MM); scene.add(may3);
     dungKhoi(m.khoi, m); const net = chatNet(); chiaNhom(m.net, 'o').forEach((g) => gop(luoiNet(g, m), net, g[0].lop, { khongBong: g[0].lop > 1, cat: 1, xa: g[0].lop < 2 ? 0 : undefined, roi: g[0].roi })); chiaNhom(m.net.filter((b) => b.lop < 2), 'd').forEach((g) => gop(luoiNet(g, m, 1), net, g[0].lop, { cat: 1, xa: 1, roi: g[0].roi }));
     // Dây và ống mềm; nhãn dán. Khung ngoài, đường ống gió và đồ đứng rời để riêng lưới vì bật tắt được
-    [0, 3, 4, 'roi'].forEach((k) => {
-      const lop = k === 'roi' ? 0 : k, roi = k === 'roi' ? 1 : 0, loc = (x) => (x.nen > 1 ? x.nen + 1 : 0) === lop && !!x.roi === !!roi, ong = m.ong.filter(loc), tem = m.tem.filter(loc);
+    [[0, 0], [0, 1], [0, 2], [3, 0], [3, 1], [3, 2], [4, 0]].forEach(([lop, roi]) => {
+      const loc = (x) => (x.nen > 1 ? x.nen + 1 : 0) === lop && (x.roi || 0) === roi, ong = m.ong.filter(loc), tem = m.tem.filter(loc);
       if (ong.length) gop(luoiOng(ong), vat(0.5, 0.05, { vertexColors: true }), lop || 1, { khongBong: lop > 2, roi });
       if (tem.length) { const { t, o } = veNhan(m, [...new Set(tem.map((x) => x.ten))]); gop(luoiNhan(tem, o), vat(0.7, 0, { map: t, vertexColors: true, transparent: true, depthWrite: false }), lop || 2, { khongBong: 1, sau: 1, roi }); }
     });
     // Cuộn vật liệu: mặt bên có vân các lớp quấn
     const van = vanMay(256, 256, (g, w) => { g.fillStyle = '#fff'; g.fillRect(0, 0, w, w); for (let r = 14; r < 128; r += 3) { g.strokeStyle = `rgba(60,70,90,${0.07 + 0.09 * ((r * 7) % 5) / 5})`; g.beginPath(); g.arc(128, 128, r, 0, 7); g.stroke(); } g.strokeStyle = 'rgba(60,70,90,.5)'; g.beginPath(); g.moveTo(128, 128); g.lineTo(128, 2); g.stroke(); });
-    ['cuon', 'cuonR'].forEach((ten, i) => { const x = tao(ten, m.cuon.filter((b) => !b.roi === !i), tru(72), [vat(0.9, 0), vat(0.9, 0, { map: van }), vat(0.9, 0, { map: van })]); if (x) x.userData.roi = i; });
+    L.cuon = [0, 1, 2].map((roi) => { const x = tao('', m.cuon.filter((b) => (b.roi || 0) === roi), tru(72), [vat(0.9, 0), vat(0.9, 0, { map: van }), vat(0.9, 0, { map: van })]); if (x) x.userData.roi = roi; return x; }).filter(Boolean);
     // Mọi dải mềm (vật liệu, băng tải, dây đai) chung một lưới; màu theo đỉnh, vân chạy dọc dải mỗi bước sản phẩm một vạch
     const vach = vanMay(64, 8, (c, w, h) => { c.fillStyle = '#fff'; c.fillRect(0, 0, w, h); c.fillStyle = 'rgba(30,45,70,.38)'; c.fillRect(0, 0, 5, h); }); vach.wrapS = T.RepeatWrapping;
-    const vDai = new T.MeshStandardMaterial({ map: vach, vertexColors: true, side: T.DoubleSide, roughness: 0.75, metalness: 0 }); L.dai = [0, 1].filter((roi) => !roi || m.mem.some((b) => b.roi)).map((roi) => gop(luoiDai(m.mem.filter((b) => !b.roi === !roi)), vDai, 0, { roi }));
+    const vDai = new T.MeshStandardMaterial({ map: vach, vertexColors: true, side: T.DoubleSide, roughness: 0.75, metalness: 0 }); L.dai = [0, 1, 2].filter((roi) => !roi || m.mem.some((b) => b.roi === roi)).map((roi) => gop(luoiDai(m.mem.filter((b) => (b.roi || 0) === roi)), vDai, 0, { roi }));
     // Sản phẩm: miếng bo góc
     const s = new T.Shape(), e = 0.22; s.moveTo(-0.5 + e, -0.5); s.lineTo(0.5 - e, -0.5); s.quadraticCurveTo(0.5, -0.5, 0.5, -0.5 + e); s.lineTo(0.5, 0.5 - e); s.quadraticCurveTo(0.5, 0.5, 0.5 - e, 0.5); s.lineTo(-0.5 + e, 0.5); s.quadraticCurveTo(-0.5, 0.5, -0.5, 0.5 - e); s.lineTo(-0.5, -0.5 + e); s.quadraticCurveTo(-0.5, -0.5, -0.5 + e, -0.5);
     const gs = new T.ExtrudeGeometry(s, { depth: 1, bevelEnabled: false, curveSegments: 4 }).translate(0, 0, -0.5).rotateX(Math.PI / 2);
@@ -9240,25 +9248,26 @@ const X3D = (function () {
     });
     // Nền xưởng nhạt dần ra mép, và thước trên sàn
     const nhoa = vanMay(512, 160, (c, w, h) => { c.fillStyle = '#fff'; c.fillRect(0, 0, w, h); c.globalCompositeOperation = 'destination-in'; [[0, 0, w, 0, 0.075], [0, 0, 0, h, 0.24]].forEach(([x0, y0, x1, y1, m2]) => { const g2 = c.createLinearGradient(x0, y0, x1, y1); [[0, 0], [m2, 1], [1 - m2, 1], [1, 0]].forEach(([p, o]) => g2.addColorStop(p, `rgba(0,0,0,${o})`)); c.fillStyle = g2; c.fillRect(0, 0, w, h); }); });
-    const q = m.khoGio || [0, 0, 0, 0, 0, 0], san = new T.Mesh(new T.PlaneGeometry(m.kho[1] - m.kho[0] + 5000, 2 * Math.max(4500, m.sau + 2200, 2500 - q[4], 2500 + q[5])), vat(0.95, 0, { envMapIntensity: 0.3, transparent: true, depthWrite: false, map: nhoa })); san.rotation.x = -Math.PI / 2; san.position.set((m.kho[0] + m.kho[1]) / 2, -2, 0); san.receiveShadow = true; nen = san; may3.add(san);
+    const q = m.khoGio || [0, 0, 0, 0, 0, 0], san = new T.Mesh(new T.PlaneGeometry(m.kho[1] - m.kho[0] + 5000, 2 * Math.max(4500, m.sau + 2200, m.truoc + 2200, 2500 - q[4], 2500 + q[5])), vat(0.95, 0, { envMapIntensity: 0.3, transparent: true, depthWrite: false, map: nhoa })); san.rotation.x = -Math.PI / 2; san.position.set((m.kho[0] + m.kho[1]) / 2, -2, 0); san.receiveShadow = true; nen = san; may3.add(san);
     const th = new T.Mesh(new T.PlaneGeometry(m.dai + 800, (m.dai + 800) / 32), new T.MeshBasicMaterial({ map: veThuoc(m, 0), transparent: true, depthWrite: false })); th.userData.v = [th.material.map, null]; L.thuoc = th; may3.add(th);          // chỗ đứng: xem cheDo
     vungBong = ''; taoNhan(); bong = true;
   }
   // Nhìn cả máy thì bóng đổ tính cho cả máy; nhìn gần thì chỉ tính vùng đang nhìn nên nét hơn. Chi tiết nhỏ chỉ vẽ khi đủ gần để thấy
-  let vungBong = '', anCu = false;
-  // Đứng sau lưng máy soi một đoạn, hay một cụm truyền động: đồ đứng rời phía sau (tủ điện, máy keo) tạm ẩn cho khỏi che
+  let vungBong = '', anCu = 0;
+  // Soi một đoạn hay một cụm: đồ đứng rời nằm giữa người xem và máy tạm ẩn cho khỏi che. Đứng sau lưng máy thì ẩn tủ điện, máy keo (1), đứng phía trước thì ẩn khung cuộn ngoài (2).
+  // Đang chọn đúng đồ đứng rời phía đó thì không ẩn gì (0)
   function anRoi() {
-    const c = D.chon || {}, q = c.cum ? [may.cum[c.cum]] : c.loai ? Object.values(may.cum).filter((x) => x.loai === c.loai) : [];
-    return !!may.lung && cam.position.z < 0 && (c.doan !== undefined || q.length > 0) && !q.some((x) => !x || x.roi || x.gio);
+    const c = D.chon || {}, q = c.cum ? [may.cum[c.cum]] : c.loai ? Object.values(may.cum).filter((x) => x.loai === c.loai) : [], k = cam.position.z > 0 ? 2 : may.lung ? 1 : 0;
+    return (c.doan !== undefined || q.length > 0) && !q.some((x) => !x || x.roi === k || x.gio) ? k : 0;
   }
   function theoTam() {
     const d = cam.position.distanceTo(ctl.target), nua = Math.tan(cam.fov * RAD / 2) * d, px = (goc._h || 500) / (2 * nua), gan = Math.max(0.05, Math.min(cam.fov < 20 ? 2 : 0.3, d * 0.12)) * (cam._to || 1);
     if (Math.abs(cam.near / gan - 1) > 0.15) { cam.near = gan; cam.updateProjectionMatrix(); } if (xg) return;
     const an = anRoi(); if (an !== anCu) { anCu = an; bong = true; }
-    L.luoi.concat(L.gop, L.cuonR || []).forEach((x) => { const l = x.userData.lop, xa = x.userData.xa; x.visible = an && x.userData.roi ? false : l === 3 ? !!D.ngoai : l === 4 ? !!D.ong : l === 2 ? px > 95 : (l !== 1 || px > 32) && (xa === undefined || (px > GAN) !== !!xa); });
+    L.luoi.concat(L.gop, L.cuon).forEach((x) => { const l = x.userData.lop || 0, xa = x.userData.xa; x.visible = an && x.userData.roi === an ? false : l === 3 ? !!D.ngoai : l === 4 ? !!D.ong : l === 2 ? px > 95 : (l !== 1 || px > 32) && (xa === undefined || (px > GAN) !== !!xa); });
     // Nắng chiếu từ phía người xem đang đứng: ra sau máy thì mặt sau sáng
     const X = may.tong * MM, Y = may.cao * MM, w = nua * Math.max(1, cam.aspect) * 1.35 + 0.5, to = w > X / 3, c = 0.6 * w, phia = cam.position.z < 0 ? -1 : 1, k = phia + (to ? 'het' : [Math.round(ctl.target.x / c), Math.round(ctl.target.y / c), Math.round(Math.log2(w) * 2)].join()), huong = [-3, 7, 15 * phia]; if (k === vungBong) return;
-    vungBong = k; bong = true; if (to) { nang([X / 2, Y / 2, 0], huong, X / 2 + 1.5, Y / 2 + 1.18, 0.012); return; }
+    vungBong = k; bong = true; if (to) { nang([X / 2, Y / 2, 0], huong, X / 2 + 1.5, Y / 2 + Math.max(1.18, phia > 0 ? may.truoc * MM * 0.42 + 0.2 : 0), 0.012); return; }
     const r = Math.pow(2, Math.round(Math.log2(w) * 2) / 2) * 1.2 + c / 2, h = Math.min(Y / 2 + 1.18, r / Math.max(1, cam.aspect) + 0.7); nang([Math.round(ctl.target.x / c) * c, h > Y / 2 + 1 ? Y / 2 : Math.round(ctl.target.y / c) * c, 0], huong, r, h, 0.003);
   }
 
@@ -9269,12 +9278,12 @@ const X3D = (function () {
   //   Máy nào đã đọc file mô hình (khoa) thì vẽ bản rút gọn, đứng yên; chưa có thì vẽ khối chờ có viền.
   // d.doc: màn dựng đứng thì đứng ở bên phải (90) hay bên trái (-90) nhìn sang.
   const CHO = { cao: 2200, rong: 1100 }, LUNG = 200;                 // LUNG: tấm lưng của máy nằm sau đường tim bấy nhiêu mm
-  const lui = (m) => (m ? Math.max(0, m.sau - 1100) : 0);             // máy có khung đứng phía sau thì cần thêm bấy nhiêu mm chỗ ở sau lưng
+  const lui = (m) => (m ? Math.max(0, m.sau - 1100) : 0), toi = (m) => (m ? Math.max(0, m.truoc - 1500) : 0);       // máy có đồ đứng rời thì cần thêm bấy nhiêu mm chỗ ở sau lưng (lui), ở phía trước (toi)
   function dungXuong() {
     don(); may3 = new T.Group(); may3.scale.setScalar(MM); scene.add(may3);
     const o = [], cuon = [], cho = [], de = [], cham = [], ten = [], vien = [], tam = [[], []];
     xg.may.forEach((x, k) => {
-      const m = nap.get(x.khoa), them = lui(m), zs = x.z + (x.nguoc ? them : -them) / 2, FM = x.nguoc ? { g: Math.PI, x: x.x + x.dai, z: x.z + LUNG } : { g: 0, x: x.x, z: x.z - LUNG }, chuyen = (b) => (b.F ? Object.assign({}, b, { F: noiF(FM, b.F), k, m }) : Object.assign({}, b, x.nguoc ? { x: x.x + x.dai - b.x, z: x.z + LUNG - b.z, g: -(b.g || 0) } : { x: x.x + b.x, z: x.z - LUNG + b.z }, { k, m }));
+      const m = nap.get(x.khoa), them = lui(m) + toi(m), zs = x.z + (toi(m) - lui(m)) / 2 * (x.nguoc ? -1 : 1), FM = x.nguoc ? { g: Math.PI, x: x.x + x.dai, z: x.z + LUNG } : { g: 0, x: x.x, z: x.z - LUNG }, chuyen = (b) => (b.F ? Object.assign({}, b, { F: noiF(FM, b.F), k, m }) : Object.assign({}, b, x.nguoc ? { x: x.x + x.dai - b.x, z: x.z + LUNG - b.z, g: -(b.g || 0) } : { x: x.x + b.x, z: x.z - LUNG + b.z }, { k, m }));
       // Nhìn từ xa không thấy chi tiết nhỏ: chỉ lấy khối đủ to
       if (m) {
         m.cuon.forEach((b) => cuon.push(chuyen(b)));
@@ -9348,7 +9357,7 @@ const X3D = (function () {
   function taoNhan() {
     lopNhan.textContent = ''; nhD = []; nhC = {}; nhX = [];
     may.doan.forEach((d, i) => nhD.push({ el: nutNhan('x3dl', d.ngan, String(i + 1), () => chonGoi && chonGoi({ doan: i })), p: new T.Vector3((d.x0 + d.x1) / 2 * MM, (d.cao + 90) * MM, 0) }));
-    Object.values(may.cum).forEach((c) => { nhC[c.id] = { el: nutNhan('x3dm', c.ngan, '', () => chonGoi && chonGoi({ cum: c.id })), p: new T.Vector3((c.x0 + c.x1) / 2 * MM, (c.y1 + 12) * MM, (c.gio ? (c.z0 + c.z1) / 2 : c.sau ? Math.max(c.z0, -1200) : Math.min(c.z1, 420)) * MM), uu: LOAI[c.loai][2], d: c.d, id: c.id, loai: c.loai, vl: c.vl, sau: c.sau, gio: c.gio, roi: c.roi }; });
+    Object.values(may.cum).forEach((c) => { nhC[c.id] = { el: nutNhan('x3dm', c.ngan, '', () => chonGoi && chonGoi({ cum: c.id })), p: new T.Vector3((c.x0 + c.x1) / 2 * MM, (c.y1 + 12) * MM, (c.gio || c.roi === 2 ? (c.z0 + c.z1) / 2 : c.sau ? Math.max(c.z0, -1200) : Math.min(c.z1, 420)) * MM), uu: LOAI[c.loai][2], d: c.d, id: c.id, loai: c.loai, vl: c.vl, sau: c.sau, gio: c.gio, roi: c.roi }; });
   }
   function datNhan() {
     const w = goc._w, h = goc._h, v = new T.Vector3(), px = h / (2 * Math.tan(cam.fov * RAD / 2) * cam.position.distanceTo(ctl.target)), sau = cam.position.z < 0;   // px: số điểm ảnh cho 1 m
@@ -9372,7 +9381,7 @@ const X3D = (function () {
     // Toàn cảnh: máy đang chọn trước, rồi máy gần người xem trước. Chỗ đầu máy đã có nhãn khác thì dời dọc theo máy, luôn nằm ngay trên máy của nó
     if (xg) { nhX.slice().sort((p, q) => (q.ma === D.chon) - (p.ma === D.chon) || p.ps[0].distanceToSquared(cam.position) - q.ps[0].distanceToSquared(cam.position)).forEach((x) => { const c = x.ma === D.chon; x.ps.some((p) => { x.p = p; dat(x, D.nhan || c, c, 1); return x.el.style.visibility === 'visible'; }); }); return; }
     // Nhãn cụm chỉ hiện ở phía nhìn thấy cụm đó: cụm sau lưng máy thì phải đứng ở phía sau; ống gió, quạt thì phía nào cũng thấy nhưng phải đang bật
-    const c = D.chon || {}, gan = px > 105, thay = (x) => (x.gio ? !!D.ong : !!x.sau === sau && !(x.roi && anRoi()));
+    const c = D.chon || {}, gan = px > 105, thay = (x) => (x.gio ? !!D.ong : !!x.sau === sau && !(x.roi && x.roi === anRoi()));
     if (c.cum && nhC[c.cum]) dat(nhC[c.cum], true, true);
     // Nhãn đoạn: không đủ chỗ cho tên của mọi đoạn thì tất cả chuyển sang số, giữ vậy tới lần canh góc nhìn sau để khỏi nhấp nháy khi xoay
     const n0 = da.length, datDoan = () => nhD.filter((x, i) => dat(x, D.nhan && px < 330 && !(gan && c.doan === i && (!sau || may.lung)) && !c.cum && !c.loai && !c.vl)).length;
@@ -9393,7 +9402,7 @@ const X3D = (function () {
       else if (c.doan !== undefined && x.d !== c.doan && !x.vl) a.lerp(mo2, 0.6);
       return a;
     };
-    L.luoi.concat(L.cuon || [], L.cuonR || [], L.sp, L.kep).forEach((x) => { x.userData.ds.forEach((b, i) => x.setColorAt(i, mau(b))); x.instanceColor.needsUpdate = true; });
+    L.luoi.concat(L.cuon, L.sp, L.kep).forEach((x) => { x.userData.ds.forEach((b, i) => x.setColorAt(i, mau(b))); x.instanceColor.needsUpdate = true; });
     L.gop.forEach((l) => { const v = l.geometry.attributes.color, q = v.array, n = v.itemSize, k = v.normalized ? 255 : 1; l.userData.kh.forEach((x) => { const { r, g, b } = mau(x).multiplyScalar(k); for (let i = x.v0 * n; i < x.v1 * n; i += n) { q[i] = r; q[i + 1] = g; q[i + 2] = b; } }); v.needsUpdate = true; });
     const an = !D.vatLieu;
     // Tắt lớp vật liệu: bỏ phần dải vật liệu, vẫn giữ băng tải và dây đai
@@ -9422,7 +9431,7 @@ const X3D = (function () {
   const xy = (e) => (xoay90 ? { x: e.clientY, y: innerWidth - e.clientX } : { x: e.clientX, y: e.clientY });
   const tia = (cx, cy) => { const r = mep(), t = new T.Raycaster(); cam.updateMatrixWorld(); t.setFromCamera(new T.Vector2((cx - r.left) / r.width * 2 - 1, 1 - (cy - r.top) / r.height * 2), cam); return t; };
   // Những phần đang hiện nằm dưới điểm (cx, cy) của màn, gần trước xa sau: [{ p: chỗ trúng, x: phần đó }]
-  const duoi = (cx, cy) => tia(cx, cy).intersectObjects(L.luoi.concat(L.cuon || [], L.cuonR || [], L.gop).filter((x) => x.visible && x.userData.lop !== 3 && !x.userData.trong)).map((x) => {
+  const duoi = (cx, cy) => tia(cx, cy).intersectObjects(L.luoi.concat(L.cuon || [], L.gop).filter((x) => x.visible && x.userData.lop !== 3 && !x.userData.trong)).map((x) => {
     const u = x.object.userData; return { p: x.point, x: u.kh ? u.kh.find((q) => x.faceIndex >= q.a && x.faceIndex < q.b && !(D.vatLieu === false && q.vl)) : u.ds[x.instanceId] };
   }).filter((q) => q.x);
   function trung(cx, cy) {
@@ -9544,7 +9553,7 @@ const X3D = (function () {
   // Các điểm bao cả máy: chiều cao chung lấy theo đoạn thấp nhất, đoạn nào cao hơn thì tính riêng. Đang bật ống gió thì lấy cả đường ống và quạt
   function caMay(sau) {
     const [z0, z1] = chieuSau(sau), th = D.thang, thap = Math.min(...may.doan.map((d) => d.cao)), za = sau ? z0 : -100, b = goc8(0, may.tong, 0, thap + 50, za, z1); may.doan.forEach((d) => { if (d.cao > thap) b.push(...goc8(d.x0, d.x1, 0, d.cao, za, z1)); });
-    if (sau) Object.values(may.cum).forEach((x) => { if (x.sau) b.push(...goc8(x.x0, x.x1, x.y0, x.y1, x.z0, x.z1)); }); if (D.ong && may.khoGio) may.gio.forEach((q) => b.push(...goc8(...q)));
+    Object.values(may.cum).forEach((x) => { if (sau ? x.sau : x.roi) b.push(...goc8(x.x0, x.x1, x.y0, x.y1, x.z0, x.z1)); }); if (D.ong && may.khoGio) may.gio.forEach((q) => b.push(...goc8(...q)));
     const t = L.thuoc && !th ? L.thuoc.position.z + (sau ? -250 : 250) : 0; b.push(...(th ? [[0, D.hinh ? 0 : -520, 0]] : [[0, 0, t], [may.dai, 0, t]])); return b;
   }
   function canh(muot) {
@@ -9554,8 +9563,13 @@ const X3D = (function () {
     const c = D.chon || {}, doc = cam.aspect < 1, th = D.thang, sau = !!D.sau, X = may.tong, day = th && !D.hinh ? -520 : 0; let b, az, el, [z0, z1, zt] = chieuSau(sau);
     const cu = c.cum && may.cum[c.cum];
     if (cu) {
-      const x = (cu.x0 + cu.x1) / 2, y = (cu.y0 + cu.y1) / 2, w = Math.max(cu.x1 - cu.x0, 700) * 0.62 + 150, h = Math.max(cu.y1 - cu.y0, 600) * 0.6 + 120; if (cu.sau || cu.gio) { z0 = cu.z0; z1 = cu.z1; zt = (z0 + z1) / 2; }
+      const x = (cu.x0 + cu.x1) / 2, y = (cu.y0 + cu.y1) / 2, w = Math.max(cu.x1 - cu.x0, 700) * 0.62 + 150, h = Math.max(cu.y1 - cu.y0, 600) * 0.6 + 120; if (cu.sau || cu.gio || cu.roi) { z0 = cu.z0; z1 = cu.z1; zt = (z0 + z1) / 2; }
       b = goc8(x - w, x + w, Math.max(0, y - h), y + h, z0, z1); az = cu.gio ? -28 : -20; el = cu.gio ? 14 : 12;
+      // Khung cuộn đứng trước máy thường quay ngang với máy: ra đứng chếch hẳn về phía thoáng, là phía không có đồ đứng rời khác nằm sát bên. Đứng một mình thì nhìn vào mặt trước của khung
+      if (cu.roi === 2) {
+        const ke = Object.values(may.cum).filter((q) => q.roi === 2 && q !== cu).map((q) => (q.x0 + q.x1) / 2 - x).sort((p, q) => Math.abs(p) - Math.abs(q))[0], k = may.khoi.find((q) => q.cum === cu.id && q.F);
+        az = ((ke === undefined ? k && Math.sin(k.F.g) < 0 : ke > 0) ? -43 : 43) * may.chieu;
+      }
     }
     else if (c.vl && may.vl[c.vl]) { const [p, q] = may.vl[c.vl].x; b = goc8(p - 100, q + 100, 0, may.cao, z0, z1); az = doc ? -42 : -14; el = 9; }
     else if (c.doan !== undefined) { const d = may.doan[c.doan]; b = goc8(d.x0 - 40, d.x1 + 40, day, d.cao, z0, z1); az = sau ? -11 : -16; el = 9; }
@@ -9580,7 +9594,7 @@ const X3D = (function () {
     L.quay.forEach((x) => {
       x.userData.ds.forEach((e, i) => { const w = may.banh[e.i]; a.makeRotationZ(w.g0 + w.chieu * 2 * Math.PI * pha / w.n).setPosition(w.x, w.y, 0); x.setMatrixAt(i, a.multiply(maTran(e, b))); }); x.instanceMatrix.needsUpdate = true;
     });
-    [L.cuon, L.cuonR].forEach((x) => { if (!x) return; x.userData.ds.forEach((e, i) => { e.g = e.q.chieu * pha * may.buoc / e.q.r; x.setMatrixAt(i, maTran(e, b)); }); x.instanceMatrix.needsUpdate = true; });
+    L.cuon.forEach((x) => { x.userData.ds.forEach((e, i) => { e.g = e.q.chieu * pha * may.buoc / e.q.r; x.setMatrixAt(i, maTran(e, b)); }); x.instanceMatrix.needsUpdate = true; });
     L.dai[0].material.map.offset.x = -(pha % 1); if (L.duong) L.duong.material.map.offset.x = -(pha * 1.5 % 1);
     const vx = new T.Vector3(), vy = new T.Vector3(), vz = new T.Vector3(0, 0, 1);
     ['sp', 'kep'].forEach((ten) => {
@@ -9626,7 +9640,7 @@ const X3D = (function () {
     },
     // Đọc và kiểm tra một file mô hình (đã JSON.parse); khoaMay: tên để gọi lại (mã phiên bản tài liệu). File hỏng thì ném lỗi có chữ hai thứ tiếng. Không cần WebGL
     doc(khoaMay, j) { const m = boDo(kiem(j)); if (khoaMay) nap.set(khoaMay, m); return m; },
-    may: (khoaMay) => nap.get(khoaMay) || null, lui,
+    may: (khoaMay) => nap.get(khoaMay) || null, lui, toi,
     quen(khoaMay) { nap.delete(khoaMay); },
     // Gắn vào ô chứa. d: { ma: khoaMay, chon: { doan | cum | vl | loai }, nhan, vatLieu, thang, chay, toi, khiChon, le, xoay, hinh }; xoay: khung đang bị CSS xoay 90° theo chiều kim đồng hồ;
     // hinh: chỉ còn hình, không nhãn, không thước, không làm mờ; chọn cụm thì máy quay đứng yên. Đổi cỡ khung mà người xem đã tự xoay, phóng thì giữ nguyên chỗ đang nhìn
@@ -9723,20 +9737,20 @@ function m3dXuong(ds) {
   return Object.keys(o).sort((a, b) => !a - !b || xep(a) - xep(b) || a.localeCompare(b, 'vi', { numeric: true })).map((k) => ({ k, ten: k ? m3dHai(k) : ['Chưa rõ xưởng', '未分车间'], ds: o[k].slice().sort((a, b) => thu(a) - thu(b)) }));
 }
 // Chỗ đứng của từng máy trên hình: hai xưởng đối diện nhau qua lối đi giữa, các máy trong xưởng song song.
-// Nhìn từ trên xuống: xưởng thứ nhất bên trái, máy đầu dãy ở trên cùng (cả hai đổi được trong bảng "Xếp vị trí máy"). Xưởng lẻ và nhóm chưa rõ xưởng nằm sàn riêng phía sau. Khoảng cách là số tạm, máy có khung đứng phía sau thì rộng thêm cho khỏi chồng lên máy bên cạnh. mm
+// Nhìn từ trên xuống: xưởng thứ nhất bên trái, máy đầu dãy ở trên cùng (cả hai đổi được trong bảng "Xếp vị trí máy"). Xưởng lẻ và nhóm chưa rõ xưởng nằm sàn riêng phía sau. Khoảng cách là số tạm, máy có khung đứng phía sau hay phía trước thì rộng thêm cho khỏi chồng lên máy bên cạnh. mm
 function m3dXep(xs, mb) {
-  const HANG = 4300, LE = 2600, HAI = 3100, GIUA = 4600, gan = !!mb && mb.dauDay === 'gan', vao = !(mb && mb.dauGiua === 'ra'), dai = (x) => (x.m ? x.m.tong : 24000), lui = (x) => X3D.lui(x.m), co = xs.filter((g) => g.k), khoi = [], khu = [], may = []; let z1 = 0;
+  const HANG = 4300, LE = 2600, HAI = 3100, GIUA = 4600, gan = !!mb && mb.dauDay === 'gan', vao = !(mb && mb.dauGiua === 'ra'), dai = (x) => (x.m ? x.m.tong : 24000), lui = (x) => X3D.lui(x.m), toi = (x) => X3D.toi(x.m), co = xs.filter((g) => g.k), khoi = [], khu = [], may = []; let z1 = 0;
   for (let i = 0; i < co.length; i += 2) khoi.push(co.slice(i, i + 2)); xs.filter((g) => !g.k).forEach((g) => khoi.push([g]));
   khoi.forEach((cap) => {
-    const sau = Math.max(...cap.map((g) => g.ds.reduce((t, x) => t + HANG + lui(x), 0))), z0 = z1 - LE - sau - 300;
+    const sau = Math.max(...cap.map((g) => g.ds.reduce((t, x) => t + HANG + lui(x) + toi(x), 0))), z0 = z1 - LE - sau - 300;
     cap.forEach((g, i) => {
       const r = Math.max(...g.ds.map(dai)) + HAI * 2, le = cap.length < 2, trai = !le && (i === 0) !== !!(mb && mb.doiBen), x0 = le ? -r / 2 : trai ? -GIUA / 2 - r : GIUA / 2, h = gan ? -1 : 1; let z = z1 - LE - (gan ? 0 : sau);
       khu[xs.indexOf(g)] = { ten: g.ten, x0, x1: x0 + r, z0, z1 };
       // Đầu máy phía lối đi thẳng hàng với nhau. di: chiều chạy trên hình (1 sang phải); máy quay nửa vòng khi chiều đó ngược với chiều chạy trên bản vẽ của máy.
-      // z đi từ đầu dãy tới cuối dãy; chỗ thêm của máy nằm ở phía lưng nó: phía xa người xem, máy quay nửa vòng thì phía gần
+      // z đi từ đầu dãy tới cuối dãy. Chỗ thêm cho đồ đứng sau máy (lui) nằm ở phía lưng: phía xa người xem, máy quay nửa vòng thì phía gần. Chỗ thêm cho đồ đứng trước máy (toi) nằm phía ngược lại
       g.ds.forEach((x) => {
-        const di = !le && trai === vao ? -1 : 1, nguoc = di !== (x.m && x.m.chieu < 0 ? -1 : 1), them = lui(x);
-        may.push({ ma: x.ma, khoa: x.m ? x.tl.id : '', x: trai ? x0 + r - HAI - dai(x) : x0 + HAI, z: z + h * (HANG / 2 + (nguoc === gan ? them : 0)), dai: dai(x), di, nguoc, so: x.so, nhan: x.m ? m3dNgan(x) : ['', ''], tt: x.tt }); z += h * (HANG + them);
+        const di = !le && trai === vao ? -1 : 1, nguoc = di !== (x.m && x.m.chieu < 0 ? -1 : 1), a = lui(x), b = toi(x);
+        may.push({ ma: x.ma, khoa: x.m ? x.tl.id : '', x: trai ? x0 + r - HAI - dai(x) : x0 + HAI, z: z + h * (HANG / 2 + (nguoc === gan ? a : b)), dai: dai(x), di, nguoc, so: x.so, nhan: x.m ? m3dNgan(x) : ['', ''], tt: x.tt }); z += h * (HANG + a + b);
       });
     });
     z1 = z0 - GIUA;
@@ -9859,7 +9873,7 @@ function m3dBenMay(t) {
   // Chỗ đứng của cụm: cách đầu vào bao nhiêu, phía sau máy hay ngoài khuôn máy, cao bao nhiêu
   const choDung = (y) => {
     const v = m3dXa(m, (y.x0 + y.x1) / 2), h = m3dM((y.y0 + y.y1) / 2), [a, b] = v < 0 ? [`trước đầu vào ${m3dM(-v)} m`, `入料端外${m3dM(-v)}米`] : v > m.dai ? [`sau đầu ra ${m3dM(v - m.dai)} m`, `出料端外${m3dM(v - m.dai)}米`] : [`${m3dM(v)} m từ đầu vào`, `距入料端${m3dM(v)}米`];
-    return L(`${a}${y.sau ? ', phía sau máy' : ''}, cao ${h} m`, `${b}${y.sau ? '，机器背面' : ''}，高${h}米`);
+    return L(`${a}${y.sau ? ', phía sau máy' : y.roi ? ', đứng trước máy' : ''}, cao ${h} m`, `${b}${y.sau ? '，机器背面' : y.roi ? '，机前独立放置' : ''}，高${h}米`);
   };
   const tu = (a, b) => { const [p, q] = [m3dXa(m, a), m3dXa(m, b)]; return L(`${m3dM(Math.min(p, q))} → ${m3dM(Math.max(p, q))} m`, ''); };
   if (c.cum) {
@@ -9877,11 +9891,11 @@ function m3dBenMay(t) {
   if (c.loai) return the(`<h2>${m3dTx(X3D.LOAI[c.loai].slice(0, 2))}</h2><div class="x3dds" style="margin-top:12px">${tat.filter((y) => y.loai === c.loai).map((y) => dong(y, 1)).join('')}</div>`, '');
   if (c.doan !== undefined) {
     // Đang đứng phía nào thì nhóm cụm của phía đó đứng trước
-    const d = m.doan[c.doan], trong = tat.filter((y) => y.d === c.doan), nhom = (vi, zh, f) => { const ds = trong.filter(f); return ds.length ? h3(vi, zh) + `<div class="x3dds">${ds.map((y) => dong(y)).join('')}</div>` : ''; }, truoc = (y) => !y.sau && !y.gio;
-    const mat = nhom('Cụm máy trong đoạn', '本段机构', (y) => truoc(y) && !phu(y)) + nhom('Con lăn kéo, hút, khí', '牵引、吸口、气源', (y) => truoc(y) && phu(y)), lung = nhom('Phía sau máy', '机器背面', (y) => y.sau), qua = vl.filter(([, v]) => v.x[0] < d.x1 && v.x[1] > d.x0);
+    const d = m.doan[c.doan], trong = tat.filter((y) => y.d === c.doan), nhom = (vi, zh, f) => { const ds = trong.filter(f); return ds.length ? h3(vi, zh) + `<div class="x3dds">${ds.map((y) => dong(y)).join('')}</div>` : ''; }, truoc = (y) => !y.sau && !y.gio && !y.roi, an = (vi, zh) => `<p class="muted" style="margin:12px 0 0">${L(vi, zh)}</p>`;
+    const mat = nhom('Cụm máy trong đoạn', '本段机构', (y) => truoc(y) && !phu(y)) + nhom('Con lăn kéo, hút, khí', '牵引、吸口、气源', (y) => truoc(y) && phu(y)), lung = nhom('Phía sau máy', '机器背面', (y) => y.sau), roi = nhom('Đứng trước máy', '机前放置', (y) => y.roi === 2), qua = vl.filter(([, v]) => v.x[0] < d.x1 && v.x[1] > d.x0);
     return the(`<h2>${m3dDoanN(c.doan)}<span class="x3dt2">${m3dTx(d.ten)}</span></h2>
       ${m3dDl([[L('Dài', '长度'), m3dM(d.x1 - d.x0, 2) + ' m'], [L('Cao', '高度'), m3dM(d.cao, 2) + ' m'], [L('Tính từ đầu vào', '距入料端'), tu(d.x0, d.x1)]])}
-      ${t.bat.sau && trong.some((y) => y.roi) ? `<p class="muted" style="margin:12px 0 0">${L('Tủ điện, máy keo đứng rời phía sau đang ẩn để nhìn rõ mô tơ, dây đai. Bấm vào tên bên dưới để xem.', '后方独立放置的电柜、胶机已暂时隐藏，以便看清电机和同步带；点击下方名称即可查看。')}</p>` : ''}${t.bat.sau ? lung + mat : mat + lung}${nhom('Ống gió, quạt', '风管·风机', (y) => y.gio)}
+      ${t.bat.sau && trong.some((y) => y.roi === 1) ? an('Tủ điện, máy keo đứng rời phía sau đang ẩn để nhìn rõ mô tơ, dây đai. Bấm vào tên bên dưới để xem.', '后方独立放置的电柜、胶机已暂时隐藏，以便看清电机和同步带；点击下方名称即可查看。') : !t.bat.sau && trong.some((y) => y.roi === 2) ? an('Khung cuộn đứng trước máy đang ẩn để nhìn rõ máy. Bấm vào tên bên dưới để xem.', '机前独立放置的料架已暂时隐藏，以便看清机器；点击下方名称即可查看。') : ''}${t.bat.sau ? lung + mat + roi : mat + roi + lung}${nhom('Ống gió, quạt', '风管·风机', (y) => y.gio)}
       ${qua.length ? h3('Vật liệu qua đoạn này', '经过本段的材料') + vls(qua) : ''}`, '');
   }
   const dem = {}; tat.forEach((y) => { dem[y.loai] = (dem[y.loai] || 0) + 1; });
@@ -9930,7 +9944,8 @@ const m3dCumCua = (m, o) => (!m ? [] : o.cum ? [m.cum[o.cum]].filter(Boolean) : 
 // Chọn cụm nào thì đứng về phía của cụm đó. Ống gió, quạt phía nào cũng thấy nên chỉ cần đang bật. Chạm vào tấm lưng trên hình thì giữ phía đang đứng, kể cả khi người xem tự xoay ra sau
 function m3dPhia(o, hinh) {
   const b = m3dS().bat, x = m3dTinh().x, cs = m3dCumCua(x && x.m, o), c = cs.filter((y) => !y.gio); if (cs.length && !c.length) b.ong = true;
-  if (c.length) { if (c.every((y) => y.sau === c[0].sau)) b.sau = !!c[0].sau; } else if (o.vl) b.sau = false; else if (hinh && !cs.length) b.sau = X3D.phiaSau;
+  const q = c.filter((y) => y.roi !== 2), d = q.length ? q : c;          // khung đứng trước máy có mô tơ riêng: chọn "Mô tơ, dây đai" vẫn ra phía sau, nơi có gần hết mô tơ
+  if (c.length) { if (d.every((y) => y.sau === d[0].sau)) b.sau = !!d[0].sau; } else if (o.vl) b.sau = false; else if (hinh && !cs.length) b.sau = X3D.phiaSau;
 }
 // Lúc chỉ còn hình: chạm vào cụm thì chỉ hiện tên ở góc, chạm vào tấm lưng hay ra ngoài máy thì thôi chọn; máy quay đứng yên
 function m3dChon(o, hinh) { const s = m3dS(), h = m3dHinh(); if (h && o.doan !== undefined) o = {}; if (JSON.stringify(o) === JSON.stringify(s.chon)) return; m3dPhia(o, hinh); s.chon = o; if (s.kin && !h && Object.keys(o).length) s.bat.ts = true; m3dVe(); }
