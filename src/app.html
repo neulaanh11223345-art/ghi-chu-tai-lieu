@@ -8665,20 +8665,20 @@ function m3dXuong(ds) {
   return Object.keys(o).sort((a, b) => !a - !b || xep(a) - xep(b) || a.localeCompare(b, 'vi', { numeric: true })).map((k) => ({ k, ten: k ? m3dHai(k) : ['Chưa rõ xưởng', '未分车间'], ds: o[k].slice().sort((a, b) => thu(a) - thu(b)) }));
 }
 // Chỗ đứng của từng máy trên hình: hai xưởng đối diện nhau qua lối đi giữa, các máy trong xưởng song song.
-// Nhìn từ trên xuống: xưởng thứ nhất bên trái, máy đầu dãy ở trên cùng (cả hai đổi được trong bảng "Xếp vị trí máy"). Xưởng lẻ và nhóm chưa rõ xưởng nằm sàn riêng phía sau. Khoảng cách là số tạm, máy có khung đứng phía sau thì rộng thêm cho khỏi chồng lên máy bên cạnh. mm
+// Nhìn từ trên xuống: xưởng thứ nhất bên trái, máy đầu dãy ở trên cùng (cả hai đổi được trong bảng "Xếp vị trí máy"). Xưởng lẻ và nhóm chưa rõ xưởng nằm sàn riêng phía sau. Khoảng cách là số tạm, máy có khung đứng phía sau hay phía trước thì rộng thêm cho khỏi chồng lên máy bên cạnh. mm
 function m3dXep(xs, mb) {
-  const HANG = 4300, LE = 2600, HAI = 3100, GIUA = 4600, gan = !!mb && mb.dauDay === 'gan', vao = !(mb && mb.dauGiua === 'ra'), dai = (x) => (x.m ? x.m.tong : 24000), lui = (x) => X3D.lui(x.m), co = xs.filter((g) => g.k), khoi = [], khu = [], may = []; let z1 = 0;
+  const HANG = 4300, LE = 2600, HAI = 3100, GIUA = 4600, gan = !!mb && mb.dauDay === 'gan', vao = !(mb && mb.dauGiua === 'ra'), dai = (x) => (x.m ? x.m.tong : 24000), lui = (x) => X3D.lui(x.m), toi = (x) => X3D.toi(x.m), co = xs.filter((g) => g.k), khoi = [], khu = [], may = []; let z1 = 0;
   for (let i = 0; i < co.length; i += 2) khoi.push(co.slice(i, i + 2)); xs.filter((g) => !g.k).forEach((g) => khoi.push([g]));
   khoi.forEach((cap) => {
-    const sau = Math.max(...cap.map((g) => g.ds.reduce((t, x) => t + HANG + lui(x), 0))), z0 = z1 - LE - sau - 300;
+    const sau = Math.max(...cap.map((g) => g.ds.reduce((t, x) => t + HANG + lui(x) + toi(x), 0))), z0 = z1 - LE - sau - 300;
     cap.forEach((g, i) => {
       const r = Math.max(...g.ds.map(dai)) + HAI * 2, le = cap.length < 2, trai = !le && (i === 0) !== !!(mb && mb.doiBen), x0 = le ? -r / 2 : trai ? -GIUA / 2 - r : GIUA / 2, h = gan ? -1 : 1; let z = z1 - LE - (gan ? 0 : sau);
       khu[xs.indexOf(g)] = { ten: g.ten, x0, x1: x0 + r, z0, z1 };
       // Đầu máy phía lối đi thẳng hàng với nhau. di: chiều chạy trên hình (1 sang phải); máy quay nửa vòng khi chiều đó ngược với chiều chạy trên bản vẽ của máy.
-      // z đi từ đầu dãy tới cuối dãy; chỗ thêm của máy nằm ở phía lưng nó: phía xa người xem, máy quay nửa vòng thì phía gần
+      // z đi từ đầu dãy tới cuối dãy. Chỗ thêm cho đồ đứng sau máy (lui) nằm ở phía lưng: phía xa người xem, máy quay nửa vòng thì phía gần. Chỗ thêm cho đồ đứng trước máy (toi) nằm phía ngược lại
       g.ds.forEach((x) => {
-        const di = !le && trai === vao ? -1 : 1, nguoc = di !== (x.m && x.m.chieu < 0 ? -1 : 1), them = lui(x);
-        may.push({ ma: x.ma, khoa: x.m ? x.tl.id : '', x: trai ? x0 + r - HAI - dai(x) : x0 + HAI, z: z + h * (HANG / 2 + (nguoc === gan ? them : 0)), dai: dai(x), di, nguoc, so: x.so, nhan: x.m ? m3dNgan(x) : ['', ''], tt: x.tt }); z += h * (HANG + them);
+        const di = !le && trai === vao ? -1 : 1, nguoc = di !== (x.m && x.m.chieu < 0 ? -1 : 1), a = lui(x), b = toi(x);
+        may.push({ ma: x.ma, khoa: x.m ? x.tl.id : '', x: trai ? x0 + r - HAI - dai(x) : x0 + HAI, z: z + h * (HANG / 2 + (nguoc === gan ? a : b)), dai: dai(x), di, nguoc, so: x.so, nhan: x.m ? m3dNgan(x) : ['', ''], tt: x.tt }); z += h * (HANG + a + b);
       });
     });
     z1 = z0 - GIUA;
@@ -8801,7 +8801,7 @@ function m3dBenMay(t) {
   // Chỗ đứng của cụm: cách đầu vào bao nhiêu, phía sau máy hay ngoài khuôn máy, cao bao nhiêu
   const choDung = (y) => {
     const v = m3dXa(m, (y.x0 + y.x1) / 2), h = m3dM((y.y0 + y.y1) / 2), [a, b] = v < 0 ? [`trước đầu vào ${m3dM(-v)} m`, `入料端外${m3dM(-v)}米`] : v > m.dai ? [`sau đầu ra ${m3dM(v - m.dai)} m`, `出料端外${m3dM(v - m.dai)}米`] : [`${m3dM(v)} m từ đầu vào`, `距入料端${m3dM(v)}米`];
-    return L(`${a}${y.sau ? ', phía sau máy' : ''}, cao ${h} m`, `${b}${y.sau ? '，机器背面' : ''}，高${h}米`);
+    return L(`${a}${y.sau ? ', phía sau máy' : y.roi ? ', đứng trước máy' : ''}, cao ${h} m`, `${b}${y.sau ? '，机器背面' : y.roi ? '，机前独立放置' : ''}，高${h}米`);
   };
   const tu = (a, b) => { const [p, q] = [m3dXa(m, a), m3dXa(m, b)]; return L(`${m3dM(Math.min(p, q))} → ${m3dM(Math.max(p, q))} m`, ''); };
   if (c.cum) {
@@ -8819,11 +8819,11 @@ function m3dBenMay(t) {
   if (c.loai) return the(`<h2>${m3dTx(X3D.LOAI[c.loai].slice(0, 2))}</h2><div class="x3dds" style="margin-top:12px">${tat.filter((y) => y.loai === c.loai).map((y) => dong(y, 1)).join('')}</div>`, '');
   if (c.doan !== undefined) {
     // Đang đứng phía nào thì nhóm cụm của phía đó đứng trước
-    const d = m.doan[c.doan], trong = tat.filter((y) => y.d === c.doan), nhom = (vi, zh, f) => { const ds = trong.filter(f); return ds.length ? h3(vi, zh) + `<div class="x3dds">${ds.map((y) => dong(y)).join('')}</div>` : ''; }, truoc = (y) => !y.sau && !y.gio;
-    const mat = nhom('Cụm máy trong đoạn', '本段机构', (y) => truoc(y) && !phu(y)) + nhom('Con lăn kéo, hút, khí', '牵引、吸口、气源', (y) => truoc(y) && phu(y)), lung = nhom('Phía sau máy', '机器背面', (y) => y.sau), qua = vl.filter(([, v]) => v.x[0] < d.x1 && v.x[1] > d.x0);
+    const d = m.doan[c.doan], trong = tat.filter((y) => y.d === c.doan), nhom = (vi, zh, f) => { const ds = trong.filter(f); return ds.length ? h3(vi, zh) + `<div class="x3dds">${ds.map((y) => dong(y)).join('')}</div>` : ''; }, truoc = (y) => !y.sau && !y.gio && !y.roi, an = (vi, zh) => `<p class="muted" style="margin:12px 0 0">${L(vi, zh)}</p>`;
+    const mat = nhom('Cụm máy trong đoạn', '本段机构', (y) => truoc(y) && !phu(y)) + nhom('Con lăn kéo, hút, khí', '牵引、吸口、气源', (y) => truoc(y) && phu(y)), lung = nhom('Phía sau máy', '机器背面', (y) => y.sau), roi = nhom('Đứng trước máy', '机前放置', (y) => y.roi === 2), qua = vl.filter(([, v]) => v.x[0] < d.x1 && v.x[1] > d.x0);
     return the(`<h2>${m3dDoanN(c.doan)}<span class="x3dt2">${m3dTx(d.ten)}</span></h2>
       ${m3dDl([[L('Dài', '长度'), m3dM(d.x1 - d.x0, 2) + ' m'], [L('Cao', '高度'), m3dM(d.cao, 2) + ' m'], [L('Tính từ đầu vào', '距入料端'), tu(d.x0, d.x1)]])}
-      ${t.bat.sau && trong.some((y) => y.roi) ? `<p class="muted" style="margin:12px 0 0">${L('Tủ điện, máy keo đứng rời phía sau đang ẩn để nhìn rõ mô tơ, dây đai. Bấm vào tên bên dưới để xem.', '后方独立放置的电柜、胶机已暂时隐藏，以便看清电机和同步带；点击下方名称即可查看。')}</p>` : ''}${t.bat.sau ? lung + mat : mat + lung}${nhom('Ống gió, quạt', '风管·风机', (y) => y.gio)}
+      ${t.bat.sau && trong.some((y) => y.roi === 1) ? an('Tủ điện, máy keo đứng rời phía sau đang ẩn để nhìn rõ mô tơ, dây đai. Bấm vào tên bên dưới để xem.', '后方独立放置的电柜、胶机已暂时隐藏，以便看清电机和同步带；点击下方名称即可查看。') : !t.bat.sau && trong.some((y) => y.roi === 2) ? an('Khung cuộn đứng trước máy đang ẩn để nhìn rõ máy. Bấm vào tên bên dưới để xem.', '机前独立放置的料架已暂时隐藏，以便看清机器；点击下方名称即可查看。') : ''}${t.bat.sau ? lung + mat + roi : mat + roi + lung}${nhom('Ống gió, quạt', '风管·风机', (y) => y.gio)}
       ${qua.length ? h3('Vật liệu qua đoạn này', '经过本段的材料') + vls(qua) : ''}`, '');
   }
   const dem = {}; tat.forEach((y) => { dem[y.loai] = (dem[y.loai] || 0) + 1; });
@@ -8872,7 +8872,8 @@ const m3dCumCua = (m, o) => (!m ? [] : o.cum ? [m.cum[o.cum]].filter(Boolean) : 
 // Chọn cụm nào thì đứng về phía của cụm đó. Ống gió, quạt phía nào cũng thấy nên chỉ cần đang bật. Chạm vào tấm lưng trên hình thì giữ phía đang đứng, kể cả khi người xem tự xoay ra sau
 function m3dPhia(o, hinh) {
   const b = m3dS().bat, x = m3dTinh().x, cs = m3dCumCua(x && x.m, o), c = cs.filter((y) => !y.gio); if (cs.length && !c.length) b.ong = true;
-  if (c.length) { if (c.every((y) => y.sau === c[0].sau)) b.sau = !!c[0].sau; } else if (o.vl) b.sau = false; else if (hinh && !cs.length) b.sau = X3D.phiaSau;
+  const q = c.filter((y) => y.roi !== 2), d = q.length ? q : c;          // khung đứng trước máy có mô tơ riêng: chọn "Mô tơ, dây đai" vẫn ra phía sau, nơi có gần hết mô tơ
+  if (c.length) { if (d.every((y) => y.sau === d[0].sau)) b.sau = !!d[0].sau; } else if (o.vl) b.sau = false; else if (hinh && !cs.length) b.sau = X3D.phiaSau;
 }
 // Lúc chỉ còn hình: chạm vào cụm thì chỉ hiện tên ở góc, chạm vào tấm lưng hay ra ngoài máy thì thôi chọn; máy quay đứng yên
 function m3dChon(o, hinh) { const s = m3dS(), h = m3dHinh(); if (h && o.doan !== undefined) o = {}; if (JSON.stringify(o) === JSON.stringify(s.chon)) return; m3dPhia(o, hinh); s.chon = o; if (s.kin && !h && Object.keys(o).length) s.bat.ts = true; m3dVe(); }

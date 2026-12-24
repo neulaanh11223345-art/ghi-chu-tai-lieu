@@ -1,4 +1,4 @@
-// v1.55 – v1.59: kiểm thử phần đọc file mô hình 3D (src/may3d.js) và cách xếp các chuyền trong toàn cảnh. Chạy trong vm, không cần trình duyệt hay three.js.
+// v1.55 – v1.61: kiểm thử phần đọc file mô hình 3D (src/may3d.js) và cách xếp các chuyền trong toàn cảnh. Chạy trong vm, không cần trình duyệt hay three.js.
 // File mô hình là file người dùng nhập vào nên phải chịu được mọi thứ sai: báo lỗi rõ hai thứ tiếng, không treo, không vẽ ra số hỏng.
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -70,7 +70,7 @@ test('mô hình 3D: chữ trong file giữ nguyên là chữ, cắt bớt nếu 
 test('mô hình 3D: xếp các chuyền theo xưởng, không chồng nhau, chuyền chưa rõ xưởng nằm sau cùng', () => {
   const c2 = vm.createContext({ X3D });
   vm.runInContext(app.slice(app.indexOf('const m3dHai = '), app.indexOf('const m3dTx = ')) + app.slice(app.indexOf('function m3dXuong(ds)'), app.indexOf('// Đọc file mô hình: bản đã giữ trên máy')) + ';globalThis.F={m3dXuong,m3dXep};', c2);
-  const ds = Array.from({ length: 16 }, (_, i) => ({ ma: 'TEST' + String(i + 1).padStart(2, '0'), so: String(i + 1), xu: i > 13 ? '' : 'TEST Xưởng ' + (i % 2 + 1) + ' · ' + (i % 2 + 1) + '#车间', tt: null, m: i === 3 ? { tong: 31000, sau: 0 } : null, tl: i === 3 ? { id: 'T4' } : null }));
+  const ds = Array.from({ length: 16 }, (_, i) => ({ ma: 'TEST' + String(i + 1).padStart(2, '0'), so: String(i + 1), xu: i > 13 ? '' : 'TEST Xưởng ' + (i % 2 + 1) + ' · ' + (i % 2 + 1) + '#车间', tt: null, m: i === 3 ? { tong: 31000, sau: 0, truoc: 0 } : null, tl: i === 3 ? { id: 'T4' } : null }));
   const xs = c2.F.m3dXuong(ds);
   assert.equal(xs.map((g) => g.ten[0] + ':' + g.ds.length).join(), 'TEST Xưởng 1:7,TEST Xưởng 2:7,Chưa rõ xưởng:2'); assert.equal(xs[1].ten[1], '2#车间');
   [false, true].forEach((doc) => {
@@ -169,16 +169,16 @@ test('mô hình 3D: đọc file vị trí máy; xếp hai xưởng đối diện
   [null, 5, [], {}, { loai: 'mo-hinh-3d' }].forEach((j) => assert.throws(() => F.m3dMbDoc(j)));
   assert.throws(() => mb({ phienBan: 2 })); assert.throws(() => mb({ xuong: [] })); assert.throws(() => mb({ xuong: [{ ten: ['A'], may: ['T1', 'T1'] }] }), /File vị trí máy hỏng · /); assert.throws(() => mb({ xuong: [{ ten: ['A'], may: [{}] }] }));
   // Gắn chỗ đứng vào từng máy như m3dDs của app làm: [tên xưởng, thứ tự xưởng, thứ tự máy]
-  const xep = (b, sau) => F.m3dXep(F.m3dXuong(['T1', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7'].map((ma, i) => { const k = b.xuong.findIndex((g) => g.may.includes(ma)), cho = k < 0 ? null : [F.m3dMbTen(b.xuong[k]), k, b.xuong[k].may.indexOf(ma)]; return { ma, so: String(i + 1), xu: cho ? cho[0] : '', cho, tt: null, m: (sau || {})[ma] ? Object.assign({ tong: 30000, chieu: 1 }, sau[ma]) : null, tl: { id: ma } }; })), b), z = (r, ma) => r.may.find((x) => x.ma === ma);
+  const xep = (b, sau) => F.m3dXep(F.m3dXuong(['T1', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7'].map((ma, i) => { const k = b.xuong.findIndex((g) => g.may.includes(ma)), cho = k < 0 ? null : [F.m3dMbTen(b.xuong[k]), k, b.xuong[k].may.indexOf(ma)]; return { ma, so: String(i + 1), xu: cho ? cho[0] : '', cho, tt: null, m: (sau || {})[ma] ? Object.assign({ tong: 30000, chieu: 1, sau: 0, truoc: 0 }, sau[ma]) : null, tl: { id: ma } }; })), b), z = (r, ma) => r.may.find((x) => x.ma === ma);
   const a = xep(mb({}));
   assert.ok(z(a, 'T3').z < z(a, 'T1').z && z(a, 'T1').z < z(a, 'T2').z, 'máy đầu dãy ở phía xa'); assert.ok(z(a, 'T6').z < z(a, 'T4').z && z(a, 'T4').z < z(a, 'T5').z); assert.ok(z(a, 'T3').x + z(a, 'T3').dai < z(a, 'T6').x, 'xưởng thứ nhất bên trái, xưởng thứ hai bên phải');
   assert.equal(z(a, 'T3').di, -z(a, 'T6').di, 'hai xưởng quay mặt vào nhau'); assert.ok(a.may.some((x) => x.ma === 'T7'), 'máy chưa khai vị trí vẫn có mặt');
   const g = xep(mb({ dauDay: 'gan' })); assert.ok(z(g, 'T3').z > z(g, 'T1').z && z(g, 'T1').z > z(g, 'T2').z); const d = xep(mb({ doiBen: true })); assert.ok(z(d, 'T3').x > z(d, 'T6').x); const r = xep(mb({ dauGiua: 'ra' })); assert.equal(z(r, 'T3').di, -z(a, 'T3').di);
   [a, g, d, r].forEach((k) => k.may.forEach((x, i) => k.may.slice(i + 1).forEach((y) => assert.ok(x.x + x.dai < y.x || y.x + y.dai < x.x || Math.abs(x.z - y.z) >= 2700, x.ma + ' chồng ' + y.ma))));
-  // Máy có khung đứng phía sau: hàng máy giãn ra cho đủ chỗ ở phía lưng của đúng máy đó, vẫn nằm trong sàn; máy khác đứng cách như cũ
-  const SAU = { T3: { sau: 3400 }, T1: { sau: 2600, chieu: -1 }, T4: { sau: 3000 }, T5: { sau: 900 } };
+  // Máy có khung đứng phía sau hay phía trước: hàng máy giãn ra cho đủ chỗ ở đúng phía đó của đúng máy đó, vẫn nằm trong sàn; máy khác đứng cách như cũ
+  const SAU = { T3: { sau: 3400, truoc: 800 }, T1: { sau: 2600, truoc: 3900, chieu: -1 }, T4: { sau: 3000, truoc: 3300 }, T5: { sau: 900, truoc: 1500 }, T6: { sau: 0, truoc: 2600, chieu: -1 } };
   [{}, { dauDay: 'gan' }, { dauGiua: 'ra' }, { dauDay: 'gan', dauGiua: 'ra', doiBen: true }].forEach((b) => {
-    const k = xep(mb(b), SAU), cho = (x) => { const t = X3D.lui(SAU[x.ma]); return [x.z - 1350 - (x.nguoc ? 0 : t), x.z + 1350 + (x.nguoc ? t : 0)]; }; assert.deepEqual([X3D.lui(SAU.T3), X3D.lui(SAU.T5), X3D.lui(null)], [2300, 0, 0]);
+    const k = xep(mb(b), SAU), cho = (x) => { const s = X3D.lui(SAU[x.ma]), t = X3D.toi(SAU[x.ma]); return [x.z - 1350 - (x.nguoc ? t : s), x.z + 1350 + (x.nguoc ? s : t)]; }; assert.deepEqual([X3D.lui(SAU.T3), X3D.lui(SAU.T5), X3D.lui(null)], [2300, 0, 0]); assert.deepEqual([X3D.toi(SAU.T1), X3D.toi(SAU.T5), X3D.toi(null)], [2400, 0, 0]);
     k.may.forEach((x, i) => { const p = cho(x); assert.ok(k.khu.some((q) => x.x >= q.x0 && x.x + x.dai <= q.x1 && p[0] >= q.z0 && p[1] <= q.z1), x.ma + ' nằm trong sàn ' + JSON.stringify(b)); k.may.slice(i + 1).forEach((y) => { const q = cho(y); assert.ok(x.x + x.dai < y.x || y.x + y.dai < x.x || p[1] < q[0] || q[1] < p[0], x.ma + ' chồng ' + y.ma + ' ' + JSON.stringify(b)); }); });
     assert.notEqual(z(k, 'T1').nguoc, z(k, 'T3').nguoc, 'hai máy cùng dãy chạy ngược chiều bản vẽ thì quay lưng khác phía');
   });
@@ -205,4 +205,15 @@ test('mô hình 3D: cụm ở mặt sau, đồ đứng rời sau khung; camera c
   const n = X3D.doc('', ba(MSAU.filter((b, i) => i !== 3 && i !== 4), { cum: CUM9 })); assert.equal(n.lung, 0); assert.equal(co(n, 'sau'), 'tu');
   // Trong bộ quay nửa vòng và trong mẫu cũng vậy
   const q = X3D.doc('', ba([['nen', 1], ['h', 0, 1000, 0, 900, -800, 0, 'lung'], ['nen', 0], ['y', 1000, 0, 180, [['cum', 'tr'], ['h', 100, 200, 300, 400, 10, 300, 'den']]]], { cum: CUM9 })); assert.equal(q.lung, 1); assert.deepEqual([Math.round(q.cum.tr.x0), Math.round(q.cum.tr.x1), q.cum.tr.sau], [800, 900, 1]);
+});
+
+// ---- v1.61: khung cuộn đứng trước máy ----
+test('mô hình 3D: cụm đứng cách hẳn mặt trước máy là đồ đứng rời phía trước; cụm vươn ra từ máy thì không', () => {
+  const them = [{ id: 'kt', loai: 'xa', ngan: ['a', 'b'], ten: ['a', 'b'] }, { id: 'vuon', loai: 'khac', ngan: ['a', 'b'], ten: ['a', 'b'] }, { id: 'quat', loai: 'ong', ngan: ['a', 'b'], ten: ['a', 'b'] }], vl = { giay: { ten: ['a', 'b'], mau: '#ffffff' } };
+  const truoc = [['cum', 'kt'], ['y', 500, 2000, -90, [['h', 0, 900, 0, 700, 0, 300, 'thep'], ['nen', 2], ['h', 0, 900, 0, 700, 300, 310, 'kinh', 1], ['nen', 0], ['c', 400, 300, 200, [50, 200], 'giay', 0], ['d', [[0, 10, 0], [200, 10, 0]], [0, 60], 'giay', { vl: 'giay' }], ['n', 'n1', 60, 60, 1], ['m', [[0, 0, 0], [50, 0, 20]], 6, 'den'], ['e', 'thep', 0, 5, [[0, 0, 100, 0, 0, 50, -100, 0]]]]],
+    ['cum', 'vuon'], ['h', 100, 200, 300, 400, 0, 1900, 'thep'], ['nen', 3], ['cum', 'quat'], ['h', 0, 100, 900, 990, 2500, 2600, 'thep'], ['nen', 0]];
+  const m = X3D.doc('', ba([...MSAU, ...truoc], { cum: [...CUM9, ...them], vl })), roi = (k) => [...new Set([m.khoi, m.net, m.ong, m.tem, m.cuon, m.mem].flatMap((ds) => ds.filter((b) => b.roi === k).map((b) => b.cum)))].join();
+  assert.deepEqual(['kt', 'vuon', 'quat', 'tu', 'tr'].map((k) => [k, m.cum[k].roi, m.cum[k].sau]), [['kt', 2, 0], ['vuon', 0, 0], ['quat', 0, 0], ['tu', 1, 1], ['tr', 0, 1]]);
+  assert.equal(roi(1), 'tu'); assert.equal(roi(2), 'kt'); [m.khoi, m.net, m.ong, m.tem, m.cuon, m.mem].forEach((ds, i) => assert.ok(ds.some((b) => b.roi === 2), 'nhóm ' + i)); assert.ok(m.khoi.filter((b) => b.cum === 'kt').every((b) => b.roi === 2), 'cả tấm che của khung đó cũng ẩn theo');
+  assert.equal(m.truoc, 2900); assert.equal(X3D.toi(m), 1400); assert.equal(X3D.toi(X3D.doc('', ba(MSAU, { cum: CUM9 }))), 0, 'máy không có đồ phía trước thì đứng cách như cũ');
 });
