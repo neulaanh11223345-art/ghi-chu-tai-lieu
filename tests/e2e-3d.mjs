@@ -1,4 +1,4 @@
-// v1.55 – v1.58: kiểm thử màn Mô hình 3D trên bản xem thử (docs/demo.html) bằng Playwright, có vẽ WebGL thật.
+// v1.55 – v1.59: kiểm thử màn Mô hình 3D trên bản xem thử (docs/demo.html) bằng Playwright, có vẽ WebGL thật.
 // Bấm như người dùng: toàn cảnh xưởng → chọn chuyền → mở máy → chọn đoạn, cụm, vật liệu → nhập file mô hình → bản mới → mở từ Tài liệu.
 // Dữ liệu là máy mẫu TEST tự nghĩ ra (moHinhMau trong src/demo/demo-extra.js).
 // Chạy: node tools/build.mjs && node tests/e2e-3d.mjs [thư-mục-ảnh] [phần]. Phần: 1 xem máy và nhập file, 2 kín màn hình trên điện thoại, 3 máy tính, 4 không có WebGL;
@@ -82,7 +82,7 @@ lam[1] = async () => {
   await nap('a.json', Buffer.from('không phải json')); await p.waitForFunction(() => /Đây không phải file mô hình 3D/.test(document.querySelector('#m3dErr').textContent)); assert.ok(await khoa());
   await nap('b.json', mau((j) => { j.khoi[4][1] = 'x'; })); await p.waitForFunction(() => /File mô hình hỏng ở khối 5/.test(document.querySelector('#m3dErr').textContent)); assert.ok(await khoa());
   await nap('c.json', mau((j) => { j.chuyen = 'VKY23'; j.ten = ['TEST <b>máy</b> hai', 'TEST 二']; })); await p.waitForSelector('#m3dMaSel'); assert.equal(await p.inputValue('#m3dMaSel'), 'VKY23'); assert.equal(await chu('#m3dErr'), '');
-  assert.match(await chu('#m3dTom'), /TEST <b>máy<\/b> hai[\s\S]*4 đoạn, 16 cụm, 2 vật liệu/); await anh(p, '5-nhap'); await p.click('#m3dLuuNut'); await p.waitForFunction(() => m3dS().mo === 'VKY23' && !document.querySelector('#m3dTep')); await xong3d(p, 'may');
+  assert.match(await chu('#m3dTom'), /TEST <b>máy<\/b> hai[\s\S]*4 đoạn, 22 cụm, 2 vật liệu/); await anh(p, '5-nhap'); await p.click('#m3dLuuNut'); await p.waitForFunction(() => m3dS().mo === 'VKY23' && !document.querySelector('#m3dTep')); await xong3d(p, 'may');
   assert.match(await chu('.x3dtop'), /VKY23/); assert.equal(await p.locator('.x3dtop .chips button').count(), 2, 'đã có hai máy: hàng số để chuyển nhanh'); assert.match(await chu('#m3dBen'), /TEST <b>máy<\/b> hai/);
   // Nhập lại: thành bản mới của đúng tài liệu đó, bản cũ còn nguyên
   await p.click('#m3dBen > .card > .btns [data-act="m3dForm"]'); await nap('d.json', mau((j) => { j.chuyen = 'VKY23'; j.thongSo[0][1] = 'TEST 777'; })); await p.waitForSelector('#m3dMaSel'); assert.match(await chu('#m3dMoi'), /đã có mô hình/); await p.click('#m3dLuuNut'); await p.waitForFunction(() => /TEST 777/.test(document.querySelector('.x3dso').textContent));
@@ -103,6 +103,20 @@ lam[1] = async () => {
   // 9. Khung ngoài của máy: mặc định ẩn, bấm thì hiện
   const ngoai = () => p.evaluate(() => X3D._.L.luoi.concat(X3D._.L.gop).filter((x) => x.userData.lop === 3).map((x) => x.visible)); let ng = await ngoai(); assert.ok(ng.length && ng.every((v) => !v)); await p.click('#m3dCC [data-k="ngoai"]'); await yen(p); assert.ok((await ngoai()).every(Boolean)); await p.click('#m3dCC [data-k="ngoai"]');
 
+  // 9b. Mặt sau và ống gió. Bấm Mặt sau thì máy quay ra đứng phía sau; soi một đoạn thì tủ điện đứng rời ẩn đi cho khỏi che, chọn đúng nó thì hiện lại
+  const camZ = () => p.evaluate(() => X3D._.cam.position.z), hien = (f) => p.evaluate((g) => { const h = new Function('u', 'return ' + g), q = X3D._.L.luoi.concat(X3D._.L.gop, X3D._.L.cuonR || []).filter((x) => h(x.userData)).map((x) => x.visible); return q.length ? [q.some(Boolean), q.every(Boolean)].join() : 'không có'; }, f), nut = (k) => p.click(`#m3dCC [data-k="${k}"]`), chon = () => p.evaluate(() => JSON.stringify(m3dS().chon));
+  await p.click('#m3dDoan button:first-child'); await yen(p); assert.ok(await camZ() < 0, 'vừa xem giá cuộn đứng sau máy thì vẫn ở phía sau'); await nut('sau'); await yen(p); assert.ok(await camZ() > 0, 'bấm lại Mặt sau thì về phía trước'); const xa1 = await xa(); assert.equal(await hien('u.lop === 4'), 'true,true', 'ống gió bật sẵn');
+  await nut('ong'); await yen(p); assert.equal(await hien('u.lop === 4'), 'false,false'); assert.ok(await xa() < xa1 * 0.95, 'tắt ống gió thì máy to ra'); await nut('ong'); await yen(p); assert.ok(Math.abs(await xa() - xa1) < 0.05);
+  await nut('sau'); await yen(p); assert.ok(await camZ() < 0, 'ra phía sau'); assert.equal(await hien('u.roi === 1 && u.xa !== 0 && u.lop < 2'), 'true,true', 'nhìn cả máy: thấy tủ điện'); await anh(p, '9-mat-sau');
+  await p.click('#m3dDoan [data-doan="0"]'); await yen(p); assert.ok(await camZ() < 0, 'chọn đoạn thì vẫn ở phía sau'); assert.equal(await hien('u.roi === 1'), 'false,false', 'soi đoạn: đồ đứng rời ẩn đi'); assert.match(await chu('#m3dBen'), /đang ẩn để nhìn rõ[\s\S]*Phía sau máy[\s\S]*TEST trục kéo 1[\s\S]*Cụm máy trong đoạn[\s\S]*Ống gió, quạt[\s\S]*TEST quạt gió/); await anh(p, '9-sau-doan');
+  await p.click('#m3dBen [data-cum="tu1"]'); await yen(p); assert.ok((await hien('u.roi === 1 && u.xa !== 1 && u.lop < 2')).startsWith('true'), 'chọn tủ điện thì hiện lại'); assert.match(await chu('#m3dBen'), /1,4 m từ đầu vào, phía sau máy/);
+  // Chạm trên hình từ phía sau; chọn cụm mặt trước thì tự quay về phía trước; bấm Mặt sau lúc đó thì xem đoạn chứa cụm
+  await p.click('#m3dDoan [data-doan="2"]'); await yen(p); await p.evaluate(() => window.scrollTo(0, 0)); await p.mouse.click(...(await diem(p, 5580, 630, -330))); await p.waitForFunction(() => m3dS().chon.cum === 'truc2'); await yen(p); assert.ok(await camZ() < 0); await anh(p, '9-truc');
+  await p.click('#m3dDoan [data-doan="1"]'); await p.click('#m3dBen [data-cum="ep1"]'); await yen(p); assert.ok(await camZ() > 0, 'cụm mặt trước'); await nut('sau'); await yen(p); assert.equal(await chon(), '{"doan":1}'); assert.ok(await camZ() < 0);
+  // Tắt ống gió rồi chọn quạt trong bảng: tự bật lại. Đang chọn quạt mà tắt thì thôi chọn. Đổi sang máy khác thì lại đứng phía trước
+  await nut('ong'); await p.click('#m3dDoan button:first-child'); await p.click('#m3dLoai [data-loai="ong"]'); assert.equal(await p.locator('#m3dBen [data-cum]').count(), 3); await p.click('#m3dBen [data-cum="quat1"]'); await yen(p); assert.equal(await hien('u.lop === 4'), 'true,true'); assert.match(await chu('#m3dBen'), /TEST 5,5[\s\S]*trước đầu vào 1,1 m, cao 4,6 m/); await anh(p, '9-quat');
+  await nut('ong'); assert.equal(await chon(), '{}'); await nut('ong'); await p.evaluate(() => m3dMo('VKY23')); await xong3d(p, 'may'); await yen(p); assert.ok(await camZ() > 0, 'mở máy khác thì đứng phía trước'); await p.evaluate(() => m3dMo('VKY06')); await xong3d(p, 'may'); await yen(p); ok('Khung ngoài, mặt sau, ống gió: bật tắt, đứng đúng phía của cụm, đồ che thì ẩn');
+
   // 10. Xếp vị trí máy: ghi tay theo thứ tự trong xưởng; mã lạ, ghi hai lần thì chặn; nhập file cũng vào đúng bảng này
   await p.click('.x3dtop [data-act="m3dXuong"]'); await xong3d(p, 'xuong'); await p.click('#m3dBen [data-act="m3dMbForm"]'); const o = p.locator('#ov [data-may]'); assert.equal(await o.count(), 2, 'mỗi xưởng một ô ghi thứ tự máy');
   await o.nth(0).fill('15 > 06, 01 VKY15'); assert.match(await chu('#m3dMbTom'), /Ghi hai lần: VKY15/); assert.ok(await p.isDisabled('#m3dMbNut'), 'ghi hai lần thì chưa cho lưu');
@@ -113,7 +127,7 @@ lam[1] = async () => {
   const vt = () => p.evaluate(() => Object.fromEntries(X3D._.xg.may.map((x) => [x.ma, [x.x, x.z, x.di]]))), v = await vt(); assert.equal(Object.keys(v).length, 16);
   assert.ok(v.VKY15[1] < v.VKY06[1] && v.VKY18[1] < v.VKY01[1] && v.VKY01[1] < v.VKY12[1], 'máy đầu dãy ở phía xa'); assert.ok(v.VKY15[0] < v.VKY18[0] && v.VKY15[2] === -v.VKY18[2], 'hai xưởng quay mặt vào nhau');
   assert.match(await chu('#m3dGhi'), /đúng thứ tự đã khai/); await p.evaluate(() => { layBlob = () => Promise.reject(new Error('không được tải lại · x')); M3D_MB_NHO.id = ''; M3D_MB_NHO.v = null; m3dVe(); }); await p.waitForFunction(() => m3dMb() && X3D._.xg && !document.querySelector('#x3dCho .empty')); assert.deepEqual(await vt(), v);
-  await anh(p, '9-xuong-dung-cho'); ok('Khung ngoài; xếp vị trí máy: ghi tay có kiểm tra, nhập file, mở lại từ bộ nhớ');
+  await anh(p, '9-xuong-dung-cho'); ok('Xếp vị trí máy: ghi tay có kiểm tra, nhập file, mở lại từ bộ nhớ');
 
   await p.context().close();
 };
