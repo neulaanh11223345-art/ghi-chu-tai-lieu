@@ -1,4 +1,4 @@
-// v1.55 – v1.57: kiểm thử phần đọc file mô hình 3D (src/may3d.js) và cách xếp các chuyền trong toàn cảnh. Chạy trong vm, không cần trình duyệt hay three.js.
+// v1.55 – v1.59: kiểm thử phần đọc file mô hình 3D (src/may3d.js) và cách xếp các chuyền trong toàn cảnh. Chạy trong vm, không cần trình duyệt hay three.js.
 // File mô hình là file người dùng nhập vào nên phải chịu được mọi thứ sai: báo lỗi rõ hai thứ tiếng, không treo, không vẽ ra số hỏng.
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -27,7 +27,7 @@ test('mô hình 3D: đọc máy mẫu ra đủ đoạn, cụm, vật liệu; m�
   assert.ok(m.khoi.some((b) => b.h === 'hop') && m.khoi.some((b) => /^tru\d+$/.test(b.h)) && m.khoi.some((b) => /^trt\d+$/.test(b.h)) && m.khoi.some((b) => b.trong) && m.khoi.some((b) => b.i !== undefined) && m.luoi.size >= 3); assert.ok(m.ngoai >= 12, 'có khung ngoài');
   m.mem.concat(m.sp, m.kep).forEach((d) => d.p.forEach((q) => assert.ok(q.every(Number.isFinite), 'điểm hỏng ' + q)));
   // Mỗi cụm có chỗ đứng thật trên máy (để đặt nhãn và đưa máy quay tới)
-  Object.values(m.cum).forEach((c) => { assert.ok(c.x1 > c.x0 && c.y1 > c.y0 && c.x0 > -500 && c.x1 < m.tong + 500, c.id + ' ' + [c.x0, c.x1, c.y0, c.y1]); assert.ok(c.d >= 0 && c.d < 4); assert.ok(X3D.LOAI[c.loai]); });
+  Object.values(m.cum).forEach((c) => { assert.ok(c.x1 > c.x0 && c.y1 > c.y0 && c.x0 > (c.gio ? -2500 : -500) && c.x1 < m.tong + 500, c.id + ' ' + [c.x0, c.x1, c.y0, c.y1]); assert.ok(c.d >= 0 && c.d < 4); assert.ok(X3D.LOAI[c.loai]); });
 });
 
 test('mô hình 3D: không phải file mô hình, file của bản app mới hơn thì báo rõ hai thứ tiếng', () => {
@@ -182,4 +182,27 @@ test('mô hình 3D: đọc file vị trí máy; xếp hai xưởng đối diện
     k.may.forEach((x, i) => { const p = cho(x); assert.ok(k.khu.some((q) => x.x >= q.x0 && x.x + x.dai <= q.x1 && p[0] >= q.z0 && p[1] <= q.z1), x.ma + ' nằm trong sàn ' + JSON.stringify(b)); k.may.slice(i + 1).forEach((y) => { const q = cho(y); assert.ok(x.x + x.dai < y.x || y.x + y.dai < x.x || p[1] < q[0] || q[1] < p[0], x.ma + ' chồng ' + y.ma + ' ' + JSON.stringify(b)); }); });
     assert.notEqual(z(k, 'T1').nguoc, z(k, 'T3').nguoc, 'hai máy cùng dãy chạy ngược chiều bản vẽ thì quay lưng khác phía');
   });
+});
+
+// ---- v1.59: mặt sau máy, đồ đứng rời sau khung, ống gió và quạt ở ngoài khuôn máy ----
+const CUM9 = ['tr:dc', 'tu:dien', 'og:ong', 'cm:cam', 'th:khac'].map((x) => { const [id, l] = x.split(':'); return { id, loai: l, ngan: ['a', 'b'], ten: ['a', 'b'] }; });
+const MSAU = [['nen', 1], ['h', 0, 1000, 0, 900, -800, 0, 'lung'], ['nen', 0], ['cum', 'tr'], ['h', 100, 200, 300, 400, -300, -10, 'den'], ['cum', 'tu'], ['h', 300, 700, 0, 800, -2000, -1500, 'trang'], ['cum', 'cm'], ['h', 400, 450, 500, 550, -50, -1, 'den'], ['cum', 'th'], ['h', 600, 700, 0, 800, -700, -100, 'nhom']];
+const MGIO = [['nen', 3], ['cum', 'og'], ['m', [[800, 1500, -400], [-3000, 1500, -400], [-3000, 4000, -400]], 200, 'tu'], ['h', -3500, -2500, 4000, 4500, -900, 300, 'be'], ['nen', 0]];
+
+test('mô hình 3D: ống gió, quạt là phần ngoài khuôn máy: không tính vào khổ máy, có hộp bao riêng để đưa máy quay ra tới nơi', () => {
+  const m = X3D.doc('', ba([...MSAU, ...MGIO], { cum: CUM9 })), k = X3D.doc('', ba(MSAU, { cum: CUM9 }));
+  assert.equal(m.sau, 2000); assert.equal(m.sau, k.sau, 'ống gió không làm máy dày thêm'); assert.equal(m.tong, 1000); assert.deepEqual([...m.kho], [-3500, 1000]); assert.deepEqual([...k.kho], [0, 1000]);
+  assert.deepEqual([...m.khoGio], [-3500, 900, 1400, 4500, -900, 300]); assert.equal(k.khoGio, null); assert.equal(k.gio.length, 0); assert.ok(m.gio.length >= 2 && m.gio.every((q) => q[1] >= q[0] && q[1] - q[0] <= 2000 && q[0] >= -3500 && q[1] <= 900), 'mỗi hộp dài nhất 2 m');
+  assert.ok(m.khoi.filter((b) => b.nen === 3).every((b) => b.lop === 4) && m.khoi.filter((b) => b.nen < 2).every((b) => b.lop < 3)); assert.equal(m.ong[0].nen, 3); assert.equal(m.cum.og.gio, 1); assert.equal(m.cum.og.sau, 0); assert.equal(m.cum.og.d, 0);
+  // Bản app cũ coi mọi số lạ là khung: số 3 vẫn đọc được, không phải tăng phienBan
+  assert.equal(loi(ba(MGIO, { cum: CUM9 })), '');
+});
+
+test('mô hình 3D: cụm ở mặt sau, đồ đứng rời sau khung; camera chìm trong tấm lưng vẫn là mặt trước', () => {
+  const m = X3D.doc('', ba(MSAU, { cum: CUM9 })), co = (x, k) => Object.values(x.cum).filter((c) => c[k]).map((c) => c.id).join();
+  assert.equal(m.khung, 800); assert.equal(m.lung, 1); assert.equal(co(m, 'sau'), 'tr,tu,th'); assert.equal(co(m, 'roi'), 'tu'); assert.deepEqual([...new Set(m.khoi.filter((b) => b.roi).map((b) => b.cum))], ['tu']);
+  // Chưa dựng truyền động phía sau thì không có mặt sau để xem; đồ đứng rời vẫn chọn được từ phía sau
+  const n = X3D.doc('', ba(MSAU.filter((b, i) => i !== 3 && i !== 4), { cum: CUM9 })); assert.equal(n.lung, 0); assert.equal(co(n, 'sau'), 'tu');
+  // Trong bộ quay nửa vòng và trong mẫu cũng vậy
+  const q = X3D.doc('', ba([['nen', 1], ['h', 0, 1000, 0, 900, -800, 0, 'lung'], ['nen', 0], ['y', 1000, 0, 180, [['cum', 'tr'], ['h', 100, 200, 300, 400, 10, 300, 'den']]]], { cum: CUM9 })); assert.equal(q.lung, 1); assert.deepEqual([Math.round(q.cum.tr.x0), Math.round(q.cum.tr.x1), q.cum.tr.sau], [800, 900, 1]);
 });
