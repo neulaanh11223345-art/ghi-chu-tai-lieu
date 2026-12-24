@@ -1333,9 +1333,9 @@ table.hmt tr.off td{background:#F6F7F9;color:#8A94A6}table.hmt tr.off .hz{color:
 .x3dcho{position:relative;height:46vh;min-height:290px;max-height:470px;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#ECEBE7}
 .x3dcho>.empty{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:20px;background:#ECEBE7}
 .x3dgoc,.x3dgoc canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
-.x3dgoc canvas{cursor:grab}.x3dgoc canvas:active{cursor:grabbing}
+.x3dzoom button,.x3dnut button,.x3dlui,.x3dten button{touch-action:none}.x3dgoc canvas{cursor:grab}.x3dgoc canvas:active{cursor:grabbing}
 .x3dnhan{position:absolute;inset:0;overflow:hidden;pointer-events:none}
-.x3dl,.x3dm{position:absolute;left:0;top:0;pointer-events:auto;border:0;white-space:nowrap;text-align:left;line-height:1.2;font-weight:600;box-shadow:0 1px 4px rgba(20,24,32,.28)}
+.x3dl,.x3dm{position:absolute;left:0;top:0;border:0;white-space:nowrap;text-align:left;line-height:1.2;font-weight:600;box-shadow:0 1px 4px rgba(20,24,32,.28)}
 .x3dl>span>span,.x3dm>span>span,.x3dl small,.x3dm small{display:block}.x3dl small,.x3dm small{font-size:10.5px;font-weight:500}
 .x3dl{display:flex;align-items:center;gap:7px;background:#fff;color:var(--ink);border-radius:8px;padding:4px 9px 4px 4px;font-size:12px}.x3dl small{color:var(--sub)}
 .x3dl b{display:grid;place-items:center;min-width:24px;height:24px;padding:0 4px;border-radius:6px;background:var(--toi);color:#fff;font-size:13px;font-variant-numeric:tabular-nums}
@@ -8754,8 +8754,8 @@ function m3dTenHtml(t) {
   if (x) { const y = !x.m ? null : c.cum ? x.m.cum[c.cum] : c.vl ? x.m.vl[c.vl] : null; return y ? nut('m3dChu', (c.vl ? `<i style="background:${y.mau}"></i>` : '') + `<span>${m3dTx(y.ten)}</span>`) : ''; }
   const y = ds.find((z) => z.ma === s.cv); return y ? nut(y.tl ? 'm3dMo' : 'm3dChu', `<b>${esc(y.ma)}</b><span>${y.tl ? L('Mở mô hình 3D', '打开3D模型') : L('Chờ bản vẽ', '待图纸')}</span>`) : '';
 }
-const m3dGhiHtml = (t) => (t.x ? dongHoi('Mô hình dựng theo bản vẽ tổng thể của máy: vị trí, kích thước dọc máy và chiều cao lấy từ bản vẽ. Phần bản vẽ không ghi thì là ước lượng, xem mục Ghi chú của mô hình. Sản phẩm chạy trên hình chỉ minh hoạ, chậm hơn thật nhiều lần. Chạy / dừng lấy theo kế hoạch ca, không phải số đo từ máy. Kéo để xoay, chụm hai ngón hoặc lăn chuột để phóng, bấm vào cụm máy, cuộn vật liệu hoặc tấm lưng để xem thông số.',
-  '模型按设备总图建立：沿机长方向的位置、尺寸和高度取自图纸；图纸未标注的部分为估算，见模型备注。画面中的产品运动仅为示意，比实际慢很多。开/停按班次计划，非实时测量。拖动旋转，双指或滚轮缩放，点击机构、料卷或背板查看参数。', 'margin:8px 2px 0')
+const m3dGhiHtml = (t) => (t.x ? dongHoi('Mô hình dựng theo bản vẽ tổng thể của máy: vị trí, kích thước dọc máy và chiều cao lấy từ bản vẽ. Phần bản vẽ không ghi thì là ước lượng, xem mục Ghi chú của mô hình. Sản phẩm chạy trên hình chỉ minh hoạ, chậm hơn thật nhiều lần. Chạy / dừng lấy theo kế hoạch ca, không phải số đo từ máy. Kéo để xoay. Chụm hai ngón, chạm hai lần hoặc lăn chuột vào chỗ nào thì phóng đúng vào chỗ đó. Kéo hai ngón (chuột phải) để đi dọc theo máy. Bấm vào cụm máy, cuộn vật liệu hoặc tấm lưng để xem thông số.',
+  '模型按设备总图建立：沿机长方向的位置、尺寸和高度取自图纸；图纸未标注的部分为估算，见模型备注。画面中的产品运动仅为示意，比实际慢很多。开/停按班次计划，非实时测量。拖动旋转；双指捏合、双击或滚轮可对准该处缩放；双指拖动（鼠标右键）沿设备平移；点击机构、料卷或背板查看参数。', 'margin:8px 2px 0')
   : `<div class="x3dcg"><span><i class="chay"></i>${L('Chạy', '开机')}</span><span><i class="dung"></i>${L('Dừng', '停机')}</span><span><i class="cho"></i>${L('Chờ bản vẽ', '待图纸')}</span><span><i class="ten">→</i>${L('Chiều chạy máy', '运行方向')}</span></div>
     <p class="muted" style="margin:6px 2px 0">${m3dMb() ? L('Máy đứng đúng thứ tự đã khai, khoảng cách giữa các máy là tạm.', '设备按已设定的顺序排列，间距为暂定。') : L('Máy đang xếp tạm theo số chuyền. Bấm "Xếp vị trí máy" để ghi đúng thứ tự trong xưởng.', '设备暂按产线号排列，请点“设备排位”录入实际顺序。')} ${L('Chuyền chưa có bản vẽ hiện là khối mờ, chiều dài tạm.', '无图纸的产线以透明方块表示，长度为暂定。')}</p>
     ${m3dMbTl() && m3dS().loi[m3dMbTl().id] ? `<div class="x3dthieu">${L('Chưa đọc được file vị trí máy.', '未能读取设备排位文件。')} <button class="btn sm" data-act="m3dLai">${L('Thử lại', '重试')}</button></div>` : ''}
@@ -8905,7 +8905,7 @@ VIEWS.m3d = {
   html() {
     const t = m3dTinh();
     return `<div class="${['x3dman'].concat(Object.entries(m3dLop(t)).filter((x) => x[1]).map((x) => x[0])).join(' ')}" id="x3dMan"><div id="m3dDau">${m3dDauHtml(t)}</div>
-      <div class="x3dwrap${t.x ? ' may' : ''}"><div class="x3dtrai"><div class="x3dcho" id="x3dCho"><button class="x3dlui" data-act="m3dXuong" aria-label="Toàn cảnh · 全景">${IC.back}</button><div class="x3dnut">${m3dNutHtml(t)}</div><div class="x3dten" id="m3dTen">${m3dTenHtml(t)}</div><div class="x3dzoom"><button data-act="m3dZoom" data-k="0.75" aria-label="Phóng to · 放大">+</button><button data-act="m3dZoom" data-k="1.33" aria-label="Thu nhỏ · 缩小">−</button><button data-act="m3dZoom" data-k="0" aria-label="Về góc nhìn đầu · 重置视角">${IC.home}</button></div></div>
+      <div class="x3dwrap${t.x ? ' may' : ''}"><div class="x3dtrai"><div class="x3dcho" id="x3dCho"><button class="x3dlui" data-act="m3dXuong" aria-label="Toàn cảnh · 全景">${IC.back}</button><div class="x3dnut">${m3dNutHtml(t)}</div><div class="x3dten" id="m3dTen">${m3dTenHtml(t)}</div><div class="x3dzoom"><button data-act="m3dZoom" data-k="0.6" aria-label="Phóng to · 放大">+</button><button data-act="m3dZoom" data-k="1.66" aria-label="Thu nhỏ · 缩小">−</button><button data-act="m3dZoom" data-k="0" aria-label="Về góc nhìn đầu · 重置视角">${IC.home}</button></div></div>
         <div class="x3dcc" id="m3dCC">${m3dBatHtml(t)}</div><div id="m3dGhi">${m3dGhiHtml(t)}</div></div>
       <div id="m3dBen">${t.x ? m3dBenMay(t) : m3dBenXuong(t)}</div></div></div>`;
   },
