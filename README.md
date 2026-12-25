@@ -1,4 +1,4 @@
-# Ghi chú & Tra cứu tài liệu · 笔记与资料查询 (v1.61.0)
+# Ghi chú & Tra cứu tài liệu · 笔记与资料查询 (v1.62.0)
 
 App riêng cho một người dùng: ghi chú ngay tại máy, tra cứu tài liệu (sổ tay, bản vẽ, quy trình), tra số dây điện theo bản vẽ, lưu thông số máy in theo từng chuyền và sản phẩm, tính DPI, tần số phun, delay, tra bảng chương trình PLC của từng chuyền, và tính tỉ số truyền servo theo biểu của từng chuyền.
 
@@ -13,9 +13,9 @@ App riêng cho một người dùng: ghi chú ngay tại máy, tra cứu tài li
 
 | File | Dùng để |
 |---|---|
-| `Code.gs-v1.61.0.txt` | Mã máy chủ, dán vào Apps Script của Google Sheet |
-| `app-v1.61.0.html` | App thật, gói trong một file (giống `docs/index.html`) |
-| `demo-v1.61.0.html` | Bản xem thử chạy hẳn trong trình duyệt, có máy chủ giả và dữ liệu mẫu `TEST-*` |
+| `Code.gs-v1.62.0.txt` | Mã máy chủ, dán vào Apps Script của Google Sheet |
+| `app-v1.62.0.html` | App thật, gói trong một file (giống `docs/index.html`) |
+| `demo-v1.62.0.html` | Bản xem thử chạy hẳn trong trình duyệt, có máy chủ giả và dữ liệu mẫu `TEST-*` |
 | `docs/` | Bộ PWA để đăng lên GitHub Pages: `index.html` (app thật), `demo.html` (bản xem thử), `sw.js`, `manifest.webmanifest`, `icons/`, `lib/` (three.js r147 cho màn Mô hình 3D, giấy phép MIT) |
 | `docs/linh-kien/` | App riêng **Tra linh kiện điện tử** (tra linh kiện, bảng mạch, lắp ráp 3D, mô phỏng). File tĩnh, không dùng máy chủ; sửa trực tiếp trong thư mục này, dữ liệu ở `data.js` |
 | `src/` | Mã nguồn: `app.html`, `may3d.js` (phần dựng hình 3D, lệnh ghép đưa vào app), `Code.gs`, `sw.js`, `config.json` (link máy chủ, phiên bản), `demo/`, `icons/`, `lib/` |
@@ -28,7 +28,7 @@ App riêng cho một người dùng: ghi chú ngay tại máy, tra cứu tài li
 
 ## Xem thử ngay
 
-Mở `docs/demo.html` (hoặc `demo-v1.61.0.html`) bằng trình duyệt và đăng nhập bằng PIN **111111**.
+Mở `docs/demo.html` (hoặc `demo-v1.62.0.html`) bằng trình duyệt và đăng nhập bằng PIN **111111**.
 
 - Muốn thử khi mất mạng: **Cài đặt → Giả lập mất mạng**.
 - Bản xem thử chỉ dịch được vài câu mẫu, ví dụ "Thay lọc mực", "Kiểm tra áp suất meniscus", "Mass chung", "Nối đất".
@@ -36,7 +36,7 @@ Mở `docs/demo.html` (hoặc `demo-v1.61.0.html`) bằng trình duyệt và đ�
 ## Cài đặt (lần đầu)
 
 1. Tạo **Google Sheet mới** (để trống), rồi vào **Tiện ích mở rộng → Apps Script**.
-2. Xoá mã có sẵn, dán toàn bộ `Code.gs-v1.61.0.txt`, rồi bấm **Lưu**.
+2. Xoá mã có sẵn, dán toàn bộ `Code.gs-v1.62.0.txt`, rồi bấm **Lưu**.
 3. Chọn hàm `caiDatBanDau` → **Chạy** → cấp quyền khi Google hỏi. Hàm này sẽ:
    - tạo các trang;
    - tạo 4 nhóm tài liệu;
@@ -114,8 +114,9 @@ Mỗi chuyền một file mô hình `.json`, dựng từ bản vẽ tổng thể
 
 - Chỗ đứng của máy: bấm **Xếp vị trí máy** ở cuối bảng bên của toàn cảnh, ghi số chuyền theo đúng thứ tự trong xưởng, từ đầu dãy (`01 > 02 > 03`), chọn đầu dãy nằm phía nào, đầu máy nào quay vào lối đi giữa. App lưu thành một file trong **Tài liệu** với thẻ `Mặt bằng 3D`. Chưa ghi thì chuyền xếp vào xưởng theo mục **Vị trí** bên app Bảo dưỡng, theo số chuyền.
 - **Kín màn hình**: khung 3D phủ kín màn. Trên điện thoại hình nằm ngang để xem rõ hơn; máy không cho app xoay màn hình (iPhone) thì app xoay khung hình, cầm ngang máy là xem được. Mở ra chỉ còn hình: chạm vào cụm nào thì tên cụm đó hiện nhỏ ở góc dưới. Bấm **Chú thích** thì hiện thêm thanh chọn đoạn, nhãn tên và bảng thông số, bấm lại là ẩn. Bấm **Thu về** hoặc phím Esc để trở lại.
-- **Mặt sau**: máy nào dựng cả truyền động phía sau thì có nút này. Bấm là đứng ra sau máy xem mô tơ, dây đai của từng trục. Xem một đoạn từ phía sau thì tủ điện, máy keo đứng rời tạm ẩn cho khỏi che; bấm vào tên chúng trong bảng là hiện lại. Khung cuộn đứng trước máy cũng vậy: xem một đoạn hay một cụm từ phía trước thì tạm ẩn (v1.61).
+- **Mặt sau**: máy nào dựng cả truyền động phía sau thì có nút này. Bấm là đứng ra sau máy xem mô tơ, dây đai của từng trục. Xem một đoạn từ phía sau thì tủ điện, máy keo đứng rời tạm ẩn cho khỏi che; bấm vào tên chúng trong bảng là hiện lại; tủ có cửa quay vào máy thì hình đứng ở lối đi nhìn thẳng vào mặt cửa, máy tạm ẩn (v1.62). Khung cuộn đứng trước máy cũng vậy: xem một đoạn hay một cụm từ phía trước thì tạm ẩn (v1.61).
 - **Ống gió**: máy nào dựng đường ống gió, quạt thì có nút này, bật sẵn. Tắt đi thì máy hiện to hơn.
+- **Cửa sau**, **Mở cửa sau**: máy nào dựng khung cửa phía sau thì khi đứng ở mặt sau có thêm hai nút này. Nút đầu hiện hay ẩn cả khung cửa, nút sau mở hay đóng các cánh. Cửa đang đóng mà xem một đoạn, hoặc xem một cụm khác ở phía sau, thì khung cửa tạm ẩn để thấy mô tơ, dây đai (v1.62).
 - Chạy / dừng lấy theo **kế hoạch ca đang làm**, không phải số đo từ máy.
 - Muốn tự viết file: cách ghi nằm ở đầu `src/may3d.js`, ví dụ đủ các lệnh là hàm `moHinhMau` trong `src/demo/demo-extra.js`.
 - File mô hình thật có số đo của bản vẽ nên **không đưa vào repo này** (`.gitignore` đã chặn `mo-hinh-3d-*.json` và `mat-bang-*.json`).
@@ -139,6 +140,16 @@ Ký hiệu trong ngoặc là ô tương ứng trong file Excel.
 App làm đúng như file để số trùng với Excel. Lưu ý hai điểm của file:
 - Số PB2 có thể lẻ vì độ lệch PB2 không được làm tròn. App hiện cả số lẻ ("Tính ra") và số đã làm tròn ("Nhập máy").
 - Số ở DPI mới được nhân tỉ lệ từ số đã làm tròn, nên có thể lệch 1 chấm so với tính thẳng từ khoảng cách.
+
+## Điểm mới của v1.62.0: Khung cửa phía sau máy, mở đóng được
+
+- Máy có dựng khung cửa phía sau thì khi bấm **Mặt sau** sẽ thấy đúng như ngoài xưởng: khung, các cánh cửa có ô kính, tủ điện gắn trong khung.
+- Nút **Mở cửa sau**: các cánh mở ra, nhìn thấy mô tơ, dây đai bên trong. Bấm lại là đóng. Nút **Cửa sau**: ẩn hoặc hiện cả khung cửa.
+- Cửa đang đóng mà xem một đoạn, hoặc xem một trục truyền động, thì khung cửa tạm ẩn để không che. Bấm vào tên cửa trong bảng thì hiện lại.
+- Mỗi đoạn cửa là một cụm bấm vào được, có số cánh, tủ điện, nút dừng khẩn. Thêm loại cụm **Cửa sau, khung che**.
+- Bấm vào **Tủ điện** thì hình quay vào đúng mặt cửa tủ như đang đứng ở lối đi sau máy, thân máy tạm ẩn cho khỏi che. Xoay ra sau lưng tủ thì máy hiện lại.
+- File mô hình có thêm lớp `['nen', 4]` và lệnh `k` (cánh cửa quay quanh bản lề), ghi `phienBan: 4`; cụm tủ điện ghi thêm được `mat: 1`. File cũ không phải sửa gì. Số điểm vẽ cho phép trong một file tăng từ 120.000 lên 180.000.
+- **Cách cập nhật**: đăng lại app (thư mục `docs/`), bấm ↻ Cập nhật. Code.gs chỉ đổi số phiên bản, không cần dán lại.
 
 ## Điểm mới của v1.61.0: Khung cuộn đứng trước máy không che hình
 
@@ -412,7 +423,7 @@ Nâng cấp: đăng lại `app-v1.43.0.html` (hoặc thư mục `docs/`). Máy c
 ## Kiểm thử
 
 ```
-npm test        # 65 bài kiểm thử máy chủ (chạy Code.gs trong máy chủ giả) + 5 bài công thức Resolution Aid + 14 bài mô hình 3D và vị trí máy
+npm test        # 65 bài kiểm thử máy chủ (chạy Code.gs trong máy chủ giả) + 5 bài công thức Resolution Aid + 19 bài mô hình 3D và vị trí máy
 npm run e2e     # build + Playwright bấm 46 bước trên docs/demo.html, không được có lỗi JavaScript
-npm run e2e3d   # build + Playwright bấm 19 bước trên màn Mô hình 3D, vẽ WebGL thật; chạy riêng từng phần: node tests/e2e-3d.mjs - 2
+npm run e2e3d   # build + Playwright bấm 20 bước trên màn Mô hình 3D, vẽ WebGL thật; chạy riêng từng phần: node tests/e2e-3d.mjs - 2
 ```

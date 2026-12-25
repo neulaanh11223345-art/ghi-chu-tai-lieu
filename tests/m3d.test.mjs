@@ -1,4 +1,4 @@
-// v1.55 – v1.61: kiểm thử phần đọc file mô hình 3D (src/may3d.js) và cách xếp các chuyền trong toàn cảnh. Chạy trong vm, không cần trình duyệt hay three.js.
+// v1.55 – v1.62: kiểm thử phần đọc file mô hình 3D (src/may3d.js) và cách xếp các chuyền trong toàn cảnh. Chạy trong vm, không cần trình duyệt hay three.js.
 // File mô hình là file người dùng nhập vào nên phải chịu được mọi thứ sai: báo lỗi rõ hai thứ tiếng, không treo, không vẽ ra số hỏng.
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -32,7 +32,7 @@ test('mô hình 3D: đọc máy mẫu ra đủ đoạn, cụm, vật liệu; m�
 
 test('mô hình 3D: không phải file mô hình, file của bản app mới hơn thì báo rõ hai thứ tiếng', () => {
   [null, undefined, 5, 'x', [], {}, { loai: 'khac' }, { loai: ['mo-hinh-3d'] }].forEach((j) => assert.match(loi(j), /^Đây không phải file mô hình 3D · 不是3D模型文件$/));
-  assert.match(sua((j) => { j.phienBan = 4; }), /cần bản app mới hơn · /); assert.match(sua((j) => { delete j.phienBan; }), /cần bản app mới hơn/);
+  assert.match(sua((j) => { j.phienBan = 5; }), /cần bản app mới hơn · /); assert.match(sua((j) => { delete j.phienBan; }), /cần bản app mới hơn/);
 });
 
 test('mô hình 3D: số hỏng, thiếu phần, quá lớn đều bị chặn, câu báo lỗi chỉ đúng chỗ', () => {
@@ -55,7 +55,7 @@ test('mô hình 3D: khối sai báo đúng số thứ tự; tên lệnh, tên m�
   ].forEach((k) => assert.match(kh(k), /hỏng ở khối 2 · 模型文件有误：第2块/, JSON.stringify(k)));
   // Bước chạy nhỏ xíu trên đường rất dài: không được sinh ra hàng triệu miếng làm treo máy
   assert.match(kh(['s', [[0, 0, 0], [9e5, 0, 0]], 1, [1, 1, 1], 'thep']), /hỏng ở khối 2/);
-  assert.match(nho({ khoi: Array(1300).fill(['d', Array(100).fill([0, 0, 0]).map((q, i) => [i * 10, 0, 0]), 50, 'thep']) }), /hỏng ở khối 120\d/);
+  assert.match(nho({ khoi: Array(1900).fill(['d', Array(100).fill([0, 0, 0]).map((q, i) => [i * 10, 0, 0]), 50, 'thep']) }), /hỏng ở khối 180\d/);
 });
 
 test('mô hình 3D: chữ trong file giữ nguyên là chữ, cắt bớt nếu quá dài; phần tuỳ chọn thiếu vẫn đọc được', () => {
@@ -203,6 +203,8 @@ test('mô hình 3D: cụm ở mặt sau, đồ đứng rời sau khung; camera c
   assert.equal(m.khung, 800); assert.equal(m.lung, 1); assert.equal(co(m, 'sau'), 'tr,tu,th'); assert.equal(co(m, 'roi'), 'tu'); assert.deepEqual([...new Set(m.khoi.filter((b) => b.roi).map((b) => b.cum))], ['tu']);
   // Chưa dựng truyền động phía sau thì không có mặt sau để xem; đồ đứng rời vẫn chọn được từ phía sau
   const n = X3D.doc('', ba(MSAU.filter((b, i) => i !== 3 && i !== 4), { cum: CUM9 })); assert.equal(n.lung, 0); assert.equal(co(n, 'sau'), 'tu');
+  // Tủ có mặt chính quay vào máy (mat: 1): chỉ có nghĩa với đồ đứng rời phía sau
+  const mat = (v) => Object.values(X3D.doc('', ba(MSAU, { cum: CUM9.map((c) => Object.assign({ mat: v }, c)) })).cum).filter((c) => c.mat).map((c) => c.id + c.mat).join(); assert.deepEqual([mat(1), mat(undefined), mat(7), mat('1')], ['tu1', '', '', '']);
   // Trong bộ quay nửa vòng và trong mẫu cũng vậy
   const q = X3D.doc('', ba([['nen', 1], ['h', 0, 1000, 0, 900, -800, 0, 'lung'], ['nen', 0], ['y', 1000, 0, 180, [['cum', 'tr'], ['h', 100, 200, 300, 400, 10, 300, 'den']]]], { cum: CUM9 })); assert.equal(q.lung, 1); assert.deepEqual([Math.round(q.cum.tr.x0), Math.round(q.cum.tr.x1), q.cum.tr.sau], [800, 900, 1]);
 });
@@ -216,4 +218,28 @@ test('mô hình 3D: cụm đứng cách hẳn mặt trước máy là đồ đ�
   assert.deepEqual(['kt', 'vuon', 'quat', 'tu', 'tr'].map((k) => [k, m.cum[k].roi, m.cum[k].sau]), [['kt', 2, 0], ['vuon', 0, 0], ['quat', 0, 0], ['tu', 1, 1], ['tr', 0, 1]]);
   assert.equal(roi(1), 'tu'); assert.equal(roi(2), 'kt'); [m.khoi, m.net, m.ong, m.tem, m.cuon, m.mem].forEach((ds, i) => assert.ok(ds.some((b) => b.roi === 2), 'nhóm ' + i)); assert.ok(m.khoi.filter((b) => b.cum === 'kt').every((b) => b.roi === 2), 'cả tấm che của khung đó cũng ẩn theo');
   assert.equal(m.truoc, 2900); assert.equal(X3D.toi(m), 1400); assert.equal(X3D.toi(X3D.doc('', ba(MSAU, { cum: CUM9 }))), 0, 'máy không có đồ phía trước thì đứng cách như cũ');
+});
+
+// ---- v1.62: khung cửa phía sau máy (phienBan 4) ----
+const CUMC = [...CUM9, { id: 'cs', loai: 'cua', ngan: ['a', 'b'], ten: ['a', 'b'] }], MLUNG = MSAU.slice(0, 5);        // khung máy lùi ra sau 800 mm và một trục truyền động
+const CANH = [['h', 0, 400, 0, 900, 0, 24, 'lung'], ['h', 100, 300, 300, 800, 8, 12, 'kinh', 1], ['h', 360, 380, 400, 500, 24, 44, 'den'], ['t', 380, 450, 24, 30, 12, 'thep'], ['e', 'den', 24, 26, [[50, 50, 100, 0, 0, 100, -100, 0]]], ['m', [[10, 300, 0], [40, 280, -30], [80, 300, 0]], 8, 'den'], ['n', 'n1', 200, 700, 24.5]];
+const MCUA = [['cum', 'cs'], ['nen', 4], ['h', 440, 500, 0, 1000, -940, -900, 'thep'], ['k', 900, -940, 180, 90, CANH], ['h', 900, 960, 0, 1000, -940, -900, 'thep'], ['nen', 0]];
+
+test('mô hình 3D: khung cửa sau dựng sẵn cả hai tư thế đóng, mở; cánh mở không làm máy dày thêm, khung cửa không thành đồ đứng rời', () => {
+  const m = X3D.doc('', ba([...MLUNG, ...MCUA], { phienBan: 4, cum: CUMC })), k = X3D.doc('', ba(MLUNG, { cum: CUMC })), lop = (ds) => [5, 6, 7].map((l) => ds.filter((b) => b.lop === l).length).join(), kx = (l) => { const b = m.khoi.find((q) => q.lop === l); return [b.F.g, b.F.x, b.F.z]; };
+  assert.deepEqual([m.khoi, m.net, m.ong, m.tem].map(lop), ['2,4,4', '0,1,1', '0,1,1', '0,1,1']); assert.equal(m.cua, 12); assert.equal(k.cua, 0); assert.equal(m.khoi.filter((b) => b.nho).map((b) => b.lop).join(), '6,7', 'chi tiết nhỏ: nhìn xa thì bỏ'); assert.ok(k.khoi.every((b) => !b.nho && b.lop < 3));
+  gan6(kx(6), [Math.PI, 900, -940], 'lúc đóng'); gan6(kx(7), [Math.PI / 2, 900, -940], 'lúc mở'); assert.equal(m.khoi[m.khoi.length - 1].F, undefined, 'hết cánh cửa thì thôi quay');
+  // Đóng: cánh từ x 900 về 500, mặt ngoài ở z −964, tay nắm tới −984. Mở: cánh thò ra tới z −1340 nhưng không tính
+  const c = m.cum.cs; gan6([c.x0, c.x1, c.y0, c.y1, c.z0, c.z1], [440, 960, 0, 1000, -984, -900], 'khoảng của cụm cửa'); assert.deepEqual([c.cua, c.roi, c.sau, m.khung, m.cum.tr.cua], [1, 0, 1, 800, 0]); assert.equal(m.sau, 984); assert.equal(m.lung, 1);
+  // Máy chưa dựng truyền động mà có khung cửa thì vẫn có mặt sau để xem; cụm cửa đứng xa khung máy cũng không coi là đồ rời
+  const n = X3D.doc('', ba([...MSAU.slice(0, 3), ['cum', 'cs'], ['k', 900, -2400, 180, 90, CANH]], { phienBan: 4, cum: CUMC })); assert.deepEqual([n.lung, n.cua > 0, n.cum.cs.roi, n.cum.cs.sau], [0, true, 0, 1]); assert.equal(n.khoi[n.khoi.length - 1].nen, 4, 'cánh cửa tự thuộc khung cửa sau');
+  // Cánh ở sát mép đoạn: mở ra thò sang đoạn bên vẫn thuộc đoạn của nó lúc đóng
+  const doan = [{ x0: 0, x1: 890, cao: 1000, ngan: ['a', 'b'], ten: ['a', 'b'] }, { x0: 890, x1: 1000, cao: 1000, ngan: ['a', 'b'], ten: ['a', 'b'] }], g = X3D.doc('', ba([...MLUNG, ...MCUA], { phienBan: 4, cum: CUMC, doan })); [g.khoi, g.net, g.ong, g.tem].forEach((ds) => assert.ok(ds.filter((b) => b.lop > 5).every((b) => b.d === 0)));
+});
+
+test('mô hình 3D: cánh cửa ghi sai bị chặn, chỉ chứa lệnh của mẫu', () => {
+  const h = ['h', 0, 10, 0, 10, 0, 10, 'thep'], k = (...b) => loi(ba([['nen', 4], ['k', ...b]], { phienBan: 4 })); assert.equal(k(0, 0, 180, 90, [h]), ''); assert.equal(k(0, 0, 180, 90, []), '');
+  [[], [0, 0, 180, [h]], [0, 0, 180, 'x', [h]], [0, NaN, 180, 90, [h]], [0, 0, 180, 90], [0, 0, 180, 90, 'h'], [0, 0, 180, 90, [5]], [0, 0, 180, 90, [['constructor']]], [0, 0, 180, 90, [['k', 0, 0, 180, 90, [h]]]], [0, 0, 180, 90, [['y', 0, 0, 0, [h]]]], [0, 0, 180, 90, [['nen', 0]]], [0, 0, 180, 90, [['cum', 'c1']]],
+    [0, 0, 180, 90, [['q', 0, 0, 1, 2, null, [['t', 0, 0, 0, 10, 5, 'thep']]]]], [0, 0, 180, 90, [['d', [[0, 0, 0], [100, 0, 0]], [0, 50], 'thep']]], [0, 0, 180, 90, [['h', 0, 10, 0, 10, 0, 10, 'red']]]
+  ].forEach((b) => assert.match(k(...b), /hỏng ở khối 2 · /, JSON.stringify(b))); assert.match(loi(ba([['nen', 0], ['y', 0, 0, 0, [['k', 0, 0, 180, 90, [h]]]]], { phienBan: 4 })), /hỏng ở khối 2 · /);
 });

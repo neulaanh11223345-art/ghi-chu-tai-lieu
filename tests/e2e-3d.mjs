@@ -1,4 +1,4 @@
-// v1.55 – v1.60: kiểm thử màn Mô hình 3D trên bản xem thử (docs/demo.html) bằng Playwright, có vẽ WebGL thật.
+// v1.55 – v1.62: kiểm thử màn Mô hình 3D trên bản xem thử (docs/demo.html) bằng Playwright, có vẽ WebGL thật.
 // Bấm như người dùng: toàn cảnh xưởng → chọn chuyền → mở máy → chọn đoạn, cụm, vật liệu → nhập file mô hình → bản mới → mở từ Tài liệu.
 // Dữ liệu là máy mẫu TEST tự nghĩ ra (moHinhMau trong src/demo/demo-extra.js).
 // Chạy: node tools/build.mjs && node tests/e2e-3d.mjs [thư-mục-ảnh] [phần]. Phần: 1 xem máy và nhập file, 2 kín màn hình trên điện thoại, 3 máy tính, 4 không có WebGL, 5 phóng to, thu nhỏ, kéo trên điện thoại, 6 trên máy tính;
@@ -82,7 +82,7 @@ lam[1] = async () => {
   await nap('a.json', Buffer.from('không phải json')); await p.waitForFunction(() => /Đây không phải file mô hình 3D/.test(document.querySelector('#m3dErr').textContent)); assert.ok(await khoa());
   await nap('b.json', mau((j) => { j.khoi[4][1] = 'x'; })); await p.waitForFunction(() => /File mô hình hỏng ở khối 5/.test(document.querySelector('#m3dErr').textContent)); assert.ok(await khoa());
   await nap('c.json', mau((j) => { j.chuyen = 'VKY23'; j.ten = ['TEST <b>máy</b> hai', 'TEST 二']; })); await p.waitForSelector('#m3dMaSel'); assert.equal(await p.inputValue('#m3dMaSel'), 'VKY23'); assert.equal(await chu('#m3dErr'), '');
-  assert.match(await chu('#m3dTom'), /TEST <b>máy<\/b> hai[\s\S]*4 đoạn, 23 cụm, 2 vật liệu/); await anh(p, '5-nhap'); await p.click('#m3dLuuNut'); await p.waitForFunction(() => m3dS().mo === 'VKY23' && !document.querySelector('#m3dTep')); await xong3d(p, 'may');
+  assert.match(await chu('#m3dTom'), /TEST <b>máy<\/b> hai[\s\S]*4 đoạn, 25 cụm, 2 vật liệu/); await anh(p, '5-nhap'); await p.click('#m3dLuuNut'); await p.waitForFunction(() => m3dS().mo === 'VKY23' && !document.querySelector('#m3dTep')); await xong3d(p, 'may');
   assert.match(await chu('.x3dtop'), /VKY23/); assert.equal(await p.locator('.x3dtop .chips button').count(), 2, 'đã có hai máy: hàng số để chuyển nhanh'); assert.match(await chu('#m3dBen'), /TEST <b>máy<\/b> hai/);
   // Nhập lại: thành bản mới của đúng tài liệu đó, bản cũ còn nguyên
   await p.click('#m3dBen > .card > .btns [data-act="m3dForm"]'); await nap('d.json', mau((j) => { j.chuyen = 'VKY23'; j.thongSo[0][1] = 'TEST 777'; })); await p.waitForSelector('#m3dMaSel'); assert.match(await chu('#m3dMoi'), /đã có mô hình/); await p.click('#m3dLuuNut'); await p.waitForFunction(() => /TEST 777/.test(document.querySelector('.x3dso').textContent));
@@ -110,6 +110,9 @@ lam[1] = async () => {
   await nut('sau'); await yen(p); assert.ok(await camZ() < 0, 'ra phía sau'); assert.equal(await hien('u.roi === 1 && u.xa !== 0 && u.lop < 2'), 'true,true', 'nhìn cả máy: thấy tủ điện'); await anh(p, '9-mat-sau');
   await p.click('#m3dDoan [data-doan="0"]'); await yen(p); assert.ok(await camZ() < 0, 'chọn đoạn thì vẫn ở phía sau'); assert.equal(await hien('u.roi === 1'), 'false,false', 'soi đoạn: đồ đứng rời ẩn đi'); assert.match(await chu('#m3dBen'), /đang ẩn để nhìn rõ[\s\S]*Phía sau máy[\s\S]*TEST trục kéo 1[\s\S]*Cụm máy trong đoạn[\s\S]*Ống gió, quạt[\s\S]*TEST quạt gió/); await anh(p, '9-sau-doan');
   await p.click('#m3dBen [data-cum="tu1"]'); await yen(p); assert.ok((await hien('u.roi === 1 && u.xa !== 1 && u.lop < 2')).startsWith('true'), 'chọn tủ điện thì hiện lại'); assert.match(await chu('#m3dBen'), /1,4 m từ đầu vào, phía sau máy/);
+  // Cửa tủ quay vào máy: đứng ở lối đi nhìn vào mặt cửa, máy tạm ẩn; xoay ra sau lưng tủ thì máy hiện lại
+  assert.ok(await camZ() > -1.3, 'nhìn vào mặt cửa tủ'); assert.equal(await hien('!u.roi && u.lop !== 4 && !u.sp'), 'false,false', 'máy không che tủ'); assert.ok((await hien('u.lop === 4')).startsWith('true'), 'ống gió để nguyên'); await anh(p, '9-mat-tu');
+  await p.evaluate(() => { const { cam, ctl } = X3D._; cam.position.z = 2 * ctl.target.z - cam.position.z; ctl.update(); X3D.thu(1); }); await yen(p); assert.ok((await hien('!u.roi && u.lop < 2 && u.xa !== 1')).startsWith('true'), 'ra sau lưng tủ thì máy hiện lại');
   // Chạm trên hình từ phía sau; chọn cụm mặt trước thì tự quay về phía trước; bấm Mặt sau lúc đó thì xem đoạn chứa cụm
   await p.click('#m3dDoan [data-doan="2"]'); await yen(p); await p.evaluate(() => window.scrollTo(0, 0)); await p.mouse.click(...(await diem(p, 5580, 630, -330))); await p.waitForFunction(() => m3dS().chon.cum === 'truc2'); await yen(p); assert.ok(await camZ() < 0); await anh(p, '9-truc');
   await p.click('#m3dDoan [data-doan="1"]'); await p.click('#m3dBen [data-cum="ep1"]'); await yen(p); assert.ok(await camZ() > 0, 'cụm mặt trước'); await nut('sau'); await yen(p); assert.equal(await chon(), '{"doan":1}'); assert.ok(await camZ() < 0);
@@ -125,6 +128,18 @@ lam[1] = async () => {
   await p.click('#m3dBen .x3dds [data-vl="giay"]'); await yen(p); assert.equal(await truocMay(), 'true', 'xem vật liệu thì thấy cả cuộn ở khung trước máy');
   await p.click('#m3dDoan [data-doan="2"]'); await nut('sau'); await yen(p); assert.equal(await truocMay(), 'true', 'đứng phía sau thì khung trước máy không che, để nguyên'); await nut('sau'); await yen(p); assert.equal(await hien('u.roi === 2'), 'false,false');
   await p.click('#m3dDoan button:first-child'); await yen(p); assert.equal(await truocMay(), 'true'); ok('Khung cuộn trước máy: tạm ẩn khi soi một đoạn, chọn đúng nó thì hiện');
+
+  // 9d. Khung cửa sau: đứng phía sau mới có hai nút của nó. Cửa đóng mà soi một đoạn, hay soi một cụm khác, thì cả khung ẩn để thấy truyền động; mở cửa ra thì để nguyên
+  const cua = async () => (await Promise.all([5, 6, 7].map((l) => hien('u.lop === ' + l)))).map((x) => +x.startsWith('true')).join(''), coNut = () => p.locator('#m3dCC [data-k="cua"], #m3dCC [data-k="mo"]').count();        // [khung, cánh đóng, cánh mở] có hiện không
+  assert.equal(await coNut(), 0, 'đứng phía trước: không có nút cửa sau'); await nut('sau'); await yen(p); assert.equal(await coNut(), 2); assert.equal(await cua(), '110', 'ra phía sau: cửa hiện và đang đóng'); await anh(p, '9-cua-dong');
+  await nut('mo'); await yen(p); assert.equal(await cua(), '101', 'mở cửa'); await anh(p, '9-cua-mo'); await p.click('#m3dDoan [data-doan="0"]'); await yen(p); assert.equal(await cua(), '101', 'cửa mở: soi đoạn vẫn để khung'); assert.doesNotMatch(await chu('#m3dBen'), /Cửa sau, tủ điện/); await anh(p, '9-cua-doan');
+  await nut('mo'); await yen(p); assert.equal(await cua(), '000', 'cửa đóng: soi đoạn thì ẩn'); assert.match(await chu('#m3dBen'), /Cửa sau, tủ điện, máy keo đứng rời phía sau đang ẩn[\s\S]*Phía sau máy[\s\S]*TEST cửa sau 1/);
+  await p.click('#m3dBen [data-cum="cua1"]'); await yen(p); assert.equal(await cua(), '110', 'chọn đúng cửa thì hiện lại'); assert.match(await chu('#m3dBen'), /TEST-3D-cua1[\s\S]*1,3 m từ đầu vào, phía sau máy/); await nut('mo'); await yen(p); assert.equal(await cua(), '101'); await anh(p, '9-cua-cum');
+  await nut('cua'); await yen(p); assert.equal(await chon(), '{}', 'tắt cửa sau lúc đang chọn cửa: thôi chọn'); assert.equal(await cua(), '000'); await nut('mo'); await yen(p); assert.equal(await cua(), '101', 'bấm mở lúc đang tắt: tự bật lại');
+  // Soi trục truyền động thì khung ẩn dù cửa đang mở; chọn cửa trong bảng loại cụm thì tự bật; chạm vào cánh cửa trên hình cũng chọn được
+  await p.click('#m3dDoan [data-doan="2"]'); await p.click('#m3dBen [data-cum="truc2"]'); await yen(p); assert.equal(await cua(), '000'); await nut('mo'); await nut('cua'); await p.click('#m3dDoan button:first-child'); await yen(p); assert.equal(await cua(), '000');
+  await p.click('#m3dLoai [data-loai="cua"]'); await yen(p); assert.equal(await cua(), '110'); assert.equal(await p.locator('#m3dBen [data-cum]').count(), 2); await p.click('#m3dBen .x3ddan button'); await yen(p); await p.evaluate(() => window.scrollTo(0, 0)); await p.mouse.click(...(await diem(p, 5450, 400, -464))); await p.waitForFunction(() => m3dS().chon.cum === 'cua3'); await yen(p);
+  await p.evaluate(() => m3dMo('VKY06')); await xong3d(p, 'may'); await yen(p); assert.ok(await camZ() > 0); ok('Khung cửa sau: hiện, ẩn, mở, đóng; soi truyền động thì tạm ẩn');
 
   // 10. Xếp vị trí máy: ghi tay theo thứ tự trong xưởng; mã lạ, ghi hai lần thì chặn; nhập file cũng vào đúng bảng này
   await p.click('.x3dtop [data-act="m3dXuong"]'); await xong3d(p, 'xuong'); await p.click('#m3dBen [data-act="m3dMbForm"]'); const o = p.locator('#ov [data-may]'); assert.equal(await o.count(), 2, 'mỗi xưởng một ô ghi thứ tự máy');
