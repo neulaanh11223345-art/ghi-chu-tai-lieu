@@ -48,7 +48,7 @@ function moHinhMau() {
   function k() { K.push([].slice.call(arguments)); }
   function cum(id, loai, vi, zh, vl, ts) { C.push({ id: id, loai: loai, ngan: [vi, zh], ten: ['TEST ' + vi.toLowerCase(), 'TEST ' + zh], ma: 'TEST-3D-' + id, vl: vl || [], ts: ts || [] }); k('cum', id); }
   function lo(x, y, d, c) { if (d === 90) k('i', 'goi', x, y); else k('t', x, y, 0, 60, d * 0.45, 'be'); k('t', x, y, 60, 440, d, c || 'thep2'); }      // con lăn cong-xon, gối đỡ ở tấm lưng
-  // Chi tiết dùng lại, tấm cắt theo biên dạng, nhãn dán: phần có từ phienBan 2 của file mô hình (lệnh e, y ở dưới: từ phienBan 3)
+  // Chi tiết dùng lại, tấm cắt theo biên dạng, nhãn dán: phần có từ phienBan 2 của file mô hình (lệnh e, y ở dưới: từ phienBan 3; lệnh k: từ phienBan 4)
   var bon = [[29, 29], [-29, 29], [-29, -29], [29, -29]].map(function (q) { return ['t', q[0], q[1], 12, 18, 8, 'thep']; });
   var MAU = { goi: [['l', 0, 0, [[0, 84], [12, 84], [12, 58], [60, 58]], 'ghi']].concat(bon), dong: [['t', 0, 0, 0, 26, 46, 'den'], ['n', 'dong', 0, 0, 26.6]],
     loc: [['p', 'bich', 0, 0, 0, 14, 0, 'nhom'], ['i', 'dong', 0, 16, 0, 14], ['t', 0, -72, 14, 60, 54, 'coc']] };
@@ -99,12 +99,26 @@ function moHinhMau() {
     var x = 9600 - q[0], y = q[1]; cum('truc' + (i + 1), 'dc', 'Trục kéo ' + (i + 1), '传动轴' + (i + 1), [], [[['Mô tơ mẫu', '样例电机'], 'TEST 0,75', ['kW', 'kW']]]);
     k('y', 9600, 0, 180, [['t', x, y, 45, 100, 200, 'nhom'], ['t', x + 420, y - 60, 60, 100, 110, 'nhom'], ['h', x + 320, x + 520, y - 160, y + 40, 100, 125, 'be'], ['h', x + 350, x + 490, y - 130, y + 10, 125, 330, 'den'], ['d', [[x, y, 100], [x + 420, y - 60, 55]], [62, 96], 'curoa', { kin: 1 }]]);
   });
-  cum('tu1', 'dien', 'Tủ điện', '电控柜', []); k('h', 600, 2200, 0, 1900, -1750, -1300, 'trang'); k('h', 640, 1000, 1500, 1700, -1756, -1750, 'den');
+  cum('tu1', 'dien', 'Tủ điện', '电控柜', []); C[C.length - 1].mat = 1; k('h', 600, 2200, 0, 1900, -1750, -1300, 'trang'); k('h', 640, 1000, 1500, 1700, -1300, -1294, 'den');
   // Ống gió lên tầng hai, quạt đặt trên sàn tầng hai: phần ngoài khuôn máy, có nút bật tắt riêng
   k('nen', 3); cum('ong1', 'ong', 'Ống gió', '风管', [], [[['Đường kính mẫu', '样例管径'], 'TEST 200', ['mm', 'mm']]]); k('m', [[6800, 2700, -500], [2000, 2700, -500], [-700, 2700, -500], [-1000, 2850, -500], [-1100, 3200, -500], [-1100, 4300, -500]], 200, 'tu'); k('o', 6450, 1750, 6450, 2700, 200, 140, 'tu');
   cum('quat1', 'ong', 'Quạt gió', '风机', [], [[['Công suất mẫu', '样例功率'], 'TEST 5,5', ['kW', 'kW']]]); k('t', -1100, 4650, -640, -360, 760, 'nhom'); k('t', -1100, 4650, -360, 40, 320, 'xanh'); k('h', -1400, -800, 4200, 4280, -700, 100, 'noc');
   cum('san2', 'ong', 'Sàn tầng 2', '二楼楼面', []); k('h', -2200, 200, 4100, 4200, -1500, 700, 'be', 1); k('nen', 0);
-  return JSON.stringify({ loai: 'mo-hinh-3d', phienBan: 3, son: { ghi: ['#8C949A', 0.45, 0.3] }, mau: MAU, hinh: HINH, nhan: NHAN, chuyen: 'VKY06', ten: ['TEST máy mẫu', 'TEST 样机'], dai: 9600, tong: 9600, cao: 2150, buoc: 300, tam: 250,
+  // Khung cửa phía sau đoạn 1 và đoạn 3: cột, dầm, tủ gắn trong khung và hai cánh cửa có ô kính. s: cánh nằm bên phải (1) hay bên trái (-1) bản lề khi đứng nhìn từ phía sau
+  [1, -1].forEach(function (s) {
+    var v = function (x0, x1, y0, y1, r) { return [[s * x0, y0, r], [s * x1, y0, r], [s * x1, y1, r], [s * x0, y1, r]]; }, h = function (x0, x1, y0, y1, z0, z1, c) { return ['h', Math.min(s * x0, s * x1), Math.max(s * x0, s * x1), y0, y1, z0, z1, c]; }, t = s > 0 ? 'p' : 't';
+    HINH['canh' + t] = { v: v(4, 696, 0, 1290, 6), lo: [v(120, 580, 420, 1160, 60)] }; HINH['kinh' + t] = { v: v(112, 588, 412, 1168, 60) };
+    MAU['canh' + t] = [['p', 'canh' + t, 0, 0, 0, 24, 0, 'lung2'], ['p', 'kinh' + t, 0, 0, 8, 13, 0, 'kinh', 1], h(650, 674, 560, 740, 24, 64, 'den'), h(-14, 22, 160, 236, 24, 30, 'thep'), h(-14, 22, 1040, 1116, 24, 30, 'thep'),
+      ['e', 'den', 24, 27, [[s * 210, 60, s * 280, 0, 0, 200, s * -280, 0]]], ['m', [[s * 10, 330, 0], [s * 40, 300, -30], [s * 80, 330, 0]], 8, 'den'], ['n', 'bang', s * 350, 1225, 24.6]];
+  });
+  [[0, 2600, 1], [5000, 7200, 3]].forEach(function (d) {
+    var a = d[0] + 40, b = d[1] - 40, g = a + 1464, tu = Math.round((g + b) / 2 + 30);
+    cum('cua' + d[2], 'cua', 'Cửa sau ' + d[2], '后门' + d[2], [], [[['Số cánh cửa', '门扇数量'], '2', ['cánh', '扇']]]); k('nen', 4);
+    [a, g, b - 60].forEach(function (x) { k('h', x, x + 60, 0, 1500, -440, -400, 'cot'); }); k('h', a, b, 1500, 1600, -440, -400, 'cot');
+    k('h', g + 66, b - 66, 180, 1490, -430, -340, 'tu'); k('y', tu, -430, 180, [['t', 0, 1000, 0, 34, 60, 'do'], ['n', 'bang', 0, 1240, 0.6]]);
+    k('k', a + 64, -440, 180, 285, [['i', 'canht', 0, 200]]); k('k', g - 4, -440, 180, 75, [['i', 'canhp', 0, 200]]); k('nen', 0);
+  });
+  return JSON.stringify({ loai: 'mo-hinh-3d', phienBan: 4, son: { ghi: ['#8C949A', 0.45, 0.3] }, mau: MAU, hinh: HINH, nhan: NHAN, chuyen: 'VKY06', ten: ['TEST máy mẫu', 'TEST 样机'], dai: 9600, tong: 9600, cao: 2150, buoc: 300, tam: 250,
     thongSo: [[['Tốc độ mẫu', '样例速度'], 'TEST 500', ['miếng/phút', '片/分钟'], 1], [['Khí nén mẫu', '样例用气'], 'TEST 3', ['m³/phút', 'm³/分钟'], 1], [['Cỡ mẫu', '样例规格'], 'TEST 230', ['mm', 'mm'], 1], [['Bản vẽ', '图纸'], 'TEST-3D-01', ['', '']]],
     ghiChu: [['TEST: máy mẫu tự nghĩ ra để xem thử màn này, không theo máy thật nào.', 'TEST：虚构样机，仅供试用。']],
     doan: doan.map(function (d) { return { x0: d[0], x1: d[1], cao: d[2], ngan: [d[3], d[4]], ten: ['TEST ' + d[3].toLowerCase(), 'TEST ' + d[4]] }; }),

@@ -8720,13 +8720,14 @@ const m3dDl = (ds) => `<dl>${ds.filter((r) => r && r[1]).map(([k, v]) => `<dt>${
 const m3dO = (k, v, dv, cls) => `<div${cls ? ` class="${cls}"` : ''}><span>${m3dTx(k)}</span><b>${v}</b><small>${dv ? m3dTx(dv) : ''}</small></div>`;
 const m3dDoanN = (i) => L('Đoạn ' + (i + 1), '第' + (i + 1) + '段');
 const m3dSo = (x) => `<b class="x3ds${x.tt ? ' chay' : x.tt === 0 ? ' dung' : ''}${x.tl ? '' : ' cho'}">${esc(x.so)}</b>`;
+const m3dCoSau = (m) => m.lung > 0 || m.cua > 0;            // máy có dựng mặt sau: truyền động hoặc khung cửa
 function m3dTinh() {
   const s = m3dS(), ds = m3dDs(), x = ds.find((y) => y.ma === s.mo && y.tl) || null, xs = m3dXuong(ds), c = s.chon;
   if (!x) { s.mo = ''; s.chon = {}; } else if (x.m && ((c.cum && !x.m.cum[c.cum]) || (c.vl && !x.m.vl[c.vl]) || (c.doan !== undefined && !x.m.doan[c.doan]))) s.chon = {};
   if (s.cv && !ds.some((y) => y.ma === s.cv)) s.cv = ''; if (s.xem !== null && !xs.some((g) => g.k === s.xem)) s.xem = null;
   // Chuyển động mặc định theo kế hoạch ca: chuyền dừng thì mô hình đứng yên. Máy đặt "giảm chuyển động" thì tắt
-  const b = s.bat, bat = { nhan: b.nhan !== false, vl: b.vl !== false, thang: !!b.thang, tren: !!b.tren, ngoai: !!b.ngoai, sau: !!b.sau, ong: b.ong !== false, ts: b.ts !== undefined ? b.ts : laMT(), dong: b.dong !== undefined ? b.dong : !(x && x.tt === 0) && !matchMedia('(prefers-reduced-motion: reduce)').matches };
-  bat.sau = bat.sau && !!(x && x.m) && (x.m.lung > 0 || m3dCumCua(x.m, c).some((y) => y.sau));
+  const b = s.bat, bat = { nhan: b.nhan !== false, vl: b.vl !== false, thang: !!b.thang, tren: !!b.tren, ngoai: !!b.ngoai, sau: !!b.sau, ong: b.ong !== false, cua: b.cua !== false, mo: !!b.mo && b.cua !== false, ts: b.ts !== undefined ? b.ts : laMT(), dong: b.dong !== undefined ? b.dong : !(x && x.tt === 0) && !matchMedia('(prefers-reduced-motion: reduce)').matches };
+  bat.sau = bat.sau && !!(x && x.m) && (m3dCoSau(x.m) || m3dCumCua(x.m, c).some((y) => y.sau));
   return { s, ds, xs, x, bat };
 }
 function m3dDauHtml(t) {
@@ -8742,8 +8743,8 @@ function m3dDauHtml(t) {
     <div class="x3dso">${m3dO(['Trạng thái', '状态'], x.tt === null ? '—' : m3dTx(m3dTtChu(x.tt)), x.tt === null ? m3dTtChu(null) : ['theo kế hoạch ca', '按班次计划'], x.tt ? 'chay' : '')}${m ? m.thongSo.filter((r) => r[3]).slice(0, 3).map((r) => m3dO(r[0], m3dTx(r[1]), r[2])).join('') : ''}</div>
     ${m ? `<div class="chips x3dbar" id="m3dDoan">${m3dNut({}, L('Toàn máy', '整机'), doan === undefined && !s.chon.vl && !s.chon.loai ? 'on' : '')}${m.doan.map((d, i) => m3dNut({ doan: i }, `<b>${i + 1}</b> ${m3dTx(d.ngan)}`, doan === i ? 'on' : '')).join('')}</div>` : ''}`;
 }
-// Mặt sau, Ống gió, Khung ngoài: máy nào có dựng phần đó thì mới có nút
-const m3dBatHtml = (t) => (t.x ? [['thang', 'Nhìn thẳng', '正视'], t.x.m && t.x.m.lung && ['sau', 'Mặt sau', '背面'], t.x.m && t.x.m.gio.length && ['ong', 'Ống gió', '风管'], ['nhan', 'Nhãn tên', '标签'], ['vl', 'Vật liệu', '材料'], ['dong', 'Chuyển động', '动画'], t.x.m && t.x.m.ngoai && ['ngoai', 'Khung ngoài', '外框']].filter(Boolean) : [['tren', 'Nhìn từ trên', '俯视'], ['nhan', 'Nhãn tên', '标签']])
+// Mặt sau, Ống gió, Khung ngoài: máy nào có dựng phần đó thì mới có nút. Hai nút của khung cửa sau chỉ cần lúc đang xem mặt sau
+const m3dBatHtml = (t) => (t.x ? [['thang', 'Nhìn thẳng', '正视'], t.x.m && m3dCoSau(t.x.m) && ['sau', 'Mặt sau', '背面'], t.x.m && t.x.m.gio.length && ['ong', 'Ống gió', '风管'], ['nhan', 'Nhãn tên', '标签'], ['vl', 'Vật liệu', '材料'], ['dong', 'Chuyển động', '动画'], t.x.m && t.x.m.ngoai && ['ngoai', 'Khung ngoài', '外框'], t.bat.sau && t.x.m.cua && ['cua', 'Cửa sau', '后门'], t.bat.sau && t.x.m.cua && ['mo', 'Mở cửa sau', '打开后门']].filter(Boolean) : [['tren', 'Nhìn từ trên', '俯视'], ['nhan', 'Nhãn tên', '标签']])
   .concat(t.s.kin ? [['ts', 'Thông số', '参数']] : []).map(([k, vi, zh]) => `<button class="${t.bat[k] ? 'on' : ''}" data-act="m3dBat" data-k="${k}" aria-pressed="${t.bat[k]}">${L(vi, zh)}</button>`).join('');
 const m3dKinHtml = (s) => (s.kin ? IC.thu + `<span>${L('Thu về', '退出全屏')}</span>` : IC.kin + `<span>${L('Kín màn hình', '全屏')}</span>`);
 // Các nút đè lên hình. Kín màn hình có thêm nút Chú thích; lúc chỉ còn hình thì có nút lùi về toàn cảnh và tên của chỗ vừa chạm
@@ -8820,10 +8821,10 @@ function m3dBenMay(t) {
   if (c.doan !== undefined) {
     // Đang đứng phía nào thì nhóm cụm của phía đó đứng trước
     const d = m.doan[c.doan], trong = tat.filter((y) => y.d === c.doan), nhom = (vi, zh, f) => { const ds = trong.filter(f); return ds.length ? h3(vi, zh) + `<div class="x3dds">${ds.map((y) => dong(y)).join('')}</div>` : ''; }, truoc = (y) => !y.sau && !y.gio && !y.roi, an = (vi, zh) => `<p class="muted" style="margin:12px 0 0">${L(vi, zh)}</p>`;
-    const mat = nhom('Cụm máy trong đoạn', '本段机构', (y) => truoc(y) && !phu(y)) + nhom('Con lăn kéo, hút, khí', '牵引、吸口、气源', (y) => truoc(y) && phu(y)), lung = nhom('Phía sau máy', '机器背面', (y) => y.sau), roi = nhom('Đứng trước máy', '机前放置', (y) => y.roi === 2), qua = vl.filter(([, v]) => v.x[0] < d.x1 && v.x[1] > d.x0);
+    const mat = nhom('Cụm máy trong đoạn', '本段机构', (y) => truoc(y) && !phu(y)) + nhom('Con lăn kéo, hút, khí', '牵引、吸口、气源', (y) => truoc(y) && phu(y)), lung = nhom('Phía sau máy', '机器背面', (y) => y.sau), anTu = trong.some((y) => y.roi === 1), anCua = !t.bat.mo && t.bat.cua && trong.some((y) => y.cua), roi = nhom('Đứng trước máy', '机前放置', (y) => y.roi === 2), qua = vl.filter(([, v]) => v.x[0] < d.x1 && v.x[1] > d.x0);
     return the(`<h2>${m3dDoanN(c.doan)}<span class="x3dt2">${m3dTx(d.ten)}</span></h2>
       ${m3dDl([[L('Dài', '长度'), m3dM(d.x1 - d.x0, 2) + ' m'], [L('Cao', '高度'), m3dM(d.cao, 2) + ' m'], [L('Tính từ đầu vào', '距入料端'), tu(d.x0, d.x1)]])}
-      ${t.bat.sau && trong.some((y) => y.roi === 1) ? an('Tủ điện, máy keo đứng rời phía sau đang ẩn để nhìn rõ mô tơ, dây đai. Bấm vào tên bên dưới để xem.', '后方独立放置的电柜、胶机已暂时隐藏，以便看清电机和同步带；点击下方名称即可查看。') : !t.bat.sau && trong.some((y) => y.roi === 2) ? an('Khung cuộn đứng trước máy đang ẩn để nhìn rõ máy. Bấm vào tên bên dưới để xem.', '机前独立放置的料架已暂时隐藏，以便看清机器；点击下方名称即可查看。') : ''}${t.bat.sau ? lung + mat + roi : mat + roi + lung}${nhom('Ống gió, quạt', '风管·风机', (y) => y.gio)}
+      ${t.bat.sau && (anTu || anCua) ? an(`${[anCua && 'Cửa sau', anTu && (anCua ? 'tủ điện' : 'Tủ điện') + ', máy keo đứng rời phía sau'].filter(Boolean).join(', ')} đang ẩn để nhìn rõ mô tơ, dây đai. Bấm vào tên bên dưới để xem.`, `${[anCua && '后门', anTu && '后方独立放置的电柜、胶机'].filter(Boolean).join('、')}已暂时隐藏，以便看清电机和同步带；点击下方名称即可查看。`) : !t.bat.sau && trong.some((y) => y.roi === 2) ? an('Khung cuộn đứng trước máy đang ẩn để nhìn rõ máy. Bấm vào tên bên dưới để xem.', '机前独立放置的料架已暂时隐藏，以便看清机器；点击下方名称即可查看。') : ''}${t.bat.sau ? lung + mat + roi : mat + roi + lung}${nhom('Ống gió, quạt', '风管·风机', (y) => y.gio)}
       ${qua.length ? h3('Vật liệu qua đoạn này', '经过本段的材料') + vls(qua) : ''}`, '');
   }
   const dem = {}; tat.forEach((y) => { dem[y.loai] = (dem[y.loai] || 0) + 1; });
@@ -8857,7 +8858,7 @@ function m3dGan(t) {
   const hinh = m3dHinh(), kieu = hinh && getComputedStyle($('#x3dMan')), mep = (k) => (laMT() ? 24 : 12) + (parseFloat(kieu.getPropertyValue(k)) || 0);
   const chung = { nhan: bat.nhan, hinh, toi: false, xoay: m3dXoay(), le: hinh ? ['--at', '--ar', '--ab', '--al'].map(mep) : s.kin ? (laMT() ? [66, 24, 78, 24] : m3dLop(t).ngang ? [44, 14, 52, 14] : [58, 10, 66, 10]) : laMT() ? [64, 20, 20, 20] : [54, 10, 10, 10] };          // chừa chỗ cho nhãn, nút góc trên và thanh nút đè lên hình
   try {
-    if (x) X3D.dat(cho, Object.assign(chung, { ma: x.tl.id, chon: s.chon, thang: bat.thang, vatLieu: bat.vl, chay: bat.dong, ngoai: bat.ngoai, ong: bat.ong, sau: bat.sau, khiChon: (o) => m3dChon(o, 1) }));
+    if (x) X3D.dat(cho, Object.assign(chung, { ma: x.tl.id, chon: s.chon, thang: bat.thang, vatLieu: bat.vl, chay: bat.dong, ngoai: bat.ngoai, ong: bat.ong, sau: bat.sau, cua: bat.cua, mo: bat.mo, khiChon: (o) => m3dChon(o, 1) }));
     else {
       const tl = m3dMbTl(); if (tl && M3D_MB_NHO.id !== tl.id && !s.loi[tl.id]) { m3dNap(tl); bao(L('Đang tải vị trí máy…', '正在加载设备排位…')); return; }        // chờ mặt bằng rồi mới xếp, khỏi nhảy chỗ
       const k = m3dXep(xs, m3dMb()), i = xs.findIndex((g) => g.k === s.xem);
@@ -8871,14 +8872,14 @@ function m3dCuon() { if (m3dS().kin) return; const w = $('.x3dwrap'), b = $('hea
 const m3dCumCua = (m, o) => (!m ? [] : o.cum ? [m.cum[o.cum]].filter(Boolean) : o.loai ? Object.values(m.cum).filter((c) => c.loai === o.loai) : []);
 // Chọn cụm nào thì đứng về phía của cụm đó. Ống gió, quạt phía nào cũng thấy nên chỉ cần đang bật. Chạm vào tấm lưng trên hình thì giữ phía đang đứng, kể cả khi người xem tự xoay ra sau
 function m3dPhia(o, hinh) {
-  const b = m3dS().bat, x = m3dTinh().x, cs = m3dCumCua(x && x.m, o), c = cs.filter((y) => !y.gio); if (cs.length && !c.length) b.ong = true;
+  const b = m3dS().bat, x = m3dTinh().x, cs = m3dCumCua(x && x.m, o), c = cs.filter((y) => !y.gio); if (cs.length && !c.length) b.ong = true; if (cs.some((y) => y.cua)) b.cua = true;
   const q = c.filter((y) => y.roi !== 2), d = q.length ? q : c;          // khung đứng trước máy có mô tơ riêng: chọn "Mô tơ, dây đai" vẫn ra phía sau, nơi có gần hết mô tơ
   if (c.length) { if (d.every((y) => y.sau === d[0].sau)) b.sau = !!d[0].sau; } else if (o.vl) b.sau = false; else if (hinh && !cs.length) b.sau = X3D.phiaSau;
 }
 // Lúc chỉ còn hình: chạm vào cụm thì chỉ hiện tên ở góc, chạm vào tấm lưng hay ra ngoài máy thì thôi chọn; máy quay đứng yên
 function m3dChon(o, hinh) { const s = m3dS(), h = m3dHinh(); if (h && o.doan !== undefined) o = {}; if (JSON.stringify(o) === JSON.stringify(s.chon)) return; m3dPhia(o, hinh); s.chon = o; if (s.kin && !h && Object.keys(o).length) s.bat.ts = true; m3dVe(); }
 function m3dCv(ma) { const s = m3dS(), x = m3dDs().find((y) => y.ma === ma); s.cv = ma; if (s.kin && !m3dHinh()) s.bat.ts = true; if (s.xem !== null && x && x.xu !== s.xem) s.xem = x.xu; m3dVe(); }
-function m3dMo(ma) { Object.assign(m3dS(), { mo: ma, chon: {}, cv: ma }).bat.sau = false; if (S.view === 'm3d' && $('#m3dDau')) { m3dVe(); window.scrollTo(0, 0); } else go('m3d'); }
+function m3dMo(ma) { Object.assign(m3dS(), { mo: ma, chon: {}, cv: ma }); Object.assign(m3dS().bat, { sau: false, mo: false }); if (S.view === 'm3d' && $('#m3dDau')) { m3dVe(); window.scrollTo(0, 0); } else go('m3d'); }
 // Kín màn hình: khung 3D phủ kín app. Trình duyệt nào cho phép thì phủ kín cả màn hình máy (iPhone không cho, vẫn phủ kín app).
 // Điện thoại thì xem nằm ngang: Android cho app khoá màn hình theo hướng ngang; máy không cho (iPhone) thì xoay cả khung một góc vuông,
 // cầm ngang máy là xem được. Cầm ngang mà máy tự xoay màn hình thì bỏ góc xoay của khung (m3dHuong)
@@ -9004,9 +9005,9 @@ Object.assign(ACT, {
   m3dCv: (b) => { m3dCv(b.dataset.ma); m3dCuon(); }, m3dXem: (b) => { Object.assign(m3dS(), { xem: 'x' in b.dataset ? b.dataset.x : null, cv: '' }); m3dVe(); },
   m3dChon: (b) => { const s = b.dataset, o = {}; ['cum', 'vl', 'loai'].forEach((k) => { if (s[k]) o[k] = s[k]; }); if (s.doan) o.doan = +s.doan; m3dChon(o); m3dCuon(); },
   m3dBat: (b) => {
-    const k = b.dataset.k, s = m3dS(), t = m3dTinh(), v = !t.bat[k], cs = m3dCumCua(t.x && t.x.m, s.chon); s.bat[k] = v;
-    // Đang chọn cụm ở phía này mà bấm sang phía kia: xem đoạn chứa cụm đó. Tắt ống gió lúc đang chọn ống, quạt: thôi chọn
-    if (k === 'sau' && s.chon.cum && cs.some((c) => !c.gio && !!c.sau !== v)) s.chon = { doan: cs[0].d }; else if (k === 'ong' && !v && cs.length && cs.every((c) => c.gio)) s.chon = {}; m3dVe();
+    const k = b.dataset.k, s = m3dS(), t = m3dTinh(), v = !t.bat[k], cs = m3dCumCua(t.x && t.x.m, s.chon); s.bat[k] = v; if (k === 'mo' && v) s.bat.cua = true;
+    // Đang chọn cụm ở phía này mà bấm sang phía kia: xem đoạn chứa cụm đó. Tắt ống gió, cửa sau lúc đang chọn đúng phần đó: thôi chọn
+    if (k === 'sau' && s.chon.cum && cs.some((c) => !c.gio && !!c.sau !== v)) s.chon = { doan: cs[0].d }; else if ((k === 'ong' || k === 'cua') && !v && cs.length && cs.every((c) => (k === 'ong' ? c.gio : c.cua))) s.chon = {}; m3dVe();
   },
   m3dKin: () => m3dKin(!m3dS().kin),
   // Bật tắt chú thích lúc kín màn hình. Bấm vào tên của chỗ vừa chạm (data-k) thì mở chú thích và đưa hình tới đúng chỗ đó
