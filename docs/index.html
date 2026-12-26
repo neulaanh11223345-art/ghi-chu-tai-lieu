@@ -1076,6 +1076,7 @@ header.bar .avdot[hidden]{display:none}
 .tbo-loai.tbl-HMI{background:#F1E8FF;color:#6A35B8}.tbo-loai.tbl-TV{background:#E8F7F1;color:#0F7A55}.tbo-loai.tbl-CD{background:#FFF1E0;color:#A55A00}.tbo-loai.tbl-KHAC{background:#EEF0F3;color:#444}
 .tbo-mks{display:flex;flex-direction:column;gap:4px;width:100%;padding:8px 9px;margin-top:2px;background:#F5F8FC;border-radius:10px}
 .tbo.du .tbo-mks{background:rgba(255,255,255,.65)}
+.tbo-mks-an{cursor:pointer;-webkit-tap-highlight-color:transparent}.tbo-mks-an:active{transform:scale(.98)}.tbo-an{letter-spacing:.12em;color:var(--sub)}
 .tbo-mk{font-size:14.5px;min-width:0}.tbo-mk .mono{min-width:0}
 .tbo-ip{font-size:12.5px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .tbcv-nav{display:flex;align-items:center;gap:10px;margin:14px 0 4px;flex-wrap:wrap}
@@ -1407,7 +1408,7 @@ table.hmt tr.off td{background:#F6F7F9;color:#8A94A6}table.hmt tr.off .hz{color:
 <script>
 const API_URL = "";
 const MODE = "live";
-const APP_VER = "1.62.0";
+const APP_VER = "1.63.0";
 const DemoBackend = null;
 'use strict';
 // ============ Tiện ích chung ============
@@ -1824,6 +1825,7 @@ function go(v) {
   if (SUB_MAYIN.indexOf(v) >= 0) S.subMay = v;
   if (KHONG_KHU.indexOf(v) >= 0 && KHONG_KHU.indexOf(S.view) < 0) S.truoc = S.view;
   if (S.m3 && S.m3.kin && v !== 'm3d') m3dKin(0);
+  if (v !== S.view) TB_MK_HIEN.clear();
   S.view = v; render(); window.scrollTo(0, 0);
 }
 const tabCua = (v) => v === 'home' || !VIEWS[v] ? 'home' : khuCua(v) ? 'khu:' + khuCua(v) : '';
@@ -6658,15 +6660,22 @@ function tbCham(x, k) {
 }
 // v1.50: mỗi thiết bị một ô (bấm ô mở chi tiết). Ô xanh = đủ, viền đỏ = có mật khẩu sai. Mật khẩu hiện sẵn trên ô.
 // v1.50.1: ô cùng khuôn: loại (nhãn ngắn) · tên · hãng/model · khung mật khẩu · IP, các ô trong một hàng cao bằng nhau.
+// v1.63: ô PLC ẩn sẵn mật khẩu đọc / ghi (hiện ••••••), bấm vào khung mật khẩu mới hiện, bấm lại thì ẩn. Sang màn khác hoặc mở lại app thì ẩn lại.
+const TB_MK_HIEN = new Set();
+const tbAnMk = (x) => x.loai === 'PLC' && !TB_MK_HIEN.has(x.id);
 function tbThe(x) {
   const thieu = tbThieu(x), du = !thieu.some((t) => t[2]), sai = thieu.some((t) => t[2] === 2), mk = tbMkCua(x.id), lo = TB_LOAI[x.loai] || TB_LOAI.KHAC;
+  const coMk = !!(mk.mkDoc || mk.mkGhi), an = coMk && tbAnMk(x);
   const dong = (k) => { const v = mk['mk' + k];
-    return `<span class="tbo-mk">${tbCham(x, k)}<span class="mono">${v ? esc(v) : x['kiem' + k] === 'khong' ? '<i class="muted">/</i>' : '<i class="muted">—</i>'}</span></span>`; };
+    return `<span class="tbo-mk">${tbCham(x, k)}<span class="mono">${v ? (an ? '<span class="tbo-an">••••••</span>' : esc(v)) : x['kiem' + k] === 'khong' ? '<i class="muted">/</i>' : '<i class="muted">—</i>'}</span></span>`; };
+  const khung = x.loai === 'PLC' && coMk
+    ? `<span class="tbo-mks tbo-mks-an${an ? '' : ' mo'}" data-act="tbMkHien" data-id="${esc(x.id)}" title="${an ? 'Bấm để hiện mật khẩu · 点击显示密码' : 'Bấm để ẩn mật khẩu · 点击隐藏密码'}">${dong('Doc')}${dong('Ghi')}</span>`
+    : `<span class="tbo-mks">${dong('Doc')}${dong('Ghi')}</span>`;
   return `<button class="tbo tbo-tb${du ? ' du' : ''}${sai ? ' sai' : ''}" id="tb_${esc(x.id)}" data-act="tbChiTiet" data-id="${esc(x.id)}" title="${esc(lo[0] + ' · ' + lo[1])}">
     <span class="tbo-h"><span class="tbo-loai tbl-${esc(TB_LOAI[x.loai] ? x.loai : 'KHAC')}">${esc(TB_NGAN[x.loai] || lo[0])}</span>${x._cho ? `<span class="chip warn">${T.choGui[0]}</span>` : ''}${du ? '<span class="tbok">✓</span>' : ''}</span>
     <b class="tbo-t">${esc(x.ten)}</b>
     <span class="tbo-s muted">${esc([x.hang, x.model].filter(Boolean).join(' · ') || '—')}</span>
-    <span class="tbo-mks">${dong('Doc')}${dong('Ghi')}</span>
+    ${khung}
     <span class="tbo-ip mono muted">${x.diaChiIP ? esc(x.diaChiIP) : '&nbsp;'}</span></button>`;
 }
 // Chi tiết một thiết bị (bảng trượt): mật khẩu (Chép, Đúng / Sai / Không đặt) lên đầu, thông tin thành bảng hai cột, Sửa, Ghi lần sửa
@@ -6769,8 +6778,8 @@ VIEWS.tbct = {
         <button class="btn sm ghost" id="tbThem" data-act="tbForm"${cu ? ' disabled' : ''}>${IC.plus}${L('Thêm thiết bị', '添加设备')}</button>
         <button class="btn sm ghost" id="tbKhungBtn" data-act="tbKhung"${cu ? ' disabled' : ''}>${IC.link}${L('Tạo theo app Bảo dưỡng', '按保养APP创建')}</button>
         <button class="btn sm ghost" data-act="tbXuat">${IC.xls}${L('Xuất Excel', '导出Excel')}</button></div>
-      ${dongHoi('Mỗi máy (theo app Bảo dưỡng) có các thiết bị: PLC, HMI, màn TV, điều khiển chuyển động. Mật khẩu luôn hiện, bấm Chép để chép. Mật khẩu lưu trong Google Sheet của bạn (trang MatKhauCT, đang ẩn) và trên máy này để xem khi mất mạng. Đối chiếu xong trên máy thật thì bấm Đúng / Sai / Không đặt ngay dưới mật khẩu. Nhập file Excel mật khẩu: chọn thẳng file mật khẩu của bạn, app đọc cả trang chuyền sản xuất lẫn trang máy đóng gói, hỏi màu ô nào là đã đối chiếu đúng (chọn sẵn màu xanh lá), "/" là không đặt mật khẩu, ô trống giữ nguyên. Thiết bị, máy, dây chuyền tô xanh khi đã đủ: có mật khẩu đọc và ghi (hoặc không đặt) và đã đối chiếu đúng. Danh sách xếp như app Bảo dưỡng: Xưởng → Dây chuyền → Chuyền sản xuất / Đóng gói → Máy.',
-        '每台设备（按保养APP）下有PLC、触摸屏、电视屏、运动控制。密码始终显示，点“复制”可复制。密码保存在您的Google表格（隐藏页MatKhauCT）及本机，离线也可查看。在实机核对后，点密码下方的 正确/错误/无密码。导入密码Excel：直接选择您的密码文件，应用会询问哪种颜色表示已核对正确（默认绿色），“/”表示无密码，空格保持不变。密码齐全且已核对正确的设备、机器、产线显示为绿色。列表按保养APP排列：车间 → 产线 → 生产线/包装 → 设备。', 'margin:0 0 10px')}
+      ${dongHoi('Mỗi máy (theo app Bảo dưỡng) có các thiết bị: PLC, HMI, màn TV, điều khiển chuyển động. Mật khẩu hiện sẵn trên ô, riêng ô PLC ẩn mật khẩu: bấm vào khung mật khẩu để hiện, bấm lại để ẩn. Bấm Chép để chép. Mật khẩu lưu trong Google Sheet của bạn (trang MatKhauCT, đang ẩn) và trên máy này để xem khi mất mạng. Đối chiếu xong trên máy thật thì bấm Đúng / Sai / Không đặt ngay dưới mật khẩu. Nhập file Excel mật khẩu: chọn thẳng file mật khẩu của bạn, app đọc cả trang chuyền sản xuất lẫn trang máy đóng gói, hỏi màu ô nào là đã đối chiếu đúng (chọn sẵn màu xanh lá), "/" là không đặt mật khẩu, ô trống giữ nguyên. Thiết bị, máy, dây chuyền tô xanh khi đã đủ: có mật khẩu đọc và ghi (hoặc không đặt) và đã đối chiếu đúng. Danh sách xếp như app Bảo dưỡng: Xưởng → Dây chuyền → Chuyền sản xuất / Đóng gói → Máy.',
+        '每台设备（按保养APP）下有PLC、触摸屏、电视屏、运动控制。密码直接显示在卡片上，PLC卡片的密码默认隐藏：点击密码框显示，再点隐藏。点“复制”可复制。密码保存在您的Google表格（隐藏页MatKhauCT）及本机，离线也可查看。在实机核对后，点密码下方的 正确/错误/无密码。导入密码Excel：直接选择您的密码文件，应用会询问哪种颜色表示已核对正确（默认绿色），“/”表示无密码，空格保持不变。密码齐全且已核对正确的设备、机器、产线显示为绿色。列表按保养APP排列：车间 → 产线 → 生产线/包装 → 设备。', 'margin:0 0 10px')}
       <div class="dtabs tbtabs">${TB_TAB.map(([k, vi, zh]) => `<button class="${tab === k ? 'on' : ''}" data-act="tbTab" data-v="${k}">${L(vi, zh)}<span class="bd">${k === 'tb' ? sl.n || '' : k === 'thieu' ? (sl.thieu + sl.may) || '' : nLs || ''}</span></button>`).join('')}</div>
       <div class="search">${IC.tim}<input id="tbQ" type="search" placeholder="${L('Tìm máy, IP, model, hãng…', '搜索设备、IP、型号…').replace(/<[^>]+>/g, ' ')}" value="${esc(S.tbQ || '')}" autocomplete="off"></div>
       <div id="tbBox">${tbBoxHtml()}</div>`;
@@ -6802,6 +6811,7 @@ function tbBoxHtml() {
 }
 function tbVeLai() { if (S.view === 'tbct' && $('#tbBox')) render(); }
 function tbVeThe(id) { const el = $('#tb_' + CSS.escape(id)), x = tbCua(id); if (el && x) el.outerHTML = tbThe(x); }
+function tbMkHien(id) { if (TB_MK_HIEN.has(id)) TB_MK_HIEN.delete(id); else TB_MK_HIEN.add(id); tbVeThe(id); }
 async function tbCopy(id, k) {
   const v = tbMkCua(id)['mk' + k]; if (!v) return;
   try { await navigator.clipboard.writeText(v); toast(L('Đã chép', '已复制')); } catch (e) { toast(L('Máy không cho chép, hãy đọc trên màn', '无法复制'), true); }
@@ -8367,7 +8377,7 @@ const ACT = {
   homeSua: () => { S.the = '§sua'; go('gc'); },
   khuMo: (b) => khuMo(b.dataset.k),
   // v1.48 Thiết bị · Mật khẩu
-  tbTab: (b) => { S.tbTab = b.dataset.v; render(); }, tbCv: (b) => { S.tbCv = b.dataset.v; render(); window.scrollTo(0, 0); }, tbChiTiet: (b) => tbChiTiet(b.dataset.id),
+  tbTab: (b) => { S.tbTab = b.dataset.v; render(); }, tbCv: (b) => { S.tbCv = b.dataset.v; render(); window.scrollTo(0, 0); }, tbChiTiet: (b) => tbChiTiet(b.dataset.id), tbMkHien: (b) => tbMkHien(b.dataset.id),
   tbForm: (b) => tbForm(b.dataset.id || '', 'may' in b.dataset ? { maMay: b.dataset.may, tenMay: b.dataset.tenmay, chuyen: b.dataset.cv, hang: '' } : null),
   tbLoaiChon: (b) => {
     $$('#tbLoai button').forEach((x) => x.classList.toggle('on', x === b));
