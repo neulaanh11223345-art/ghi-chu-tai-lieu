@@ -1408,7 +1408,7 @@ table.hmt tr.off td{background:#F6F7F9;color:#8A94A6}table.hmt tr.off .hz{color:
 <script>
 const API_URL = "";
 const MODE = "live";
-const APP_VER = "1.63.0";
+const APP_VER = "1.64.0";
 const DemoBackend = null;
 'use strict';
 // ============ Tiện ích chung ============
@@ -6661,14 +6661,15 @@ function tbCham(x, k) {
 // v1.50: mỗi thiết bị một ô (bấm ô mở chi tiết). Ô xanh = đủ, viền đỏ = có mật khẩu sai. Mật khẩu hiện sẵn trên ô.
 // v1.50.1: ô cùng khuôn: loại (nhãn ngắn) · tên · hãng/model · khung mật khẩu · IP, các ô trong một hàng cao bằng nhau.
 // v1.63: ô PLC ẩn sẵn mật khẩu đọc / ghi (hiện ••••••), bấm vào khung mật khẩu mới hiện, bấm lại thì ẩn. Sang màn khác hoặc mở lại app thì ẩn lại.
+// v1.64: ẩn như vậy ở mọi ô thiết bị (HMI, màn TV, chuyển động, khác), không riêng PLC.
 const TB_MK_HIEN = new Set();
-const tbAnMk = (x) => x.loai === 'PLC' && !TB_MK_HIEN.has(x.id);
+const tbAnMk = (x) => !TB_MK_HIEN.has(x.id);
 function tbThe(x) {
   const thieu = tbThieu(x), du = !thieu.some((t) => t[2]), sai = thieu.some((t) => t[2] === 2), mk = tbMkCua(x.id), lo = TB_LOAI[x.loai] || TB_LOAI.KHAC;
   const coMk = !!(mk.mkDoc || mk.mkGhi), an = coMk && tbAnMk(x);
   const dong = (k) => { const v = mk['mk' + k];
     return `<span class="tbo-mk">${tbCham(x, k)}<span class="mono">${v ? (an ? '<span class="tbo-an">••••••</span>' : esc(v)) : x['kiem' + k] === 'khong' ? '<i class="muted">/</i>' : '<i class="muted">—</i>'}</span></span>`; };
-  const khung = x.loai === 'PLC' && coMk
+  const khung = coMk
     ? `<span class="tbo-mks tbo-mks-an${an ? '' : ' mo'}" data-act="tbMkHien" data-id="${esc(x.id)}" title="${an ? 'Bấm để hiện mật khẩu · 点击显示密码' : 'Bấm để ẩn mật khẩu · 点击隐藏密码'}">${dong('Doc')}${dong('Ghi')}</span>`
     : `<span class="tbo-mks">${dong('Doc')}${dong('Ghi')}</span>`;
   return `<button class="tbo tbo-tb${du ? ' du' : ''}${sai ? ' sai' : ''}" id="tb_${esc(x.id)}" data-act="tbChiTiet" data-id="${esc(x.id)}" title="${esc(lo[0] + ' · ' + lo[1])}">
@@ -6778,8 +6779,8 @@ VIEWS.tbct = {
         <button class="btn sm ghost" id="tbThem" data-act="tbForm"${cu ? ' disabled' : ''}>${IC.plus}${L('Thêm thiết bị', '添加设备')}</button>
         <button class="btn sm ghost" id="tbKhungBtn" data-act="tbKhung"${cu ? ' disabled' : ''}>${IC.link}${L('Tạo theo app Bảo dưỡng', '按保养APP创建')}</button>
         <button class="btn sm ghost" data-act="tbXuat">${IC.xls}${L('Xuất Excel', '导出Excel')}</button></div>
-      ${dongHoi('Mỗi máy (theo app Bảo dưỡng) có các thiết bị: PLC, HMI, màn TV, điều khiển chuyển động. Mật khẩu hiện sẵn trên ô, riêng ô PLC ẩn mật khẩu: bấm vào khung mật khẩu để hiện, bấm lại để ẩn. Bấm Chép để chép. Mật khẩu lưu trong Google Sheet của bạn (trang MatKhauCT, đang ẩn) và trên máy này để xem khi mất mạng. Đối chiếu xong trên máy thật thì bấm Đúng / Sai / Không đặt ngay dưới mật khẩu. Nhập file Excel mật khẩu: chọn thẳng file mật khẩu của bạn, app đọc cả trang chuyền sản xuất lẫn trang máy đóng gói, hỏi màu ô nào là đã đối chiếu đúng (chọn sẵn màu xanh lá), "/" là không đặt mật khẩu, ô trống giữ nguyên. Thiết bị, máy, dây chuyền tô xanh khi đã đủ: có mật khẩu đọc và ghi (hoặc không đặt) và đã đối chiếu đúng. Danh sách xếp như app Bảo dưỡng: Xưởng → Dây chuyền → Chuyền sản xuất / Đóng gói → Máy.',
-        '每台设备（按保养APP）下有PLC、触摸屏、电视屏、运动控制。密码直接显示在卡片上，PLC卡片的密码默认隐藏：点击密码框显示，再点隐藏。点“复制”可复制。密码保存在您的Google表格（隐藏页MatKhauCT）及本机，离线也可查看。在实机核对后，点密码下方的 正确/错误/无密码。导入密码Excel：直接选择您的密码文件，应用会询问哪种颜色表示已核对正确（默认绿色），“/”表示无密码，空格保持不变。密码齐全且已核对正确的设备、机器、产线显示为绿色。列表按保养APP排列：车间 → 产线 → 生产线/包装 → 设备。', 'margin:0 0 10px')}
+      ${dongHoi('Mỗi máy (theo app Bảo dưỡng) có các thiết bị: PLC, HMI, màn TV, điều khiển chuyển động. Mật khẩu trên ô thiết bị ẩn sẵn: bấm vào khung mật khẩu để hiện, bấm lại để ẩn; bảng chi tiết vẫn hiện mật khẩu. Bấm Chép để chép. Mật khẩu lưu trong Google Sheet của bạn (trang MatKhauCT, đang ẩn) và trên máy này để xem khi mất mạng. Đối chiếu xong trên máy thật thì bấm Đúng / Sai / Không đặt ngay dưới mật khẩu. Nhập file Excel mật khẩu: chọn thẳng file mật khẩu của bạn, app đọc cả trang chuyền sản xuất lẫn trang máy đóng gói, hỏi màu ô nào là đã đối chiếu đúng (chọn sẵn màu xanh lá), "/" là không đặt mật khẩu, ô trống giữ nguyên. Thiết bị, máy, dây chuyền tô xanh khi đã đủ: có mật khẩu đọc và ghi (hoặc không đặt) và đã đối chiếu đúng. Danh sách xếp như app Bảo dưỡng: Xưởng → Dây chuyền → Chuyền sản xuất / Đóng gói → Máy.',
+        '每台设备（按保养APP）下有PLC、触摸屏、电视屏、运动控制。设备卡片上的密码默认隐藏：点击密码框显示，再点隐藏；详情页仍显示密码。点“复制”可复制。密码保存在您的Google表格（隐藏页MatKhauCT）及本机，离线也可查看。在实机核对后，点密码下方的 正确/错误/无密码。导入密码Excel：直接选择您的密码文件，应用会询问哪种颜色表示已核对正确（默认绿色），“/”表示无密码，空格保持不变。密码齐全且已核对正确的设备、机器、产线显示为绿色。列表按保养APP排列：车间 → 产线 → 生产线/包装 → 设备。', 'margin:0 0 10px')}
       <div class="dtabs tbtabs">${TB_TAB.map(([k, vi, zh]) => `<button class="${tab === k ? 'on' : ''}" data-act="tbTab" data-v="${k}">${L(vi, zh)}<span class="bd">${k === 'tb' ? sl.n || '' : k === 'thieu' ? (sl.thieu + sl.may) || '' : nLs || ''}</span></button>`).join('')}</div>
       <div class="search">${IC.tim}<input id="tbQ" type="search" placeholder="${L('Tìm máy, IP, model, hãng…', '搜索设备、IP、型号…').replace(/<[^>]+>/g, ' ')}" value="${esc(S.tbQ || '')}" autocomplete="off"></div>
       <div id="tbBox">${tbBoxHtml()}</div>`;
