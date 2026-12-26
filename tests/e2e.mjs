@@ -1783,7 +1783,10 @@ try {
   assert.ok((await page.$$('.tbxu')).length >= 1 && (await page.$$('.tbo-cv')).length >= 2);
   await page.click('.tbo-cv[data-v="VKY06"]'); await wait();
   assert.ok(await page.$('#tb_TBTEST01.du'), 'HMI đủ mật khẩu và đã đối chiếu thì xanh');
-  assert.match(await text('#tb_TBTEST01'), /TEST-hmi/, 'ô HMI vẫn hiện sẵn mật khẩu');
+  // v1.64: ô HMI cũng ẩn sẵn mật khẩu
+  assert.doesNotMatch(await text('#tb_TBTEST01'), /TEST-hmi/, 'ô HMI ẩn sẵn mật khẩu');
+  await page.click('#tb_TBTEST01 [data-act="tbMkHien"]'); await wait();
+  assert.match(await text('#tb_TBTEST01'), /TEST-hmi/);
   // v1.63: ô PLC ẩn sẵn mật khẩu, bấm khung mật khẩu thì hiện, bấm lại thì ẩn; bấm phần khác của ô vẫn mở chi tiết
   assert.doesNotMatch(await text('#tb_TBTEST02'), /TEST-doc|TEST-ghi/);
   assert.match(await text('#tb_TBTEST02'), /••••••/);
