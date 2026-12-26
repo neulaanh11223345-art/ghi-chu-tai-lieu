@@ -428,13 +428,14 @@ const X3D = (function () {
     }
     return hinh3(P, N, I);
   }
-  // Tấm cắt: hai mặt, thành bên theo pháp tuyến của viền, mép vát khoảng 1 mm để bắt sáng
-  function luoiTam(vg, day, tho) {
+  // Tấm cắt: hai mặt, thành bên theo pháp tuyến của viền, mép vát khoảng 1 mm để bắt sáng.
+  // Bản thô (tho) của tấm áp trên mặt máy bỏ mặt sau vì không ai nhìn thấy; kin: giữ cả mặt sau, cho tấm của đồ đứng rời, cánh cửa
+  function luoiTam(vg, day, tho, kin) {
     const P = [], N = [], I = [], v = Math.min(1, day * 0.18), h = Math.SQRT1_2, dinh = (x, y, z, a, b, c) => { P.push(x, y, z); N.push(a, b, c); return P.length / 3 - 1; }, tu = (a, b, c, d) => I.push(a, b, c, a, c, d);
     if (tho) {
       const q = vienTho(vg); q.forEach((r) => r.forEach((a, i) => { const b = r[(i + 1) % r.length], l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, x = (b[1] - a[1]) / l, y = (a[0] - b[0]) / l; tu(dinh(a[0], a[1], 0, x, y, 0), dinh(b[0], b[1], 0, x, y, 0), dinh(b[0], b[1], day, x, y, 0), dinh(a[0], a[1], day, x, y, 0)); }));
-      const c = q.map((r) => r.map((p) => new T.Vector2(p[0], p[1]))), ds = [].concat(...c), f = T.ShapeUtils.triangulateShape(c[0], c.slice(1)), k = P.length / 3; ds.forEach((p) => dinh(p.x, p.y, day, 0, 0, 1));
-      f.forEach(([a, b, e]) => { const thuan = (ds[b].x - ds[a].x) * (ds[e].y - ds[a].y) - (ds[b].y - ds[a].y) * (ds[e].x - ds[a].x) > 0; I.push(k + a, k + (thuan ? b : e), k + (thuan ? e : b)); }); return hinh3(P, N, I);
+      const c = q.map((r) => r.map((p) => new T.Vector2(p[0], p[1]))), ds = [].concat(...c), f = T.ShapeUtils.triangulateShape(c[0], c.slice(1)), mat = (z, s) => { const k = P.length / 3; ds.forEach((p) => dinh(p.x, p.y, z, 0, 0, s)); f.forEach(([a, b, e]) => { const thuan = (ds[b].x - ds[a].x) * (ds[e].y - ds[a].y) - (ds[b].y - ds[a].y) * (ds[e].x - ds[a].x) > 0 === s > 0; I.push(k + a, k + (thuan ? b : e), k + (thuan ? e : b)); }); };
+      mat(day, 1); if (kin) mat(0, -1); return hinh3(P, N, I);
     }
     const mep = vg.map((q) => q.map(([x, y, a, b, c, d]) => { const k = v / Math.max(0.35, 1 + a * c + b * d); return [x - (a + c) * k, y - (b + d) * k]; }));
     vg.forEach((q, j) => q.forEach((a, i) => {
@@ -449,10 +450,10 @@ const X3D = (function () {
   }
   // Hình của một khối đơn vị. tho: bản ít cạnh, không vát, cho lưới nhìn từ xa
   const CANH_THO = { 8: 6, 12: 8, 20: 12, 30: 20, 48: 36 };
-  function hinhCua(k, m, tho) {
+  function hinhCua(k, m, tho, kin) {
     const x = m && m.luoi.get(k), n = (v) => (tho && CANH_THO[v]) || v;
     if (k === 'hopn' || (tho && k === 'hop')) { const g = hop(); g.setAttribute('aBo', new T.Float32BufferAttribute(new Float32Array(72), 3)); return g; }
-    if (k === 'hop') return hopVat(); if (x) return x.vg ? luoiTam(x.vg, x.day, tho) : luoiTien(tho ? rutDuong(x.tien, 0.8) : x.tien, n(x.canh)); return truVat(n(+k.slice(3)), k[2] === 'u', tho);
+    if (k === 'hop') return hopVat(); if (x) return x.vg ? luoiTam(x.vg, x.day, tho, kin) : luoiTien(tho ? rutDuong(x.tien, 0.8) : x.tien, n(x.canh)); return truVat(n(+k.slice(3)), k[2] === 'u', tho);
   }
   // Dây và ống mềm: đường cong qua các điểm, mọi dây chung một lưới
   // Đường tâm của ống cong: chỗ uốn thì chia dày, chỗ thẳng chỉ cần hai đầu, nên ống nào cũng tròn đều mà lưới nhẹ
@@ -583,7 +584,7 @@ const X3D = (function () {
   // Khối cùng hình và cùng lớp thì chung một lưới. m: máy của khối (toàn cảnh thì mỗi khối mang máy của nó ở b.m)
   function dungKhoi(ds, m) {
     const nhom = new Map(), le = [], rieng = [], net = new Map(), tho = new Map(), dac = chat(), kinh = chat({ transparent: true, opacity: 0.32, depthWrite: false }), yen = (b) => m && b.i === undefined && !b.trong && b.lop < 3, mucGan = (b) => (yen(b) && b.lop < 2 ? 0 : undefined); L.luoi = []; L.gop = [];
-    const lay = (kho, t) => (b) => { if (!kho.has(b.h)) kho.set(b.h, hinhCua(b.h, m || b.m, t)); return kho.get(b.h); }, layNet = lay(net), layTho = lay(tho, 1);
+    const lay = (kho, t) => (b) => { const kin = t && b.F ? 1 : 0, k = b.h + (kin ? '|kin' : ''); if (!kho.has(k)) kho.set(k, hinhCua(b.h, m || b.m, t, kin)); return kho.get(k); }, layNet = lay(net), layTho = lay(tho, 1);
     ds.forEach((b) => { const k = b.h + '|' + b.lop + '|' + b.trong + (b.i === undefined ? '' : '|q') + '|' + (b.roi || 0); if (!nhom.has(k)) nhom.set(k, []); nhom.get(k).push(b); });
     const lap = (g, cat) => {
       // Các ô của cùng một hình dùng chung mảng đỉnh, mỗi ô chỉ có thêm màu và hình cầu bao riêng

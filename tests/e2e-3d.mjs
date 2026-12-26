@@ -141,6 +141,14 @@ lam[1] = async () => {
   await p.click('#m3dLoai [data-loai="cua"]'); await yen(p); assert.equal(await cua(), '110'); assert.equal(await p.locator('#m3dBen [data-cum]').count(), 2); await p.click('#m3dBen .x3ddan button'); await yen(p); await p.evaluate(() => window.scrollTo(0, 0)); await p.mouse.click(...(await diem(p, 5450, 400, -464))); await p.waitForFunction(() => m3dS().chon.cum === 'cua3'); await yen(p);
   await p.evaluate(() => m3dMo('VKY06')); await xong3d(p, 'may'); await yen(p); assert.ok(await camZ() > 0); ok('Khung cửa sau: hiện, ẩn, mở, đóng; soi truyền động thì tạm ẩn');
 
+  // 9e. Hình gọn khi nhìn xa: cánh cửa mở và đồ đứng rời nhìn được từ mọi phía nên tấm cắt phải đủ cả mặt sau. Khối kín thì các mặt có hướng của nó cộng lại bằng 0
+  const ho = () => p.evaluate(() => X3D._.L.gop.filter((x) => x.userData.xa === 1 && (x.userData.lop > 5 || x.userData.roi) && x.geometry.attributes.aCh).map((x) => {
+    const P = x.geometry.attributes.position.array, I = x.geometry.index.array, s = [0, 0, 0]; let dt = 0;
+    for (let i = 0; i < I.length; i += 3) { const [a, b, c] = [I[i] * 3, I[i + 1] * 3, I[i + 2] * 3], u = [0, 1, 2].map((k) => P[b + k] - P[a + k]), v = [0, 1, 2].map((k) => P[c + k] - P[a + k]), n = [u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]]; n.forEach((q, k) => { s[k] += q; }); dt += Math.hypot(...n); }
+    return Math.hypot(...s) / dt;
+  }));
+  const hoMay = await ho(); assert.ok(hoMay.length >= 4 && hoMay.every((v) => v < 0.01), 'tấm thủng mặt sau khi nhìn xa: ' + hoMay.map((v) => v.toFixed(3))); ok('Nhìn xa: cánh cửa và đồ đứng rời kín cả mặt sau');
+
   // 10. Xếp vị trí máy: ghi tay theo thứ tự trong xưởng; mã lạ, ghi hai lần thì chặn; nhập file cũng vào đúng bảng này
   await p.click('.x3dtop [data-act="m3dXuong"]'); await xong3d(p, 'xuong'); await p.click('#m3dBen [data-act="m3dMbForm"]'); const o = p.locator('#ov [data-may]'); assert.equal(await o.count(), 2, 'mỗi xưởng một ô ghi thứ tự máy');
   await o.nth(0).fill('15 > 06, 01 VKY15'); assert.match(await chu('#m3dMbTom'), /Ghi hai lần: VKY15/); assert.ok(await p.isDisabled('#m3dMbNut'), 'ghi hai lần thì chưa cho lưu');
