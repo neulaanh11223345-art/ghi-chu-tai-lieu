@@ -50,7 +50,8 @@ lam[1] = async () => {
   assert.match(await chu('#m3dBen .x3dben h2'), /VKY23/); assert.match(await chu('#m3dBen .x3dben'), /Chờ bản vẽ\. Cần bản vẽ tổng thể[\s\S]*Nhập file mô hình/); await yen(p);
   const [mx, mz, md] = await p.evaluate(() => { const x = X3D._.xg.may.find((y) => y.ma === 'VKY06'); return [x.x, x.z, x.dai]; });
   await p.click('.x3dzoom [data-k="0"]'); await p.evaluate(() => { m3dS().cv = ''; m3dVe(); }); await yen(p);
-  await p.touchscreen.tap(...(await diem(p, mx + md / 2, 1500, mz))); await p.waitForFunction(() => /VKY06/.test((document.querySelector('#m3dBen .x3dben h2') || {}).textContent)); await yen(p);
+  // Lời chào sau khi đăng nhập nằm đè lên góc dưới của hình vài giây: chờ nó tắt rồi mới chạm
+  const d6 = await diem(p, mx + md / 2, 1500, mz); await p.waitForFunction(([x, y]) => { const e = document.elementFromPoint(x, y); return e && e.closest('.x3dgoc'); }, d6); await p.touchscreen.tap(...d6); await p.waitForFunction(() => /VKY06/.test((document.querySelector('#m3dBen .x3dben h2') || {}).textContent)); await yen(p);
   assert.match(await chu('#m3dBen .x3dben'), /TEST Xưởng 1[\s\S]*dài 9,6 m, cao 2,15 m[\s\S]*Mở mô hình 3D/); await anh(p, '2-chon'); ok('Chọn chuyền bằng nhãn và bằng cách chạm vào khối trên hình');
 
   // 3. Mở máy: số đầu màn, các đoạn, bảng thông số có số liệu app
@@ -148,6 +149,13 @@ lam[1] = async () => {
     return Math.hypot(...s) / dt;
   }));
   const hoMay = await ho(); assert.ok(hoMay.length >= 4 && hoMay.every((v) => v < 0.01), 'tấm thủng mặt sau khi nhìn xa: ' + hoMay.map((v) => v.toFixed(3))); ok('Nhìn xa: cánh cửa và đồ đứng rời kín cả mặt sau');
+
+  // 9f. Chọn quạt trong bảng: bị khối to che trước mặt thì đi vòng ra góc nhìn thấy quạt; không bị che thì giữ góc quen thuộc
+  const gocQuat = async (che) => {
+    await p.evaluate((h) => { const m = X3D.may('TLTEST3D'), c = m.cum.quat1; m.che0 = m.che0 || m.che; m.che = m.che0.concat(h ? [['', c.x0 - 4000, c.x1 + 4000, 0, 9000, c.z1 + 300, c.z1 + 500]] : []); }, che);
+    await p.click('#m3dDoan button:first-child'); await yen(p); await p.click('#m3dLoai [data-loai="ong"]'); await p.click('#m3dBen [data-cum="quat1"]'); await yen(p); return p.evaluate(() => { const c = X3D._.cam.position, t = X3D._.ctl.target; return Math.atan2(c.x - t.x, c.z - t.z) * 180 / Math.PI; });
+  };
+  const gq = [await gocQuat(0), await gocQuat(1), await gocQuat(0)]; assert.ok(Math.abs(gq[0] + 28) < 1 && Math.abs(gq[2] - gq[0]) < 0.1, 'không bị che: ' + gq); assert.ok(Math.abs(gq[1]) > 80, 'bị che phía trước thì đứng sang bên hay ra sau: ' + gq); await p.click('#m3dDoan button:first-child'); await yen(p); ok('Chọn quạt bị khối khác che thì đi vòng ra góc nhìn thấy');
 
   // 10. Xếp vị trí máy: ghi tay theo thứ tự trong xưởng; mã lạ, ghi hai lần thì chặn; nhập file cũng vào đúng bảng này
   await p.click('.x3dtop [data-act="m3dXuong"]'); await xong3d(p, 'xuong'); await p.click('#m3dBen [data-act="m3dMbForm"]'); const o = p.locator('#ov [data-may]'); assert.equal(await o.count(), 2, 'mỗi xưởng một ô ghi thứ tự máy');

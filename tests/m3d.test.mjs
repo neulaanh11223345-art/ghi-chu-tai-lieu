@@ -198,6 +198,13 @@ test('mô hình 3D: ống gió, quạt là phần ngoài khuôn máy: không tí
   assert.equal(loi(ba(MGIO, { cum: CUM9 })), '');
 });
 
+test('mô hình 3D: hộp bao từng khối to và đục, để biết cụm nào bị khuất; tấm trong, khối nhỏ, khung ngoài và khung cửa thì bỏ qua', () => {
+  const m = X3D.doc('', ba([['h', 0, 500, 0, 400, -300, 0, 'lung'], ['h', 0, 500, 0, 400, 100, 110, 'kinh', 1], ['h', 0, 90, 0, 90, 0, 90, 'thep'], ['nen', 2], ['h', 0, 800, 0, 800, 700, 710, 'thep'], ['nen', 4], ['cum', 'cs'], ['h', 0, 900, 0, 900, -900, -880, 'thep'], ['nen', 3], ['cum', 'og'], ['t', 2000, 3000, -400, 600, 300, 'tu'], ['g', 5000, 3000, 0, 100, 1500, 100, 45, 'tu'], ['nen', 0]], { phienBan: 4, cum: [...CUM9, { id: 'cs', loai: 'cua', ngan: ['a', 'b'], ten: ['a', 'b'] }] })), tron = (h) => [...h].map((v) => (typeof v === 'number' ? Math.round(v) : v));
+  assert.deepEqual(tron(m.che[0]), ['', 0, 500, 0, 400, -300, 0]); assert.deepEqual(tron(m.che[1]), ['og', 1850, 2150, 2850, 3150, -400, 600]);
+  // Thanh nằm xéo chia thành khúc: khít thanh thật, gộp lại đúng bằng khổ cả thanh
+  const x = m.che.slice(2); assert.equal(x.length, 5); assert.ok(x.every((h) => h[0] === 'og' && h[2] - h[1] < 300 && h[4] - h[3] < 300)); const n = 1600 / Math.SQRT2 / 2; assert.ok(Math.abs(Math.min(...x.map((h) => h[1])) - (5000 - n)) < 1 && Math.abs(Math.max(...x.map((h) => h[4])) - (3000 + n)) < 1); assert.ok(Math.abs(m.cum.og.x1 - (5000 + n)) < 1);
+});
+
 test('mô hình 3D: cụm ở mặt sau, đồ đứng rời sau khung; camera chìm trong tấm lưng vẫn là mặt trước', () => {
   const m = X3D.doc('', ba(MSAU, { cum: CUM9 })), co = (x, k) => Object.values(x.cum).filter((c) => c[k]).map((c) => c.id).join();
   assert.equal(m.khung, 800); assert.equal(m.lung, 1); assert.equal(co(m, 'sau'), 'tr,tu,th'); assert.equal(co(m, 'roi'), 'tu'); assert.deepEqual([...new Set(m.khoi.filter((b) => b.roi).map((b) => b.cum))], ['tu']);

@@ -163,7 +163,7 @@ const X3D = (function () {
   // khoi: mọi khối đặc { h: hình, x, y, z, sx, sy, sz, g, tr, c: màu, lop, trong, i }. h: 'hop', 'tru' + số cạnh, hoặc khoá của m.luoi (tấm cắt, chi tiết tiện).
   // lop: 0 to, 1 vừa, 2 nhỏ (nhìn xa thì khỏi vẽ), 3 khung ngoài, 4 đường ống gió, 5 khung cửa sau, 6 cánh cửa lúc đóng, 7 cánh cửa lúc mở (ba lớp này có nho: chi tiết nhỏ). roi: thuộc cụm đứng rời, 1 sau khung máy (tủ điện, máy keo, giá cuộn), 2 trước máy (khung cuộn ngoài). i: bánh quay mà khối đó nằm trên
   function boDo(m) {
-    const lenh = m.khoi, o = Object.assign(m, { khoi: [], cuon: [], banh: [], mem: [], ong: [], tem: [], net: [], sp: [], kep: [], luoi: new Map(), ngoai: 0, sau: 0, khung: 0, gio: [], lung: 0, cua: 0 }), ten = bang(), oGio = new Map();       // sau: máy lùi ra sau mặt tấm lưng bao nhiêu mm, khung: riêng khung máy; gio: hộp bao [x0, x1, y0, y1, z0, z1] của đường ống gió, mỗi 2 m dọc máy một hộp; lung: số trục truyền động ở mặt sau máy; cua: số khối của khung cửa sau
+    const lenh = m.khoi, o = Object.assign(m, { khoi: [], cuon: [], banh: [], mem: [], ong: [], tem: [], net: [], sp: [], kep: [], luoi: new Map(), ngoai: 0, sau: 0, khung: 0, gio: [], che: [], lung: 0, cua: 0 }), ten = bang(), oGio = new Map();       // sau: máy lùi ra sau mặt tấm lưng bao nhiêu mm, khung: riêng khung máy; gio: hộp bao [x0, x1, y0, y1, z0, z1] của đường ống gió, mỗi 2 m dọc máy một hộp; lung: số trục truyền động ở mặt sau máy; cua: số khối của khung cửa sau; che: hộp bao của từng khối to và đục [mã cụm, x0, x1, y0, y1, z0, z1], để biết đứng đâu thì cụm đang soi bị khuất
     let cum = '', vl = '', nenO = 0, thu = 0, diem = 0, dem = 0, soO = 0, net = 0, sau = '', quay = -1, F = null, canh2 = 0, khoK = null, H = { x: 0, y: 0, z: 0, g: 0, c: 1, s: 0 };
     const loi = () => hong('khối ' + (thu + 1) + (sau && ' (mẫu ' + sau + ')'), '第' + (thu + 1) + '块' + (sau && '（组件 ' + sau + '）'));
     const so = (v) => (typeof v === 'number' && v > -1e6 && v < 1e6 ? v : loi()), sos = (b, a, n) => { for (let i = a; i < a + n; i++) so(b[i]); return b; };
@@ -172,8 +172,9 @@ const X3D = (function () {
     const doanCua = (x) => { let k = 0, gan = 1e9; for (let i = 0; i < m.doan.length; i++) { const d = m.doan[i], l = x < d.x0 ? d.x0 - x : x < d.x1 ? 0 : x - d.x1 + 0.001; if (l < gan) { gan = l; k = i; } } return k; };       // máy chạy phải sang trái thì đoạn 1 có x lớn nhất
     const doanF = (x, z) => doanCua(F ? raF(F, x, 0, z)[0] : x), oCua = (x, y, z) => Math.floor((F ? raF(F, x, 0, z)[0] : x) / 1600) + (y > 1350 ? 'a' : 'b');       // oCua: ô 1,6 m dọc máy, chia trên dưới, để bỏ vẽ phần ngoài khung hình
     const noi = (c, x0, x1, y0, y1, z0, z1) => { c.x0 = Math.min(c.x0, x0); c.x1 = Math.max(c.x1, x1); c.y0 = Math.min(c.y0, y0); c.y1 = Math.max(c.y1, y1); c.z0 = Math.min(c.z0, z0); c.z1 = Math.max(c.z1, z1); return c; }, o2m = (x) => Math.max(-250, Math.min(250, Math.floor(x / 2000)));
-    const mo = (x0, x1, y0, y1, z1, z0) => { if (quay >= 0) { const w = o.banh[quay], r = Math.hypot(Math.max(-x0, x1), Math.max(-y0, y1)); x0 = w.x - r; x1 = w.x + r; y0 = w.y - r; y1 = w.y + r; }
+    const mo = (x0, x1, y0, y1, z1, z0, duc) => { if (quay >= 0) { const w = o.banh[quay], r = Math.hypot(Math.max(-x0, x1), Math.max(-y0, y1)); x0 = w.x - r; x1 = w.x + r; y0 = w.y - r; y1 = w.y + r; }
       if (F) { const q = [[x0, z0], [x1, z0], [x0, z1], [x1, z1]].map(([x, z]) => raF(F, x, 0, z)), X = q.map((p) => p[0]); x0 = Math.min(...X); x1 = Math.max(...X); z0 = Math.min(...q.map((p) => p[2])); z1 = Math.max(...q.map((p) => p[2])); }
+      if (duc && nenO !== 4 && Math.max(x1 - x0, y1 - y0, z1 - z0) > 200) o.che.push([cum, x0, x1, y0, y1, z0, z1]);
       if (canh2 === 2) return; if (canh2) khoK = khoK ? [Math.min(khoK[0], x0), Math.max(khoK[1], x1)] : [x0, x1]; const c = m.cum[cum]; if (c) { noi(c, x0, x1, y0, y1, z0, z1); if (nenO === 3) c.gio = 1; else if (nenO === 4) c.cua = 1; }        // cánh mở không tính vào khổ máy
       if (nenO !== 3) { o.sau = Math.max(o.sau, -z0); if (nenO === 1) o.khung = Math.max(o.khung, -z0); return; }
       const a = o2m(x0), n = o2m(x1); for (let k = a; k <= n; k++) oGio.set(k, noi(oGio.get(k) || hopRong(), k === a ? x0 : k * 2000, k === n ? x1 : (k + 1) * 2000, y0, y1, z0, z1)); };
@@ -183,7 +184,13 @@ const X3D = (function () {
     const them = (ds, b, w, h, dz, cx, cy) => {
       if (++dem > GIOI.khoi) loi();
       const [x, y] = ra(b.x, b.y), g = (b.g || 0) + H.g, c = Math.cos(g), s = Math.sin(g), rx = (w * Math.abs(c) + h * Math.abs(s)) / 2, ry = (w * Math.abs(s) + h * Math.abs(c)) / 2, X = x + (cx || 0) * c - (cy || 0) * s, Y = y + (cx || 0) * s + (cy || 0) * c, z1 = b.z + H.z + (b.sz && !b.day ? dz / 2 : dz), lon = Math.max(w, h, dz);
-      Object.assign(b, { x, y, z: b.z + H.z, g, cum, vl, nen: nenO, d: quay < 0 ? doanF(X, z1) : doanCua(o.banh[quay].x), o: oCua(X, Y, z1), lop: lopCua(lon), nho: nho(lon) }); if (quay >= 0) b.i = quay; if (F) b.F = F; if (b.h === 'hop' && (b.lop === 2 || b.nho)) b.h = 'hopn'; if (nenO === 2) o.ngoai++; else mo(X - rx, X + rx, Y - ry, Y + ry, z1, z1 - dz); ds.push(b);
+      Object.assign(b, { x, y, z: b.z + H.z, g, cum, vl, nen: nenO, d: quay < 0 ? doanF(X, z1) : doanCua(o.banh[quay].x), o: oCua(X, Y, z1), lop: lopCua(lon), nho: nho(lon) }); if (quay >= 0) b.i = quay; if (F) b.F = F; if (b.h === 'hop' && (b.lop === 2 || b.nho)) b.h = 'hopn'; if (nenO === 2) o.ngoai++;
+      else {
+        // Khối dài nằm xéo: cộng khổ theo từng khúc, khỏi thành một hộp bao to hơn hẳn khối thật
+        const dai = Math.max(w, h), n = dai > 700 && Math.abs(c * s) > 0.1 ? Math.min(40, Math.ceil(dai / 300)) : 1, ux = w < h ? -s : c, uy = w < h ? c : s, hx = n > 1 ? (dai / n * Math.abs(ux) + Math.min(w, h) * Math.abs(uy)) / 2 : rx, hy = n > 1 ? (dai / n * Math.abs(uy) + Math.min(w, h) * Math.abs(ux)) / 2 : ry;
+        for (let i = 0; i < n; i++) { const t = ((i + 0.5) / n - 0.5) * dai, a = X + (n > 1 ? t * ux : 0), e = Y + (n > 1 ? t * uy : 0); mo(a - hx, a + hx, e - hy, e + hy, z1, z1 - dz, !b.trong); }
+      }
+      ds.push(b);
     };
     const canh = (d) => (d < 13 ? 8 : d < 34 ? 12 : d < 90 ? 20 : d < 220 ? 30 : 48);       // khối tròn to thì chia nhiều cạnh hơn
     const luoi = (k, f) => { if (!o.luoi.has(k)) { if (o.luoi.size >= GIOI.luoi) loi(); o.luoi.set(k, f()); } return k; };
@@ -208,7 +215,7 @@ const X3D = (function () {
     // Dây, ống mềm, nhãn, miếng nổi: gộp chung một lưới, không dùng trong phần quay
     const GOP = {
       m: (b) => { const d = so(b[2]); if (!Array.isArray(b[1]) || b[1].length < 2 || b[1].length > 60 || !(d > 0) || (diem += b[1].length * 8) > GIOI.diem || ++dem > GIOI.khoi) loi();
-        const p = b[1].map((q) => { if (!Array.isArray(q)) loi(); sos(q, 0, 3); const [x, y] = ra(q[0], q[1]); return [x, y, q[2] + H.z]; }); if (nenO === 2) o.ngoai++; else p.forEach((q) => mo(q[0] - d / 2, q[0] + d / 2, q[1] - d / 2, q[1] + d / 2, q[2] + d / 2, q[2] - d / 2));
+        const p = b[1].map((q) => { if (!Array.isArray(q)) loi(); sos(q, 0, 3); const [x, y] = ra(q[0], q[1]); return [x, y, q[2] + H.z]; }); if (nenO === 2) o.ngoai++; else p.forEach((q) => mo(q[0] - d / 2, q[0] + d / 2, q[1] - d / 2, q[1] + d / 2, q[2] + d / 2, q[2] - d / 2, 1));
         o.ong.push({ p, dk: d, c: mau(b[3]), cum, vl: '', nen: nenO, lop: nenO > 1 ? lopCua(0) : 0, d: doanF(p[0][0], p[0][2]), F }); },
       n: (b) => { const f = typeof b[1] === 'string' && m.nhan[b[1]]; if (!f || ++dem > GIOI.khoi) loi(); sos(b, 2, 3); const [x, y] = ra(b[2], b[3]), z = b[4] + H.z; if (nenO === 2) o.ngoai++; else mo(x - f.kt[0] / 2, x + f.kt[0] / 2, y - f.kt[1] / 2, y + f.kt[1] / 2, z, z);
         o.tem.push({ ten: b[1], x, y, z, w: f.kt[0], h: f.kt[1], g: H.g + so(b[5] || 0) * RAD, c: '#FFFFFF', cum, vl: '', nen: nenO, lop: nenO > 1 ? lopCua(0) : 0, d: doanF(x, z), F }); },
@@ -958,6 +965,21 @@ const X3D = (function () {
     Object.values(may.cum).forEach((x) => { if (sau ? x.sau : x.roi) b.push(...goc8(x.x0, x.x1, x.y0, x.y1, x.z0, x.z1)); }); if (D.ong && may.khoGio) may.gio.forEach((q) => b.push(...goc8(...q)));
     const t = L.thuoc && !th ? L.thuoc.position.z + (sau ? -250 : 250) : 0; b.push(...(th ? [[0, D.hinh ? 0 : -520, 0]] : [[0, 0, t], [may.dai, 0, t]])); return b;
   }
+  // Soi quạt, ống gió: các quạt đứng sát nhau, ống xả to vắt ngang trước mặt. Góc quen thuộc mà khuất quá thì đi vòng quanh cụm, lấy góc nhìn thấy cụm rõ nhất
+  function gocThoang(cu, b, az0, el0, zt) {
+    const mat = (h) => { const [x, y, z] = [h[2] - h[1], h[4] - h[3], h[6] - h[5]]; return Math.max(x * y, x * z, y * z); }, ta = may.che.filter((h) => h[0] === cu.id).sort((p, q) => mat(q) - mat(p)).slice(0, 20); if (!ta.length) return [az0, el0];
+    const mat0 = (az, el) => { const v = khung(b, az * RAD, el * RAD, D.le || [46, 14, 14, 14], 0, zt).vt; return [v.x / MM, v.y / MM, v.z / MM]; }, giua = ['x', 'y', 'z'].map((k) => (cu[k + 0] + cu[k + 1]) / 2), xa = 1.2 * Math.hypot(...mat0(az0, el0).map((v, i) => v - giua[i]));
+    const khac = may.che.filter((h) => h[0] !== cu.id && mat(h) > 2e4 && Math.hypot(...giua.map((v, i) => Math.max(0, h[1 + 2 * i] - v, v - h[2 + 2 * i]))) < xa), nang = ta.map(mat), tong = nang.reduce((p, q) => p + q, 0);
+    // Đi từ mắt c tới điểm g thì gặp hộp h ở quãng nào (0 là ngay mắt, 1 là ở g, 2 là không gặp)
+    const gap = (c, g, h) => { let a = 0, e = 1; for (let i = 0; i < 3; i++) { const d = g[i] - c[i], p = h[1 + 2 * i] - c[i], q = h[2 + 2 * i] - c[i]; if (Math.abs(d) < 1e-6) { if (p > 0 || q < 0) return 2; } else { a = Math.max(a, Math.min(p / d, q / d)); e = Math.min(e, Math.max(p / d, q / d)); if (a >= e) return 2; } } return a; };
+    // Mỗi khối của cụm lấy tâm và bốn điểm quanh tâm trên mặt rộng nhất. Lượt đầu chỉ chấm bằng tâm cho nhanh, các góc khá nhất mới chấm lại bằng cả năm điểm
+    const mau5 = ta.map((h) => { const g = [1, 3, 5].map((i) => (h[i] + h[i + 1]) / 2), k = [1, 3, 5].map((i) => (h[i + 1] - h[i]) * 0.34), n = k.indexOf(Math.min(...k)), p = n ? 0 : 1, q = 3 - n - p; return [[0, 0], [1, 1], [1, -1], [-1, 1], [-1, -1]].map(([u, v]) => g.map((w, i) => w + (i === p ? u * k[i] : i === q ? v * k[i] : 0))); });
+    const ro = (az, el, n) => { const c = mat0(az, el); return ta.reduce((t, h, i) => t + nang[i] / n * mau5[i].slice(0, n).filter((g) => { const toi = gap(c, g, h) - 0.01; return !khac.some((k) => gap(c, g, k) < toi); }).length, 0) / tong; };
+    const quen = ro(az0, el0, 5); if (quen > 0.7) return [az0, el0];
+    // Đi vòng xa hay nhìn từ trên cao xuống thì trừ điểm dần, chỉ đổi góc khi hơn hẳn góc quen thuộc
+    const thu = []; for (let i = 0; i < 12; i++) [0, 0.04, 0.12].forEach((phat, j) => { const lech = (i % 2 ? 1 : -1) * Math.ceil(i / 2) * 30 * may.chieu; phat += Math.abs(lech) / 1500; thu.push({ az: az0 + lech, el: el0 + 18 * j, phat, d: ro(az0 + lech, el0 + 18 * j, 1) - phat }); });
+    const tot = thu.sort((p, q) => q.d - p.d).slice(0, 8).map((q) => Object.assign(q, { d: ro(q.az, q.el, 5) - q.phat })).sort((p, q) => q.d - p.d)[0]; return tot.d > quen + 0.05 ? [tot.az, tot.el] : [az0, el0];
+  }
   function canh(muot) {
     tuTay = false;
     if (xg) { bayToi(canhXuong(), muot); return; }
@@ -981,6 +1003,7 @@ const X3D = (function () {
       if (X < 12000) az = Math.max(az, -34);                                                  // máy ngắn thì không cần nhìn xéo nhiều
     }
     if (th) az = el = 0; az *= may.chieu; if (sau && !(cu && cu.mat)) az = 180 - az;                             // ra sau máy vẫn đứng về phía đầu vào
+    if (cu && cu.gio && !th && cu.x1 - cu.x0 < 6000) [az, el] = gocThoang(cu, b, az, el, zt);         // đường ống dài thì cứ nhìn dọc máy như thường
     bayToi(khung(b, az * RAD, el * RAD, D.le || [46, 14, 14, 14], 0, zt), muot);
   }
   function bayToi(k, muot) {
