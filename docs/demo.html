@@ -1408,7 +1408,7 @@ table.hmt tr.off td{background:#F6F7F9;color:#8A94A6}table.hmt tr.off .hz{color:
 <script>
 const API_URL = "";
 const MODE = "demo";
-const APP_VER = "1.64.3";
+const APP_VER = "1.64.4";
 const DemoBackend = (function () {
 // ===== Giả lập dịch vụ Google Apps Script (dùng cho bản xem thử và kiểm tra) =====
 // SpreadsheetApp, CacheService, LockService, PropertiesService, Utilities,
@@ -1819,7 +1819,7 @@ var DriveApp = (function () {
  * App chỉ có MỘT người dùng (chủ app), nên không chia vai trò. Mọi thao tác trừ ping/đăng nhập vẫn phải có
  * token hợp lệ: link /exec là công khai, không kiểm token thì ai biết link cũng đọc được tài liệu.
  */
-var PHIEN_BAN = '1.64.3';
+var PHIEN_BAN = '1.64.4';
 var TZ = 'Asia/Ho_Chi_Minh';
 var HAN_PHIEN_NGAY = 30;            // đăng nhập giữ 30 ngày
 var TEP_TOI_DA = 25 * 1024 * 1024;  // 25 MB/tệp: Apps Script nhận tối đa ~50 MB mỗi lần gửi, base64 làm to thêm 1/3
@@ -11742,7 +11742,7 @@ const X3D = (function () {
   //   nhãn hiện khi đứng ở phía sau, chọn cụm đó thì máy quay ra sau. Đứng lùi ra ngoài cả khung máy (khối 'nen' 1) là đồ đứng rời, tạm ẩn lúc soi một đoạn từ phía sau
   // Từ v1.62, file ghi phienBan: 4 thì dựng thêm được khung cửa phía sau máy, bật tắt bằng nút "Cửa sau", mở đóng bằng nút "Mở cửa sau":
   //   ['nen', 4]  phần đứng yên của khung: cột, dầm, tủ gắn trong khung, tấm kín. Không dùng q, c, d, s ở phần này
-  //   Cụm đứng rời phía sau mà mặt chính quay vào máy (tủ điện, máy keo) thì ghi thêm mat: 1. Chọn nó thì đứng ở lối đi nhìn thẳng vào mặt chính, máy tạm ẩn cho khỏi che
+  //   Cụm đứng rời phía sau mà mặt chính quay vào máy (tủ điện, máy keo) thì ghi thêm mat: 1. Chọn nó thì đứng ở lối đi nhìn thẳng vào mặt chính, máy và ống gió tạm ẩn cho khỏi che
   //   ['k', x, z, góc đóng, góc mở, [lệnh, …]]  một cánh cửa quay quanh bản lề đứng ở (x, z); toạ độ trong cánh tính từ bản lề, góc như lệnh 'y'. Tự thuộc khung cửa sau, dùng được các lệnh của mẫu
   //   Soi một đoạn từ phía sau lúc cửa đang đóng, hay soi một cụm khác ở phía sau, thì cả khung cửa tạm ẩn cho khỏi che
   const GIOI = { khoi: 60000, diem: 180000, o: 120000, net: 600000, mieng: 40000, cum: 800, doan: 60, vl: 60, son: 80, bo: 600, hinh: 4000, nhan: 300, luoi: 5000, sau: 5 }, MA = /^[a-z][a-z0-9_-]{0,39}$/i, TRUOC = 1200;          // TRUOC: cụm nào cách mặt tấm lưng ra phía trước hơn bấy nhiêu mm là đồ đứng rời trước máy
@@ -11806,18 +11806,19 @@ const X3D = (function () {
   }
   // Danh sách lô [x, y, ±r] → đường gấp khúc ôm qua các lô, mỗi điểm kèm quãng đường từ đầu dải. kin: vòng kín (dây đai)
   function tuyen(ds, kin) {
-    const n = ds.length, m = kin ? n : n - 1, seg = [], p = [];
+    const n = ds.length, m = kin ? n : n - 1, seg = [], p = [], dai = (s) => Math.hypot(s[1][0] - s[0][0], s[1][1] - s[0][1]);
     for (let i = 0; i < m; i++) seg.push(tiep(ds[i], ds[(i + 1) % n]));
-    const cung = (q, a, b) => {                                        // cung ôm lô q từ điểm a tới điểm b
-      if (!q[2]) return;
+    const cung = (q, A, B) => {                                        // cung ôm lô q, từ cuối đoạn A tới đầu đoạn B
+      if (!q[2]) return; const a = A[1], b = B[0];
       const g0 = Math.atan2(a[1] - q[1], a[0] - q[0]), r = Math.abs(q[2]); let g = Math.atan2(b[1] - q[1], b[0] - q[0]) - g0;
       if (q[2] > 0) while (g < -1e-6) g += 2 * Math.PI; else while (g > 1e-6) g -= 2 * Math.PI;
-      if (Math.abs(g) > 6.2) return;
+      // Dải hơi lõm ở lô này (tới 28°) là không tì vào lô, không phải quấn gần trọn một vòng: hai đoạn nối thẳng nhau ở chỗ chúng gặp nhau
+      if (Math.abs(g) > 5.8) { const t = Math.tan(Math.PI - Math.abs(g) / 2), k = q[2] > 0 ? t : -t, x = a[0] + (a[1] - q[1]) * k, y = a[1] - (a[0] - q[0]) * k; if (Math.min(dai(A), dai(B)) > r * t) { a[0] = b[0] = x; a[1] = b[1] = y; } return; }
       const k = Math.ceil(Math.abs(g) / Math.min(0.26, Math.sqrt(4 / r)));                  // dây cung cách cung thật không quá nửa mm
       for (let i = 1; i < k; i++) p.push([q[0] + r * Math.cos(g0 + g * i / k), q[1] + r * Math.sin(g0 + g * i / k)]);
     };
-    seg.forEach((s, i) => { if (i) cung(ds[i], seg[i - 1][1], s[0]); p.push(s[0], s[1]); });
-    if (kin) { cung(ds[0], seg[n - 1][1], seg[0][0]); p.push(seg[0][0].slice()); }
+    seg.forEach((s, i) => { if (i) cung(ds[i], seg[i - 1], s); p.push(s[0], s[1]); });
+    if (kin) { cung(ds[0], seg[n - 1], seg[0]); p.push(seg[0][0].slice()); }
     const o = p.filter((q, i) => !i || Math.hypot(q[0] - p[i - 1][0], q[1] - p[i - 1][1]) > 0.5);
     let s = 0; o.forEach((q, i) => { if (i) s += Math.hypot(q[0] - o[i - 1][0], q[1] - o[i - 1][1]); q[2] = s; });
     return o;
@@ -12401,7 +12402,7 @@ const X3D = (function () {
   // Nhìn cả máy thì bóng đổ tính cho cả máy; nhìn gần thì chỉ tính vùng đang nhìn nên nét hơn. Chi tiết nhỏ chỉ vẽ khi đủ gần để thấy
   let vungBong = '', anCu = '';
   // Soi một đoạn hay một cụm: đồ đứng rời nằm giữa người xem và máy tạm ẩn cho khỏi che. Đứng sau lưng máy thì ẩn tủ điện, máy keo (1), đứng phía trước thì ẩn khung cuộn ngoài (2).
-  // Đang chọn đúng đồ đứng rời phía đó thì không ẩn gì (0). Chọn tủ có mặt chính quay vào máy (mat) mà đứng ở phía mặt chính: ẩn cả máy, chỉ để lại đồ đứng sau máy và ống gió (3)
+  // Đang chọn đúng đồ đứng rời phía đó thì không ẩn gì (0). Chọn tủ có mặt chính quay vào máy (mat) mà đứng ở phía mặt chính: ẩn cả máy và ống gió, chỉ để lại đồ đứng sau máy (3)
   function anRoi() {
     const c = D.chon || {}, q = c.cum ? [may.cum[c.cum]] : c.loai ? Object.values(may.cum).filter((x) => x.loai === c.loai) : [], k = cam.position.z > 0 ? 2 : may.lung ? 1 : 0;
     if (q.length && q.every((x) => x && x.mat)) return cam.position.z > q[0].z1 * MM ? 3 : 0;
@@ -12416,7 +12417,7 @@ const X3D = (function () {
     const d = cam.position.distanceTo(ctl.target), nua = Math.tan(cam.fov * RAD / 2) * d, px = (goc._h || 500) / (2 * nua), gan = Math.max(0.05, Math.min(cam.fov < 20 ? 2 : 0.3, d * 0.12)) * (cam._to || 1);
     if (Math.abs(cam.near / gan - 1) > 0.15) { cam.near = gan; cam.updateProjectionMatrix(); } if (xg) return;
     const an = anRoi(), cua = anCua(); if (an + '|' + cua !== anCu) { anCu = an + '|' + cua; bong = true; }
-    L.luoi.concat(L.gop, L.cuon).forEach((x) => { const l = x.userData.lop || 0, xa = x.userData.xa; x.visible = an && (an === 3 ? l !== 4 && x.userData.roi !== 1 : x.userData.roi === an) ? false : l === 3 ? !!D.ngoai : l === 4 ? !!D.ong : l === 2 ? px > 95 : (l > 4 ? cua > 0 && (l === 5 || l === 5 + cua) : l !== 1 || px > 32) && (xa === undefined || (px > GAN) !== !!xa); });
+    L.luoi.concat(L.gop, L.cuon).forEach((x) => { const l = x.userData.lop || 0, xa = x.userData.xa; x.visible = an && (an === 3 ? x.userData.roi !== 1 : x.userData.roi === an) ? false : l === 3 ? !!D.ngoai : l === 4 ? !!D.ong : l === 2 ? px > 95 : (l > 4 ? cua > 0 && (l === 5 || l === 5 + cua) : l !== 1 || px > 32) && (xa === undefined || (px > GAN) !== !!xa); });
     L.sp.visible = an !== 3 && D.vatLieu !== false; if (L.uon) L.uon.visible = L.sp.visible; L.kep.visible = an !== 3;
     // Nắng chiếu từ phía người xem đang đứng: ra sau máy thì mặt sau sáng
     const X = may.tong * MM, Y = may.cao * MM, w = nua * Math.max(1, cam.aspect) * 1.35 + 0.5, to = w > X / 3, c = 0.6 * w, phia = cam.position.z < 0 ? -1 : 1, k = phia + (to ? 'het' : [Math.round(ctl.target.x / c), Math.round(ctl.target.y / c), Math.round(Math.log2(w) * 2)].join()), huong = [-3, 7, 15 * phia]; if (k === vungBong) return;
@@ -12534,7 +12535,7 @@ const X3D = (function () {
     // Toàn cảnh: máy đang chọn trước, rồi máy gần người xem trước. Chỗ đầu máy đã có nhãn khác thì dời dọc theo máy, luôn nằm ngay trên máy của nó
     if (xg) { nhX.slice().sort((p, q) => (q.ma === D.chon) - (p.ma === D.chon) || p.ps[0].distanceToSquared(cam.position) - q.ps[0].distanceToSquared(cam.position)).forEach((x) => { const c = x.ma === D.chon; x.ps.some((p) => { x.p = p; dat(x, D.nhan || c, c, 1); return x.el.style.visibility === 'visible'; }); }); return; }
     // Nhãn cụm chỉ hiện ở phía nhìn thấy cụm đó: cụm sau lưng máy thì phải đứng ở phía sau; ống gió, quạt thì phía nào cũng thấy nhưng phải đang bật
-    const c = D.chon || {}, gan = px > 105, an = anRoi(), thay = (x) => (x.gio ? !!D.ong : an === 3 ? x.roi === 1 : !!x.sau === sau && !(x.roi && x.roi === an) && !(x.cua && !anCua()));
+    const c = D.chon || {}, gan = px > 105, an = anRoi(), thay = (x) => (an === 3 ? x.roi === 1 : x.gio ? !!D.ong : !!x.sau === sau && !(x.roi && x.roi === an) && !(x.cua && !anCua()));
     if (c.cum && nhC[c.cum]) dat(nhC[c.cum], true, true);
     // Nhãn đoạn: không đủ chỗ cho tên của mọi đoạn thì tất cả chuyển sang số, giữ vậy tới lần canh góc nhìn sau để khỏi nhấp nháy khi xoay
     const n0 = da.length, datDoan = () => nhD.filter((x, i) => dat(x, D.nhan && px < 330 && !(gan && c.doan === i && (!sau || may.lung)) && !c.cum && !c.loai && !c.vl)).length;
