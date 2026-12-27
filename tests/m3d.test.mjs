@@ -1,4 +1,4 @@
-// v1.55 – v1.64.3: kiểm thử phần đọc file mô hình 3D (src/may3d.js) và cách xếp các chuyền trong toàn cảnh. Chạy trong vm, không cần trình duyệt hay three.js.
+// v1.55 – v1.64.4: kiểm thử phần đọc file mô hình 3D (src/may3d.js) và cách xếp các chuyền trong toàn cảnh. Chạy trong vm, không cần trình duyệt hay three.js.
 // File mô hình là file người dùng nhập vào nên phải chịu được mọi thứ sai: báo lỗi rõ hai thứ tiếng, không treo, không vẽ ra số hỏng.
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -230,6 +230,21 @@ test('mô hình 3D: cụm đứng cách hẳn mặt trước máy là đồ đ�
 test('mô hình 3D: cầu thang bắt đầu sát máy nhưng vươn ra trước rất xa cũng là đồ đứng rời, soi một đoạn thì ẩn cho khỏi che', () => {
   const cum = [{ id: 'th', loai: 'khac', ngan: ['a', 'b'], ten: ['a', 'b'] }], z = (a, b) => X3D.doc('', ba([['cum', 'th'], ['h', 100, 900, 0, 900, a, b, 'thep']], { cum })).cum.th.roi;
   assert.deepEqual([z(600, 4000), z(0, 3700), z(0, 3500), z(100, 2000), z(1250, 1400)], [2, 2, 0, 0, 2]);
+});
+
+// ---- v1.64.4: dải vải, dây băng hơi lõm ở một lô ----
+const daiVai = (p, them) => X3D.doc('', ba([['d', p, 60, 'vang', them || {}]])).mem[0].p, quangDuong = (p) => p.reduce((s, q, i) => s + (i ? Math.hypot(q[0] - p[i - 1][0], q[1] - p[i - 1][1]) : 0), 0);
+test('mô hình 3D: dải hơi lõm ở một lô thì đi thẳng qua sát lô, không bị vẽ quấn trọn vòng quanh lô', () => {
+  // Lô bán kính 50 tâm (500, 450), dải đi qua phía trên lô. Hai đầu cao hơn đỉnh lô: dải lõm xuống ở lô, càng cao càng lõm
+  [2, 5, 20, 60, 100].forEach((h) => [1, -1].forEach((k) => {
+    const p = daiVai([[0, 500 + k * h, 0], [500, 500 - k * 50, -k * 50], [1000, 500 + k * h, 0]]), thang = 2 * Math.hypot(500, h);
+    assert.ok(quangDuong(p) < thang + 1, `cao ${h}: dài ${quangDuong(p)} so với ${thang}`); p.forEach((q, i) => { assert.ok(!i || q[0] > p[i - 1][0], 'không lùi lại'); assert.ok(Math.hypot(q[0] - 500, q[1] - 500 + k * 50) > 49.9, 'không chìm vào lô'); });
+  }));
+  // Dải tì vào lô thì vẫn ôm; ôm quá nửa vòng (lô căng dây băng) cũng vẫn ôm đủ
+  const om = daiVai([[0, 300, 0], [500, 450, -50], [1000, 300, 0]]); assert.ok(om.length > 5 && om.every((q) => q[1] < 502)); assert.ok(Math.max(...om.map((q) => q[1])) > 501);
+  const nua = daiVai([[400, 0, 0], [500, 450, -50], [600, 0, 0]]), gan = daiVai([[480, 380, 0], [500, 450, -50], [520, 380, 0]]); assert.ok(quangDuong(gan) > 230, 'ôm hơn ba phần tư vòng'); assert.ok(quangDuong(nua) > 900 + Math.PI * 50 - 30);
+  // Vòng kín: chỗ lõm nằm ngay ở lô đầu của dây cũng vậy
+  const kin = daiVai([[500, 455, 50], [900, 500, 100], [100, 500, 100]], { kin: 1 }), l = quangDuong(kin); assert.ok(l > 1600 + 2 * Math.PI * 101 && l < 1600 + 2 * Math.PI * 103, 'dây kín dài ' + l); assert.deepEqual([...kin[0]].slice(0, 2), [...kin[kin.length - 1]].slice(0, 2));
 });
 
 // ---- v1.64.3: miếng sản phẩm mềm, cong theo lô và bánh ----
