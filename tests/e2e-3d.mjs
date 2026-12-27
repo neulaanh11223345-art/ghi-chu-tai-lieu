@@ -58,6 +58,9 @@ lam[1] = async () => {
   await p.click('#m3dBen [data-act="m3dMo"]'); await xong3d(p, 'may'); await yen(p);
   assert.match(await chu('.x3dtop'), /Toàn cảnh全景VKY06/); assert.match(await chu('.x3dso'), /TEST 500miếng\/phút/); assert.equal(await p.locator('#m3dDoan button').count(), 5);
   assert.match(await chu('#m3dBen'), /Bản vẽ图纸TEST-3D-01/); assert.match(await chu('#m3dBen .x3dapp'), /Sản phẩm đang chạy[\s\S]*TEST SIZE A[\s\S]*Thông số HMI[\s\S]*1200[\s\S]*PLC, HMI, mật khẩu/); await anh(p, '3-may');
+  // Miếng mềm đi vòng lô cuối băng tải (tâm 9250, 480) thì cong theo lô: điểm nào trên miếng cũng cách tâm 60 mm ± nửa bề dày. Lúc đó hình đang chạy nên chờ một miếng tới nơi
+  const [om0, om1] = await (await p.waitForFunction(() => { const u = X3D._.L.uon, g = u ? u.geometry.attributes.position.array : [], o = []; for (let i = 0; i < g.length; i += 3) if (g[i] > 9255 && g[i + 1] > 485) o.push(Math.hypot(g[i] - 9250, g[i + 1] - 480)); return o.length > 60 && [Math.min(...o), Math.max(...o)]; })).jsonValue();
+  assert.ok(om0 > 54 && om1 < 66, 'miếng ôm sát lô: ' + [om0, om1]);
   // Đang chạy thì hình tự vẽ tiếp; tắt Chuyển động thì đứng yên
   const khung = () => p.evaluate(() => X3D._.R.info.render.frame); let f0 = await khung(); await p.waitForTimeout(500); assert.ok(await khung() > f0, 'mô hình đang chạy');
   await p.click('#m3dCC [data-k="dong"]'); await p.waitForTimeout(150); f0 = await khung(); await p.waitForTimeout(400); assert.equal(await khung(), f0, 'tắt chuyển động thì không vẽ nữa, đỡ tốn pin'); ok('Mở máy: thông số, số liệu app, bật tắt chuyển động');

@@ -1,4 +1,4 @@
-// v1.55 – v1.62: kiểm thử phần đọc file mô hình 3D (src/may3d.js) và cách xếp các chuyền trong toàn cảnh. Chạy trong vm, không cần trình duyệt hay three.js.
+// v1.55 – v1.64.3: kiểm thử phần đọc file mô hình 3D (src/may3d.js) và cách xếp các chuyền trong toàn cảnh. Chạy trong vm, không cần trình duyệt hay three.js.
 // File mô hình là file người dùng nhập vào nên phải chịu được mọi thứ sai: báo lỗi rõ hai thứ tiếng, không treo, không vẽ ra số hỏng.
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -225,6 +225,44 @@ test('mô hình 3D: cụm đứng cách hẳn mặt trước máy là đồ đ�
   assert.deepEqual(['kt', 'vuon', 'quat', 'tu', 'tr'].map((k) => [k, m.cum[k].roi, m.cum[k].sau]), [['kt', 2, 0], ['vuon', 0, 0], ['quat', 0, 0], ['tu', 1, 1], ['tr', 0, 1]]);
   assert.equal(roi(1), 'tu'); assert.equal(roi(2), 'kt'); [m.khoi, m.net, m.ong, m.tem, m.cuon, m.mem].forEach((ds, i) => assert.ok(ds.some((b) => b.roi === 2), 'nhóm ' + i)); assert.ok(m.khoi.filter((b) => b.cum === 'kt').every((b) => b.roi === 2), 'cả tấm che của khung đó cũng ẩn theo');
   assert.equal(m.truoc, 2900); assert.equal(X3D.toi(m), 1400); assert.equal(X3D.toi(X3D.doc('', ba(MSAU, { cum: CUM9 }))), 0, 'máy không có đồ phía trước thì đứng cách như cũ');
+});
+
+test('mô hình 3D: cầu thang bắt đầu sát máy nhưng vươn ra trước rất xa cũng là đồ đứng rời, soi một đoạn thì ẩn cho khỏi che', () => {
+  const cum = [{ id: 'th', loai: 'khac', ngan: ['a', 'b'], ten: ['a', 'b'] }], z = (a, b) => X3D.doc('', ba([['cum', 'th'], ['h', 100, 900, 0, 900, a, b, 'thep']], { cum })).cum.th.roi;
+  assert.deepEqual([z(600, 4000), z(0, 3700), z(0, 3500), z(100, 2000), z(1250, 1400)], [2, 2, 0, 0, 2]);
+});
+
+// ---- v1.64.3: miếng sản phẩm mềm, cong theo lô và bánh ----
+const LO = [[0, 500, 0], [500, 400, -100], [600, 0, 0]];                 // đi sang phải, ôm nửa trên bên phải của lô bán kính 100 tâm (500, 400) rồi đi xuống
+const mieng = (p, them, kt) => ['s', p, 200, kt || [160, 4, 60], 'trang', them || {}], spCua = (...k) => X3D.doc('', ba(k)).sp;
+const cungTron = (a, b, n = 12) => Array.from({ length: n + 1 }, (x, i) => { const g = (a + (b - a) * i / n) * Math.PI / 180; return [500 + 300 * Math.cos(g), 400 + 300 * Math.sin(g), 0]; });
+test('mô hình 3D: miếng sản phẩm đi qua lô thì chia lát để cong theo; pháp tuyến luôn quay ra ngoài lô', () => {
+  const [s] = spCua(mieng(LO)), q = s.q, l = s.lat, dai = s.p[s.p.length - 1][2];
+  assert.ok(l.length >= 9 && l.length <= 45, 'số lát ' + l.length); gan6([l[0][0], l[l.length - 1][0], Math.max(...l.map((x) => x[1])), l[0][1]], [-0.5, 0.5, 0.5, 0.28], 'hai đầu và bề rộng'); l.forEach((x, i) => { assert.ok(!i || x[0] > l[i - 1][0]); assert.ok(Math.abs(Math.hypot(x[2], x[3]) - 1) < 1e-9); });
+  assert.ok(q[0][2] < -80 && q[q.length - 1][2] > dai + 80, 'đường kéo dài đủ nửa miếng ở hai đầu'); q.forEach((x, i) => { assert.ok(!i || x[2] > q[i - 1][2]); assert.ok(Math.abs(Math.hypot(x[3], x[4]) - 1) < 1e-9); });
+  const om = q.filter((x) => x[0] > 501 && x[1] > 401); assert.ok(om.length > 5); om.forEach((x) => { assert.ok(Math.abs(Math.hypot(x[0] - 500, x[1] - 400) - 100) < 0.6); assert.ok(((x[0] - 500) * x[3] + (x[1] - 400) * x[4]) / 100 > 0.99, 'quay ra ngoài lô'); });
+  // Lô to thì cung chia mịn hơn, dây cung cách cung thật không quá nửa mm
+  const to = spCua(mieng([[0, 1400, 0], [500, 400, -1000], [1500, 0, 0]]))[0].p; for (let i = 2; i < to.length - 1; i++) assert.ok(Math.hypot((to[i][0] + to[i - 1][0]) / 2 - 500, (to[i][1] + to[i - 1][1]) / 2 - 400) > 999.45);
+});
+
+test('mô hình 3D: đường thẳng, miếng dày, má kẹp, miếng nằm trên mâm của bánh xoay, đường ghi phang thì để phẳng', () => {
+  assert.ok(!spCua(mieng([[0, 500, 0], [900, 500, 0]]))[0].lat); assert.ok(!spCua(mieng(LO, {}, [160, 60, 60]))[0].lat); assert.ok(!spCua(mieng(LO, { phang: 1 }))[0].lat);
+  const k = X3D.doc('', ba([mieng(LO, { ten: 'a' }), mieng(LO, { theo: 'a' })])); assert.ok(k.sp[0].lat); assert.equal(k.kep.length, 1); assert.ok(!k.kep[0].lat);
+  // Ba đường nối nhau trên cùng một bánh, chỉ đường giữa ghi xoay: cả ba đều nằm trên mâm phẳng. Bỏ xoay đi thì cả ba đều cong
+  const ba3 = (x) => spCua(mieng(cungTron(180, 120)), mieng(cungTron(120, 60), x), mieng(cungTron(60, 0)), mieng(LO)).map((s) => (s.lat ? 1 : 0)).join('');
+  assert.equal(ba3({ xoay: [0, 90] }), '0001'); assert.equal(ba3({}), '1111');
+});
+
+test('mô hình 3D: phần miếng thò quá cuối đường đi tiếp theo đường nối liền; bậc nhỏ trong đường không làm miếng lật', () => {
+  const [a] = spCua(mieng([[0, 500, 0], [499, 500, 0]]), mieng(LO.map((q, i) => (i ? q : [500, 500, 0])))), cuoi = a.q[a.q.length - 1]; assert.ok(cuoi[0] > 540 && cuoi[1] < 480, 'cong xuống theo lô ' + cuoi.slice(0, 2)); assert.ok(a.lat, 'đầu miếng cong nên cả đường được uốn');
+  const [b] = spCua(mieng([[0, 500, 0], [460, 500, 0]]), mieng(LO.map((q, i) => (i ? q : [500, 500, 0])))); gan6(b.q[b.q.length - 1].slice(0, 2), [541, 500], 'cách 40 mm thì không phải đường nối liền'); assert.ok(!b.lat);
+  // Đoạn lùi 3 mm, bậc 5 mm: bỏ đi; góc vuông thật thì giữ
+  const lui = spCua(mieng([[0, 500, 0], [300, 500, 0], [297, 500, 0], [700, 380, 0]]))[0].q, bac = spCua(mieng([[0, 500, 0], [300, 500, 0], [301, 505, 0], [700, 380, 0]]))[0].q, goc = spCua(mieng([[0, 500, 0], [300, 500, 0], [300, 200, 0]]))[0].q;
+  [lui, bac].forEach((q) => { assert.equal(q.length, 5); q.forEach((x, i) => assert.ok(!i || x[3] * q[i - 1][3] + x[4] * q[i - 1][4] > 0.9)); }); assert.equal(goc.length, 5); assert.ok(goc.some((x) => x[0] === 300 && x[1] === 500));
+});
+
+test('mô hình 3D: file ghi quá nhiều miếng thì không uốn, khỏi làm chậm máy', () => {
+  assert.ok(spCua(...Array(299).fill(mieng(LO))).reduce((o, s) => o + (s.lat ? s.lat.length * s.n : 0), 0) < 9000); assert.ok(spCua(...Array(300).fill(mieng(LO))).every((s) => !s.lat));
 });
 
 // ---- v1.62: khung cửa phía sau máy (phienBan 4) ----
