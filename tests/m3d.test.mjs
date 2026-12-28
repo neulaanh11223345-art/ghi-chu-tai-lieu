@@ -203,6 +203,10 @@ test('mô hình 3D: hộp bao từng khối to và đục, để biết cụm n�
   assert.deepEqual(tron(m.che[0]), ['', 0, 500, 0, 400, -300, 0]); assert.deepEqual(tron(m.che[1]), ['og', 1850, 2150, 2850, 3150, -400, 600]);
   // Thanh nằm xéo chia thành khúc: khít thanh thật, gộp lại đúng bằng khổ cả thanh
   const x = m.che.slice(2); assert.equal(x.length, 5); assert.ok(x.every((h) => h[0] === 'og' && h[2] - h[1] < 300 && h[4] - h[3] < 300)); const n = 1600 / Math.SQRT2 / 2; assert.ok(Math.abs(Math.min(...x.map((h) => h[1])) - (5000 - n)) < 1 && Math.abs(Math.max(...x.map((h) => h[4])) - (3000 + n)) < 1); assert.ok(Math.abs(m.cum.og.x1 - (5000 + n)) < 1);
+  // Ống thẳng dài thì cả thân ống che tầm nhìn, không phải chỉ hai đầu; ống nằm xéo chia khúc cho khít; ống mảnh, ống ở khung cửa thì bỏ qua; ống trong bộ quay ngang (lệnh y) nằm đúng chỗ sau khi quay
+  const q = X3D.doc('', ba([['nen', 3], ['cum', 'og'], ['m', [[0, 500, 900], [0, 3500, 900]], 300, 'tu'], ['m', [[2000, 0, 0], [2000, 900, 900]], 100, 'tu'], ['m', [[0, 0, 0], [1500, 0, 0]], 10, 'tu'], ['y', 5000, 200, 90, [['m', [[0, 1000, 0], [2000, 1000, 0]], 200, 'tu']]], ['nen', 4], ['cum', 'cs'], ['m', [[0, 0, -900], [0, 2000, -900]], 100, 'tu']], { phienBan: 4, cum: [...CUM9, { id: 'cs', loai: 'cua', ngan: ['a', 'b'], ten: ['a', 'b'] }] })), xeo = q.che.slice(1, -1);
+  assert.deepEqual(tron(q.che[0]), ['og', -150, 150, 350, 3650, 750, 1050]); assert.deepEqual(tron(q.che.at(-1)), ['og', 4900, 5100, 900, 1100, -1900, 300]);
+  assert.ok(xeo.length > 5 && xeo.every((h) => h[0] === 'og' && h[4] - h[3] < 200 && h[6] - h[5] < 200), 'khúc xéo: ' + xeo.length); assert.deepEqual([Math.min(...xeo.map((h) => h[3])), Math.max(...xeo.map((h) => h[4])), Math.max(...xeo.map((h) => h[6]))].map(Math.round), [-50, 950, 950]);
 });
 
 test('mô hình 3D: cụm ở mặt sau, đồ đứng rời sau khung; camera chìm trong tấm lưng vẫn là mặt trước', () => {

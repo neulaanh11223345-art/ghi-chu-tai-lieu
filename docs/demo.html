@@ -1408,7 +1408,7 @@ table.hmt tr.off td{background:#F6F7F9;color:#8A94A6}table.hmt tr.off .hz{color:
 <script>
 const API_URL = "";
 const MODE = "demo";
-const APP_VER = "1.64.5";
+const APP_VER = "1.64.6";
 const DemoBackend = (function () {
 // ===== Giả lập dịch vụ Google Apps Script (dùng cho bản xem thử và kiểm tra) =====
 // SpreadsheetApp, CacheService, LockService, PropertiesService, Utilities,
@@ -1819,7 +1819,7 @@ var DriveApp = (function () {
  * App chỉ có MỘT người dùng (chủ app), nên không chia vai trò. Mọi thao tác trừ ping/đăng nhập vẫn phải có
  * token hợp lệ: link /exec là công khai, không kiểm token thì ai biết link cũng đọc được tài liệu.
  */
-var PHIEN_BAN = '1.64.5';
+var PHIEN_BAN = '1.64.6';
 var TZ = 'Asia/Ho_Chi_Minh';
 var HAN_PHIEN_NGAY = 30;            // đăng nhập giữ 30 ngày
 var TEP_TOI_DA = 25 * 1024 * 1024;  // 25 MB/tệp: Apps Script nhận tối đa ~50 MB mỗi lần gửi, base64 làm to thêm 1/3
@@ -11907,6 +11907,9 @@ const X3D = (function () {
       if (nenO !== 3) { o.sau = Math.max(o.sau, -z0); if (nenO === 1) o.khung = Math.max(o.khung, -z0); return; }
       const a = o2m(x0), n = o2m(x1); for (let k = a; k <= n; k++) oGio.set(k, noi(oGio.get(k) || hopRong(), k === a ? x0 : k * 2000, k === n ? x1 : (k + 1) * 2000, y0, y1, z0, z1)); };
     const ra = (x, y) => [H.x + x * H.c - y * H.s, H.y + x * H.s + y * H.c];           // toạ độ trong mẫu → toạ độ của máy
+    // Thân ống che tầm nhìn theo từng khúc giữa hai điểm, khúc nằm xéo thì chia nhỏ cho hộp bao khỏi to hơn hẳn ống
+    const cheOng = (p, d) => { const q = F ? p.map((a) => raF(F, ...a)) : p; for (let i = 1; i < q.length; i++) { const a = q[i - 1], v = q[i].map((e, k) => e - a[k]), l = Math.hypot(...v); if (d * Math.max(l, d) < 2e4) continue;
+      const n = v.filter((e) => Math.abs(e) > d / 2).length > 1 ? Math.min(40, Math.ceil(l / d)) : 1; for (let j = 0; j < n; j++) o.che.push([cum, ...v.flatMap((e, k) => { const s = a[k] + e * j / n, t = s + e / n; return [Math.min(s, t) - d / 2, Math.max(s, t) + d / 2]; })]); } };
     const lopCua = (lon) => (nenO > 1 ? nenO + 1 + canh2 : lon < 28 ? 2 : lon < 90 ? 1 : 0), nho = (lon) => (nenO === 4 && ++o.cua && lon < 28 ? 1 : 0);       // canh2: đang dựng cánh cửa ở tư thế đóng (1), mở (2)
     // Đặt một khối: b tính trong mẫu đang mở; w, h: bề rộng, cao của khối trước khi xoay; cx, cy: tâm hình so với gốc khối
     const them = (ds, b, w, h, dz, cx, cy) => {
@@ -11943,7 +11946,7 @@ const X3D = (function () {
     // Dây, ống mềm, nhãn, miếng nổi: gộp chung một lưới, không dùng trong phần quay
     const GOP = {
       m: (b) => { const d = so(b[2]); if (!Array.isArray(b[1]) || b[1].length < 2 || b[1].length > 60 || !(d > 0) || (diem += b[1].length * 8) > GIOI.diem || ++dem > GIOI.khoi) loi();
-        const p = b[1].map((q) => { if (!Array.isArray(q)) loi(); sos(q, 0, 3); const [x, y] = ra(q[0], q[1]); return [x, y, q[2] + H.z]; }); if (nenO === 2) o.ngoai++; else p.forEach((q) => mo(q[0] - d / 2, q[0] + d / 2, q[1] - d / 2, q[1] + d / 2, q[2] + d / 2, q[2] - d / 2, 1));
+        const p = b[1].map((q) => { if (!Array.isArray(q)) loi(); sos(q, 0, 3); const [x, y] = ra(q[0], q[1]); return [x, y, q[2] + H.z]; }); if (nenO === 2) o.ngoai++; else { p.forEach((q) => mo(q[0] - d / 2, q[0] + d / 2, q[1] - d / 2, q[1] + d / 2, q[2] + d / 2, q[2] - d / 2)); if (nenO !== 4) cheOng(p, d); }
         o.ong.push({ p, dk: d, c: mau(b[3]), cum, vl: '', nen: nenO, lop: nenO > 1 ? lopCua(0) : 0, d: doanF(p[0][0], p[0][2]), F }); },
       n: (b) => { const f = typeof b[1] === 'string' && m.nhan[b[1]]; if (!f || ++dem > GIOI.khoi) loi(); sos(b, 2, 3); const [x, y] = ra(b[2], b[3]), z = b[4] + H.z; if (nenO === 2) o.ngoai++; else mo(x - f.kt[0] / 2, x + f.kt[0] / 2, y - f.kt[1] / 2, y + f.kt[1] / 2, z, z);
         o.tem.push({ ten: b[1], x, y, z, w: f.kt[0], h: f.kt[1], g: H.g + so(b[5] || 0) * RAD, c: '#FFFFFF', cum, vl: '', nen: nenO, lop: nenO > 1 ? lopCua(0) : 0, d: doanF(x, z), F }); },
