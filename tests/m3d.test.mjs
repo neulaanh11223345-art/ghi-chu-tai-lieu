@@ -268,6 +268,12 @@ test('mô hình 3D: đường thẳng, miếng dày, má kẹp, miếng nằm tr
   assert.equal(ba3({ xoay: [0, 90] }), '0001'); assert.equal(ba3({}), '1111');
 });
 
+test('mô hình 3D: miếng ghi nghieng thì để phẳng và lệch đúng số độ đó so với hướng chạy; ghi 0 hay không ghi thì vẫn cong theo lô', () => {
+  [12, -30].forEach((n) => { const [s] = spCua(mieng(LO, { nghieng: n })); assert.ok(!s.lat, 'để phẳng'); gan6([s.nghieng], [n * Math.PI / 180], 'góc lệch'); });
+  [{}, { nghieng: 0 }].forEach((u) => { const [s] = spCua(mieng(LO, u)); assert.ok(s.lat); assert.equal(s.nghieng, 0); });
+  assert.throws(() => spCua(mieng(LO, { nghieng: 'x' })), /File mô hình hỏng/);
+});
+
 test('mô hình 3D: phần miếng thò quá cuối đường đi tiếp theo đường nối liền; bậc nhỏ trong đường không làm miếng lật', () => {
   const [a] = spCua(mieng([[0, 500, 0], [499, 500, 0]]), mieng(LO.map((q, i) => (i ? q : [500, 500, 0])))), cuoi = a.q[a.q.length - 1]; assert.ok(cuoi[0] > 540 && cuoi[1] < 480, 'cong xuống theo lô ' + cuoi.slice(0, 2)); assert.ok(a.lat, 'đầu miếng cong nên cả đường được uốn');
   const [b] = spCua(mieng([[0, 500, 0], [460, 500, 0]]), mieng(LO.map((q, i) => (i ? q : [500, 500, 0])))); gan6(b.q[b.q.length - 1].slice(0, 2), [541, 500], 'cách 40 mm thì không phải đường nối liền'); assert.ok(!b.lat);
